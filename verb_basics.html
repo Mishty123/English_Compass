@@ -392,6 +392,31 @@ body.vt-on { --teal: #4c1130; --ink: #4c1130; --muted: #7d5a6c; --line: #e2d3db;
   body.vt-on { --teal: #e3a9c7; --ink: #f3dfe9; --muted: #c4a4b5; --line: #4d2e3e; --card: #27161f; --bg: #1a0e15; --bg-wash: #2b1522; --on-teal: #27161f; --slate: #a9bbc7; }
 }
 body.vt-on { transition: background-color .2s; }
+
+/* ---- Key Points: one-sheet cheat sheet ---- */
+#panel-p4 .cs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+#panel-p4 .cs-card { position: relative; background: color-mix(in srgb, var(--c) 7%, var(--card)); border: 1.5px dashed color-mix(in srgb, var(--c) 55%, var(--line)); border-radius: 6px 16px 6px 16px; padding: 12px 16px 12px; }
+#panel-p4 .cs-card::before { content: ""; position: absolute; left: 14px; top: -7px; width: 38px; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--c) 40%, var(--card)); }
+#panel-p4 .cs-wide { grid-column: 1 / -1; }
+#panel-p4 .cs-card h3 { margin: 4px 0 6px; font-size: 1.02rem; }
+#panel-p4 .cs-card p { margin: 4px 0; font-size: .95rem; }
+#panel-p4 .cs-eg { font-style: italic; font-weight: 500; color: var(--ink); }
+#panel-p4 .cs-tip { font-size: .88rem; color: var(--muted); border-top: 1px dotted var(--line); padding-top: 6px; margin-top: 8px; }
+#panel-p4 .cs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+#panel-p4 .cs-list li { font-size: .95rem; }
+#panel-p4 .cs-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 8px; }
+#panel-p4 .cs-step { flex: 1 1 110px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 7px; display: flex; flex-direction: column; gap: 1px; }
+#panel-p4 .cs-step b { font-family: var(--h); font-weight: 400; font-size: 1.05rem; }
+#panel-p4 .cs-step small { font-size: .74rem; color: var(--muted); }
+#panel-p4 .cs-step span { font-size: .8rem; font-style: italic; }
+#panel-p4 .cs-step i { font-style: italic; font-weight: 600; font-size: .92rem; margin-top: 2px; }
+#panel-p4 .cs-step.cs-last { border: 2px solid var(--bo); background: var(--bn); }
+#panel-p4 .cs-arrow { align-self: center; color: var(--muted); font-size: 1.1rem; }
+#panel-p4 .cs-sent { font-size: 1.5rem; font-style: italic; font-weight: 500; text-align: center; margin: 4px 0 6px; }
+#panel-p4 .cs-mini .cs-step b { font-style: italic; font-weight: 700; font-family: var(--b); }
+@media (max-width: 760px) { #panel-p4 .cs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { #panel-p4 .cs { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { #panel-p4 .cs-arrow { display: none; } #panel-p4 .cs-step { flex-basis: 45%; } }
 </style>
 </head>
 <body data-start="p1">
@@ -724,71 +749,88 @@ body.vt-on { transition: background-color .2s; }
   <p>The rules of the verb phrase in one place, with one example that uses them all.</p>
 </header>
 <nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4" aria-current="page">4 &middot; Key Points</a></nav>
-<nav class="toc" id="toc-p4" aria-label="Sections">
-  <a href="#k-basics">The basics</a><a href="#k-after">Form after each helper</a><a href="#k-rules">Finite, non-finite and the last verb</a><a href="#k-example">One example for it all</a>
-</nav>
+<div class="cs">
 
-<section id="k-basics">
-  <div class="sh"><span class="no shine" style="--c: var(--teal)">1</span><h2>The basics</h2><p>Four points to know before anything else.</p></div>
-  <div class="scroll"><table>
-    <thead><tr><th>Point</th><th>Rule</th></tr></thead>
-    <tbody>
-      <tr><th>Types</th><td>Helping verb (HV) or lexical verb (L).</td></tr>
-      <tr><th>Finiteness, by position</th><td>The <b>1st verb is finite</b>. All the rest are <b>non-finite</b>.</td></tr>
-      <tr><th>HV order</th><td>Modal &rarr; have &rarr; be &rarr; passive be</td></tr>
-      <tr><th>Verb forms</th><td><span class="n">V1</span> base &middot; <span class="n">V2</span> past &middot; <span class="n">V3</span> past participle &middot; <span class="n">V4</span> -ing &middot; <span class="n">V5</span> -s / -es</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section id="k-after">
-  <div class="sh"><span class="no shine" style="--c: var(--ochre)">2</span><h2>Form after each helper</h2><p>Each helping verb decides the form of the verb that comes next.</p></div>
-  <div class="scroll"><table>
-    <thead><tr><th>Helper</th><th>Form after it</th><th>Example</th></tr></thead>
-    <tbody>
-      <tr><th>Modal</th><td class="ctr"><span class="n">V1</span></td><td><span class="eg">She <span class="f">can</span> <span class="n">swim</span>.</span></td></tr>
-      <tr><th>have</th><td class="ctr"><span class="n">V3</span></td><td><span class="eg">She <span class="f">has</span> <span class="n">eaten</span>.</span></td></tr>
-      <tr><th>be <small class="blk">(progressive)</small></th><td class="ctr"><span class="n">V4</span></td><td><span class="eg">She <span class="f">is</span> <span class="n">eating</span>.</span></td></tr>
-      <tr><th>be <small class="blk">(passive)</small></th><td class="ctr"><span class="n">V3</span></td><td><span class="eg">The cake <span class="f">was</span> <span class="n">eaten</span>.</span></td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section id="k-rules">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">3</span><h2>Finite, non-finite and the last verb</h2><p>Six rules that follow from the position of each verb.</p></div>
-  <div class="pair">
-    <div class="card" style="--c: var(--teal)">
-      <span class="lbl" style="--c: var(--teal)">Finite and non-finite</span>
-      <ul class="tick">
-        <li><b>Finite verb:</b> shows tense and agrees with the subject (<span class="n">V1</span> / <span class="n">V5</span> in the present, <span class="n">V2</span> in the past).</li>
-        <li><b>Non-finite verbs:</b> no tense and no agreement (<span class="n">V1</span>, <span class="n">V3</span>, <span class="n">V4</span>).</li>
-        <li><b>Tense change:</b> only the first verb changes for tense: <span class="eg">has eaten &rarr; had eaten</span>.</li>
-      </ul>
-    </div>
-    <div class="card" style="--c: var(--blue)">
-      <span class="lbl" style="--c: var(--blue)">The lexical verb and do / does / did</span>
-      <ul class="tick">
-        <li><b>Last verb:</b> the lexical verb always comes last and carries the main meaning.</li>
-        <li><b>Lexical alone:</b> with no helper, the lexical verb is the 1st verb, so it is finite: <span class="eg">She eats.</span></li>
-        <li><b>do / does / did:</b> helping verbs that take <span class="n">V1</span>: <span class="eg">Does she eat?</span> Use them for questions and negatives when there is no other helper.</li>
-      </ul>
+  <div class="cs-card cs-wide" style="--c: var(--teal)">
+    <h3>Helper order, and the form each one asks for</h3>
+    <div class="cs-flow">
+      <div class="cs-step"><b>Modal</b><span class="f">can, may, will&hellip;</span><i>&rarr; <span class="n">V1</span></i></div>
+      <div class="cs-arrow">&rarr;</div>
+      <div class="cs-step"><b>have</b><span class="f">has, have, had</span><i>&rarr; <span class="n">V3</span></i></div>
+      <div class="cs-arrow">&rarr;</div>
+      <div class="cs-step"><b>be</b><small>progressive</small><i>&rarr; <span class="n">V4</span></i></div>
+      <div class="cs-arrow">&rarr;</div>
+      <div class="cs-step"><b>be</b><small>passive</small><i>&rarr; <span class="n">V3</span></i></div>
+      <div class="cs-arrow">&rarr;</div>
+      <div class="cs-step cs-last"><b>Lexical</b><small>always last</small><i>main meaning</i></div>
     </div>
   </div>
-</section>
 
-<section id="k-example">
-  <div class="sh"><span class="no shine" style="--c: var(--slate)">4</span><h2>One example for it all</h2><p>Take the sentence apart, role by role.</p></div>
-  <p class="note" style="--c: var(--teal)"><span class="eg">She <span class="f">may</span> <span class="n">have</span> <span class="n">been</span> <span class="l">eating</span>.</span></p>
-  <div class="scroll"><table>
-    <thead><tr><th>Role</th><th>Verb</th><th>What it is</th><th>Form rule</th></tr></thead>
-    <tbody>
-      <tr><th>Role 1</th><td><span class="f">may</span></td><td>modal helper, <b>finite</b></td><td>the modal is followed by <span class="n">V1</span></td></tr>
-      <tr><th>Role 2</th><td><span class="n">have</span></td><td>perfect helper, non-finite</td><td>have is followed by <span class="n">V3</span> (<em>been</em>)</td></tr>
-      <tr><th>Role 3</th><td><span class="n">been</span></td><td>progressive helper, non-finite</td><td>be is followed by <span class="n">V4</span> (<em>eating</em>)</td></tr>
-      <tr><th>Role 4</th><td><span class="l">eating</span></td><td><b>lexical verb</b>, last, carries the meaning</td><td>V4, non-finite</td></tr>
-    </tbody>
-  </table></div>
-</section>
+  <div class="cs-card" style="--c: var(--ochre)">
+    <h3>Verb forms</h3>
+    <ul class="cs-list">
+      <li><span class="n">V1</span> base</li>
+      <li><span class="n">V2</span> past</li>
+      <li><span class="n">V3</span> past participle</li>
+      <li><span class="n">V4</span> -ing</li>
+      <li><span class="n">V5</span> -s / -es</li>
+    </ul>
+  </div>
+
+  <div class="cs-card" style="--c: var(--slate)">
+    <h3>Two types</h3>
+    <ul class="cs-list">
+      <li><b>HV</b> helping verb</li>
+      <li><b>L</b> lexical verb</li>
+    </ul>
+    <p class="cs-tip">Finite by position: the <b>1st verb</b> is finite. The rest are non-finite.</p>
+  </div>
+
+  <div class="cs-card" style="--c: var(--teal)">
+    <h3>Finite verb</h3>
+    <p>Shows tense and agrees with the subject.</p>
+    <p class="cs-eg"><span class="n">V1</span> / <span class="n">V5</span> in the present, <span class="n">V2</span> in the past</p>
+  </div>
+
+  <div class="cs-card" style="--c: var(--slate)">
+    <h3>Non-finite verbs</h3>
+    <p>No tense, no agreement.</p>
+    <p class="cs-eg"><span class="n">V1</span>, <span class="n">V3</span>, <span class="n">V4</span></p>
+  </div>
+
+  <div class="cs-card" style="--c: var(--ochre)">
+    <h3>Tense change</h3>
+    <p>Only the first verb changes.</p>
+    <p class="cs-eg">has eaten &rarr; had eaten</p>
+  </div>
+
+  <div class="cs-card" style="--c: var(--blue)">
+    <h3>Lexical verb alone</h3>
+    <p>With no helper, it is the 1st verb, so it is finite.</p>
+    <p class="cs-eg">She <span class="l">eats</span>.</p>
+  </div>
+
+  <div class="cs-card cs-wide" style="--c: var(--sage)">
+    <h3>do / does / did</h3>
+    <p>Helping verbs that take <span class="n">V1</span>. Use them for questions and negatives when there is no other helper.</p>
+    <p class="cs-eg"><span class="f">Does</span> she <span class="n">eat</span>? &nbsp; She <span class="f">did</span> not <span class="n">eat</span>.</p>
+  </div>
+
+  <div class="cs-card cs-wide cs-ex" style="--c: var(--teal)">
+    <h3>Remember it all</h3>
+    <p class="cs-sent">She <span class="f">may</span> <span class="n">have</span> <span class="n">been</span> <span class="l">eating</span>.</p>
+    <div class="cs-flow cs-mini">
+      <div class="cs-step"><b class="f">may</b><small>modal, finite</small><i>&rarr; V1</i></div>
+      <div class="cs-arrow">&rarr;</div>
+      <div class="cs-step"><b class="n">have</b><small>have</small><i>&rarr; V3 (been)</i></div>
+      <div class="cs-arrow">&rarr;</div>
+      <div class="cs-step"><b class="n">been</b><small>be, progressive</small><i>&rarr; V4 (eating)</i></div>
+      <div class="cs-arrow">&rarr;</div>
+      <div class="cs-step cs-last"><b class="l">eating</b><small>lexical, last</small><i>V4</i></div>
+    </div>
+  </div>
+
+</div>
 
 <footer><span class="script shine">Well done</span><br><a class="nextlink" href="#go-p1">Back to Roles in a Verb Phrase &rarr;</a></footer>
 </div>
