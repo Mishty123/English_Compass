@@ -421,6 +421,18 @@ body.vt-on { transition: background-color .2s; }
 @media (max-width: 760px) { #panel-p4 .cs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { #panel-p4 .cs { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { #panel-p4 .cs-arrow { display: none; } #panel-p4 .cs-step { flex-basis: 45%; } }
+#panel-p4 .cs-map { margin-top: 6px; }
+#panel-p4 .cs-mh, #panel-p4 .cs-mr { display: grid; grid-template-columns: minmax(0, 1fr) 25.5em; gap: 8px 14px; align-items: center; }
+#panel-p4 .cs-mh { font-family: var(--h); font-size: .9rem; color: var(--muted); padding-bottom: 4px; }
+#panel-p4 .cs-bx { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#panel-p4 .cs-mh .cs-bx b { font-weight: 400; text-align: center; }
+#panel-p4 .cs-mg { font-family: var(--script); font-size: 1.5rem; line-height: 1.1; margin: 10px 0 2px; color: var(--teal); border-bottom: 1px dotted var(--line); }
+#panel-p4 .cs-mr { padding: 5px 0; }
+#panel-p4 .cs-ml b { font-family: var(--h); font-weight: 400; font-size: .98rem; }
+#panel-p4 .cs-ml small { color: var(--muted); font-style: italic; margin-left: 4px; }
+#panel-p4 .cs-ml i { display: block; font-weight: 500; font-size: .92rem; }
+#panel-p4 .cs-bx span { text-align: center; font-style: italic; font-weight: 700; font-size: .95rem; padding: 7px 2px; border-radius: 9px; border: 1.5px solid var(--teal); background: color-mix(in srgb, var(--teal) 13%, var(--card)); }
+@media (max-width: 640px) { #panel-p4 .cs-mh, #panel-p4 .cs-mr { grid-template-columns: 1fr; } #panel-p4 .cs-mh > span { display: none; } #panel-p4 .cs-bx span:only-child { grid-column: span 2; } }
 </style>
 </head>
 <body data-start="p1">
@@ -757,15 +769,29 @@ body.vt-on { transition: background-color .2s; }
 
   <div class="cs-card cs-wide" style="--c: var(--blue)">
     <h3>Roles and their fillers</h3>
-    <table class="cs-tbl">
-      <tbody>
-        <tr><th>1 role</th><td><span class="l">V1</span> / <span class="l">V5</span> / <span class="l">V2</span><small>She eats. She ate.</small></td></tr>
-        <tr><th>2 roles</th><td>modal + <span class="n">V1</span> &middot; do + <span class="n">V1</span> &middot; have + <span class="n">V3</span> &middot; be + <span class="n">V4</span> &middot; be + <span class="n">V3</span><small>She can swim. She has eaten. She is eating. It was eaten.</small></td></tr>
-        <tr><th>3 roles</th><td>have + been + <span class="n">V3</span> / <span class="n">V4</span> &middot; be + being + <span class="n">V3</span> &middot; modal + have + <span class="n">V3</span> &middot; modal + be + <span class="n">V4</span> / <span class="n">V3</span><small>It has been eaten. She has been eating. It is being cleaned.</small></td></tr>
-        <tr><th>4 roles</th><td>have + been + being + <span class="n">V3</span> &middot; modal + have + been + <span class="n">V4</span> / <span class="n">V3</span><small>She may have been eating. It has been being cleaned (rare).</small></td></tr>
-      </tbody>
-    </table>
-    <p class="cs-tip">The last role is always the lexical verb. A passive always ends in <span class="n">V3</span>.</p>
+    <div class="cs-map">
+      <div class="cs-mh"><span></span><div class="cs-bx"><b>Role 1</b><b>Role 2</b><b>Role 3</b><b>Role 4</b></div></div>
+      <div class="cs-mg">One role</div>
+      <div class="cs-mr"><div class="cs-ml"><b>Lexical verb alone</b> <small>simple present and past</small><i>She eats. She ate.</i></div><div class="cs-bx"><span>V1 / V5 / V2</span></div></div>
+      <div class="cs-mg">Two roles</div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal</b> <small>ability, possibility, duty</small><i>She can swim.</i></div><div class="cs-bx"><span>modal</span><span>V1</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Do-support</b> <small>questions and negatives</small><i>Does she eat?</i></div><div class="cs-bx"><span>do</span><span>V1</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Perfect</b> <small>completed, linked to now</small><i>She has eaten.</i></div><div class="cs-bx"><span>have</span><span>V3</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Continuous</b> <small>action in progress</small><i>She is eating.</i></div><div class="cs-bx"><span>be</span><span>V4</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Passive</b> <small>the subject receives the action</small><i>It was eaten.</i></div><div class="cs-bx"><span>be</span><span>V3</span></div></div>
+      <div class="cs-mg">Three roles</div>
+      <div class="cs-mr"><div class="cs-ml"><b>Perfect passive</b> <small>completed, subject receives</small><i>It has been eaten.</i></div><div class="cs-bx"><span>have</span><span>been</span><span>V3</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Perfect continuous</b> <small>going on up to a time</small><i>She has been eating.</i></div><div class="cs-bx"><span>have</span><span>been</span><span>V4</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Continuous passive</b> <small>in progress, subject receives</small><i>It is being cleaned.</i></div><div class="cs-bx"><span>be</span><span>being</span><span>V3</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal perfect</b> <small>a guess about the past</small><i>She may have eaten.</i></div><div class="cs-bx"><span>modal</span><span>have</span><span>V3</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal continuous</b> <small>possibility in progress</small><i>She may be eating.</i></div><div class="cs-bx"><span>modal</span><span>be</span><span>V4</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal passive</b> <small>possibility, subject receives</small><i>It may be eaten.</i></div><div class="cs-bx"><span>modal</span><span>be</span><span>V3</span></div></div>
+      <div class="cs-mg">Four roles</div>
+      <div class="cs-mr"><div class="cs-ml"><b>Perfect continuous passive</b> <small>rare</small><i>It has been being cleaned.</i></div><div class="cs-bx"><span>have</span><span>been</span><span>being</span><span>V3</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal perfect continuous</b> <small>a guess about an ongoing past action</small><i>She may have been eating.</i></div><div class="cs-bx"><span>modal</span><span>have</span><span>been</span><span>V4</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal perfect passive</b> <small>a guess, subject receives</small><i>It may have been eaten.</i></div><div class="cs-bx"><span>modal</span><span>have</span><span>been</span><span>V3</span></div></div>
+    </div>
+    <p class="cs-tip">The last box is always the lexical verb. A passive always ends in <span class="n">V3</span>.</p>
   </div>
 
   <div class="cs-card cs-wide" style="--c: var(--teal)">
