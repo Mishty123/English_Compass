@@ -16,3 +16,4 @@ All about English Grammar
 - [Sentences Grammar](https://mishty123.github.io/English_Grammar/sentences_grammar/index.html) (patterns, types, phrases, clauses, skeleton, exercises)
 - [Grammar Adventure (My Practice)](https://mishty123.github.io/English_Grammar/grammar_adventure.html)
 - [When & While (My Practice)](https://mishty123.github.io/English_Grammar/when_and_while.html)
+- [Lexical Verb Patterns (My Practice)](https://mishty123.github.io/English_Grammar/lexical_verb_patterns.html)
