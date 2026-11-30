@@ -102,7 +102,7 @@ svg.map .b-lexnf { fill: var(--bn); stroke: var(--bo); stroke-width: 2.5; }
 .legend .g { background: var(--bp-soft); border: 2px solid var(--bo); box-shadow: inset 0 0 0 1.5px var(--card), inset 0 0 0 3px var(--bp); }
 .legend .f1 { background: var(--bp-soft); border-color: var(--bp); }
 
-/* ---- Finite / non-finite tree (Key Points sub-tab) ---- */
+/* ---- Finite / non-finite tree (The Big Picture sub-tab) ---- */
 svg.map .b-out { fill: color-mix(in srgb, var(--slate) 13%, var(--card)); stroke: var(--slate); stroke-width: 1.6; stroke-dasharray: 6 4; }
 svg.map .chip-f { fill: var(--card); stroke: var(--bp); stroke-width: 1.4; }
 svg.map .chip-n { fill: var(--card); stroke: var(--bnx); stroke-width: 1.4; }
@@ -402,7 +402,7 @@ body.vt-on { --teal: #4c1130; --ink: #4c1130; --muted: #7d5a6c; --line: #e2d3db;
 }
 body.vt-on { transition: background-color .2s; }
 
-/* ---- Key Points: one-sheet cheat sheet ---- */
+/* ---- The Big Picture: one-sheet summary ---- */
 #panel-p4 .cs-tbl { min-width: 0; width: 100%; margin-top: 4px; }
 #panel-p4 .cs-tbl th, #panel-p4 .cs-tbl td { padding: 7px 10px; font-size: .95rem; background: none; white-space: normal; }
 #panel-p4 .cs-tbl th { width: 5.5em; font-family: var(--h); font-weight: 400; white-space: nowrap; }
@@ -442,6 +442,12 @@ body.vt-on { transition: background-color .2s; }
 #panel-p4 .cs-ml i { display: block; font-weight: 500; font-size: .92rem; }
 #panel-p4 .cs-bx span { text-align: center; font-style: italic; font-weight: 700; font-size: .95rem; padding: 7px 2px; border-radius: 9px; border: 1.5px solid var(--teal); background: color-mix(in srgb, var(--teal) 13%, var(--card)); }
 @media (max-width: 640px) { #panel-p4 .cs-mh, #panel-p4 .cs-mr { grid-template-columns: 1fr; } #panel-p4 .cs-mh > span { display: none; } #panel-p4 .cs-bx span:only-child { grid-column: span 2; } }
+
+#ow .ow-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#ow input[type="text"] { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 1.05rem; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 14px; }
+#ow input[type="text"]:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--teal); }
+#ow input.ok { border-color: var(--sage); background: color-mix(in srgb, var(--sage) 22%, var(--card)); font-weight: 600; }
+#ow input.no { border-color: var(--ochre); background: color-mix(in srgb, var(--ochre) 20%, var(--card)); }
 </style>
 </head>
 <body data-start="p1">
@@ -468,7 +474,7 @@ body.vt-on { transition: background-color .2s; }
   <span class="script shine">Finite &amp; Friends</span>
   <p>One map that shows which role carries tense, which roles build aspect and voice, and which role decides the clause pattern.</p>
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1" aria-current="page">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; Key Points</a></nav>
+<nav class="pages" aria-label="Pages in this set"><a href="#go-p1" aria-current="page">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; The Big Picture</a></nav>
 <nav class="toc" id="toc-p1" aria-label="Sections">
   <a href="#map">The map: roles 1 to 4 and what each can be</a><a href="#who">Quiz time</a>
 </nav>
@@ -575,7 +581,7 @@ body.vt-on { transition: background-color .2s; }
   <span class="script shine">Helpers &amp; Heads</span>
   <p>Helping verbs set the form of the next verb. The lexical verb, always last, decides what the clause needs.</p>
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2" aria-current="page">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; Key Points</a></nav>
+<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2" aria-current="page">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; The Big Picture</a></nav>
 <nav class="toc" id="toc-p2" aria-label="Sections">
   <a href="#helpers">A helper decides the form of the next verb</a><a href="#pattern">A lexical verb decides the clause pattern</a><a href="#p2-quiz">Quiz time</a>
 </nav>
@@ -665,7 +671,7 @@ body.vt-on { transition: background-color .2s; }
   <span class="script shine">Time &amp; Form</span>
   <p>Find the finite verb, then see how tense, aspect and voice are built from the whole verb phrase.</p>
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3" aria-current="page">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; Key Points</a></nav>
+<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3" aria-current="page">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; The Big Picture</a></nav>
 <nav class="toc" id="toc-p3" aria-label="Sections">
   <a href="#finite">Finding the finite verb and Tense</a><a href="#aspect">Aspect and voice: from the whole phrase</a><a href="#lab">Sentence lab: take whole sentences apart</a>
 </nav>
@@ -751,19 +757,19 @@ body.vt-on { transition: background-color .2s; }
 </section>
 
 <!-- TRAPS -->
-<footer><span class="script shine">Well done</span><br><a class="nextlink" href="#go-p4">Next: Key Points &rarr;</a></footer>
+<footer><span class="script shine">Well done</span><br><a class="nextlink" href="#go-p4">Next: The Big Picture &rarr;</a></footer>
 </div>
 <div class="panel" id="panel-p4" hidden>
 
 <header class="hero">
   <span class="eyebrow">Grammar notes &middot; Verbs</span>
-  <h2>Key points: the verb phrase at a glance</h2>
-  <span class="script shine">Quick Rules</span>
-  <p>The rules of the verb phrase in one place, with one example that uses them all.</p>
+  <h2>The big picture: the verb phrase at a glance</h2>
+  <span class="script shine">At a Glance</span>
+  <p>The roles and their fillers, the finite and non-finite tree, and a one-word quiz.</p>
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4" aria-current="page">4 &middot; Key Points</a></nav>
+<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4" aria-current="page">4 &middot; The Big Picture</a></nav>
 <nav class="toc" id="toc-p4" aria-label="Sections">
-  <a href="#p4-keys">Key points</a><a href="#p4-tree">Finite and non-finite</a>
+  <a href="#p4-keys">Role fillers</a><a href="#p4-tree">Finite and non-finite</a><a href="#p4-oneword">One-word answers</a>
 </nav>
 
 <section id="p4-keys">
@@ -794,47 +800,6 @@ body.vt-on { transition: background-color .2s; }
       <div class="cs-mr"><div class="cs-ml"><b>Modal perfect passive</b> <small>a guess, subject receives</small><i>It may have been eaten.</i></div><div class="cs-bx"><span>modal</span><span>have</span><span>been</span><span>V3</span></div></div>
     </div>
     <p class="cs-tip">The last box is always the lexical verb. A passive always ends in <span class="n">V3</span>.</p>
-  </div>
-
-  <div class="cs-card cs-wide" style="--c: var(--teal)">
-    <h3>Helper order, and the form each asks for</h3>
-    <div class="cs-flow">
-      <div class="cs-step"><b>Modal</b><i>&rarr; <span class="n">V1</span></i></div>
-      <div class="cs-arrow">&rarr;</div>
-      <div class="cs-step"><b>have</b><i>&rarr; <span class="n">V3</span></i></div>
-      <div class="cs-arrow">&rarr;</div>
-      <div class="cs-step"><b>be</b><small>progressive</small><i>&rarr; <span class="n">V4</span></i></div>
-      <div class="cs-arrow">&rarr;</div>
-      <div class="cs-step"><b>be</b><small>passive</small><i>&rarr; <span class="n">V3</span></i></div>
-      <div class="cs-arrow">&rarr;</div>
-      <div class="cs-step cs-last"><b>Lexical</b><small>always last</small></div>
-    </div>
-  </div>
-
-  <div class="cs-card cs-wide" style="--c: var(--ochre)">
-    <h3>Verb forms</h3>
-    <p class="cs-eg"><span class="n">V1</span> base &middot; <span class="n">V2</span> past &middot; <span class="n">V3</span> past participle &middot; <span class="n">V4</span> -ing &middot; <span class="n">V5</span> -s / -es</p>
-  </div>
-
-  <div class="cs-card" style="--c: var(--teal)">
-    <h3>Finite or not, and tense</h3>
-    <p>The <b>1st verb</b> is finite: it shows tense and agrees with the subject. The rest are non-finite. Only the 1st verb changes for tense: <span class="eg">has eaten &rarr; had eaten</span>.</p>
-  </div>
-
-  <div class="cs-card" style="--c: var(--blue)">
-    <h3>Lexical verb alone</h3>
-    <p>With no helper it is the 1st verb, so it is finite: <span class="eg">She <span class="l">eats</span>.</span></p>
-  </div>
-
-    <div class="cs-card" style="--c: var(--sage)">
-    <h3>do / does / did</h3>
-    <p>Helpers that take <span class="n">V1</span>, for questions and negatives: <span class="eg"><span class="f">Does</span> she <span class="n">eat</span>?</span></p>
-  </div>
-
-  <div class="cs-card cs-wide cs-ex" style="--c: var(--teal)">
-    <h3>Remember it all</h3>
-    <p class="cs-sent">She <span class="f">may</span> <span class="n">have</span> <span class="n">been</span> <span class="l">eating</span>.</p>
-    <p class="cs-eg" style="text-align:center"><span class="f">may</span> (finite) &rarr; V1 &nbsp;&middot;&nbsp; <span class="n">have</span> &rarr; V3 (been) &nbsp;&middot;&nbsp; <span class="n">been</span> &rarr; V4 (eating) &nbsp;&middot;&nbsp; <span class="l">eating</span> (lexical, last)</p>
   </div>
 
 </div>
@@ -888,6 +853,16 @@ body.vt-on { transition: background-color .2s; }
     <div class="card" style="--c: var(--slate)"><span class="lbl" style="--c: var(--slate)">Outside the phrase</span><p>A non-finite verb can also leave the phrase and fill a slot before or after it, or describe a noun.</p><p class="eg"><span class="n">Waiting</span> is hard. She wants <span class="n">to win</span>.</p></div>
   </div>
   <p class="note" style="--c: var(--ochre)"><b>A lexical verb can be either.</b> <em>Waits</em> is finite. <em>Waiting</em> and <em>to win</em> are non-finite. The type (transitive, intransitive, linking) does not change that.</p>
+</section>
+
+<section id="p4-oneword">
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">3</span><h2>One-word answers</h2><p>Twenty quick questions on the verb phrase. Type a word or a number, then press Check.</p></div>
+  <div class="qbox" id="ow">
+    <div class="qtop"><span class="qn" id="ow-n"></span><span class="qpill" id="ow-score"></span></div>
+    <div class="qprog"><i id="ow-bar"></i></div>
+    <div id="ow-body"></div>
+    <div class="qfoot"><button type="button" class="btn" id="ow-back">&larr; Back</button><button type="button" class="btn qnext" id="ow-next">Next &rarr;</button><button type="button" class="btn" id="ow-reset">Restart</button></div>
+  </div>
 </section>
 
 <footer><span class="script shine">Well done</span><br><a class="nextlink" href="#go-p1">Back to Roles in a Verb Phrase &rarr;</a></footer>
@@ -1608,6 +1583,56 @@ else showVB("pn");
   back.addEventListener('click', function () { if (cur > 0) { cur--; render(); } });
   document.getElementById('qz-reset').addEventListener('click', function () { cur = 0; ans = ans.map(function () { return null; }); render(); });
   render();
+})();
+</script>
+<script>
+(function () {
+  var QS = [{"q": "In <span class=\"l\">She has been waiting</span>, which word is the finite verb? <small>(one word)</small>", "a": ["has"], "w": "The finite verb is always Role 1: <em>has</em>."}, {"q": "How many roles are in <span class=\"l\">She will have been waiting</span>? <small>(a number)</small>", "a": ["4", "four"], "w": "<em>will, have, been, waiting</em> make 4 roles."}, {"q": "Which role number is always finite? <small>(a number)</small>", "a": ["1", "one", "role 1"], "w": "Role 1 carries tense and agrees with the subject."}, {"q": "In <span class=\"l\">The cake was eaten</span>, which word is the lexical verb? <small>(one word)</small>", "a": ["eaten"], "w": "The lexical verb is always the last role."}, {"q": "A modal makes the next verb take which form? <small>(V1, V2, V3 or V4)</small>", "a": ["v1", "base", "base form", "bare infinitive", "infinitive"], "w": "A modal forces V1, the bare verb: <em>can swim</em>."}, {"q": "Perfect <em>have</em> makes the next verb take which form? <small>(V1, V2, V3 or V4)</small>", "a": ["v3", "past participle"], "w": "<em>have</em> + V3: <em>has finished</em>."}, {"q": "Continuous <em>be</em> makes the next verb take which form? <small>(V1, V2, V3 or V4)</small>", "a": ["v4", "ing", "ing form", "present participle"], "w": "<em>be</em> + V4: <em>is eating</em>."}, {"q": "Passive <em>be</em> makes the next verb take which form? <small>(V1, V2, V3 or V4)</small>", "a": ["v3", "past participle"], "w": "<em>be</em> + V3: <em>was eaten</em>."}, {"q": "In <span class=\"l\">The room is being cleaned</span>, what form is <em>being</em>? <small>(V1, V2, V3 or V4)</small>", "a": ["v4", "ing", "ing form", "present participle"], "w": "<em>is</em> is continuous <em>be</em>, so it asks for V4: <em>being</em>."}, {"q": "When helpers stack, which one comes first? <small>(one word)</small>", "a": ["modal"], "w": "The order is modal, <em>have</em>, continuous <em>be</em>, passive <em>be</em>, then the lexical verb."}, {"q": "In theory, what is the most roles a verb phrase can hold? <small>(a number)</small>", "a": ["5", "five"], "w": "Four helper slots plus the lexical verb make 5. In real use, 4 is the limit."}, {"q": "Which verb in the phrase decides the clause pattern? <small>(one word)</small>", "a": ["lexical", "lexical verb"], "w": "The lexical verb, the last role, decides what follows."}, {"q": "Which role alone gives the tense? <small>(a number)</small>", "a": ["1", "one", "role 1"], "w": "Only the finite verb, Role 1, shows tense."}, {"q": "<span class=\"l\">The baby slept.</span> Which pattern is this? <small>(one word)</small>", "a": ["none", "nothing", "s v"], "w": "<em>slept</em> is intransitive. Nothing follows it."}, {"q": "<span class=\"l\">She kicked the ball.</span> What is <em>the ball</em>? <small>(one word)</small>", "a": ["object", "o"], "w": "Ask <em>kicked what?</em> The answer is the object."}, {"q": "<span class=\"l\">The soup is hot.</span> What is <em>hot</em>? <small>(one word)</small>", "a": ["complement", "c", "subject complement"], "w": "After a linking verb, <em>hot</em> describes the subject: a complement."}, {"q": "Which helper makes questions and negatives when there is no other helper? <small>(one word)</small>", "a": ["do", "does", "did", "do support"], "w": "Do-support: <em>Does she eat? She did not go.</em>"}, {"q": "Which aspect is built with <em>have</em> + V3? <small>(one word)</small>", "a": ["perfect"], "w": "<em>has finished</em> is the perfect aspect."}, {"q": "Which voice always ends in V3? <small>(one word)</small>", "a": ["passive"], "w": "A passive phrase always ends in V3: <em>was eaten</em>."}, {"q": "<span class=\"l\">She lives in Boston.</span> What is <em>in Boston</em>? <small>(one word)</small>", "a": ["adverbial", "a", "adverb"], "w": "<em>lives</em> needs an adverbial to be complete."}];
+  var box = document.getElementById('ow'); if (!box) return;
+  var body = document.getElementById('ow-body'), nEl = document.getElementById('ow-n'), sc = document.getElementById('ow-score'),
+      bar = document.getElementById('ow-bar'), back = document.getElementById('ow-back'), next = document.getElementById('ow-next');
+  var cur = 0, res = QS.map(function () { return null; });
+  function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function correct() { return res.filter(function (r) { return r && r.ok; }).length; }
+  function answered() { return res.filter(function (r) { return r; }).length; }
+  function render(focus) {
+    sc.textContent = 'Score ' + correct() + ' / ' + QS.length;
+    bar.style.width = (cur >= QS.length ? 100 : answered() / QS.length * 100) + '%';
+    back.disabled = cur === 0;
+    if (cur >= QS.length) {
+      var c = correct(), msg = c === QS.length ? 'Perfect. Every answer right.' : c >= 16 ? 'Very good.' : c >= 12 ? 'Good. Use Back to review the ones you missed.' : 'Keep going. Read the roles and the tree again, then restart.';
+      nEl.textContent = 'All done';
+      body.innerHTML = '<div class="qres"><span class="big shine">' + c + ' / ' + QS.length + '</span><p>' + msg + '</p></div>';
+      next.style.display = 'none'; return;
+    }
+    next.style.display = '';
+    next.textContent = cur === QS.length - 1 ? 'See score' : 'Next \u2192';
+    nEl.textContent = 'Question ' + (cur + 1) + ' of ' + QS.length;
+    var q = QS[cur], r = res[cur];
+    var h = '<p class="qq-q">' + q.q + '</p><div class="ow-row"><input type="text" id="ow-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="Type your answer"' + (r ? ' disabled value="' + r.val.replace(/"/g, '&quot;') + '" class="' + (r.ok ? 'ok' : 'no') + '"' : '') + '>';
+    if (!r) h += '<button type="button" class="btn" id="ow-check">Check</button><button type="button" class="btn" id="ow-show">Show answer</button>';
+    h += '</div><p class="qq-fb" id="ow-fb">' + (r ? (r.ok ? 'Correct. ' : 'Not quite. Answer: <b>' + q.a[0] + '</b>. ') + q.w : '') + '</p>';
+    body.innerHTML = h;
+    next.disabled = !r;
+    if (focus && !r) { var i = document.getElementById('ow-in'); if (i) i.focus(); }
+  }
+  function submit(show) {
+    if (res[cur]) return;
+    var inp = document.getElementById('ow-in'), v = inp.value, fb = document.getElementById('ow-fb');
+    if (!show && !norm(v)) { fb.textContent = 'Type an answer first.'; inp.focus(); return; }
+    var ok = !show && QS[cur].a.some(function (x) { return norm(x) === norm(v); });
+    res[cur] = { ok: ok, val: show ? '' : v };
+    render(false);
+  }
+  body.addEventListener('click', function (e) {
+    if (e.target.id === 'ow-check') submit(false);
+    else if (e.target.id === 'ow-show') submit(true);
+  });
+  body.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'ow-in') { e.preventDefault(); submit(false); } });
+  next.addEventListener('click', function () { if (cur < QS.length) { cur++; render(true); } });
+  back.addEventListener('click', function () { if (cur > 0) { cur--; render(true); } });
+  document.getElementById('ow-reset').addEventListener('click', function () { cur = 0; res = QS.map(function () { return null; }); render(true); });
+  render(false);
 })();
 </script>
 <script>
