@@ -4,12 +4,12 @@
   var SET_SIZE = 12;
   var STARTER = [
     { line: "I don't think that's something for you to say when you ran away from home in high school.", pats: [
-      { p: "That's not something for [someone] to say… / You're not one to talk…", m: "Calls out hypocrisy: the other person can't criticise this, because of their own past actions.",
+      { p: "something for you to say", m: "Calls out hypocrisy: the other person can't criticise this, because of their own past actions. Similar: \"You're not one to talk.\"",
         e: ["I don't think that's something for you to say when you always show up late.", "You're not one to talk. You haven't started your part yet either."],
         g: "\"for you to say\" = for + object pronoun + to-infinitive. \"you\" is the doer of \"to say\", and the whole phrase describes \"something\"." },
       { p: "…when [contradicting fact]", m: "Here \"when\" works like \"considering that\" or \"given that\". It brings in the fact that weakens the other person's point.",
         e: ["How can you lecture me on spending when you just bought a new phone?", "You're telling me to sleep early when you were up till 2 a.m.?"], g: "" },
-      { p: "run away (from home)", m: "Phrasal verb: to leave home secretly or suddenly without permission, usually because of conflict or unhappiness.",
+      { p: "ran away (from home) → run away", m: "Phrasal verb: to leave home secretly or suddenly without permission, usually because of conflict or unhappiness.",
         e: ["He threatened to run away from home after an argument with his parents.", "Our cat ran away for two days and came back like nothing happened."], g: "" }
     ] }
   ];
