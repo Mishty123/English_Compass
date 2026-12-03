@@ -206,17 +206,29 @@ table.qt .mo{display:inline-block;padding:0 6px;border-radius:8px;background:#d8
 .trap .good::before{content:"\2713\00a0";}
 .trap .bad::before{content:"\2717\00a0";display:inline-block;text-decoration:none}
 
-/* lighter notes design */
-#overview .sec{background:none;border:0;border-radius:0;padding:0;margin:22px 0 0}
-#overview .sec h3{font-size:1.2rem;margin:0 0 4px}
+/* soft colour, easy to read */
+#overview{font-size:1.06rem}
+#overview .cmp3{min-width:0}
+#overview .cmp3 thead th{background:none;border-bottom:0;padding:12px 16px}
+#overview .cmp3 thead th:nth-child(2){background:#e4edf6;border-radius:14px 14px 0 0}
+#overview .cmp3 thead th:nth-child(3){background:#ece6f6;border-radius:14px 14px 0 0}
+#overview .cmp3 td:nth-child(2){background:#f3f7fb}
+#overview .cmp3 td:nth-child(3){background:#f6f3fb}
+#overview .cmp3 tbody th{background:none;font-size:.95rem;color:#34323f}
+#overview .cmp3 td,#overview .cmp3 tbody th{padding:12px 16px;border-bottom:1px solid #fff}
+#overview .scroll{border:0;background:none}
+#overview .gtag{background:none;padding:0;letter-spacing:.14em;color:#34323f;font-weight:700}
+#overview .sec{background:none;border:0;border-radius:0;padding:0;margin:26px 0 0}
+#overview .sec h3{font-size:1.25rem;margin:0 0 6px;padding:6px 14px;border-radius:12px;background:color-mix(in srgb,var(--g) 30%,white);display:block}
+#overview .sec h3 small{font-size:.88rem}
 #overview .sn{display:none}
-#overview .ex2{gap:2px;margin:4px 0 0}
-#overview .ex2 li{background:none;border:0;border-radius:0;padding:3px 0}
-#overview .trick{background:none;border:0;border-top:1.5px solid #ece4d6;border-radius:0;padding:12px 0 0;margin:22px 0 0}
-#overview .scroll{border-radius:12px}
-#overview .cmp3 tbody th{background:none}
-#overview .cmp3 thead th{background:none;border-bottom:1.5px solid #d9cdb0}
-#overview .gtag{background:none;padding:0;letter-spacing:.12em;color:#34323f}
+#overview .sec p{margin:6px 2px}
+#overview .ex2{gap:4px;margin:6px 2px 0}
+#overview .ex2 li{background:none;border:0;border-radius:0;padding:5px 0;border-bottom:1px dashed #ece4d6}
+#overview .ex2 li:last-child{border-bottom:0}
+#overview .ex2 b{background:color-mix(in srgb,var(--g) 40%,white);border-radius:6px;padding:0 5px;font-style:italic}
+#overview .ex2 .why{font-size:.9rem;margin-top:1px}
+#overview .trick{background:#fff6dc;border:0;border-radius:16px;padding:12px 18px;margin:26px 0 0}
 </style>
 </head>
 <body>
