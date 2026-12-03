@@ -147,6 +147,12 @@
     body[data-tab="loom"] .search input:focus-visible { border-color: var(--loom); outline-color: var(--loom); }
     .glow { color: var(--c, var(--loom)); text-shadow: 0 0 1px currentColor, 0 0 10px color-mix(in srgb, currentColor 35%, transparent); }
     .panel[hidden] { display: none !important; }
+    /* Smaller side picture */
+    .layout { max-width: 1000px; grid-template-columns: 260px minmax(0, 1fr); gap: 44px; }
+    .art figure { padding: 8px; border-radius: 18px; }
+    .art img { border-radius: 12px; }
+    .art img[hidden] { display: none !important; }
+    @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .art { max-width: 240px; } }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
     @media (max-width: 900px) {
       .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -159,7 +165,8 @@
   <div class="layout">
     <aside class="art">
       <figure>
-        <img src="images/english_grammar_shelf.jpg" width="800" height="1073" alt="A decorative letter G shelf filled with grammar books, a clock, a typewriter and a girl reading, with an English Grammar sign hanging below">
+        <img id="art-grammar" src="images/english_grammar_shelf.jpg" width="800" height="1073" alt="A decorative letter G shelf filled with grammar books, a clock, a typewriter and a girl reading, with an English Grammar sign hanging below">
+        <img id="art-loom" src="images/language_loom_reader.jpg" width="600" height="951" alt="A knitted, woolly scene of a girl with long wavy hair reading a book, surrounded by crocheted roses, butterflies, a heart and a cup of tea" hidden>
       </figure>
     </aside>
   <main>
@@ -464,6 +471,8 @@
         if (on && focus) b.focus();
       });
       panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
+      document.getElementById('art-grammar').hidden = t !== 'grammar';
+      document.getElementById('art-loom').hidden = t !== 'loom';
       chips.forEach(function (c) { var p = c.getAttribute('data-panel'); c.hidden = !!p && p !== t; });
       document.getElementById('eyebrow').textContent = TEXT[t].eyebrow;
       document.getElementById('title').textContent = TEXT[t].title;
