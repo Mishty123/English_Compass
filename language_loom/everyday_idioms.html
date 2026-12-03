@@ -70,6 +70,20 @@
   .flash .natural { margin: 0; font: italic 600 1.6rem/1.35 var(--font-body); color: var(--loom); text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
   .flash .note { color: var(--muted); font-style: italic; margin: 8px 0 0; }
   .flash .hint { color: var(--muted); font-style: italic; font-size: .9rem; margin-top: 10px; }
+  .flash.flipped { place-items: stretch; text-align: left; }
+  .flash.flipped .ico, .flash.flipped .natural, .flash.flipped .note, .flash.flipped .hint { text-align: center; }
+  .flash-in { width: 100%; }
+  .dlgs { display: grid; gap: 12px; margin-top: 16px; }
+  .dlg { position: relative; border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 14px 10px; background: #fff; }
+  .dlg.every { border-color: color-mix(in srgb, var(--loom) 35%, var(--line)); }
+  .dlg.fun { border-color: color-mix(in srgb, var(--blue) 35%, var(--line)); background: color-mix(in srgb, var(--blue-soft) 45%, #fff); }
+  .dlg-label { position: absolute; top: -11px; left: 12px; font: 400 1.15rem/1 var(--font-script); background: var(--card); padding: 0 6px; color: var(--loom); }
+  .dlg.fun .dlg-label { color: var(--blue); }
+  .dlg p { display: grid; grid-template-columns: 22px 1fr; gap: 6px; margin: 0 0 6px; font-size: .98rem; line-height: 1.5; }
+  .dlg b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 600 .72rem var(--font-body); color: #fff; background: var(--loom); margin-top: 2px; }
+  .dlg.fun b { background: var(--blue); }
+  .dlg mark { background: none; color: var(--loom); font-style: italic; font-weight: 600; text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
+  .dlg.fun mark { color: var(--blue); }
   .flash-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
   @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 440px) { .grid { gap: 8px; } .tile { padding: 10px 10px 8px; min-height: 150px; } .tile .ico { font-size: 1.6rem; } .tile .basic { font-size: .92rem; } .tile .natural { font-size: .98rem; } .known-toggle { font-size: .74rem; } }
@@ -117,7 +131,7 @@
 
   <div class="howto">
     <h2>Adding new phrases</h2>
-    Add a row to your <em>Page to Phrase</em> Google Sheet. Row 1 holds the headings <code>Basic</code>, <code>Natural</code> and <code>Note</code>, and each new phrase goes on its own row below them. Every 12 rows make a new set. To choose your own picture for a phrase, add a fourth column <code>Icon</code> and paste an emoji into it. Google can take about 5 minutes to share changes, so refresh this page after that.
+    Add a row to your <em>Page to Phrase</em> Google Sheet. Row 1 holds the headings <code>Basic</code>, <code>Natural</code> and <code>Note</code>, and each new phrase goes on its own row below them. Every 12 rows make a new set. To choose your own picture for a phrase, add a fourth column <code>Icon</code> and paste an emoji into it. For the flashcards, add the columns <code>Everyday</code> and <code>Funny</code>, one short dialogue in each, with a bar between the lines: <em>A: Are you coming? | B: I'm on the fence.</em> Google can take about 5 minutes to share changes, so refresh this page after that.
   </div>
 </div>
 

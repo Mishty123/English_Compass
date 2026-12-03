@@ -10,6 +10,47 @@
     ["He's lazy.", "He's a couch potato.", "Describes someone who spends too much time sitting and watching TV or screens, rather than general laziness."]
   ];
 
+  /* Built-in dialogues for the starter phrases. Sheet columns Everyday and Funny win over these. */
+  var DIALOGUES = {
+    "i'm all ears": ["A: Can I tell you about my day? It was a lot. | B: Of course, I'm all ears.",
+                     "A: Mom, I have a plan so I never have to do homework again. | B: Interesting. I'm all ears."],
+    "i'm feeling under the weather": ["A: You're quiet today. Are you okay? | B: I'm feeling a bit under the weather, so I'll rest tonight.",
+                     "A: Why are you wrapped in three blankets? | B: I'm feeling under the weather. And under the blankets, apparently."],
+    "it's not my cup of tea": ["A: Do you want to watch the horror movie tonight? | B: Thanks, but horror isn't my cup of tea.",
+                     "A: Want to try my new green smoothie? | B: It's not my cup of tea. Or my cup of anything, honestly."],
+    "i'll sleep on it": ["A: Are you going to take the job offer? | B: It's a big decision. Let me sleep on it.",
+                     "A: Should we adopt a third cat? | B: Let me sleep on it, if the two cats on my bed leave me any room."],
+    "i'm on the fence": ["A: Are you coming to the party on Saturday? | B: I'm on the fence. I'll let you know tomorrow.",
+                     "A: Pizza or biryani for dinner? | B: I'm on the fence. Can we just order both?"],
+    "he's a couch potato": ["A: What did your brother do this weekend? | B: Nothing much. He's a couch potato; he watched movies all day.",
+                     "A: Where's your husband? | B: On the sofa, as usual. He's such a couch potato, the cushions know his shape."]
+  };
+  function normKey(t) { return t.toLowerCase().replace(/[.!?,]+$/, '').trim(); }
+  function dialoguesFor(r) {
+    var d = DIALOGUES[normKey(r[1])] || ['', ''];
+    return [r[4] || d[0], r[5] || d[1]];
+  }
+  function highlightIdiom(text, natural) {
+    var core = natural.replace(/[.!?]+$/, '').trim();
+    var words = core.split(/\s+/), cands = [];
+    for (var k = 0; k <= words.length - 2; k++) cands.push(words.slice(k).join(' '));
+    if (words.length === 1) cands.push(core);
+    var lower = text.toLowerCase();
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i].toLowerCase(), at = c.length > 2 ? lower.indexOf(c) : -1;
+      if (at > -1) return esc(text.slice(0, at)) + '<mark>' + esc(text.slice(at, at + c.length)) + '</mark>' + esc(text.slice(at + c.length));
+    }
+    return esc(text);
+  }
+  function dialogueHTML(text, label, cls, natural) {
+    if (!text) return '';
+    var lines = text.split(/\s*\|\s*|\n+/).filter(function (l) { return l.trim(); });
+    return '<div class="dlg ' + cls + '"><span class="dlg-label">' + label + '</span>' + lines.map(function (l) {
+      var m = l.match(/^\s*([A-Za-z]{1,12})\s*:\s*(.*)$/);
+      return '<p><b>' + esc(m ? m[1] : '') + '</b><span>' + highlightIdiom(m ? m[2] : l, natural) + '</span></p>';
+    }).join('') + '</div>';
+  }
+
   /* Picture clues: matched against the natural idiom first, then the basic sentence. An Icon column in the sheet wins over these. */
   var ICONS = [
     [/all ears/, '👂'], [/under the weather/, '🌧️'], [/cup of tea/, '🍵'], [/sleep on it/, '🛌'],
@@ -75,11 +116,11 @@
     if (!table.length) return [];
     var h = table[0].map(function (c) { return c.trim().toLowerCase(); });
     var find = function (re) { for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; };
-    var b = find(/basic|plain|simple/), n = find(/natural|idiom|alternative|advanced/), t = find(/note|nuance|usage|meaning/), ic = find(/icon|emoji|picture|image/);
+    var b = find(/basic|plain|simple/), n = find(/natural|idiom|alternative|advanced/), t = find(/note|nuance|usage|meaning/), ic = find(/icon|emoji|picture|image/), ev = find(/every\s*day|daily/), fu = find(/funny|fun|humou?r/);
     var hasHeader = b > -1 || n > -1;
     if (b < 0) b = 0; if (n < 0) n = 1; if (t < 0) t = 2;
     return table.slice(hasHeader ? 1 : 0).map(function (r) {
-      return [(r[b] || '').trim(), (r[n] || '').trim(), (r[t] || '').trim(), ic > -1 ? (r[ic] || '').trim() : ''];
+      return [(r[b] || '').trim(), (r[n] || '').trim(), (r[t] || '').trim(), ic > -1 ? (r[ic] || '').trim() : '', ev > -1 ? (r[ev] || '').trim() : '', fu > -1 ? (r[fu] || '').trim() : ''];
     }).filter(function (r) { return r[0] || r[1]; });
   }
 
@@ -148,9 +189,12 @@
     } else {
       var x = view[ci];
       if (!x) { $('flash').innerHTML = '<p class="hint">No phrases here.</p>'; $('pos').textContent = ''; return; }
-      var r = x.r;
-      $('flash').innerHTML = '<div><div class="ico" aria-hidden="true">' + esc(iconFor(r)) + '</div>' + (flipped
-        ? '<p class="natural">' + esc(r[1]) + '</p>' + (r[2] ? '<p class="note">' + esc(r[2]) + '</p>' : '') + '<p class="hint">Tap to see the basic sentence</p>'
+      var r = x.r, d = dialoguesFor(r);
+      $('flash').classList.toggle('flipped', flipped);
+      $('flash').innerHTML = '<div class="flash-in"><div class="ico" aria-hidden="true">' + esc(iconFor(r)) + '</div>' + (flipped
+        ? '<p class="natural">' + esc(r[1]) + '</p>' + (r[2] ? '<p class="note">' + esc(r[2]) + '</p>' : '') +
+          ((d[0] || d[1]) ? '<div class="dlgs">' + dialogueHTML(d[0], 'Everyday', 'every', r[1]) + dialogueHTML(d[1], 'Just for fun', 'fun', r[1]) + '</div>' : '') +
+          '<p class="hint">Read both dialogues aloud, playing A and B · tap to flip back</p>'
         : '<p class="q">' + esc(r[0]) + '</p><p class="hint">Say the natural way out loud, then tap</p>') + '</div>';
       $('pos').textContent = (ci + 1) + ' / ' + view.length;
     }
@@ -211,7 +255,7 @@
     ci = 0; flipped = false; render();
   });
 
-  function useStarter(msg) { rows = STARTER.map(function (r) { return r.concat(''); }); $('status').textContent = msg; refresh(); }
+  function useStarter(msg) { rows = STARTER.map(function (r) { return r.concat(['', '', '']); }); $('status').textContent = msg; refresh(); }
   fetch(SHEET_CSV + '&t=' + Date.now())
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (text) {
