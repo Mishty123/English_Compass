@@ -1,4 +1,6 @@
 (function () {
+  /* Fast link: reads the shared sheet directly, so changes show within seconds. The published link is the backup. */
+  var SHEET_LIVE = 'https://docs.google.com/spreadsheets/d/1M2sRm-pwJTl4-x2Ht2OhwfA5PqVOJboLJjTg5KKwaDM/gviz/tq?tqx=out:csv';
   var SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrpIUySN68RcZKXgL9Q0P-gktLP2rfB4_NlL_A4tiYac9Ixehv3fBdF2g6f5O4MCcx6YzYQHNsdO0D/pub?output=csv';
   var SET_SIZE = 12;
   var STARTER = [
@@ -256,12 +258,18 @@
   });
 
   function useStarter(msg) { rows = STARTER.map(function (r) { return r.concat(['', '', '']); }); $('status').textContent = msg; refresh(); }
-  fetch(SHEET_CSV + '&t=' + Date.now())
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function (text) {
-      var got = toRows(parseCSV(text));
-      if (!got.length) return useStarter('Your sheet is empty, so these are the starter phrases.');
-      rows = got; $('status').textContent = 'Live from your Google Sheet'; refresh();
-    })
+  function load(url) {
+    return fetch(url + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (text) {
+        if (/^\s*</.test(text)) throw new Error('not csv');
+        var got = toRows(parseCSV(text));
+        if (!got.length) throw new Error('empty');
+        return got;
+      });
+  }
+  load(SHEET_LIVE)
+    .catch(function () { return load(SHEET_CSV); })
+    .then(function (got) { rows = got; $('status').textContent = 'Live from your Google Sheet'; refresh(); })
     .catch(function () { useStarter('Could not reach your sheet, so these are the starter phrases.'); });
 })();
