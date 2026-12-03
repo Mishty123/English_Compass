@@ -25,6 +25,7 @@ All about English Grammar
 
 - [Language Loom tab](https://mishty123.github.io/English_Grammar/#loom)
 - [Master 120 Phrasal Verbs](https://mishty123.github.io/English_Grammar/language_loom/phrasal_verbs_120.html)
+- [Everyday Idioms](https://mishty123.github.io/English_Grammar/language_loom/everyday_idioms.html)
 - [30-Day Phrase Practice](https://mishty123.github.io/English_Grammar/language_loom/phrase_practice_30_day.html)
 - [40 English Patterns, Set 1 (Telugu to English)](https://mishty123.github.io/English_Grammar/language_loom/telugu_english_patterns_set1.html)
 - [40 Advanced English Patterns, Set 2 (Telugu to English)](https://mishty123.github.io/English_Grammar/language_loom/telugu_english_patterns_40.html)

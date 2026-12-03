@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday Idioms · Language Loom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: "Yeseva One", Georgia, serif;
+    --font-body: "Lora", Georgia, serif;
+    --font-script: "Great Vibes", "Snell Roundhand", cursive;
+    --bg: #f3f0e8; --card: #fdfbf6; --ink: #1f3a40; --muted: #566a6d; --line: #dcd5c6;
+    --loom: #1f7a70; --loom-soft: #e3f1ee; --blue: #3a6a99; --blue-soft: #e6eef6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--font-body); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 8px 22px 64px; }
+  .loom-home { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 4px; text-decoration: none; font: 600 .92rem var(--font-body); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; box-shadow: 0 4px 14px rgba(31,58,64,.12); transition: transform .15s, box-shadow .15s; }
+  .loom-home:hover { transform: translateY(-1px); color: var(--loom); }
+  .loom-home:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--loom); outline-offset: 2px; }
+  header { margin: 18px 0 22px; }
+  .eyebrow { font: 400 1.9rem/1 var(--font-script); color: var(--loom); }
+  h1 { font: 400 clamp(2rem, 5vw, 2.8rem)/1.15 var(--font-display); margin: 4px 0 8px; }
+  .bar { display: block; width: 64px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--loom), var(--blue)); margin-bottom: 12px; }
+  .lead { color: var(--muted); font-style: italic; margin: 0; max-width: 640px; }
+  .glow { color: var(--loom); font-weight: 600; text-shadow: 0 0 1px currentColor, 0 0 10px rgba(31,122,112,.35); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+  .search { flex: 1 1 260px; position: relative; }
+  .search input { width: 100%; font: 400 1rem var(--font-body); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 11px 16px; }
+  .seg { display: inline-flex; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+  .seg button, .btn { font: 600 .9rem var(--font-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--loom); color: #fff; }
+  .btn { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
+  .btn:hover { border-color: var(--loom); color: var(--loom); }
+  .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+  .status { font-style: italic; }
+  .list { display: grid; gap: 12px; }
+  .item { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: start; box-shadow: 0 2px 10px rgba(31,58,64,.05); }
+  .item.known { border-color: color-mix(in srgb, var(--loom) 45%, var(--line)); background: color-mix(in srgb, var(--loom-soft) 55%, var(--card)); }
+  .basic { margin: 0; font-size: 1.05rem; }
+  .basic small { display: block; font: 600 .72rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  .reveal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .reveal button { font: 600 .88rem var(--font-body); color: var(--loom); background: var(--loom-soft); border: 1.5px solid transparent; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .answer { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .answer[hidden] { display: none; }
+  .natural { margin: 0; font: italic 600 1.25rem/1.4 var(--font-body); color: var(--loom); text-shadow: 0 0 1px currentColor, 0 0 12px rgba(31,122,112,.28); }
+  .natural small { display: block; font: 600 .72rem var(--font-body); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--loom); text-shadow: none; }
+  .note { margin: 6px 0 0; color: var(--muted); font-style: italic; }
+  .known-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .known-toggle input { accent-color: var(--loom); width: 17px; height: 17px; }
+  .empty { text-align: center; color: var(--muted); font-style: italic; padding: 28px 0; }
+  .card-mode { display: grid; place-items: center; gap: 16px; }
+  .flash { width: min(560px, 100%); min-height: 250px; background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 28px; display: grid; place-items: center; text-align: center; cursor: pointer; box-shadow: 0 8px 26px rgba(31,58,64,.10); }
+  .flash .q { font: 400 1.6rem/1.3 var(--font-display); }
+  .flash .hint { color: var(--muted); font-style: italic; font-size: .9rem; margin-top: 10px; }
+  .flash .natural { font-size: 1.6rem; }
+  .flash-nav { display: flex; gap: 10px; align-items: center; }
+  .howto { margin-top: 34px; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 20px; color: var(--muted); font-size: .95rem; }
+  .howto h2 { font: 400 1.25rem var(--font-display); color: var(--ink); margin: 0 0 6px; }
+  .howto code { font-size: .9em; background: var(--blue-soft); color: var(--blue); padding: 1px 6px; border-radius: 6px; }
+  @media (max-width: 560px) { .item { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="loom-home" href="../index.html#loom" aria-label="Back to Language Loom home">&larr; Home</a>
+  <header>
+    <span class="eyebrow">Say it naturally</span>
+    <h1>Everyday Idioms</h1>
+    <span class="bar" aria-hidden="true"></span>
+    <p class="lead">Read the plain sentence, say the <span class="glow">natural idiom</span> out loud, then tap to check. New phrases come straight from your Google Sheet.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search"><input id="q" type="search" placeholder="Search a phrase, e.g. sleep" aria-label="Search phrases"></div>
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-mode="list" aria-pressed="true">List</button>
+      <button type="button" data-mode="cards" aria-pressed="false">Flashcards</button>
+    </div>
+    <button class="btn" type="button" id="showAll">Show all answers</button>
+  </div>
+
+  <div class="meta"><span id="count"></span><span class="status" id="status">Loading phrases…</span></div>
+
+  <div id="listView" class="list"></div>
+
+  <div id="cardView" class="card-mode" hidden>
+    <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flashcard, tap to flip"></div>
+    <div class="flash-nav">
+      <button class="btn" type="button" id="prev">&larr; Back</button>
+      <span id="pos"></span>
+      <button class="btn" type="button" id="next">Next &rarr;</button>
+      <button class="btn" type="button" id="shuffle">Shuffle</button>
+    </div>
+  </div>
+
+  <div class="howto">
+    <h2>Adding new phrases</h2>
+    Add a row to your <em>Page to Phrase</em> Google Sheet. Row 1 holds the headings <code>Basic</code>, <code>Natural</code> and <code>Note</code>, and each new phrase goes on its own row below them. Google can take about 5 minutes to share changes, so refresh this page after that.
+  </div>
+</div>
+
+<script>
+(function () {
+  var SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrpIUySN68RcZKXgL9Q0P-gktLP2rfB4_NlL_A4tiYac9Ixehv3fBdF2g6f5O4MCcx6YzYQHNsdO0D/pub?output=csv';
+  var STARTER = [
+    ["I'm listening to you.", "I'm all ears.", "Informal; shows eager attention."],
+    ["I'm feeling sick.", "I'm feeling under the weather.", "Used for mild illness, fatigue, or feeling slightly off, not serious sickness."],
+    ["I'm not interested.", "It's not my cup of tea.", "Polite way to express personal preference or lack of taste for an activity or thing."],
+    ["I'll think about it.", "I'll sleep on it.", "Specifically means delaying a decision until the next day to think clearly."],
+    ["I'm not sure.", "I'm on the fence.", "Means you are undecided between two specific options or viewpoints."],
+    ["He's lazy.", "He's a couch potato.", "Describes someone who spends too much time sitting and watching TV or screens, rather than general laziness."]
+  ];
+  var KEY = 'everyday-idioms-known-v1';
+  var known = {};
+  try { known = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function saveKnown() { try { localStorage.setItem(KEY, JSON.stringify(known)); } catch (e) {} }
+
+  var rows = [], view = [], mode = 'list', allOpen = false, ci = 0, flipped = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function parseCSV(text) {
+    var out = [], row = [], f = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(f); out.push(row); row = []; f = '';
+      } else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); out.push(row); }
+    return out;
+  }
+
+  function toRows(table) {
+    table = table.filter(function (r) { return r.some(function (c) { return c.trim(); }); });
+    if (!table.length) return [];
+    var h = table[0].map(function (c) { return c.trim().toLowerCase(); });
+    var find = function (re) { for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; };
+    var b = find(/basic|plain|simple/), n = find(/natural|idiom|alternative|advanced/), t = find(/note|nuance|usage|meaning/);
+    var hasHeader = b > -1 || n > -1;
+    if (b < 0) b = 0; if (n < 0) n = 1; if (t < 0) t = 2;
+    return table.slice(hasHeader ? 1 : 0).map(function (r) {
+      return [(r[b] || '').trim(), (r[n] || '').trim(), (r[t] || '').trim()];
+    }).filter(function (r) { return r[0] || r[1]; });
+  }
+
+  function keyOf(r) { return (r[0] + '|' + r[1]).toLowerCase(); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function filter() {
+    var words = $('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    view = rows.filter(function (r) {
+      var hay = r.join(' ').toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) > -1; });
+    });
+    var k = rows.filter(function (r) { return known[keyOf(r)]; }).length;
+    $('count').textContent = 'Showing ' + view.length + ' of ' + rows.length + ' phrases · ' + k + ' known';
+    if (ci >= view.length) ci = 0;
+    render();
+  }
+
+  function render() {
+    if (mode === 'list') {
+      if (!view.length) { $('listView').innerHTML = '<p class="empty">No phrases match your search.</p>'; return; }
+      $('listView').innerHTML = view.map(function (r, i) {
+        var k = !!known[keyOf(r)];
+        return '<article class="item' + (k ? ' known' : '') + '">' +
+          '<p class="basic"><small>Basic</small>' + esc(r[0]) + '</p>' +
+          '<label class="known-toggle"><input type="checkbox" data-k="' + i + '"' + (k ? ' checked' : '') + '> I know this</label>' +
+          '<div class="reveal"><button type="button" data-r="' + i + '" aria-expanded="' + allOpen + '">' + (allOpen ? 'Hide' : 'Say it, then tap to check') + '</button></div>' +
+          '<div class="answer" id="a' + i + '"' + (allOpen ? '' : ' hidden') + '>' +
+            '<p class="natural"><small>Natural</small>' + esc(r[1]) + '</p>' +
+            (r[2] ? '<p class="note">' + esc(r[2]) + '</p>' : '') +
+          '</div></article>';
+      }).join('');
+    } else {
+      var r = view[ci];
+      if (!r) { $('flash').innerHTML = '<p class="empty">No phrases match your search.</p>'; $('pos').textContent = ''; return; }
+      $('flash').innerHTML = flipped
+        ? '<div><p class="natural">' + esc(r[1]) + '</p>' + (r[2] ? '<p class="note">' + esc(r[2]) + '</p>' : '') + '<p class="hint">Tap to see the basic sentence</p></div>'
+        : '<div><p class="q">' + esc(r[0]) + '</p><p class="hint">Say the natural way out loud, then tap</p></div>';
+      $('pos').textContent = (ci + 1) + ' / ' + view.length;
+    }
+  }
+
+  $('listView').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-r]');
+    if (!b) return;
+    var a = $('a' + b.getAttribute('data-r')), open = a.hidden;
+    a.hidden = !open;
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Hide' : 'Say it, then tap to check';
+  });
+  $('listView').addEventListener('change', function (e) {
+    var c = e.target.closest('input[data-k]');
+    if (!c) return;
+    var r = view[+c.getAttribute('data-k')];
+    if (c.checked) known[keyOf(r)] = 1; else delete known[keyOf(r)];
+    saveKnown(); filter();
+  });
+  $('q').addEventListener('input', filter);
+  $('showAll').addEventListener('click', function () {
+    allOpen = !allOpen;
+    this.textContent = allOpen ? 'Hide all answers' : 'Show all answers';
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $('listView').hidden = mode !== 'list';
+      $('cardView').hidden = mode !== 'cards';
+      $('showAll').hidden = mode !== 'list';
+      flipped = false; render();
+    });
+  });
+  function flip() { flipped = !flipped; render(); }
+  $('flash').addEventListener('click', flip);
+  $('flash').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  $('next').addEventListener('click', function () { if (view.length) { ci = (ci + 1) % view.length; flipped = false; render(); } });
+  $('prev').addEventListener('click', function () { if (view.length) { ci = (ci - 1 + view.length) % view.length; flipped = false; render(); } });
+  $('shuffle').addEventListener('click', function () {
+    for (var i = view.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = view[i]; view[i] = view[j]; view[j] = t; }
+    ci = 0; flipped = false; render();
+  });
+
+  function useStarter(msg) { rows = STARTER.slice(); $('status').textContent = msg; filter(); }
+  fetch(SHEET_CSV + '&t=' + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (text) {
+      var got = toRows(parseCSV(text));
+      if (!got.length) return useStarter('Your sheet is empty, so these are the starter phrases.');
+      rows = got; $('status').textContent = 'Live from your Google Sheet'; filter();
+    })
+    .catch(function () { useStarter('Could not reach your sheet, so these are the starter phrases.'); });
+})();
+</script>
+</body>
+</html>
