@@ -45,6 +45,13 @@
     return out;
   }
 
+  /* Google Drive share links become direct picture links. */
+  function imgURL(u) {
+    if (!u || !/^https?:\/\//i.test(u)) return '';
+    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);
+    return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : u;
+  }
+
   /* Rows become lines: a row with an empty Line joins the line above. */
   function toLines(table) {
     table = table.filter(function (r) { return r.some(function (c) { return c.trim(); }); });
@@ -52,12 +59,14 @@
     var h = table[0].map(function (c) { return c.trim().toLowerCase(); });
     var find = function (re) { for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; };
     var L = find(/^line|transcri|heard|quote/), P = find(/pattern|phrase|frame|expression/), M = find(/meaning|function/),
-        E1 = find(/example\s*1|example$/), E2 = find(/example\s*2/), G = find(/grammar|note/);
+        E1 = find(/example\s*1|example$/), E2 = find(/example\s*2/), G = find(/grammar|note/),
+        S = find(/source|show|movie|series|film/), I = find(/image|picture|photo|scene/);
     if (L < 0 || P < 0) throw new Error('not the Lines tab');
     var out = [], cur = null, cell = function (r, i) { return i > -1 ? (r[i] || '').trim() : ''; };
     table.slice(1).forEach(function (r) {
       var line = cell(r, L);
-      if (line) { cur = { line: line.replace(/^["“]|["”]$/g, ''), pats: [] }; out.push(cur); }
+      if (line) { cur = { line: line.replace(/^["“]|["”]$/g, ''), pats: [], src: cell(r, S), img: imgURL(cell(r, I)) }; out.push(cur); }
+      else if (cur) { if (!cur.src) cur.src = cell(r, S); if (!cur.img) cur.img = imgURL(cell(r, I)); }
       if (!cur) return;
       var p = { p: cell(r, P), m: cell(r, M), e: [cell(r, E1), cell(r, E2)].filter(Boolean), g: cell(r, G) };
       if (p.p || p.m || p.e.length || p.g) cur.pats.push(p);
@@ -71,7 +80,7 @@
     else items = items.filter(function (x) { return x.set === +tab + 1; });
     var words = $('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     items = items.filter(function (x) {
-      var hay = (x.l.line + ' ' + x.l.pats.map(function (p) { return [p.p, p.m, p.e.join(' '), p.g].join(' '); }).join(' ')).toLowerCase();
+      var hay = (x.l.line + ' ' + (x.l.src || '') + ' ' + x.l.pats.map(function (p) { return [p.p, p.m, p.e.join(' '), p.g].join(' '); }).join(' ')).toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) > -1; });
     });
     return items.filter(function (x) { return !isKnown(x.l); }).concat(items.filter(function (x) { return isKnown(x.l); }));
@@ -109,7 +118,8 @@
       if (k && !div && i > 0) { html += '<div class="divider">Known</div>'; div = true; }
       html += '<article class="tile' + (k ? ' known' : '') + (openKey === keyOf(x.l) ? ' active' : '') + '" data-i="' + i + '" tabindex="0" aria-label="Open line: ' + esc(x.l.line) + '">' +
         (tab === 'unknown' ? '<span class="tag">Set ' + x.set + '</span>' : '') +
-        '<div class="qm" aria-hidden="true">&ldquo;</div><p class="lineq">' + esc(x.l.line) + '</p>' +
+        (x.l.img ? '<img class="thumb" src="' + esc(x.l.img) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=qm aria-hidden=true>&ldquo;</div>\'">' : '<div class="qm" aria-hidden="true">&ldquo;</div>') +
+        '<p class="lineq">' + esc(x.l.line) + '</p>' + (x.l.src ? '<p class="src">' + esc(x.l.src) + '</p>' : '') +
         '<div class="chips">' + x.l.pats.map(function (p) { return '<span>' + esc(p.p) + '</span>'; }).join('') + '</div>' +
         '<div class="foot"><label class="known-toggle"><input type="checkbox" data-k="' + i + '"' + (k ? ' checked' : '') + '> I know this</label></div></article>';
     });
@@ -125,6 +135,8 @@
       '<button class="btn" type="button" data-nav="-1"' + (view.length < 2 ? ' disabled' : '') + '>&larr; Back</button>' +
       '<button class="btn" type="button" data-nav="1"' + (view.length < 2 ? ' disabled' : '') + '>Next &rarr;</button>' +
       '<button class="btn" type="button" data-close>Close</button></div></div>' +
+      (l.img || l.src ? '<figure class="scene">' + (l.img ? '<img src="' + esc(l.img) + '" alt="Scene from ' + esc(l.src || 'the show') + '" onerror="this.remove()">' : '') +
+        (l.src ? '<figcaption>From <b>' + esc(l.src) + '</b></figcaption>' : '') + '</figure>' : '') +
       '<blockquote class="bigq">' + esc(l.line) + '</blockquote>';
     l.pats.forEach(function (p, j) {
       var id = openKey + '#' + j, isShown = !!shown[id];
