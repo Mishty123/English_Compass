@@ -47,7 +47,9 @@
 
   /* Google Drive share links become direct picture links. */
   function imgURL(u) {
-    if (!u || !/^https?:\/\//i.test(u)) return '';
+    if (!u) return '';
+    /* Just a file name: the picture is in the repo's language_loom/images folder. */
+    if (!/^https?:\/\//i.test(u)) return /^[^\/\\]+\.(png|jpe?g|gif|webp|svg|avif)$/i.test(u) ? 'images/' + encodeURIComponent(u) : '';
     var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);
     return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : u;
   }
