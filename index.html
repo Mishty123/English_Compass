@@ -131,6 +131,22 @@
     .empty svg { width: 56px; height: 56px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .empty p { margin: 6px 0 0; }
     footer { margin-top: 36px; color: var(--muted); font-size: .85rem; }
+    /* ---- Two main tabs: English Grammar | Language Loom ---- */
+    :root { --gram: #3a6a99; --loom: #1f7a70; --phr: #1f7a70; --pat: #2c6b78; }
+    .card.phrases { --c: var(--phr); } .card.patterns { --c: var(--pat); }
+    .maintabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; margin: 0 0 22px; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(31,58,64,.06); }
+    .mtab { --t: var(--gram); font: 400 1.12rem var(--font-display); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 11px 14px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+    .mtab[data-tab="loom"] { --t: var(--loom); }
+    .mtab:hover { color: var(--t); background: color-mix(in srgb, var(--t) 8%, transparent); }
+    .mtab:focus-visible { outline: 3px solid var(--t); outline-offset: 2px; }
+    .mtab[aria-selected="true"] { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--t) 82%, #fff), var(--t)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t) 60%, transparent), 0 0 16px color-mix(in srgb, var(--t) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 0 8px rgba(255,255,255,.35); }
+    .mtab small { display: block; font: italic 400 .74rem var(--font-body); opacity: .85; margin-top: 1px; }
+    body[data-tab="loom"] .eyebrow { color: var(--loom); }
+    body[data-tab="loom"] .bar { background: linear-gradient(90deg, var(--loom), var(--pat)); }
+    body[data-tab="loom"] .chip[aria-pressed="true"] { background: var(--loom); border-color: var(--loom); }
+    body[data-tab="loom"] .search input:focus-visible { border-color: var(--loom); outline-color: var(--loom); }
+    .glow { color: var(--c, var(--loom)); text-shadow: 0 0 1px currentColor, 0 0 10px color-mix(in srgb, currentColor 35%, transparent); }
+    .panel[hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
     @media (max-width: 900px) {
       .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -148,11 +164,16 @@
     </aside>
   <main>
     <header>
-      <span class="eyebrow">Study pages</span>
-      <h1>English Grammar</h1>
+      <span class="eyebrow" id="eyebrow">Study pages</span>
+      <h1 id="title">English Grammar</h1>
       <span class="bar" aria-hidden="true"></span>
-      <p class="lead">Pick a page to start studying, or search for a topic. Every page opens from here.</p>
+      <p class="lead" id="lead">Pick a page to start studying, or search for a topic. Every page opens from here.</p>
     </header>
+
+    <div class="maintabs" role="tablist" aria-label="Main sections">
+      <button class="mtab" type="button" role="tab" id="t-grammar" data-tab="grammar" aria-controls="p-grammar" aria-selected="true">English Grammar<small>the rules</small></button>
+      <button class="mtab" type="button" role="tab" id="t-loom" data-tab="loom" aria-controls="p-loom" aria-selected="false" tabindex="-1">Language Loom<small>the speaking</small></button>
+    </div>
 
     <div class="tools">
       <div class="search" role="search">
@@ -163,15 +184,17 @@
       </div>
       <div class="chips" role="group" aria-label="Filter by topic">
         <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
-        <button class="chip" type="button" data-cat="verbs" aria-pressed="false">Verbs</button>
-        <button class="chip" type="button" data-cat="small" aria-pressed="false">Small topics</button>
-        <button class="chip" type="button" data-cat="sentences" aria-pressed="false">Sentences</button>
-        <button class="chip" type="button" data-cat="practice" aria-pressed="false">My Practice</button>
+        <button class="chip" type="button" data-panel="grammar" data-cat="verbs" aria-pressed="false">Verbs</button>
+        <button class="chip" type="button" data-panel="grammar" data-cat="small" aria-pressed="false">Small topics</button>
+        <button class="chip" type="button" data-panel="grammar" data-cat="sentences" aria-pressed="false">Sentences</button>
+        <button class="chip" type="button" data-panel="grammar" data-cat="practice" aria-pressed="false">My Practice</button>
+        <button class="chip" type="button" data-panel="loom" data-cat="phrases" aria-pressed="false" hidden>Phrases</button>
+        <button class="chip" type="button" data-panel="loom" data-cat="patterns" aria-pressed="false" hidden>Sentence Patterns</button>
         <span class="count" id="count" role="status" aria-live="polite"></span>
       </div>
     </div>
 
-    <nav class="cards" aria-label="Grammar pages">
+    <nav class="cards panel" id="p-grammar" role="tabpanel" aria-labelledby="t-grammar" data-panel="grammar">
       <section class="grp" data-grp="verbs" aria-labelledby="g-verbs">
         <h3 class="gh" id="g-verbs" style="color:var(--verbs)">Verbs</h3>
       <a data-tip="Two parts: Verb Phrase Anatomy (roles, tense, aspect and voice) and Verb Types (lexical, helping, finite and non-finite), with quizzes. · Updated 30 Nov 2026" class="card verbs" href="verb_basics.html" data-cat="verbs" data-keywords="verb basics verb phrase anatomy roles role 1 2 3 4 finite non-finite helping lexical clause patterns tense aspect voice passive 12 tenses sentence lab verb types main auxiliary modal infinitive gerund participle transitive intransitive linking phrasal causative quiz">
@@ -365,6 +388,47 @@
       </section>
     </nav>
 
+    <nav class="cards panel" id="p-loom" role="tabpanel" aria-labelledby="t-loom" data-panel="loom" hidden>
+      <section class="grp" data-grp="phrases" aria-labelledby="g-phrases">
+        <h3 class="gh" id="g-phrases" style="color:var(--phr)">Phrases &amp; Phrasal Verbs</h3>
+      <a data-tip="120 everyday phrasal verbs in sets, with lessons that turn a plain verb into a phrasal one, plus practice. · Added 3 Dec 2026" class="card phrases" href="language_loom/phrasal_verbs_120.html" data-cat="phrases" data-keywords="phrasal verbs 120 master lessons practice sets plain verb particle up down out off on give up look after speaking vocabulary">
+        <time class="upd" datetime="2026-12-03">Added 3 Dec 2026</time>
+        <span class="icon" aria-hidden="true">120</span>
+        <span class="text">
+          <h2><span class="num" aria-hidden="true">1</span>Master 120 Phrasal Verbs</h2>
+          <p>120 everyday phrasal verbs in sets, with lessons that turn a plain verb into a phrasal one, plus practice.</p>
+          <span class="tag">Phrases</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a data-tip="A phrase plan from Day 1 to Day 30, each phrase with its meaning and short A/B dialogues, plus a searchable glossary. · Added 3 Dec 2026" class="card phrases" href="language_loom/phrase_practice_30_day.html" data-cat="phrases" data-keywords="30 day thirty days phrase practice spoken english daily phrases meaning dialogues conversation glossary search speaking">
+        <time class="upd" datetime="2026-12-03">Added 3 Dec 2026</time>
+        <span class="icon" aria-hidden="true">30</span>
+        <span class="text">
+          <h2><span class="num" aria-hidden="true">2</span>30-Day Phrase Practice</h2>
+          <p>A phrase plan from Day 1 to Day 30, each phrase with its meaning and short A/B dialogues, plus a searchable glossary.</p>
+          <span class="tag">Phrases</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      </section>
+
+      <section class="grp" data-grp="patterns" aria-labelledby="g-patterns">
+        <h3 class="gh" id="g-patterns" style="color:var(--pat)">Sentence Patterns</h3>
+      <a data-tip="Harder structures (inversion, emphasis, past guesses, formal conditionals): a formula, five examples and five Telugu sentences to say in English. · Added 3 Dec 2026" class="card patterns" href="language_loom/telugu_english_patterns_40.html" data-cat="patterns" data-keywords="40 advanced english patterns telugu to english translation practice inversion no sooner hardly not until little did emphasis cleft it was what i need had it not been should you conditionals as if if only i'd rather speaking">
+        <time class="upd" datetime="2026-12-03">Added 3 Dec 2026</time>
+        <span class="icon" aria-hidden="true">40</span>
+        <span class="text">
+          <h2><span class="num" aria-hidden="true">1</span>40 Advanced English Patterns</h2>
+          <p>Harder structures (inversion, emphasis, past guesses, formal conditionals): a formula, five examples and five Telugu sentences to say in English.</p>
+          <span class="tag">Telugu to English</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      </section>
+    </nav>
+
     <div class="empty" id="empty" hidden>
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="M40 40 L56 56 M22 24 h.01 M34 24 h.01 M22 35 Q28 30 34 35"/></svg>
       <p>No pages match that search. Try another word or choose All.</p>
@@ -380,9 +444,44 @@
     var clear = document.getElementById('clear');
     var count = document.getElementById('count');
     var empty = document.getElementById('empty');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
     var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.mtab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+    var TEXT = {
+      grammar: { eyebrow: 'Study pages', title: 'English Grammar', lead: 'Pick a page to start studying, or search for a topic. Every page opens from here.', ph: 'Search a topic, e.g. passive' },
+      loom: { eyebrow: 'Weaving words into speech', title: 'Language Loom', lead: 'Phrases, phrasal verbs and sentence patterns to practise out loud, one thread at a time.', ph: 'Search a phrase or pattern, e.g. give up' }
+    };
+    var tab = location.hash === '#loom' ? 'loom' : 'grammar';
     var cat = 'all';
+    var cards = [];
+    function setTab(t, focus) {
+      tab = t;
+      document.body.setAttribute('data-tab', t);
+      tabs.forEach(function (b) {
+        var on = b.getAttribute('data-tab') === t;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
+      chips.forEach(function (c) { var p = c.getAttribute('data-panel'); c.hidden = !!p && p !== t; });
+      document.getElementById('eyebrow').textContent = TEXT[t].eyebrow;
+      document.getElementById('title').textContent = TEXT[t].title;
+      document.getElementById('lead').textContent = TEXT[t].lead;
+      document.title = TEXT[t].title;
+      q.placeholder = TEXT[t].ph;
+      cards = Array.prototype.slice.call(document.querySelectorAll('#p-' + t + ' .card'));
+      cat = 'all';
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
+      try { history.replaceState(null, '', t === 'loom' ? '#loom' : location.pathname + location.search); } catch (e) {}
+      apply();
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setTab(tabs[(i + 1) % tabs.length].getAttribute('data-tab'), true); }
+      });
+    });
     function apply() {
       var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       var shown = 0;
@@ -393,7 +492,7 @@
         c.hidden = !(okQ && okC);
         if (!c.hidden) shown++;
       });
-      Array.prototype.forEach.call(document.querySelectorAll('.sub,.grp'), function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
+      Array.prototype.forEach.call(document.querySelectorAll('#p-' + tab + ' .sub, #p-' + tab + ' .grp'), function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
       count.textContent = 'Showing ' + shown + ' of ' + cards.length + (cards.length === 1 ? ' page' : ' pages');
       empty.hidden = shown !== 0;
       clear.hidden = q.value === '';
@@ -408,7 +507,8 @@
         apply();
       });
     });
-    apply();
+    window.addEventListener('hashchange', function () { setTab(location.hash === '#loom' ? 'loom' : 'grammar'); });
+    setTab(tab);
   })();
   </script>
 </body>

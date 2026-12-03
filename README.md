@@ -2,6 +2,8 @@ All about English Grammar
 
 ## Pages
 
+### English Grammar
+
 - [Home (navigation page)](https://mishty123.github.io/English_Grammar/)
 - [Tense & Voice Overview](https://mishty123.github.io/English_Grammar/tense_voice_overview.html)
 - [Present Tenses](https://mishty123.github.io/English_Grammar/present_tenses_study_page.html)
@@ -18,3 +20,10 @@ All about English Grammar
 - [When & While (My Practice)](https://mishty123.github.io/English_Grammar/when_and_while.html)
 - [Lexical Verb Patterns (My Practice)](https://mishty123.github.io/English_Grammar/lexical_verb_patterns.html)
 - [Most vs Most of (My Practice)](https://mishty123.github.io/English_Grammar/most_vs_most_of.html)
+
+### Language Loom (speaking practice)
+
+- [Language Loom tab](https://mishty123.github.io/English_Grammar/#loom)
+- [Master 120 Phrasal Verbs](https://mishty123.github.io/English_Grammar/language_loom/phrasal_verbs_120.html)
+- [30-Day Phrase Practice](https://mishty123.github.io/English_Grammar/language_loom/phrase_practice_30_day.html)
+- [40 Advanced English Patterns (Telugu to English)](https://mishty123.github.io/English_Grammar/language_loom/telugu_english_patterns_40.html)

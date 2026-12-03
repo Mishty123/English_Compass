@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>40 Advanced English Patterns — Telugu to English Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Sans+Telugu:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7FB; --card:#FFFFFF; --ink:#1E2A52; --muted:#5B6585; --line:#DCE2EE;
+  --turmeric:#F2B632; --turmeric-soft:#FCEFC7; --leaf:#2F7D55; --leaf-soft:#E2F2E9;
+  --brick:#B8433A; --brick-soft:#F7E3E1;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121729; --card:#1A2138; --ink:#E6EAF5; --muted:#A3ABC6; --line:#2C3553;
+    --turmeric:#F2B632; --turmeric-soft:#3A3219; --leaf:#6BC495; --leaf-soft:#1C3328;
+    --brick:#E58A80; --brick-soft:#3A2224;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121729; --card:#1A2138; --ink:#E6EAF5; --muted:#A3ABC6; --line:#2C3553;
+  --turmeric:#F2B632; --turmeric-soft:#3A3219; --leaf:#6BC495; --leaf-soft:#1C3328;
+  --brick:#E58A80; --brick-soft:#3A2224;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Literata",Georgia,serif;font-size:17px;line-height:1.6}
+.te{font-family:"Noto Sans Telugu","Nirmala UI","Gautami",sans-serif;line-height:1.75}
+header.top{max-width:1100px;margin:0 auto;padding:40px 20px 12px}
+header.top h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+header.top p{margin:0;color:var(--muted);max-width:62ch}
+.progress{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.progress-inner{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
+.score{font-size:14px;color:var(--muted);white-space:nowrap}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
+.layout{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.index{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+nav.index ol{list-style:none;margin:0;padding:0}
+nav.index a{display:flex;gap:10px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+nav.index a:hover{background:var(--card)}
+nav.index a .n{color:var(--muted);min-width:1.6em;font-variant-numeric:tabular-nums}
+nav.index a.done .n{color:var(--leaf);font-weight:700}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  nav.index{position:static;max-height:none;overflow-x:auto}
+  nav.index ol{display:flex;gap:6px;padding-bottom:6px}
+  nav.index a{white-space:nowrap;border:1px solid var(--line);background:var(--card)}
+  nav.index a .t{display:none}
+}
+section.pattern{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px clamp(18px,3vw,32px);margin-bottom:28px}
+.pnum{font-size:14px;color:var(--muted);margin:0 0 4px}
+section.pattern h2{margin:0 0 14px;font-size:clamp(22px,3vw,28px);line-height:1.2}
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.formula .fix{background:var(--turmeric-soft);border-bottom:3px solid var(--turmeric);padding:2px 8px;border-radius:4px;font-weight:600}
+.formula .slot{border:1.5px dashed var(--muted);padding:1px 8px;border-radius:4px;color:var(--muted);font-size:15px}
+.usage{color:var(--muted);margin:0 0 18px;max-width:68ch}
+h3{font-size:17px;margin:22px 0 8px}
+.ex{list-style:none;margin:0;padding:0}
+.ex li{padding:10px 0;border-top:1px solid var(--line)}
+.ex li:first-child{border-top:none}
+.ex .te{display:block;font-size:17px}
+.ex .en{display:block;color:var(--muted)}
+.practice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.practice-head h3{margin:0}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q .te{display:block;font-size:17px;margin-bottom:6px}
+.q textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;min-height:42px}
+.q textarea:focus-visible{outline:2px solid var(--turmeric);outline-offset:1px}
+.qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.answer{display:none;margin-top:8px;padding:8px 12px;border-left:4px solid var(--leaf);background:var(--leaf-soft);border-radius:0 8px 8px 0}
+.q.open .answer{display:block}
+.mark{display:none;gap:6px}
+.q.open .mark{display:inline-flex}
+.mark .ok[aria-pressed="true"]{background:var(--leaf-soft);border-color:var(--leaf);color:var(--leaf)}
+.mark .no[aria-pressed="true"]{background:var(--brick-soft);border-color:var(--brick);color:var(--brick)}
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>40 advanced English sentence patterns</h1>
+  <p>Set 2 — harder structures: inversion, emphasis, past guesses and formal conditionals. Each pattern has a formula, five examples, and five Telugu sentences to translate. Type your answer, then check it. Mark yourself right or wrong to track progress — it's saved in this browser.</p>
+</header>
+<div class="progress"><div class="progress-inner">
+  <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+  <span class="score" id="score">0 / 200 correct</span>
+  <button class="btn" id="resetAll" type="button">Reset progress</button>
+</div></div>
+<div class="layout">
+  <nav class="index" aria-label="Patterns"><ol id="nav"></ol></nav>
+  <main id="main"></main>
+</div>
+<footer>Tip: say each English answer out loud twice before moving on. Speaking the pattern builds the habit faster than reading it.</footer>
+
+<script>
+const P = [
+{t:"Had it not been for …, … would have + V3",f:["Had it not been for",["noun"],",",["S"],"would (not) have",["past participle"]],u:"A formal way to say 'if it weren't for this person or thing (in the past), the result would have been different'. Telugu: … లేకపోయి ఉంటే, … -ఏవాడిని.",
+ex:[["నువ్వు లేకపోయి ఉంటే, నేను ఓడిపోయేవాడిని","Had it not been for you, I would have lost."],["వర్షం లేకపోయి ఉంటే, మేము మ్యాచ్ గెలిచేవాళ్ళం","Had it not been for the rain, we would have won the match."],["డాక్టర్ సహాయం లేకపోయి ఉంటే, ఆమె బతికేది కాదు","Had it not been for the doctor's help, she wouldn't have survived."],["ట్రాఫిక్ లేకపోయి ఉంటే, నేను సమయానికి చేరుకునేవాడిని","Had it not been for the traffic, I would have arrived on time."],["మా నాన్న సలహా లేకపోయి ఉంటే, నేను ఆ తప్పు చేసేవాడిని","Had it not been for my father's advice, I would have made that mistake."]],
+pr:[["నీ సపోర్ట్ లేకపోయి ఉంటే, నేను ఈ ప్రాజెక్ట్ పూర్తి చేసేవాడిని కాదు","Had it not been for your support, I wouldn't have completed this project."],["ఆ పోలీసు లేకపోయి ఉంటే, దొంగ తప్పించుకునేవాడు","Had it not been for that policeman, the thief would have escaped."],["ఆమె తెలివి లేకపోయి ఉంటే, మేము దారి తప్పేవాళ్ళం","Had it not been for her intelligence, we would have got lost."],["హెల్మెట్ లేకపోయి ఉంటే, అతనికి పెద్ద దెబ్బ తగిలేది","Had it not been for the helmet, he would have been badly hurt."],["ఆ స్కాలర్‌షిప్ లేకపోయి ఉంటే, నేను చదువు కొనసాగించేవాడిని కాదు","Had it not been for that scholarship, I wouldn't have continued my studies."]]},
+
+{t:"Should + S + verb, … (formal 'if')",f:["Should",["S"],["base verb"],",",["instruction / result"]],u:"A polite, formal way of saying 'if' — common in emails, notices and customer service. The verb stays in base form. Telugu: ఒకవేళ … -తే.",
+ex:[["ఒకవేళ మీకు ఏదైనా సహాయం అవసరమైతే, నాకు ఫోన్ చేయండి","Should you need any help, please call me."],["ఒకవేళ అతను ఫోన్ చేస్తే, నేను బయటకు వెళ్ళానని చెప్పు","Should he call, tell him I've gone out."],["ఒకవేళ వర్షం పడితే, మ్యాచ్ రద్దు చేస్తారు","Should it rain, the match will be cancelled."],["ఒకవేళ మీకు ఏవైనా ప్రశ్నలు ఉంటే, నాకు ఈమెయిల్ చేయండి","Should you have any questions, please email me."],["ఒకవేళ నేను ఆలస్యం అయితే, నా కోసం వేచి ఉండకండి","Should I be late, don't wait for me."]],
+pr:[["ఒకవేళ మీరు మనసు మార్చుకుంటే, నాకు తెలియజేయండి","Should you change your mind, let me know."],["ఒకవేళ ఆమె వస్తే, ఈ కవర్ ఆమెకు ఇవ్వు","Should she come, give her this envelope."],["ఒకవేళ ఫ్లైట్ ఆలస్యం అయితే, మేము మీకు మెసేజ్ పంపిస్తాము","Should the flight be delayed, we will send you a message."],["ఒకవేళ మీకు ఈ ఉత్పత్తి నచ్చకపోతే, మీ డబ్బు తిరిగి ఇస్తాము","Should you not like this product, we will return your money."],["ఒకవేళ ఏదైనా సమస్య వస్తే, వెంటనే మేనేజర్‌కి చెప్పండి","Should any problem arise, inform the manager immediately."]]},
+
+{t:"No sooner had … than …",f:["No sooner had",["S"],["past participle"],"than",["past simple"]],u:"The second action happened immediately after the first. Note the inverted word order (had + subject) and 'than', not 'when'. Telugu: … -ఇన వెంటనే.",
+ex:[["నేను ఇంటికి చేరిన వెంటనే వర్షం మొదలైంది","No sooner had I reached home than it started raining."],["ఆమె పడుకున్న వెంటనే ఫోన్ మోగింది","No sooner had she gone to bed than the phone rang."],["మేము స్టేషన్ చేరిన వెంటనే రైలు బయలుదేరింది","No sooner had we reached the station than the train left."],["అతను ఉద్యోగంలో చేరిన వెంటనే ప్రమోషన్ వచ్చింది","No sooner had he joined the company than he got a promotion."],["నేను బయటకు అడుగుపెట్టిన వెంటనే కరెంట్ పోయింది","No sooner had I stepped out than the power went off."]],
+pr:[["టీచర్ క్లాస్‌లోకి వచ్చిన వెంటనే పిల్లలు లేచి నిలబడ్డారు","No sooner had the teacher entered the class than the children stood up."],["నేను కొత్త ఫోన్ కొన్న వెంటనే అది పాడైపోయింది","No sooner had I bought the new phone than it broke down."],["సినిమా మొదలైన వెంటనే అతను నిద్రపోయాడు","No sooner had the movie started than he fell asleep."],["మేము భోజనానికి కూర్చున్న వెంటనే అతిథులు వచ్చారు","No sooner had we sat down to eat than the guests arrived."],["ఆమె ఫలితం చూసిన వెంటనే ఏడవడం మొదలుపెట్టింది","No sooner had she seen the result than she started crying."]]},
+
+{t:"Hardly had … when …",f:["Hardly / Scarcely had",["S"],["past participle"],"when",["past simple"]],u:"Almost the same meaning as 'no sooner … than', but with 'when'. The first action had only just happened. Telugu: … ఇంకా … -నో లేదో, …",
+ex:[["నేను ఇంకా కూర్చున్నానో లేదో, అతను పిలిచాడు","Hardly had I sat down when he called me."],["మేము ఇంకా బయలుదేరామో లేదో, టైర్ పంక్చర్ అయింది","Hardly had we set off when the tyre got punctured."],["ఆమె ఇంకా మాట్లాడటం మొదలుపెట్టిందో లేదో, అందరూ నవ్వారు","Hardly had she started speaking when everyone laughed."],["నేను ఇంకా కళ్ళు మూసుకున్నానో లేదో, అలారం మోగింది","Hardly had I closed my eyes when the alarm rang."],["అతను ఇంకా ఇంట్లోకి అడుగుపెట్టాడో లేదో, పిల్లలు అతని దగ్గరికి పరిగెత్తారు","Hardly had he stepped into the house when the children ran to him."]],
+pr:[["నేను ఇంకా ఫోన్ పెట్టేశానో లేదో, అది మళ్ళీ మోగింది","Hardly had I put the phone down when it rang again."],["మేము ఇంకా పార్క్ చేరామో లేదో, వర్షం మొదలైంది","Hardly had we reached the park when it started raining."],["ఆమె ఇంకా వంట పూర్తి చేసిందో లేదో, అతిథులు వచ్చేశారు","Hardly had she finished cooking when the guests arrived."],["నేను ఇంకా పరీక్ష రాయడం మొదలుపెట్టానో లేదో, పెన్ పని చేయడం ఆగిపోయింది","Hardly had I started writing the exam when my pen stopped working."],["అతను ఇంకా ఆఫీసుకి చేరాడో లేదో, బాస్ అతన్ని పిలిచాడు","Hardly had he reached the office when the boss called him."]]},
+
+{t:"Not until … did …",f:["Not until",["time / clause"],"did",["S"],["base verb"]],u:"Something happened only at that point, not earlier. After 'not until …', invert with did + subject + base verb. Telugu: … వరకు … లేదు.",
+ex:[["అర్ధరాత్రి వరకు అతను ఇంటికి రాలేదు","Not until midnight did he come home."],["నేను ఆ పుస్తకం చదివే వరకు ఆ విషయం నాకు అర్థం కాలేదు","Not until I read that book did I understand the matter."],["ఆమె వెళ్ళిపోయే వరకు ఆమె విలువ నాకు తెలియలేదు","Not until she left did I realise her value."],["ఫలితాలు వచ్చే వరకు మేము నిజం తెలుసుకోలేదు","Not until the results came out did we learn the truth."],["నేను జబ్బు పడే వరకు ఆరోగ్యం విలువ తెలియలేదు","Not until I fell ill did I understand the value of health."]],
+pr:[["సాయంత్రం వరకు వర్షం ఆగలేదు","Not until evening did the rain stop."],["నేను ఇంటికి చేరే వరకు నా పర్సు పోయిందని గమనించలేదు","Not until I reached home did I notice my wallet was missing."],["అతను క్షమాపణ చెప్పే వరకు ఆమె మాట్లాడలేదు","Not until he apologized did she speak."],["నేను ఉద్యోగంలో చేరే వరకు డబ్బు విలువ తెలియలేదు","Not until I started working did I understand the value of money."],["డాక్టర్ వచ్చే వరకు ఎవరూ అతన్ని కదిలించలేదు","Not until the doctor came did anyone move him."]]},
+
+{t:"Only after … did …",f:["Only after",["noun / V-ing / clause"],"did",["S"],["base verb"]],u:"Stresses that something happened only after something else — not before. Invert with did + subject. Telugu: … తర్వాతే.",
+ex:[["పరీక్ష అయిపోయిన తర్వాతే నేను విశ్రాంతి తీసుకున్నాను","Only after the exam was over did I relax."],["అతను వెళ్ళిపోయిన తర్వాతే నాకు నిజం తెలిసింది","Only after he left did I learn the truth."],["రెండు గంటలు వేచి చూసిన తర్వాతే మాకు టికెట్లు దొరికాయి","Only after waiting for two hours did we get the tickets."],["ఆమె నాతో మాట్లాడిన తర్వాతే నేను నిర్ణయం తీసుకున్నాను","Only after she spoke to me did I make the decision."],["ప్రమాదం జరిగిన తర్వాతే ప్రభుత్వం రోడ్డు బాగు చేసింది","Only after the accident did the government repair the road."]],
+pr:[["పని పూర్తి చేసిన తర్వాతే అతను భోజనం చేశాడు","Only after finishing the work did he eat."],["నేను ఆ ఊరికి వెళ్ళిన తర్వాతే దాని అందం అర్థమైంది","Only after I went to that village did I understand its beauty."],["చాలా ప్రయత్నించిన తర్వాతే నాకు ఉద్యోగం దొరికింది","Only after trying many times did I get a job."],["పిల్లలు పుట్టిన తర్వాతే నా తల్లిదండ్రుల కష్టం నాకు అర్థమైంది","Only after having children did I understand my parents' struggles."],["డాక్యుమెంట్ చదివిన తర్వాతే ఆమె సంతకం చేసింది","Only after reading the document did she sign it."]]},
+
+{t:"Never before have I …",f:["Never before","have / has",["S"],["past participle"]],u:"A dramatic way to say this experience is the first of its kind. Invert have + subject. Telugu: ఇంతకుముందు ఎప్పుడూ … లేదు.",
+ex:[["ఇంతకుముందు ఎప్పుడూ నేను ఇంత అందమైన సూర్యాస్తమయం చూడలేదు","Never before have I seen such a beautiful sunset."],["ఇంతకుముందు ఎప్పుడూ నేను ఇంత భయపడలేదు","Never before have I been so scared."],["ఇంతకుముందు ఎప్పుడూ ఆమె ఇంత బాగా పాడలేదు","Never before has she sung so well."],["ఇంతకుముందు ఎప్పుడూ మా ఊరిలో ఇంత వర్షం పడలేదు","Never before has it rained so much in our town."],["ఇంతకుముందు ఎప్పుడూ నేను ఇంత రుచికరమైన బిర్యానీ తినలేదు","Never before have I eaten such tasty biryani."]],
+pr:[["ఇంతకుముందు ఎప్పుడూ నేను ఇంత సంతోషంగా లేను","Never before have I been so happy."],["ఇంతకుముందు ఎప్పుడూ అతను ఇంత కోపంగా మాట్లాడలేదు","Never before has he spoken so angrily."],["ఇంతకుముందు ఎప్పుడూ నేను ఇంత పెద్ద జనసమూహాన్ని చూడలేదు","Never before have I seen such a big crowd."],["ఇంతకుముందు ఎప్పుడూ మా జట్టు ఫైనల్ చేరలేదు","Never before has our team reached the final."],["ఇంతకుముందు ఎప్పుడూ నేను ఇంత కష్టపడి పని చేయలేదు","Never before have I worked so hard."]]},
+
+{t:"Little did I know that …",f:["Little did",["S"],"know that",["clause (often with would)"]],u:"Used in storytelling: at that time you had no idea what was true or what would happen. Telugu: … అని నాకు అస్సలు తెలియదు.",
+ex:[["ఆ రోజు నా జీవితం మారిపోతుందని నాకు అస్సలు తెలియదు","Little did I know that my life would change that day."],["అతను నాకు అబద్ధం చెప్తున్నాడని నాకు అస్సలు తెలియదు","Little did I know that he was lying to me."],["ఆమె నా కోసం సర్‌ప్రైజ్ ప్లాన్ చేసిందని నాకు అస్సలు తెలియదు","Little did I know that she had planned a surprise for me."],["ఆ చిన్న తప్పు ఇంత పెద్ద సమస్య అవుతుందని మాకు అస్సలు తెలియదు","Little did we know that small mistake would become such a big problem."],["ఆ అబ్బాయి ఒక రోజు పెద్ద నటుడు అవుతాడని ఎవరికీ అస్సలు తెలియదు","Little did anyone know that the boy would become a great actor one day."]],
+pr:[["అది మా చివరి కలయిక అవుతుందని నాకు అస్సలు తెలియదు","Little did I know that it would be our last meeting."],["అతను నా బాస్ అవుతాడని నాకు అస్సలు తెలియదు","Little did I know that he would become my boss."],["ఆమె అంతా వింటోందని వాళ్ళకి అస్సలు తెలియదు","Little did they know that she was listening to everything."],["ఆ రోడ్డు మూసేశారని మాకు అస్సలు తెలియదు","Little did we know that the road had been closed."],["ఆ ఉద్యోగం ఇంత కష్టంగా ఉంటుందని అతనికి అస్సలు తెలియదు","Little did he know that the job would be so difficult."]]},
+
+{t:"It was not until … that …",f:["It was not until",["time / clause"],"that",["S"],["past simple"]],u:"Same idea as 'Not until … did …' but without inversion — easier to use in speech. Telugu: … వరకు … లేదు.",
+ex:[["ముప్పై ఏళ్ళ వయసు వచ్చే వరకు నేను డ్రైవింగ్ నేర్చుకోలేదు","It was not until I was thirty that I learned to drive."],["అతను మాట్లాడే వరకు నేను అతన్ని గుర్తుపట్టలేదు","It was not until he spoke that I recognised him."],["రాత్రి పది గంటల వరకు మాకు భోజనం దొరకలేదు","It was not until ten at night that we got food."],["ఆమె ఉత్తరం చదివే వరకు నాకు ఆమె బాధ అర్థం కాలేదు","It was not until I read her letter that I understood her pain."],["మరుసటి రోజు వరకు నాకు ఆ వార్త తెలియలేదు","It was not until the next day that I heard the news."]],
+pr:[["నేను అద్దం చూసే వరకు నా ముఖం మీద మరక గమనించలేదు","It was not until I looked in the mirror that I noticed the stain on my face."],["ఇంటికి వచ్చే వరకు నా ఫోన్ పోయిందని తెలియలేదు","It was not until I came home that I realised I had lost my phone."],["2015 వరకు మా ఊరికి కరెంట్ రాలేదు","It was not until 2015 that our village got electricity."],["ఆమె వెళ్ళిపోయే వరకు నేను ఆమెను ఎంత ప్రేమిస్తున్నానో తెలుసుకోలేదు","It was not until she left that I realised how much I loved her."],["పోలీసులు వచ్చే వరకు ఎవరూ నిజం చెప్పలేదు","It was not until the police came that anyone told the truth."]]},
+
+{t:"It is / was … who / that … (emphasis)",f:["It is / was",["focus word"],"who / that",["rest of sentence"]],u:"Puts the spotlight on one part of the sentence — a person, thing, time or place. Telugu does this with -ఏ / -నే at the end: … చేసింది రవినే.",
+ex:[["నాకు సహాయం చేసింది రవినే","It was Ravi who helped me."],["నేను కలవాలనుకుంటోంది నిన్నే","It is you that I want to meet."],["ఆ కిటికీ పగలగొట్టింది నేను కాదు","It wasn't me who broke that window."],["మేము కలిసింది సోమవారమే, మంగళవారం కాదు","It was on Monday that we met, not Tuesday."],["నన్ను ఇంగ్లీష్ నేర్చుకోమని ప్రోత్సహించింది మా అమ్మే","It was my mother who encouraged me to learn English."]],
+pr:[["ఈ ఐడియా చెప్పింది ఆమెనే","It was she who suggested this idea."],["నేను మర్చిపోయింది నా పాస్‌పోర్ట్‌నే","It was my passport that I forgot."],["ఈ సమస్యకు కారణం అతని నిర్లక్ష్యమే","It was his carelessness that caused this problem."],["నేను ఆమెను మొదటిసారి కలిసింది హైదరాబాద్‌లోనే","It was in Hyderabad that I first met her."],["ఫోన్ చేసింది నేను కాదు, నా తమ్ముడు","It wasn't me who called; it was my brother."]]},
+
+{t:"What + S + verb + is …",f:["What",["S"],["verb"],"is / was",["the key point"]],u:"Another emphasis pattern: it builds up to the important information at the end. Telugu: నాకు కావాల్సింది …, నాకు నచ్చనిది …",
+ex:[["నాకు కావాల్సింది కొంచెం విశ్రాంతి","What I need is some rest."],["నాకు నచ్చనిది అతని ప్రవర్తన","What I don't like is his behaviour."],["ఆమె చెప్పింది నిజమే","What she said is true."],["మనం చేయాల్సింది ఓపికగా వేచి ఉండటం","What we need to do is wait patiently."],["నన్ను ఆశ్చర్యపరిచింది ఆమె ధైర్యం","What surprised me was her courage."]],
+pr:[["నాకు కావాల్సింది ఒక మంచి ఉద్యోగం","What I need is a good job."],["నాకు భయం వేసేది ఒంటరితనం","What scares me is loneliness."],["అతను అడిగింది కొంచెం సమయం మాత్రమే","What he asked for was just a little time."],["నాకు బాధ కలిగించింది ఆమె మౌనం","What hurt me was her silence."],["మనకు కావాల్సింది ఒక స్పష్టమైన ప్లాన్","What we need is a clear plan."]]},
+
+{t:"The reason (why) … is that …",f:["The reason why",["clause"],"is that",["clause"]],u:"Explaining the cause clearly and formally. Use 'that', not 'because', after 'the reason … is'. Telugu: … -డానికి కారణం …",
+ex:[["నేను ఆలస్యంగా రావడానికి కారణం ట్రాఫిక్","The reason why I was late is that there was traffic."],["అతను ఉద్యోగం మానేయడానికి కారణం తక్కువ జీతం","The reason why he quit his job is that the salary was low."],["నేను ఇంగ్లీష్ నేర్చుకోవడానికి కారణం నాకు విదేశాల్లో పని చేయాలని ఉంది","The reason why I'm learning English is that I want to work abroad."],["ఆమె రాకపోవడానికి కారణం ఆమెకు జ్వరం","The reason why she didn't come is that she has a fever."],["మేము ఈ ఇల్లు కొనడానికి కారణం ఇది స్కూల్ దగ్గరగా ఉంది","The reason why we bought this house is that it is close to the school."]],
+pr:[["నేను ఫోన్ ఎత్తకపోవడానికి కారణం నేను మీటింగ్‌లో ఉన్నాను","The reason why I didn't pick up the phone is that I was in a meeting."],["అతను పరీక్షలో ఫెయిల్ అవ్వడానికి కారణం అతను చదవలేదు","The reason why he failed the exam is that he didn't study."],["నేను ఈ సినిమా చూడకపోవడానికి కారణం నాకు హారర్ సినిమాలు నచ్చవు","The reason why I didn't watch this movie is that I don't like horror films."],["వాళ్ళు ఊరు మారడానికి కారణం అతనికి కొత్త ఉద్యోగం వచ్చింది","The reason why they moved is that he got a new job."],["నేను త్వరగా లేవడానికి కారణం నాకు ఉదయం నడక అలవాటు","The reason why I wake up early is that I'm used to morning walks."]]},
+
+{t:"would have + V3, but …",f:[["S"],"would have",["past participle"],", but",["reason"]],u:"You were willing to do something in the past, but something stopped you. Telugu: … -ఏవాడిని, కానీ …",
+ex:[["నేను నీకు ఫోన్ చేసేవాడిని, కానీ నా ఫోన్‌లో ఛార్జ్ లేదు","I would have called you, but my phone had no charge."],["నేను పార్టీకి వచ్చేవాడిని, కానీ నాకు ఆరోగ్యం బాగోలేదు","I would have come to the party, but I wasn't well."],["ఆమె నీకు సహాయం చేసేది, కానీ ఆమె చాలా బిజీగా ఉంది","She would have helped you, but she was very busy."],["మేము ఆ ఇల్లు కొనేవాళ్ళం, కానీ ధర చాలా ఎక్కువ","We would have bought that house, but the price was too high."],["నేను ఆ ఉద్యోగం తీసుకునేవాడిని, కానీ అది చాలా దూరం","I would have taken that job, but it was too far."]],
+pr:[["నేను నిన్ను ఎయిర్‌పోర్ట్‌లో కలిసేవాడిని, కానీ నాకు సమయం దొరకలేదు","I would have met you at the airport, but I didn't get time."],["అతను పరీక్ష పాస్ అయ్యేవాడు, కానీ ఒక ప్రశ్న మిస్ చేశాడు","He would have passed the exam, but he missed one question."],["నేను నీకు చెప్పేవాడిని, కానీ నువ్వు కోప్పడతావని భయపడ్డాను","I would have told you, but I was afraid you would get angry."],["మేము బీచ్‌కి వెళ్ళేవాళ్ళం, కానీ వర్షం పడింది","We would have gone to the beach, but it rained."],["ఆమె ఆ డ్రెస్ కొనేది, కానీ ఆమె సైజు లేదు","She would have bought that dress, but it wasn't in her size."]]},
+
+{t:"must have + V3 (sure guess about the past)",f:[["S"],"must have",["past participle"]],u:"You are almost certain something happened, based on evidence. Telugu: … -ఇ ఉంటాడు / ఉంటుంది.",
+ex:[["అతను ఇంటికి వెళ్ళిపోయి ఉంటాడు","He must have gone home."],["ఆమె చాలా అలసిపోయి ఉంటుంది","She must have been very tired."],["నేను నా తాళాలు ఆఫీసులో మర్చిపోయి ఉంటాను","I must have forgotten my keys at the office."],["రాత్రి వర్షం పడి ఉంటుంది, రోడ్డు తడిగా ఉంది","It must have rained last night; the road is wet."],["వాళ్ళు మనల్ని చూసి ఉంటారు","They must have seen us."]],
+pr:[["నువ్వు చాలా కష్టపడి ఉంటావు","You must have worked very hard."],["అతను నా మెసేజ్ చూసి ఉంటాడు","He must have seen my message."],["ఆమె రైలు మిస్ అయి ఉంటుంది","She must have missed the train."],["ఎవరో తలుపు తెరిచి ఉంచి ఉంటారు","Someone must have left the door open."],["నేను తప్పు నంబర్‌కి డయల్ చేసి ఉంటాను","I must have dialled the wrong number."]]},
+
+{t:"can't have + V3 (sure it didn't happen)",f:[["S"],"can't / couldn't have",["past participle"]],u:"You are almost certain something did not happen, because it seems impossible. Telugu: … -ఇ ఉండడు / ఉండదు.",
+ex:[["అతను అంత త్వరగా చేరుకుని ఉండడు","He can't have arrived so early."],["ఆమె ఆ మాట అని ఉండదు","She can't have said that."],["నేను నా పర్సు ఇంట్లో మర్చిపోయి ఉండను, ఇప్పుడే చూశాను","I can't have left my wallet at home; I just saw it."],["వాళ్ళు ఇంత త్వరగా పని పూర్తి చేసి ఉండరు","They can't have finished the work so quickly."],["నువ్వు ఆ పుస్తకం మొత్తం ఒక్క గంటలో చదివి ఉండవు","You can't have read that whole book in one hour."]],
+pr:[["అతను అబద్ధం చెప్పి ఉండడు, అతను చాలా నిజాయితీపరుడు","He can't have lied; he's very honest."],["ఆమె నన్ను చూసి ఉండదు","She can't have seen me."],["ఆ సినిమా అంత చెడ్డగా ఉండి ఉండదు","That movie can't have been so bad."],["అతను ఆ డబ్బు దొంగిలించి ఉండడు","He can't have stolen that money."],["మేము దారి తప్పి ఉండము, ఇదే రోడ్డు","We can't have got lost; this is the right road."]]},
+
+{t:"might / may have + V3 (possible past)",f:[["S"],"might (not) have",["past participle"]],u:"Maybe something happened — you're not sure. Telugu: … -ఇ ఉండొచ్చు / ఉండకపోవచ్చు.",
+ex:[["అతను ట్రాఫిక్‌లో ఇరుక్కుపోయి ఉండొచ్చు","He might have got stuck in traffic."],["ఆమె నా మెసేజ్ చూసి ఉండకపోవచ్చు","She might not have seen my message."],["నేను నా ఫోన్ బస్సులో వదిలేసి ఉండొచ్చు","I might have left my phone on the bus."],["వాళ్ళు ఇప్పటికే బయలుదేరి ఉండొచ్చు","They might have already left."],["అతను నా మాట సరిగ్గా అర్థం చేసుకుని ఉండకపోవచ్చు","He might not have understood me correctly."]],
+pr:[["ఆమె పడుకుని ఉండొచ్చు","She might have gone to sleep."],["నేను ఆ ఈమెయిల్ డిలీట్ చేసి ఉండొచ్చు","I might have deleted that email."],["అతను మా అడ్రస్ మర్చిపోయి ఉండొచ్చు","He might have forgotten our address."],["వాళ్ళకి మన ఆహ్వానం అంది ఉండకపోవచ్చు","They might not have received our invitation."],["నువ్వు ఆమెను బాధపెట్టి ఉండొచ్చు","You might have hurt her."]]},
+
+{t:"needn't have + V3",f:[["S"],"needn't have",["past participle"]],u:"Someone did something, but it turned out to be unnecessary. Telugu: … -ఆల్సిన అవసరం లేకపోయింది.",
+ex:[["నువ్వు ఇంత భోజనం వండాల్సిన అవసరం లేకపోయింది","You needn't have cooked so much food."],["నేను అంత త్వరగా లేవాల్సిన అవసరం లేకపోయింది, మీటింగ్ రద్దయింది","I needn't have got up so early; the meeting was cancelled."],["నువ్వు గిఫ్ట్ తీసుకురావాల్సిన అవసరం లేకపోయింది","You needn't have brought a gift."],["మేము టాక్సీ తీసుకోవాల్సిన అవసరం లేకపోయింది, స్టేషన్ దగ్గరే","We needn't have taken a taxi; the station was close."],["ఆమె కంగారు పడాల్సిన అవసరం లేకపోయింది, అంతా బాగానే జరిగింది","She needn't have worried; everything went well."]],
+pr:[["నువ్వు నా కోసం వేచి ఉండాల్సిన అవసరం లేకపోయింది","You needn't have waited for me."],["నేను గొడుగు తీసుకెళ్ళాల్సిన అవసరం లేకపోయింది, వర్షం పడలేదు","I needn't have taken an umbrella; it didn't rain."],["అతను అంత డబ్బు ఖర్చు పెట్టాల్సిన అవసరం లేకపోయింది","He needn't have spent so much money."],["మేము టికెట్లు ముందే బుక్ చేయాల్సిన అవసరం లేకపోయింది, థియేటర్ ఖాళీగా ఉంది","We needn't have booked the tickets in advance; the theatre was empty."],["నువ్వు క్షమాపణ చెప్పాల్సిన అవసరం లేకపోయింది","You needn't have apologized."]]},
+
+{t:"I'd rather you + past simple",f:["I'd rather",["person"],["past simple"]],u:"Politely saying what you want another person to do (or not do) — now or in the future. The verb looks past, but the meaning is present. Telugu: నువ్వు … -తే నాకు ఇష్టం / మంచిది.",
+ex:[["నువ్వు ఇక్కడ సిగరెట్ తాగకపోతే నాకు మంచిది","I'd rather you didn't smoke here."],["నువ్వు రేపు వస్తే నాకు ఇష్టం","I'd rather you came tomorrow."],["నువ్వు ఈ విషయం ఎవరికీ చెప్పకపోతే నాకు మంచిది","I'd rather you didn't tell anyone about this."],["నువ్వు నాతో నిజం చెప్తే నాకు ఇష్టం","I'd rather you told me the truth."],["పిల్లలు ఇంత ఆలస్యంగా బయట ఉండకపోతే నాకు మంచిది","I'd rather the children didn't stay out so late."]],
+pr:[["నువ్వు ఇప్పుడు వెళ్ళిపోతే నాకు మంచిది","I'd rather you left now."],["నువ్వు నా ఫోన్ వాడకపోతే నాకు మంచిది","I'd rather you didn't use my phone."],["నువ్వు నాకు ముందే చెప్తే నాకు ఇష్టం","I'd rather you told me in advance."],["అతను ఈ నిర్ణయం ఒంటరిగా తీసుకోకపోతే నాకు మంచిది","I'd rather he didn't make this decision alone."],["నువ్వు నాకు మెసేజ్ కాకుండా ఫోన్ చేస్తే నాకు ఇష్టం","I'd rather you called me than messaged me."]]},
+
+{t:"It's high time + past simple",f:["It's high time",["S"],["past simple"]],u:"Something should have happened already — you're a bit impatient. The verb is past, but the meaning is now. Telugu: … -ఆల్సిన సమయం ఎప్పుడో వచ్చింది.",
+ex:[["నువ్వు ఉద్యోగం వెతుక్కోవాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time you looked for a job."],["మనం ఇంటికి వెళ్ళాల్సిన సమయం ఎప్పుడో అయింది","It's high time we went home."],["ప్రభుత్వం ఈ సమస్యను పరిష్కరించాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time the government solved this problem."],["నువ్వు పెళ్ళి చేసుకోవాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time you got married."],["పిల్లలు పడుకోవాల్సిన సమయం ఎప్పుడో అయింది","It's high time the children went to bed."]],
+pr:[["నువ్వు నీ ఆరోగ్యం గురించి పట్టించుకోవాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time you took care of your health."],["మనం కొత్త కారు కొనాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time we bought a new car."],["అతను బాధ్యతగా ప్రవర్తించాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time he behaved responsibly."],["నువ్వు ఆమెకు క్షమాపణ చెప్పాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time you apologized to her."],["మనం ఈ గది శుభ్రం చేయాల్సిన సమయం ఎప్పుడో వచ్చింది","It's high time we cleaned this room."]]},
+
+{t:"If only …!",f:["If only",["S"],["past simple / had + V3 / would"],"!"],u:"A strong wish. Past simple = wish about now; had + V3 = regret about the past; would = wanting something annoying to change. Telugu: అయ్యో, … ఉంటే ఎంత బాగుండు.",
+ex:[["అయ్యో, నా దగ్గర ఎక్కువ డబ్బు ఉంటే ఎంత బాగుండు","If only I had more money!"],["అయ్యో, నేను ఆమె మాట విని ఉంటే ఎంత బాగుండేది","If only I had listened to her!"],["అయ్యో, నువ్వు ఇక్కడ ఉంటే ఎంత బాగుండు","If only you were here!"],["అయ్యో, వర్షం ఆగితే ఎంత బాగుండు","If only the rain would stop!"],["అయ్యో, నేను ఆ మాట అనకుండా ఉంటే ఎంత బాగుండేది","If only I hadn't said that!"]],
+pr:[["అయ్యో, నాకు ఇంకా ఎక్కువ సమయం ఉంటే ఎంత బాగుండు","If only I had more time!"],["అయ్యో, నేను ముందే బయలుదేరి ఉంటే ఎంత బాగుండేది","If only I had left earlier!"],["అయ్యో, నాకు డ్రైవింగ్ వస్తే ఎంత బాగుండు","If only I could drive!"],["అయ్యో, అతను నాకు నిజం చెప్పి ఉంటే ఎంత బాగుండేది","If only he had told me the truth!"],["అయ్యో, ఈ ట్రాఫిక్ కదిలితే ఎంత బాగుండు","If only this traffic would move!"]]},
+
+{t:"as if / as though",f:[["S + verb"],"as if / as though",["clause"]],u:"Describes how someone seems or behaves — often when it isn't really true. Telugu: … -నట్లు / అన్నట్లు.",
+ex:[["అతను తనే బాస్ అన్నట్లు మాట్లాడతాడు","He talks as if he were the boss."],["ఆమె దెయ్యాన్ని చూసినట్లు కనిపించింది","She looked as if she had seen a ghost."],["ఏమీ జరగనట్లు అతను ప్రవర్తించాడు","He behaved as if nothing had happened."],["వర్షం పడేలా ఉంది","It looks as if it's going to rain."],["నువ్వు నన్ను ఎప్పుడూ కలవనట్లు ప్రవర్తిస్తున్నావు","You're acting as if you've never met me."]],
+pr:[["అతను రాత్రంతా నిద్రపోనట్లు కనిపిస్తున్నాడు","He looks as if he hasn't slept all night."],["ఆమె నన్ను గుర్తుపట్టనట్లు నటించింది","She acted as if she didn't recognise me."],["అతను అన్నీ తెలిసినట్లు మాట్లాడతాడు","He talks as if he knows everything."],["నువ్వు మారథాన్ పరిగెత్తినట్లు కనిపిస్తున్నావు","You look as if you've run a marathon."],["ఆమె నాకు చాలా కాలంగా తెలిసినట్లు అనిపించింది","I felt as if I had known her for a long time."]]},
+
+{t:"What if … ? / Supposing …",f:["What if / Supposing",["clause"],",",["question"]],u:"Imagining a possible situation. 'What if' + present for real worries; 'Supposing' + past for imaginary situations. Telugu: ఒకవేళ … -తే?",
+ex:[["ఒకవేళ అతను రాకపోతే ఏం చేద్దాం?","What if he doesn't come?"],["ఒకవేళ నీకు లాటరీ తగిలితే ఏం చేస్తావు?","Supposing you won the lottery, what would you do?"],["ఒకవేళ వర్షం పడితే?","What if it rains?"],["ఒకవేళ వాళ్ళు మన ప్లాన్ ఒప్పుకోకపోతే?","What if they don't accept our plan?"],["ఒకవేళ నువ్వు ప్రధానమంత్రివి అయితే, మొదట ఏం చేస్తావు?","Supposing you became the Prime Minister, what would you do first?"]],
+pr:[["ఒకవేళ మనం దారి తప్పితే?","What if we get lost?"],["ఒకవేళ నీకు విదేశాల్లో ఉద్యోగం వస్తే, వెళ్తావా?","Supposing you got a job abroad, would you go?"],["ఒకవేళ ఆమెకు ఈ విషయం తెలిస్తే?","What if she finds out about this?"],["ఒకవేళ ఫ్లైట్ రద్దయితే ఏం చేద్దాం?","What if the flight is cancelled?"],["ఒకవేళ నువ్వు ఒక రోజు కనిపించకుండా ఉండగలిగితే, ఏం చేస్తావు?","Supposing you could become invisible for a day, what would you do?"]]},
+
+{t:"as long as / provided that",f:[["result"],"as long as / provided that",["condition"]],u:"Only on this condition. Use present simple after it, even for the future. Telugu: … -తేనే / … ఉన్నంత వరకు.",
+ex:[["నువ్వు జాగ్రత్తగా నడిపితేనే నా కారు తీసుకెళ్ళొచ్చు","You can take my car as long as you drive carefully."],["నువ్వు సమయానికి తిరిగి ఇస్తేనే నేను డబ్బు అప్పు ఇస్తాను","I'll lend you money provided that you return it on time."],["నువ్వు సంతోషంగా ఉన్నంత వరకు నాకు ఏమీ అక్కర్లేదు","As long as you are happy, I don't need anything."],["మీరు నిశ్శబ్దంగా ఉంటేనే లోపల కూర్చోవచ్చు","You can sit inside as long as you stay quiet."],["వాతావరణం బాగుంటేనే మేము ట్రెక్కింగ్‌కి వెళ్తాము","We'll go trekking provided that the weather is good."]],
+pr:[["నువ్వు హోంవర్క్ పూర్తి చేస్తేనే టీవీ చూడొచ్చు","You can watch TV as long as you finish your homework."],["నువ్వు ఎవరికీ చెప్పకపోతేనే నేను నీకు రహస్యం చెప్తాను","I'll tell you the secret provided that you don't tell anyone."],["మనం కలిసి ఉన్నంత వరకు ఏ సమస్యనైనా ఎదుర్కోగలం","As long as we are together, we can face any problem."],["జీతం బాగుంటేనే నేను ఆ ఉద్యోగం తీసుకుంటాను","I'll take that job provided that the salary is good."],["నువ్వు పది గంటలలోపు ఇంటికి వస్తేనే పార్టీకి వెళ్ళొచ్చు","You can go to the party as long as you come home before ten."]]},
+
+{t:"whether … or not",f:["Whether",["clause"],"or not,",["main clause"]],u:"The result is the same in both cases. Telugu: … -ఇనా -కపోయినా.",
+ex:[["నీకు నచ్చినా నచ్చకపోయినా, నువ్వు ఈ పని చేయాలి","Whether you like it or not, you have to do this work."],["వర్షం పడినా పడకపోయినా, మ్యాచ్ జరుగుతుంది","Whether it rains or not, the match will take place."],["అతను వచ్చినా రాకపోయినా, మనం మొదలుపెడదాం","Whether he comes or not, let's start."],["నువ్వు నమ్మినా నమ్మకపోయినా, ఇది నిజం","Whether you believe it or not, this is true."],["ఆమె గెలిచినా ఓడినా, నేను ఆమెను సపోర్ట్ చేస్తాను","Whether she wins or loses, I will support her."]],
+pr:[["నువ్వు ఒప్పుకున్నా ఒప్పుకోకపోయినా, నేను వెళ్తున్నాను","Whether you agree or not, I'm going."],["ఉద్యోగం దొరికినా దొరకకపోయినా, నేను ప్రయత్నిస్తూనే ఉంటాను","Whether I get the job or not, I will keep trying."],["అతను క్షమాపణ చెప్పినా చెప్పకపోయినా, నేను అతన్ని క్షమించాను","Whether he apologizes or not, I have forgiven him."],["నీకు ఆకలిగా ఉన్నా లేకపోయినా, కొంచెం తిను","Whether you're hungry or not, eat a little."],["ఆమె నిజం చెప్పినా చెప్పకపోయినా, మనకు తెలుస్తుంది","Whether she tells the truth or not, we will find out."]]},
+
+{t:"Despite / In spite of + noun / V-ing",f:["Despite / In spite of",["noun / verb-ing"],",",["main clause"]],u:"Like 'even though', but followed by a noun or -ing, not a full clause. Never 'despite of'. Telugu: … ఉన్నప్పటికీ.",
+ex:[["వర్షం ఉన్నప్పటికీ మేము బయటకు వెళ్ళాము","Despite the rain, we went out."],["జ్వరం ఉన్నప్పటికీ అతను పరీక్ష రాశాడు","In spite of having a fever, he wrote the exam."],["చాలా కష్టపడినప్పటికీ ఆమె గెలవలేదు","Despite working very hard, she didn't win."],["ధర ఎక్కువగా ఉన్నప్పటికీ నేను ఆ ఫోన్ కొన్నాను","Despite the high price, I bought that phone."],["అనుభవం లేనప్పటికీ అతనికి ఉద్యోగం వచ్చింది","In spite of having no experience, he got the job."]],
+pr:[["ట్రాఫిక్ ఉన్నప్పటికీ మేము సమయానికి చేరుకున్నాము","Despite the traffic, we arrived on time."],["గాయం ఉన్నప్పటికీ అతను మ్యాచ్ ఆడాడు","In spite of his injury, he played the match."],["చాలా తిన్నప్పటికీ నాకు ఇంకా ఆకలిగా ఉంది","Despite eating a lot, I'm still hungry."],["వయసు ఎక్కువైనప్పటికీ మా తాతగారు రోజూ నడుస్తారు","Despite his age, my grandfather walks every day."],["అలసిపోయినప్పటికీ ఆమె పని పూర్తి చేసింది","In spite of being tired, she finished the work."]]},
+
+{t:"Rather than + verb",f:["Rather than",["verb / verb-ing"],",",["main clause"]],u:"Choosing one action instead of another. Telugu: … కంటే / … -కుండా.",
+ex:[["ఫోన్ చేయడం కంటే, నేను నేరుగా వెళ్ళి మాట్లాడాను","Rather than calling, I went and spoke to him directly."],["ఫిర్యాదు చేయడం కంటే, పరిష్కారం గురించి ఆలోచిద్దాం","Rather than complaining, let's think about a solution."],["బస్సులో వెళ్ళడం కంటే, మేము నడిచాము","Rather than taking the bus, we walked."],["కొత్తది కొనడం కంటే, ఆమె పాతదాన్ని రిపేర్ చేయించింది","Rather than buying a new one, she got the old one repaired."],["సహాయం అడగడం కంటే, అతను ఒంటరిగా కష్టపడ్డాడు","Rather than asking for help, he struggled alone."]],
+pr:[["భయపడటం కంటే, సమస్యను ఎదుర్కో","Rather than being afraid, face the problem."],["బయట తినడం కంటే, మేము ఇంట్లో వండుకున్నాము","Rather than eating out, we cooked at home."],["టీవీ చూడటం కంటే, పుస్తకం చదువు","Rather than watching TV, read a book."],["వాదించడం కంటే, అతను మౌనంగా ఉన్నాడు","Rather than arguing, he stayed silent."],["అద్దె కట్టడం కంటే, సొంత ఇల్లు కొనడం మంచిది","Rather than paying rent, it's better to buy your own house."]]},
+
+{t:"It goes without saying that …",f:["It goes without saying that",["clause"]],u:"Something is so obvious it hardly needs to be said. Telugu: … అని చెప్పనక్కర్లేదు.",
+ex:[["ఆరోగ్యమే మహాభాగ్యం అని చెప్పనక్కర్లేదు","It goes without saying that health is wealth."],["నువ్వు ఎప్పుడైనా మా ఇంటికి రావచ్చని చెప్పనక్కర్లేదు","It goes without saying that you are always welcome at our house."],["కష్టపడితే విజయం వస్తుందని చెప్పనక్కర్లేదు","It goes without saying that hard work brings success."],["ఈ విషయం రహస్యంగా ఉంచాలని చెప్పనక్కర్లేదు","It goes without saying that this should be kept secret."],["తల్లిదండ్రులు పిల్లలను ప్రేమిస్తారని చెప్పనక్కర్లేదు","It goes without saying that parents love their children."]],
+pr:[["నేను ఎప్పుడూ నీకు సపోర్ట్ చేస్తానని చెప్పనక్కర్లేదు","It goes without saying that I will always support you."],["డ్రైవ్ చేసేటప్పుడు ఫోన్ వాడకూడదని చెప్పనక్కర్లేదు","It goes without saying that you shouldn't use your phone while driving."],["మీటింగ్‌కి సమయానికి రావాలని చెప్పనక్కర్లేదు","It goes without saying that you should come to the meeting on time."],["నిజాయితీ ముఖ్యమని చెప్పనక్కర్లేదు","It goes without saying that honesty is important."],["ఈ ఉద్యోగానికి ఇంగ్లీష్ అవసరమని చెప్పనక్కర్లేదు","It goes without saying that English is needed for this job."]]},
+
+{t:"There's no way (that) …",f:["There's no way",["clause"]],u:"Something is impossible or you absolutely refuse. Very common in spoken English. Telugu: … అసలు కుదరదు / … ప్రసక్తే లేదు / అవకాశమే లేదు.",
+ex:[["నేను ఈ పని ఒక్క రోజులో పూర్తి చేయడం అసలు కుదరదు","There's no way I can finish this work in one day."],["అతను ఆ పరీక్ష పాస్ అయ్యే అవకాశమే లేదు","There's no way he will pass that exam."],["నేను ఈ రాత్రి అక్కడికి వెళ్ళే ప్రసక్తే లేదు","There's no way I'm going there tonight."],["ఆమె ఇంత త్వరగా చేరుకోవడం అసలు కుదరదు","There's no way she can get here so soon."],["మనం ఈ మ్యాచ్ ఓడిపోయే ప్రసక్తే లేదు","There's no way we are losing this match."]],
+pr:[["నేను అంత డబ్బు ఇవ్వడం అసలు కుదరదు","There's no way I can pay that much money."],["అతను నిజం చెప్తున్నాడనే అవకాశమే లేదు","There's no way he is telling the truth."],["నేను మళ్ళీ ఆ తప్పు చేసే ప్రసక్తే లేదు","There's no way I'm making that mistake again."],["మనం ఈ ట్రాఫిక్‌లో సమయానికి చేరుకోవడం అసలు కుదరదు","There's no way we'll get there on time in this traffic."],["ఆమె ఈ ప్లాన్ ఒప్పుకునే అవకాశమే లేదు","There's no way she will agree to this plan."]]},
+
+{t:"can't afford to + verb",f:[["S"],"can't afford to",["base verb"]],u:"Not having enough money — or not being able to take the risk of something. Telugu: … -ఏ స్థితిలో / పరిస్థితిలో లేను.",
+ex:[["నేను ఇప్పుడు కొత్త కారు కొనే స్థితిలో లేను","I can't afford to buy a new car now."],["మనం ఈ అవకాశాన్ని కోల్పోయే పరిస్థితి లేదు","We can't afford to lose this opportunity."],["నేను మరో రోజు సెలవు తీసుకునే పరిస్థితి లేదు","I can't afford to take another day off."],["మేము ఆ రెస్టారెంట్‌లో తినే స్థితిలో లేము","We can't afford to eat at that restaurant."],["ఈ పరీక్షలో ఫెయిల్ అయ్యే పరిస్థితి నాకు లేదు","I can't afford to fail this exam."]],
+pr:[["నేను ఈ ఉద్యోగం పోగొట్టుకునే పరిస్థితి లేదు","I can't afford to lose this job."],["మేము ఈ నెల ఎక్కువ ఖర్చు చేసే స్థితిలో లేము","We can't afford to spend much this month."],["మనం ఇంకా సమయం వృథా చేసే పరిస్థితి లేదు","We can't afford to waste any more time."],["అతను ఆ ఇల్లు అద్దెకు తీసుకునే స్థితిలో లేడు","He can't afford to rent that house."],["నేను ఈ సమయంలో జబ్బు పడే పరిస్థితి లేదు","I can't afford to fall sick at this time."]]},
+
+{t:"be on the verge of + noun / V-ing",f:[["S"],"is / was on the verge of",["noun / verb-ing"]],u:"Very close to something happening — usually something big or dramatic. Telugu: … అంచున ఉంది.",
+ex:[["ఆమె ఏడుపు అంచున ఉంది","She was on the verge of tears."],["ఆ కంపెనీ మూతపడే అంచున ఉంది","That company is on the verge of shutting down."],["అతను ఉద్యోగం మానేసే అంచున ఉన్నాడు","He is on the verge of quitting his job."],["ఆ జంతువు అంతరించిపోయే అంచున ఉంది","That animal is on the verge of extinction."],["మేము ఓడిపోయే అంచున ఉన్నాము, కానీ చివర్లో గెలిచాము","We were on the verge of losing, but we won at the end."]],
+pr:[["నేను వదిలేసే అంచున ఉన్నాను, అప్పుడే ఆమె నాకు ధైర్యం చెప్పింది","I was on the verge of giving up when she encouraged me."],["వాళ్ళ పెళ్ళి విడిపోయే అంచున ఉంది","Their marriage is on the verge of breaking up."],["శాస్త్రవేత్తలు ఒక పెద్ద ఆవిష్కరణ చేసే అంచున ఉన్నారు","Scientists are on the verge of a major discovery."],["ఆ పాత భవనం కూలిపోయే అంచున ఉంది","That old building is on the verge of collapsing."],["అతను విజయం అంచున ఉన్నాడు","He is on the verge of success."]]},
+
+{t:"be bound to + verb",f:[["S"],"is / are bound to",["base verb"]],u:"Something is certain to happen. Telugu: తప్పకుండా … అవుతుంది.",
+ex:[["నువ్వు ఇలా కష్టపడితే తప్పకుండా విజయం సాధిస్తావు","If you work hard like this, you are bound to succeed."],["ఇంత వేగంగా నడిపితే ప్రమాదం తప్పకుండా జరుగుతుంది","If you drive this fast, an accident is bound to happen."],["ఆమె తప్పకుండా ఈ విషయం తెలుసుకుంటుంది","She is bound to find out about this."],["కొత్త ఉద్యోగంలో మొదట్లో తప్పులు తప్పకుండా జరుగుతాయి","Mistakes are bound to happen at the beginning of a new job."],["ఇన్ని మేఘాలు ఉన్నాయి, తప్పకుండా వర్షం పడుతుంది","There are so many clouds; it's bound to rain."]],
+pr:[["అతను ఈ వార్త విని తప్పకుండా సంతోషిస్తాడు","He is bound to be happy when he hears this news."],["నువ్వు ఇంత తింటే తప్పకుండా జబ్బు పడతావు","If you eat this much, you are bound to fall sick."],["ఈ సినిమా తప్పకుండా హిట్ అవుతుంది","This movie is bound to be a hit."],["అంత మంది ఉన్నప్పుడు తప్పకుండా అభిప్రాయభేదాలు వస్తాయి","When there are so many people, disagreements are bound to arise."],["నిజం ఏదో ఒక రోజు తప్పకుండా బయటపడుతుంది","The truth is bound to come out one day."]]},
+
+{t:"be likely / unlikely to + verb",f:[["S"],"is (un)likely to",["base verb"]],u:"Saying how probable something is. Telugu: … -ఏ అవకాశం ఉంది / తక్కువ.",
+ex:[["ఈ రోజు వర్షం పడే అవకాశం ఉంది","It is likely to rain today."],["అతను సమయానికి వచ్చే అవకాశం తక్కువ","He is unlikely to come on time."],["ధరలు ఇంకా పెరిగే అవకాశం ఉంది","Prices are likely to rise further."],["ఆమె ఈ ఉద్యోగం ఒప్పుకునే అవకాశం తక్కువ","She is unlikely to accept this job."],["మన జట్టు ఈ సారి గెలిచే అవకాశం ఉంది","Our team is likely to win this time."]],
+pr:[["ఈ రోడ్డు మీద ట్రాఫిక్ ఎక్కువగా ఉండే అవకాశం ఉంది","There is likely to be heavy traffic on this road."],["అతను ఈ విషయం మర్చిపోయే అవకాశం తక్కువ","He is unlikely to forget this."],["ఈ ప్రాజెక్ట్ వచ్చే నెలలో పూర్తయ్యే అవకాశం ఉంది","This project is likely to be completed next month."],["ఆమె మళ్ళీ అలాంటి తప్పు చేసే అవకాశం తక్కువ","She is unlikely to make such a mistake again."],["ఈ సంవత్సరం పెట్రోల్ ధరలు తగ్గే అవకాశం తక్కువ","Petrol prices are unlikely to come down this year."]]},
+
+{t:"so as (not) to / in order (not) to",f:[["action"],"so as (not) to / in order (not) to",["base verb"]],u:"Giving a purpose — more formal than plain 'to'. Especially useful for the negative: so as not to forget. Telugu: … -డానికి / … -కుండా ఉండటానికి.",
+ex:[["బస్సు అందుకోవడానికి నేను త్వరగా లేచాను","I got up early so as to catch the bus."],["ఆమెను నిద్ర లేపకుండా ఉండటానికి నేను మెల్లగా నడిచాను","I walked quietly so as not to wake her up."],["డబ్బు పొదుపు చేయడానికి మేము బయట తినడం మానేశాము","We stopped eating out in order to save money."],["మర్చిపోకుండా ఉండటానికి నేను అన్నీ రాసుకుంటాను","I write everything down so as not to forget."],["ఉద్యోగం సంపాదించడానికి అతను ఇంగ్లీష్ నేర్చుకున్నాడు","He learned English in order to get a job."]],
+pr:[["ఆలస్యం కాకుండా ఉండటానికి మేము ముందే బయలుదేరాము","We left early so as not to be late."],["బరువు తగ్గడానికి ఆమె రోజూ నడుస్తుంది","She walks every day in order to lose weight."],["ఎవరినీ డిస్టర్బ్ చేయకుండా ఉండటానికి నేను ఫోన్ సైలెంట్‌లో పెట్టాను","I put my phone on silent so as not to disturb anyone."],["మంచి సీట్లు దొరకడానికి మేము టికెట్లు ముందే బుక్ చేశాము","We booked the tickets early in order to get good seats."],["తప్పులు జరగకుండా ఉండటానికి అతను రెండుసార్లు చెక్ చేశాడు","He checked twice so as not to make mistakes."]]},
+
+{t:"Having + V3, …",f:["Having",["past participle"],",",["main clause"]],u:"Joins two actions by the same person: the first was finished before the second. Also gives a reason. Telugu: … -ఇన తర్వాత / … -ఇ ఉండటంతో.",
+ex:[["పని పూర్తి చేసిన తర్వాత, నేను ఇంటికి వెళ్ళాను","Having finished the work, I went home."],["ఆ సినిమా ఇంతకుముందే చూసి ఉండటంతో, నేను మళ్ళీ చూడాలనుకోలేదు","Having seen the movie before, I didn't want to watch it again."],["భోజనం చేసిన తర్వాత, మేము నడకకు వెళ్ళాము","Having eaten dinner, we went for a walk."],["రాత్రంతా చదివి ఉండటంతో, ఆమె పరీక్షలో అలసిపోయింది","Having studied all night, she was tired in the exam."],["తన తప్పు తెలుసుకున్న తర్వాత, అతను క్షమాపణ చెప్పాడు","Having realised his mistake, he apologized."]],
+pr:[["రిపోర్ట్ పంపిన తర్వాత, నేను ల్యాప్‌టాప్ ఆఫ్ చేశాను","Having sent the report, I switched off the laptop."],["ఇంతకుముందు అక్కడ ఉండి ఉండటంతో, నాకు దారి తెలుసు","Having lived there before, I know the way."],["పది సంవత్సరాలు విదేశాల్లో పని చేసిన తర్వాత, అతను ఇండియాకి తిరిగి వచ్చాడు","Having worked abroad for ten years, he returned to India."],["ఆ వార్త విన్న తర్వాత, ఆమె వెంటనే ఆసుపత్రికి వెళ్ళింది","Having heard the news, she went to the hospital immediately."],["అన్ని ఆప్షన్లు ఆలోచించిన తర్వాత, మేము ఈ ఇల్లు ఎంచుకున్నాము","Having considered all the options, we chose this house."]]},
+
+{t:"Not only did …, but … also …",f:["Not only did",["S"],["base verb"],", but",["S"],"also",["verb"]],u:"The emphatic, inverted form of 'not only … but also' — used when the first part is surprising and the second adds even more. Telugu: … -డమే కాదు, … కూడా.",
+ex:[["అతను నాకు సహాయం చేయడమే కాదు, డబ్బు కూడా ఇచ్చాడు","Not only did he help me, but he also gave me money."],["ఆమె పరీక్ష పాస్ అవ్వడమే కాదు, ఫస్ట్ ర్యాంక్ కూడా వచ్చింది","Not only did she pass the exam, but she also got the first rank."],["మేము మ్యాచ్ ఓడిపోవడమే కాదు, మా కెప్టెన్‌కి గాయం కూడా అయింది","Not only did we lose the match, but our captain also got injured."],["అతను ఆలస్యంగా రావడమే కాదు, క్షమాపణ కూడా చెప్పలేదు","Not only did he come late, but he also didn't apologize."],["ఆ సినిమా బాగుండటమే కాదు, చాలా డబ్బు కూడా సంపాదించింది","Not only was the movie good, but it also earned a lot of money."]],
+pr:[["ఆమె వంట చేయడమే కాదు, గిన్నెలు కూడా కడిగింది","Not only did she cook, but she also washed the dishes."],["అతను ఉద్యోగం పోగొట్టుకోవడమే కాదు, ఇల్లు కూడా అమ్మేశాడు","Not only did he lose his job, but he also sold his house."],["నేను రైలు మిస్ అవ్వడమే కాదు, నా బ్యాగ్ కూడా పోయింది","Not only did I miss the train, but I also lost my bag."],["వాళ్ళు మమ్మల్ని ఆహ్వానించడమే కాదు, మాకు గిఫ్ట్‌లు కూడా ఇచ్చారు","Not only did they invite us, but they also gave us gifts."],["ఆమె ఇంగ్లీష్ నేర్చుకోవడమే కాదు, ఇప్పుడు ఇతరులకు కూడా నేర్పిస్తోంది","Not only did she learn English, but she is also teaching others now."]]},
+
+{t:"such (a) + adjective + noun + that …",f:[["S + be"],"such (a)",["adjective + noun"],"that",["result"]],u:"Like 'so … that', but used when there's a noun. Compare: so beautiful / such a beautiful day. Telugu: ఎంత … అంటే …",
+ex:[["అది ఎంత అందమైన రోజంటే మేము బయటే గడిపాము","It was such a beautiful day that we spent it outside."],["అతను ఎంత మంచి మనిషంటే అందరూ అతన్ని ఇష్టపడతారు","He is such a nice person that everyone likes him."],["అది ఎంత కష్టమైన పరీక్షంటే చాలా మంది ఫెయిల్ అయ్యారు","It was such a difficult exam that many people failed."],["ఆమెకు ఎంత మధురమైన గొంతంటే అందరూ మౌనంగా విన్నారు","She has such a sweet voice that everyone listened silently."],["అక్కడ ఎంత పెద్ద జనం ఉన్నారంటే మేము లోపలికి వెళ్ళలేకపోయాము","There was such a big crowd that we couldn't get in."]],
+pr:[["అది ఎంత మంచి సినిమా అంటే నేను మూడుసార్లు చూశాను","It was such a good movie that I watched it three times."],["అతను ఎంత తెలివైన విద్యార్థి అంటే టీచర్లు కూడా ఆశ్చర్యపోతారు","He is such a clever student that even the teachers are amazed."],["అది ఎంత వేడి రోజంటే ఎవరూ బయటకు రాలేదు","It was such a hot day that nobody came out."],["ఆమె ఎంత మంచి వంట చేస్తుందంటే అందరూ ఆమె ఇంటికి రావాలనుకుంటారు","She is such a good cook that everyone wants to come to her house."],["అది ఎంత పెద్ద ఇల్లంటే నేను దారి తప్పిపోయాను","It was such a big house that I got lost."]]},
+
+{t:"would have liked to + verb",f:[["S"],"would have liked to",["base verb"]],u:"Something you wanted to do in the past but couldn't — a polite way of expressing a missed chance. Telugu: … -ఆలనుకున్నాను, కానీ …",
+ex:[["నేను నీ పెళ్ళికి రావాలనుకున్నాను, కానీ కుదరలేదు","I would have liked to come to your wedding, but I couldn't."],["నేను ఆమెతో ఇంకా ఎక్కువ సేపు మాట్లాడాలనుకున్నాను","I would have liked to talk to her longer."],["మేము ఇంకో రోజు అక్కడ ఉండాలనుకున్నాము","We would have liked to stay there another day."],["అతను డాక్టర్ అవ్వాలనుకున్నాడు, కానీ మార్కులు సరిపోలేదు","He would have liked to become a doctor, but his marks weren't enough."],["నేను ఆ ఉద్యోగం తీసుకోవాలనుకున్నాను, కానీ జీతం తక్కువ","I would have liked to take that job, but the salary was low."]],
+pr:[["నేను నీకు వీడ్కోలు చెప్పాలనుకున్నాను, కానీ నువ్వు అప్పటికే వెళ్ళిపోయావు","I would have liked to say goodbye to you, but you had already left."],["ఆమె విదేశాల్లో చదవాలనుకుంది, కానీ డబ్బు లేదు","She would have liked to study abroad, but she didn't have the money."],["నేను ఆ కాన్సర్ట్ చూడాలనుకున్నాను, కానీ టికెట్లు అయిపోయాయి","I would have liked to see that concert, but the tickets were sold out."],["మేము మీకు సహాయం చేయాలనుకున్నాము, కానీ మాకు తెలియలేదు","We would have liked to help you, but we didn't know."],["నేను మా తాతగారిని ఇంకోసారి కలవాలనుకున్నాను","I would have liked to meet my grandfather one more time."]]},
+
+{t:"… let alone …",f:[["negative sentence"],", let alone",["something bigger"]],u:"If the first (easier) thing isn't possible, the second (harder) thing certainly isn't. Always after a negative. Telugu: … సంగతి పక్కన పెట్టు.",
+ex:[["నేను నడవలేకపోతున్నాను, పరిగెత్తడం సంగతి పక్కన పెట్టు","I can't even walk, let alone run."],["అతనికి తెలుగు చదవడం రాదు, రాయడం సంగతి పక్కన పెట్టు","He can't read Telugu, let alone write it."],["నా దగ్గర బైక్ కొనడానికే డబ్బు లేదు, కారు సంగతి పక్కన పెట్టు","I don't have money to buy a bike, let alone a car."],["ఆమె ఒక్క రోజు కూడా ఉండలేదు, ఒక వారం సంగతి పక్కన పెట్టు","She couldn't stay for a single day, let alone a week."],["నాకు ఆ పాట పాడటం రాదు, దాని మీద డాన్స్ చేయడం సంగతి పక్కన పెట్టు","I can't sing that song, let alone dance to it."]],
+pr:[["నాకు ఈత కొట్టడమే రాదు, సముద్రంలో ఈత సంగతి పక్కన పెట్టు","I can't swim, let alone swim in the sea."],["అతను గుడ్డు కూడా వండలేడు, బిర్యానీ సంగతి పక్కన పెట్టు","He can't even cook an egg, let alone biryani."],["నాకు ఒక భాష నేర్చుకోవడానికే సమయం లేదు, మూడు భాషల సంగతి పక్కన పెట్టు","I don't have time to learn one language, let alone three."],["ఆమె నాకు హలో కూడా చెప్పలేదు, సహాయం చేయడం సంగతి పక్కన పెట్టు","She didn't even say hello to me, let alone help me."],["నేను పది కిలోమీటర్లు కూడా నడవలేను, మారథాన్ సంగతి పక్కన పెట్టు","I can't even walk ten kilometres, let alone run a marathon."]]},
+
+{t:"The last thing I want / need is …",f:["The last thing",["S"],"want(s) / need(s) is",["noun / to + verb"]],u:"Something you really don't want. Telugu: నాకు అస్సలు ఇష్టం లేనిది / అక్కర్లేనిది …",
+ex:[["నాకు అస్సలు ఇష్టం లేనిది నిన్ను బాధపెట్టడం","The last thing I want is to hurt you."],["నాకు ఇప్పుడు అస్సలు అక్కర్లేనిది మరో సమస్య","The last thing I need now is another problem."],["నాకు అస్సలు ఇష్టం లేనిది ఆలస్యంగా రావడం","The last thing I want is to be late."],["ఆమెకు అస్సలు ఇష్టం లేనిది గొడవ","The last thing she wants is a fight."],["మాకు అస్సలు ఇష్టం లేనిది నీ సమయం వృథా చేయడం","The last thing we want is to waste your time."]],
+pr:[["నాకు అస్సలు ఇష్టం లేనిది నా ఉద్యోగం పోగొట్టుకోవడం","The last thing I want is to lose my job."],["నాకు ఈ రోజు అస్సలు అక్కర్లేనిది ట్రాఫిక్","The last thing I need today is traffic."],["అతనికి అస్సలు ఇష్టం లేనిది అందరి ముందు మాట్లాడటం","The last thing he wants is to speak in front of everyone."],["నాకు అస్సలు ఇష్టం లేనిది నా తల్లిదండ్రులను నిరాశపరచడం","The last thing I want is to disappoint my parents."],["మాకు ఇప్పుడు అస్సలు అక్కర్లేనిది ఇంకో ఖర్చు","The last thing we need now is another expense."]]},
+
+{t:"It's not that …; it's just that …",f:["It's not that",["clause"],"; it's just that",["real reason"]],u:"Correcting a wrong idea gently and giving the real reason. Very natural in conversation. Telugu: … అని కాదు, … అంతే.",
+ex:[["నాకు నువ్వు నచ్చవని కాదు, నాకు ఇప్పుడు సమయం లేదు అంతే","It's not that I don't like you; it's just that I don't have time now."],["నాకు రావాలని లేదని కాదు, నాకు ఆరోగ్యం బాగోలేదు అంతే","It's not that I don't want to come; it's just that I'm not feeling well."],["ఆ ఉద్యోగం చెడ్డదని కాదు, జీతం తక్కువ అంతే","It's not that the job is bad; it's just that the salary is low."],["నేను నిన్ను నమ్మనని కాదు, నాకు కొంచెం భయంగా ఉంది అంతే","It's not that I don't trust you; it's just that I'm a little scared."],["అతను సోమరి అని కాదు, అతనికి ఆసక్తి లేదు అంతే","It's not that he is lazy; it's just that he isn't interested."]],
+pr:[["నాకు ఆ సినిమా నచ్చలేదని కాదు, అది చాలా పొడవుగా ఉంది అంతే","It's not that I didn't like the movie; it's just that it was too long."],["నేను సహాయం చేయనని కాదు, నాకు ఎలా చేయాలో తెలియదు అంతే","It's not that I won't help; it's just that I don't know how."],["ఆమె కోపంగా ఉందని కాదు, ఆమె అలసిపోయింది అంతే","It's not that she's angry; it's just that she's tired."],["నాకు ఇంగ్లీష్ రాదని కాదు, మాట్లాడటానికి సిగ్గు అంతే","It's not that I don't know English; it's just that I feel shy speaking it."],["మాకు డబ్బు లేదని కాదు, మేము పొదుపు చేయాలనుకుంటున్నాము అంతే","It's not that we don't have money; it's just that we want to save."]]}
+];
+
+const KEY="advanced-patterns-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){state={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nav=document.getElementById("nav"), main=document.getElementById("main");
+
+P.forEach((p,i)=>{
+  const id="p"+(i+1);
+  nav.insertAdjacentHTML("beforeend",`<li><a href="#${id}" data-p="${i}"><span class="n">${i+1}</span><span class="t">${esc(p.t)}</span></a></li>`);
+  const formula=p.f.map(x=>Array.isArray(x)?`<span class="slot">${esc(x[0])}</span>`:`<span class="fix">${esc(x)}</span>`).join("");
+  const ex=p.ex.map(e=>`<li><span class="te" lang="te">${esc(e[0])}</span><span class="en">${esc(e[1])}</span></li>`).join("");
+  const pr=p.pr.map((q,j)=>{
+    const k=i+"-"+j;
+    return `<div class="q" data-k="${k}">
+      <span class="te" lang="te">${j+1}. ${esc(q[0])}</span>
+      <textarea rows="1" aria-label="Your English translation for sentence ${j+1}" placeholder="Type your English sentence"></textarea>
+      <div class="qrow">
+        <button class="btn show" type="button" aria-expanded="false">Show answer</button>
+        <span class="mark"><button class="btn ok" type="button" aria-pressed="false">I got it</button><button class="btn no" type="button" aria-pressed="false">I missed it</button></span>
+      </div>
+      <div class="answer">${esc(q[1])}</div>
+    </div>`;}).join("");
+  main.insertAdjacentHTML("beforeend",`<section class="pattern" id="${id}">
+    <p class="pnum">Pattern ${i+1} of ${P.length}</p>
+    <h2>${esc(p.t)}</h2>
+    <div class="formula">${formula}</div>
+    <p class="usage">${esc(p.u)}</p>
+    <h3>Examples</h3><ul class="ex">${ex}</ul>
+    <div class="practice-head"><h3>Practice — translate into English</h3><button class="btn revealAll" type="button" data-p="${i}">Show all answers</button></div>
+    ${pr}
+  </section>`);
+});
+
+function paint(){
+  let correct=0;
+  document.querySelectorAll(".q").forEach(q=>{
+    const v=state[q.dataset.k];
+    q.querySelector(".ok").setAttribute("aria-pressed",v===1);
+    q.querySelector(".no").setAttribute("aria-pressed",v===0);
+    if(v===1)correct++;
+    if(v===1||v===0){q.classList.add("open");q.querySelector(".show").textContent="Hide answer";q.querySelector(".show").setAttribute("aria-expanded","true");}
+  });
+  const total=P.length*5;
+  document.getElementById("score").textContent=`${correct} / ${total} correct`;
+  document.getElementById("barFill").style.width=(correct/total*100)+"%";
+  nav.querySelectorAll("a").forEach(a=>{
+    const i=+a.dataset.p; let done=true;
+    for(let j=0;j<5;j++){if(state[i+"-"+j]===undefined)done=false;}
+    a.classList.toggle("done",done);
+  });
+}
+
+main.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  const q=b.closest(".q");
+  if(b.classList.contains("show")){
+    const open=q.classList.toggle("open");
+    b.textContent=open?"Hide answer":"Show answer"; b.setAttribute("aria-expanded",open);
+  } else if(b.classList.contains("ok")||b.classList.contains("no")){
+    const val=b.classList.contains("ok")?1:0, k=q.dataset.k;
+    if(state[k]===val)delete state[k]; else state[k]=val;
+    save(); paint();
+  } else if(b.classList.contains("revealAll")){
+    const sec=b.closest("section"), qs=sec.querySelectorAll(".q");
+    const anyClosed=[...qs].some(x=>!x.classList.contains("open"));
+    qs.forEach(x=>{x.classList.toggle("open",anyClosed);const s=x.querySelector(".show");s.textContent=anyClosed?"Hide answer":"Show answer";s.setAttribute("aria-expanded",anyClosed);});
+    b.textContent=anyClosed?"Hide all answers":"Show all answers";
+  }
+});
+main.addEventListener("input",e=>{if(e.target.tagName==="TEXTAREA"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px";}});
+document.getElementById("resetAll").addEventListener("click",()=>{
+  state={}; save();
+  document.querySelectorAll(".q").forEach(q=>{q.classList.remove("open");q.querySelector(".show").textContent="Show answer";q.querySelector("textarea").value="";});
+  document.querySelectorAll(".revealAll").forEach(b=>b.textContent="Show all answers");
+  paint();
+});
+paint();
+</script>
+</body>
+</html>

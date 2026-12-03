@@ -1,0 +1,604 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Master 120 Phrasal Verbs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a fixed study-app shell — title bar, tab rail, scrolling panel. The signature move is the plain -> phrasal reveal in Lessons. */
+:root {
+  --bg: #F4F1EC;
+  --surface: #FFFFFF;
+  --surface-2: #FBF9F5;
+  --ink: #1C1A17;
+  --muted: #6B6459;
+  --line: #E2DBCF;
+  --accent: #1B6CA8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1EDF6;
+  --good: #1F8A50;
+  --good-soft: #E0F0E6;
+  --bad: #C0453B;
+  --bad-soft: #F6E4E1;
+  --mark: #FBE38A;
+  --font-display: "Bricolage Grotesque", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181D;
+    --surface: #1E232B;
+    --surface-2: #191D23;
+    --ink: #ECE8E1;
+    --muted: #9FA6AE;
+    --line: #313843;
+    --accent: #6FB2E0;
+    --accent-ink: #11151A;
+    --accent-soft: #233240;
+    --good: #5FD08C;
+    --good-soft: #1E3328;
+    --bad: #E88B80;
+    --bad-soft: #3A2622;
+    --mark: #6A5A1E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181D;
+  --surface: #1E232B;
+  --surface-2: #191D23;
+  --ink: #ECE8E1;
+  --muted: #9FA6AE;
+  --line: #313843;
+  --accent: #6FB2E0;
+  --accent-ink: #11151A;
+  --accent-soft: #233240;
+  --good: #5FD08C;
+  --good-soft: #1E3328;
+  --bad: #E88B80;
+  --bad-soft: #3A2622;
+  --mark: #6A5A1E;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--surface);
+  z-index: 30;
+}
+.gut {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+
+/* Header */
+header.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 16px 10px; }
+.brand h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(22px, 4.6vw, 30px); line-height: 1; letter-spacing: -0.01em;
+}
+.brand .count { margin: 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; font: inherit; font-weight: 600; font-size: 15px;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+
+main { padding-block: 22px 72px; }
+.intro { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
+
+/* Section heads */
+.shead { display: flex; align-items: baseline; gap: 10px; margin: 30px 0 2px; }
+.shead:first-child { margin-top: 6px; }
+.shead h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+.shead .pill { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; }
+.snote { margin: 2px 0 10px; color: var(--muted); font-size: 14px; max-width: 60ch; }
+
+/* Verbs */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 6px; }
+.search { flex: 1 1 220px; min-width: 0; }
+.search input {
+  font: inherit; width: 100%; padding: 11px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.segs { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; }
+.seg + .seg { border-left: 1px solid var(--line); }
+.seg[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.vcount { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; margin: 10px 0 0; }
+
+.vrow {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 4px 24px;
+  padding: 16px 0; border-top: 1px solid var(--line); scroll-margin-top: 150px;
+}
+.vrow .pv { margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.vrow .alt { font-weight: 500; color: var(--muted); font-size: 14px; }
+.vrow .mean { margin: 2px 0 0; color: var(--muted); }
+.vrow .ex { margin: 8px 0 0; color: var(--ink); overflow-wrap: anywhere; }
+.know { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.know input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.vrow.known .pv { color: var(--muted); }
+.vrow.known .pv .word { text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.empty { color: var(--muted); padding: 28px 0; }
+
+mark { background: linear-gradient(transparent 55%, var(--mark) 55%); color: inherit; font-weight: 700; padding: 0 1px; border-radius: 1px; }
+
+/* Lessons */
+.lpills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.lpill { font: inherit; font-weight: 700; font-size: 14px; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-variant-numeric: tabular-nums; }
+.lpill:hover { border-color: var(--accent); }
+.lpill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.lhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.lhead h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 4vw, 28px); }
+.lhead p { margin: 4px 0 0; color: var(--muted); max-width: 48ch; }
+.revealall { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 15px; border-radius: 999px; cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--accent); white-space: nowrap; }
+.revealall[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.turn { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 12px; padding: 7px 0; }
+.who { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; margin-top: 2px; }
+.who.a { background: var(--accent-soft); color: var(--accent); }
+.who.b { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+.bubble { min-width: 0; }
+.ctx { margin: 0; color: var(--muted); }
+.xline { min-width: 0; }
+.plain { margin: 0; cursor: pointer; }
+.plain .hint { color: var(--accent); font-weight: 600; font-size: 13px; margin-left: 6px; white-space: nowrap; }
+.xline.open .plain { color: var(--muted); font-size: 14px; }
+.xline.open .plain .hint { display: none; }
+.phrase { margin: 4px 0 0; display: none; align-items: baseline; gap: 8px; }
+.xline.open .phrase { display: flex; }
+.phrase .arrow { color: var(--accent); font-weight: 700; flex: 0 0 auto; }
+.phrase .say { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.lbreak { border: 0; border-top: 1px dashed var(--line); margin: 18px 0; }
+.ldivlabel { text-align: center; color: var(--muted); font-size: 13px; margin: -9px 0 10px; }
+
+/* Practice */
+.setrow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.setbtn { font: inherit; font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; }
+.setbtn small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; margin-top: 2px; }
+.setbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pbarwrap { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.pbar { flex: 1 1 160px; max-width: 320px; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.pbar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .25s ease; }
+.pstats { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.pstats b { color: var(--good); }
+.pstats i { color: var(--bad); font-style: normal; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 1px 0 var(--line); }
+.cardtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.cardtag { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.task { margin: 0 0 14px; font-size: clamp(19px, 3.4vw, 23px); line-height: 1.35; }
+.taskhint { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.answer { display: none; border-top: 1px dashed var(--line); padding-top: 14px; margin-top: 4px; }
+.answer.show { display: block; }
+.answer .lab { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--good); margin: 0 0 4px; }
+.answer .val { margin: 0; font-size: 20px; font-weight: 700; }
+.pactions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pbtn { font: inherit; font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.pbtn:hover { border-color: var(--accent); }
+.pbtn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); flex: 1 1 auto; }
+.pbtn.good { background: var(--good-soft); border-color: var(--good); color: var(--good); flex: 1 1 auto; }
+.pbtn.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); flex: 1 1 auto; }
+.pnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.plink { font: inherit; font-size: 14px; font-weight: 600; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 6px; }
+.plink:disabled { color: var(--muted); opacity: .5; cursor: default; }
+.done { text-align: center; padding: 10px 0; }
+.done h3 { font-family: var(--font-display); font-size: 26px; margin: 8px 0; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+@media (min-width: 680px) {
+  .vrow { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; }
+  .vrow .rightcol { padding-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap gut">
+    <div class="brand">
+      <h1>Master 120 Phrasal Verbs</h1>
+      <p class="count" id="headStat"></p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Study sections"></div>
+  </div>
+</header>
+
+<main class="wrap gut">
+  <p class="intro" id="intro"></p>
+  <div id="panel" role="tabpanel" tabindex="-1"></div>
+</main>
+
+<script>
+const DATA = {"verbs": [{"p": "Blow up", "m": "enlarge", "also": [], "kind": "separable", "e": "Can you **blow up** this photo to poster size?"}, {"p": "Break down", "m": "separate into smaller elements", "also": [], "kind": "separable", "e": "The chef **broke down** the recipe into five easy steps."}, {"p": "Bring about", "m": "cause", "also": [], "kind": "separable", "e": "The new law **brought about** many changes."}, {"p": "Bring up", "m": "mention (subject)", "also": [], "kind": "separable", "e": "Please don't **bring up** politics at dinner."}, {"p": "Bring up", "m": "raise (children)", "also": [], "kind": "separable", "e": "They **brought up** three children on a small salary."}, {"p": "Brush up", "m": "perfect", "also": [], "kind": "separable", "e": "I need to **brush up** my French before the trip."}, {"p": "Call in", "m": "ask (expert) to visit you in order to assist you", "also": [], "kind": "separable", "e": "We **called in** an electrician to fix the wiring."}, {"p": "Call off", "m": "cancel", "also": [], "kind": "separable", "e": "They **called off** the picnic because of rain."}, {"p": "Calm down", "m": "become calm after being angry", "also": [], "kind": "separable", "e": "Take a deep breath and **calm down**."}, {"p": "Chat up", "m": "charm with words", "also": [], "kind": "separable", "e": "He tried to **chat** her **up** at the party."}, {"p": "Check in", "m": "register (flight desk, hotel reception)", "also": [], "kind": "separable", "e": "We **checked in** at the hotel at noon."}, {"p": "Check out", "m": "have a look at", "also": [], "kind": "separable", "e": "**Check out** this new cafe on Main Street."}, {"p": "Cheer up", "m": "become happy after being down", "also": [], "kind": "separable", "e": "**Cheer up**! Tomorrow will be a better day."}, {"p": "Drop off", "m": "take and leave at a destination", "also": [], "kind": "separable", "e": "I'll **drop** you **off** at the station."}, {"p": "Figure out", "m": "understand", "also": [], "kind": "separable", "e": "I can't **figure out** how this app works."}, {"p": "Fill in", "m": "complete (form, questionnaire etc.)", "also": ["fill out"], "kind": "separable", "e": "Please **fill in** this form before your appointment."}, {"p": "Fill up", "m": "make (it) full", "also": [], "kind": "separable", "e": "Let's **fill up** the car before the trip."}, {"p": "Fit (someone) in", "m": "make time for someone", "also": [], "kind": "separable", "e": "The doctor **fitted** me **in** this afternoon."}, {"p": "Give up", "m": "quit (habit, job)", "also": [], "kind": "separable", "e": "He **gave up** smoking last year."}, {"p": "Hand in", "m": "submit", "also": [], "kind": "separable", "e": "Please **hand in** your essays on Friday."}, {"p": "Hold up", "m": "delay", "also": [], "kind": "separable", "e": "An accident **held up** the traffic for an hour."}, {"p": "Lay off", "m": "make redundant", "also": [], "kind": "separable", "e": "The company **laid off** fifty workers."}, {"p": "Let down", "m": "disappoint", "also": [], "kind": "separable", "e": "I don't want to **let** my team **down**."}, {"p": "Look up", "m": "find (in dictionary, telephone directory)", "also": [], "kind": "separable", "e": "I **looked up** the word in a dictionary."}, {"p": "Make up", "m": "invent (story, lies)", "also": [], "kind": "separable", "e": "Don't **make up** stories. Tell me the truth."}, {"p": "Mess up", "m": "ruin", "also": [], "kind": "separable", "e": "Sorry, I **messed up** your order."}, {"p": "Pick out", "m": "choose", "also": [], "kind": "separable", "e": "She **picked out** a blue scarf."}, {"p": "Pick up", "m": "go and get", "also": [], "kind": "separable", "e": "I'll **pick up** the pizza on my way home."}, {"p": "Point out", "m": "mention", "also": [], "kind": "separable", "e": "He **pointed out** a mistake in my report."}, {"p": "Put off", "m": "postpone", "also": [], "kind": "separable", "e": "Don't **put off** your homework."}, {"p": "Put on", "m": "wear", "also": [], "kind": "separable", "e": "**Put on** your coat. It's cold."}, {"p": "Put out", "m": "extinguish (fire, light)", "also": [], "kind": "separable", "e": "The firefighters **put out** the fire quickly."}, {"p": "Set off", "m": "cause to explode, operate (bomb, alarm)", "also": [], "kind": "separable", "e": "Burnt toast **set off** the smoke alarm."}, {"p": "Set up", "m": "arrange (meeting), create (company, programme etc.)", "also": [], "kind": "separable", "e": "She **set up** her own company last year."}, {"p": "Show off", "m": "display one’s advantages", "also": [], "kind": "separable", "e": "He likes to **show off** his new car."}, {"p": "Slow down", "m": "reduce speed", "also": [], "kind": "separable", "e": "**Slow down**. The road is wet."}, {"p": "Sort out", "m": "solve (problem), rearrange (things)", "also": [], "kind": "separable", "e": "I'll **sort out** the problem today."}, {"p": "Speed up", "m": "increase speed", "also": [], "kind": "separable", "e": "We need to **speed up** to finish on time."}, {"p": "Split up", "m": "divide into parts", "also": [], "kind": "separable", "e": "The teacher **split** the class **up** into small groups."}, {"p": "Take (someone) through (something)", "m": "explain (it) to someone", "also": [], "kind": "separable", "e": "Can you **take** me **through** the schedule?"}, {"p": "Take in", "m": "absorb (information)", "also": [], "kind": "separable", "e": "It was too much to **take in** at once."}, {"p": "Take off", "m": "remove", "also": [], "kind": "separable", "e": "Please **take off** your shoes at the door."}, {"p": "Take over", "m": "take control", "also": [], "kind": "separable", "e": "She will **take over** the department in May."}, {"p": "Take up", "m": "accept (offer, invitation)", "also": [], "kind": "separable", "e": "She **took up** his invitation to dinner."}, {"p": "Take up", "m": "begin (sport, hobby)", "also": [], "kind": "separable", "e": "He **took up** tennis last spring."}, {"p": "Throw out", "m": "discard", "also": [], "kind": "separable", "e": "I **threw out** all my old magazines."}, {"p": "Try on", "m": "wear to see if it fits or suits", "also": [], "kind": "separable", "e": "May I **try on** this jacket?"}, {"p": "Turn down", "m": "decrease volume", "also": [], "kind": "separable", "e": "Could you **turn down** the music, please?"}, {"p": "Turn down", "m": "refuse (offer, invitation)", "also": [], "kind": "separable", "e": "He **turned down** the job offer."}, {"p": "Turn off", "m": "stop the operation of", "also": [], "kind": "separable", "e": "Please **turn off** the lights when you leave."}, {"p": "Turn on", "m": "start the operation of", "also": [], "kind": "separable", "e": "**Turn on** the heater. It's freezing."}, {"p": "Turn up", "m": "increase volume / appear", "also": [], "kind": "separable", "e": "**Turn up** the radio. I love this song."}, {"p": "Wind down", "m": "lower (level, intensity)", "also": [], "kind": "separable", "e": "The manager decided to **wind down** the project."}, {"p": "Wind up", "m": "make (someone) angry", "also": [], "kind": "separable", "e": "Stop trying to **wind** me **up**!"}, {"p": "Work out", "m": "calculate", "also": [], "kind": "separable", "e": "Let's **work out** the total cost."}, {"p": "Wrap up", "m": "put packaging round (gift, box)", "also": [], "kind": "separable", "e": "I still need to **wrap up** her birthday present."}, {"p": "Act up", "m": "misbehave", "also": [], "kind": "non-separable", "e": "The kids **acted up** during the long flight."}, {"p": "Be off", "m": "leave", "also": [], "kind": "non-separable", "e": "I'm **off** to the airport now."}, {"p": "Be up for", "m": "feel like doing, be willing to do", "also": [], "kind": "non-separable", "e": "Are you **up for** a walk after dinner?"}, {"p": "Be up to", "m": "be busy doing", "also": [], "kind": "non-separable", "e": "What are you **up to** this weekend?"}, {"p": "Break down", "m": "stop working", "also": [], "kind": "non-separable", "e": "My laptop **broke down** this morning."}, {"p": "Break up with", "m": "end a relationship", "also": [], "kind": "non-separable", "e": "She **broke up with** her boyfriend last month."}, {"p": "Carry on", "m": "continue", "also": [], "kind": "non-separable", "e": "Sorry to interrupt. Please **carry on**."}, {"p": "Catch up on", "m": "do unfinished work", "also": [], "kind": "non-separable", "e": "I need to **catch up on** my emails."}, {"p": "Check out", "m": "leave (hotel)", "also": [], "kind": "non-separable", "e": "We **check out** at eleven tomorrow."}, {"p": "Come across", "m": "find by chance", "also": [], "kind": "non-separable", "e": "I **came across** my old school photos in the attic."}, {"p": "Come down with", "m": "catch (illness)", "also": [], "kind": "non-separable", "e": "She **came down with** the flu last week."}, {"p": "Come round (around)", "m": "regain consciousness", "also": [], "kind": "non-separable", "e": "He **came round** a few minutes after the fall."}, {"p": "Come up with", "m": "find or produce (idea, solution etc.)", "also": [], "kind": "non-separable", "e": "Who **came up with** this idea?"}, {"p": "Crack down on", "m": "get strict with", "also": [], "kind": "non-separable", "e": "The city is **cracking down on** illegal parking."}, {"p": "Crack on with", "m": "get (it) done quickly", "also": [], "kind": "non-separable", "e": "Let's **crack on with** the report."}, {"p": "Cut down on", "m": "reduce the intake of", "also": ["cut back on"], "kind": "non-separable", "e": "I'm **cutting down on** sugar."}, {"p": "Deal with", "m": "handle, do something about", "also": [], "kind": "non-separable", "e": "I'll **deal with** this customer."}, {"p": "End up with / end up doing", "m": "have as the final result", "also": [], "kind": "non-separable", "e": "We **ended up** eating at home."}, {"p": "Fall in with", "m": "meet and join (a group)", "also": [], "kind": "non-separable", "e": "He **fell in with** a group of musicians."}, {"p": "Find out", "m": "discover", "also": [], "kind": "non-separable", "e": "I'll **find out** when the shop opens."}, {"p": "Get into", "m": "develop (habit)", "also": [], "kind": "non-separable", "e": "I **got into** the habit of walking every morning."}, {"p": "Get into", "m": "enter (enclosed space)", "also": [], "kind": "non-separable", "e": "She **got into** the car and drove off."}, {"p": "Get off", "m": "leave (public transport)", "also": [], "kind": "non-separable", "e": "I **get off** at the next stop."}, {"p": "Get on", "m": "enter (public transport)", "also": [], "kind": "non-separable", "e": "We **got on** the bus at the station."}, {"p": "Get on with", "m": "have a good relationship", "also": [], "kind": "non-separable", "e": "I **get on with** my neighbours very well."}, {"p": "Get on with", "m": "progress with (work, project)", "also": [], "kind": "non-separable", "e": "Let's **get on with** the project."}, {"p": "Get out of", "m": "leave (enclosed space)", "also": [], "kind": "non-separable", "e": "He **got out of** the taxi."}, {"p": "Get over", "m": "recover from (illness)", "also": [], "kind": "non-separable", "e": "It took me a week to **get over** the cold."}, {"p": "Get up", "m": "get out of bed", "also": [], "kind": "non-separable", "e": "I **get up** at six every day."}, {"p": "Go ahead", "m": "proceed", "also": [], "kind": "non-separable", "e": "**Go ahead**. I'm listening."}, {"p": "Go along with", "m": "agree with", "also": [], "kind": "non-separable", "e": "I'll **go along with** your plan."}, {"p": "Go over", "m": "review", "also": [], "kind": "non-separable", "e": "Let's **go over** the notes again."}, {"p": "Go with", "m": "match", "also": [], "kind": "non-separable", "e": "Does this tie **go with** my shirt?"}, {"p": "Grow up", "m": "become an adult", "also": [], "kind": "non-separable", "e": "She wants to be a doctor when she **grows up**."}, {"p": "Hold on", "m": "wait", "also": [], "kind": "non-separable", "e": "**Hold on**. I'll get my keys."}, {"p": "Hurry up", "m": "be quick", "also": [], "kind": "non-separable", "e": "**Hurry up**! The bus is here."}, {"p": "Lie in", "m": "get up later than usual", "also": [], "kind": "non-separable", "e": "I love to **lie in** on Sundays."}, {"p": "Look after", "m": "take care of", "also": [], "kind": "non-separable", "e": "Can you **look after** my plants this week?"}, {"p": "Look for", "m": "search for", "also": [], "kind": "non-separable", "e": "I'm **looking for** my glasses."}, {"p": "Look forward to", "m": "be excited about (future event)", "also": [], "kind": "non-separable", "e": "I **look forward to** seeing you."}, {"p": "Look into", "m": "investigate", "also": [], "kind": "non-separable", "e": "The police are **looking into** the theft."}, {"p": "Make up for", "m": "compensate for", "also": [], "kind": "non-separable", "e": "I'll cook dinner to **make up for** being late."}, {"p": "Make up one’s mind", "m": "make a decision", "also": [], "kind": "non-separable", "e": "Have you **made up** your **mind** yet?"}, {"p": "Mess about", "m": "be disruptive", "also": [], "kind": "non-separable", "e": "Stop **messing about** and listen."}, {"p": "Move in", "m": "start living in (house, flat)", "also": [], "kind": "non-separable", "e": "We **move in** next week."}, {"p": "Nod off", "m": "begin to fall asleep", "also": ["drop off"], "kind": "non-separable", "e": "He **nodded off** during the film."}, {"p": "Pass away", "m": "die", "also": ["pass on"], "kind": "non-separable", "e": "Her grandfather **passed away** last year."}, {"p": "Pass out", "m": "lose consciousness, faint", "also": [], "kind": "non-separable", "e": "He **passed out** in the heat."}, {"p": "Play up", "m": "function erratically", "also": [], "kind": "non-separable", "e": "My phone is **playing up** again."}, {"p": "Pop in", "m": "come to visit (someone at their place)", "also": ["drop in"], "kind": "non-separable", "e": "I'll **pop in** to see you later."}, {"p": "Put up with", "m": "tolerate", "also": [], "kind": "non-separable", "e": "I can't **put up with** this noise."}, {"p": "Run into", "m": "meet (someone) by chance", "also": ["bump into"], "kind": "non-separable", "e": "I **ran into** my teacher yesterday."}, {"p": "Run out of", "m": "exhaust (supply)", "also": [], "kind": "non-separable", "e": "We **ran out of** coffee."}, {"p": "Run-down", "m": "in bad shape (people, buildings)", "also": [], "kind": "non-separable", "e": "The old hotel looks **run-down**."}, {"p": "See to", "m": "handle, do something about", "also": [], "kind": "non-separable", "e": "Don't worry. I'll **see to** it."}, {"p": "Set off", "m": "leave", "also": [], "kind": "non-separable", "e": "We **set off** at six in the morning."}, {"p": "Settle up", "m": "pay a bill", "also": [], "kind": "non-separable", "e": "Let's **settle up** before we leave the restaurant."}, {"p": "Shop around", "m": "look in different shops and compare prices", "also": [], "kind": "non-separable", "e": "**Shop around** before you buy a laptop."}, {"p": "Sign up for", "m": "enrol (course, event)", "also": [], "kind": "non-separable", "e": "I **signed up for** a cooking class."}, {"p": "Split up", "m": "get separated", "also": [], "kind": "non-separable", "e": "They **split up** after five years."}, {"p": "Stay up", "m": "not to go to bed", "also": [], "kind": "non-separable", "e": "I **stayed up** to watch the match."}, {"p": "Take after", "m": "resemble", "also": [], "kind": "non-separable", "e": "She **takes after** her mother."}, {"p": "Take off", "m": "leave the ground (airplane, balloon)", "also": [], "kind": "non-separable", "e": "The plane **takes off** at nine."}, {"p": "Take to", "m": "become fond of", "also": [], "kind": "non-separable", "e": "The kids **took to** their new teacher quickly."}, {"p": "Take up", "m": "occupy (time, space)", "also": [], "kind": "non-separable", "e": "This sofa **takes up** too much space."}, {"p": "Think of", "m": "consider", "also": [], "kind": "non-separable", "e": "I'm **thinking of** changing jobs."}, {"p": "Tied up", "m": "busy (schedule)", "also": [], "kind": "non-separable", "e": "I'm **tied up** all afternoon."}, {"p": "Turn in", "m": "go to bed", "also": [], "kind": "non-separable", "e": "I'm tired. I'm going to **turn in**."}, {"p": "Turn out", "m": "transpire", "also": [], "kind": "non-separable", "e": "The party **turned out** to be fun."}, {"p": "Turn up", "m": "make an appearance (at an event)", "also": ["show up"], "kind": "non-separable", "e": "Only five people **turned up**."}, {"p": "Wind down", "m": "relax", "also": [], "kind": "non-separable", "e": "I read a book to **wind down** after work."}, {"p": "Work out", "m": "do physical exercise", "also": [], "kind": "non-separable", "e": "I **work out** three times a week."}, {"p": "Wrap up", "m": "wear warm clothes", "also": [], "kind": "non-separable", "e": "**Wrap up**! It's freezing outside."}], "lessons": [{"n": 1, "title": "Winding down", "blurb": "Two friends talk about a stressful evening, a tiring job and a walk.", "turns": [{"t": "x", "sp": "A", "plain": "Could you increase the volume of the TV, please?", "ph": "Could you **turn up** the TV, please?"}, {"t": "c", "sp": "B", "text": "OK. Is it loud enough?"}, {"t": "x", "sp": "A", "plain": "No, that's too loud. Please decrease its volume.", "ph": "No, that's too loud. Please **turn it down**."}, {"t": "x", "sp": "B", "plain": "Will you make a decision? Do you want it loud or quiet?", "ph": "Will you **make up your mind**? Do you want it loud or quiet?"}, {"t": "x", "sp": "A", "plain": "What's the matter with you? Why are you so stressed?", "ph": "What's the matter with you? Why are you so **wound up**?"}, {"t": "x", "sp": "B", "plain": "I'm sorry. I'm tired. I didn't go to bed last night.", "ph": "I'm sorry. I'm tired. I **stayed up** last night."}, {"t": "c", "sp": "A", "text": "Why did you stay up?"}, {"t": "x", "sp": "B", "plain": "I had to do my unfinished work.", "ph": "I had to **catch up on** my work."}, {"t": "x", "sp": "A", "plain": "I thought you had quit your job.", "ph": "I thought you had **given up** your job."}, {"t": "x", "sp": "B", "plain": "Yes, I have. This is just a temporary job I have accepted.", "ph": "Yes, I have. This is just a temporary job I have **taken up**."}, {"t": "x", "sp": "A", "plain": "What can we do to reduce your stress?", "ph": "What can we do to **calm you down**?"}, {"t": "x", "sp": "B", "plain": "I think I need some fresh air. Do you feel like a short walk?", "ph": "I think I need some fresh air. Are you **up for** a short walk?"}, {"t": "x", "sp": "A", "plain": "Sure, and we can buy something for dinner on the way back.", "ph": "Sure, and we can **pick up** something for dinner on the way back."}, {"t": "break"}, {"t": "x", "sp": "A", "plain": "I don't know why Joe hasn't arrived yet.", "ph": "I don't know why Joe hasn't **turned up** yet."}, {"t": "x", "sp": "A", "plain": "I hope his car hasn't stopped working.", "ph": "I hope his car hasn't **broken down**."}, {"t": "x", "sp": "B", "plain": "Joe is not coming. He refused my invitation.", "ph": "Joe is not coming. He **turned down** my invitation."}, {"t": "c", "sp": "A", "text": "Really? That's not like Joe."}, {"t": "x", "sp": "B", "plain": "I know. He said his new job was occupying all his time.", "ph": "I know. He said his new job was **taking up** all his time."}, {"t": "x", "sp": "A", "plain": "You seem a bit disappointed.", "ph": "You seem a bit **let down**."}, {"t": "x", "sp": "B", "plain": "Yes, I am. I think he was fabricating an excuse.", "ph": "Yes, I am. I think he was **making up** an excuse."}, {"t": "x", "sp": "A", "plain": "I doubt that. I'm sure he will compensate for it somehow.", "ph": "I doubt that. I'm sure he will **make up for** it somehow."}, {"t": "c", "sp": "B", "text": "I hope so. Would you like a cigarette?"}, {"t": "x", "sp": "A", "plain": "No, thanks. I am reducing the number of cigarettes I smoke.", "ph": "No, thanks. I am **cutting down on** cigarettes."}, {"t": "x", "sp": "B", "plain": "I'm not in the mood any more. Let's end this party.", "ph": "I'm not in the mood any more. Let's **wind down** this party."}, {"t": "x", "sp": "A", "plain": "Oh, come on. It's your birthday party! Please make yourself happy now.", "ph": "Oh, come on. It's your birthday party! Please **cheer up** now."}]}, {"n": 2, "title": "Too tired to study", "blurb": "Reading, bedtime and a looming deadline.", "turns": [{"t": "x", "sp": "A", "plain": "Shall I continue reading?", "ph": "Shall I **carry on** reading?"}, {"t": "x", "sp": "B", "plain": "No, I think you should stop. I'm not absorbing any of the facts.", "ph": "No, I think you should stop. I'm not **taking in** any of the facts."}, {"t": "x", "sp": "A", "plain": "Yes, I noticed you were beginning to fall asleep.", "ph": "Yes, I noticed you were **nodding off**."}, {"t": "x", "sp": "B", "plain": "Yes, I am tired. I think I'll go to bed now.", "ph": "Yes, I am tired. I think I'll **turn in** now."}, {"t": "x", "sp": "A", "plain": "Are you getting out of bed early tomorrow?", "ph": "Are you **getting up** early tomorrow?"}, {"t": "x", "sp": "B", "plain": "No, it's Sunday. I'm getting up later than usual.", "ph": "No, it's Sunday. I'm **lying in**."}, {"t": "x", "sp": "A", "plain": "When can we progress with this, then?", "ph": "When can we **get on with** this, then?"}, {"t": "c", "sp": "B", "text": "It isn't urgent, is it?"}, {"t": "x", "sp": "A", "plain": "Oh, yes, it is. We have to submit our results on Monday.", "ph": "Oh, yes, it is. We have to **hand in** our results on Monday."}, {"t": "x", "sp": "B", "plain": "Well, in that case, we'll get it done quickly tomorrow after lunch.", "ph": "Well, in that case, we'll **crack on with** it tomorrow after lunch."}, {"t": "x", "sp": "A", "plain": "OK. I will leave then. See you tomorrow.", "ph": "OK. I'll **be off** then. See you tomorrow."}]}, {"n": 3, "title": "A postponed meeting", "blurb": "Office news about schedules, anger and a takeover.", "turns": [{"t": "x", "sp": "A", "plain": "Has the meeting been cancelled again?", "ph": "Has the meeting been **called off** again?"}, {"t": "x", "sp": "B", "plain": "No, it has been postponed to Thursday.", "ph": "No, it has been **put off** until Thursday."}, {"t": "x", "sp": "A", "plain": "Oh, no, not Thursday! My whole day is already occupied.", "ph": "Oh, no, not Thursday! My whole day is already **taken up**."}, {"t": "x", "sp": "B", "plain": "I think the boss will be angry if you don't make an appearance.", "ph": "I think the boss will be angry if you don't **show up**."}, {"t": "x", "sp": "A", "plain": "I really can't. It will ruin all my plans for Thursday.", "ph": "I really can't. It will **mess up** all my plans for Thursday."}, {"t": "x", "sp": "B", "plain": "I am warning you. He gets angry easily these days.", "ph": "I am warning you. He gets **worked up** easily these days."}, {"t": "c", "sp": "A", "text": "Why is that?"}, {"t": "x", "sp": "B", "plain": "I think it has to do with the company being bought.", "ph": "I think it has to do with the company being **taken over**."}, {"t": "x", "sp": "A", "plain": "They're not going to make him redundant, are they?", "ph": "They're not going to **lay him off**, are they?"}, {"t": "x", "sp": "B", "plain": "No, but the final result may be a lower salary for him.", "ph": "No, but he may **end up with** a lower salary."}, {"t": "x", "sp": "A", "plain": "So, you don't think he will tolerate my absence, then.", "ph": "So, you don't think he will **put up with** my absence, then."}, {"t": "x", "sp": "B", "plain": "No, unless you can find a really good excuse.", "ph": "No, unless you can **come up with** a really good excuse."}]}, {"n": 4, "title": "The broken computer", "blurb": "An old machine, a tough decision and a repair.", "turns": [{"t": "x", "sp": "A", "plain": "My computer has stopped working again.", "ph": "My computer has **broken down** again."}, {"t": "x", "sp": "B", "plain": "Have you restarted it?", "ph": "Have you **turned it on and off**?"}, {"t": "x", "sp": "A", "plain": "Yes, but that hasn't solved the problem.", "ph": "Yes, but that hasn't **sorted out** the problem."}, {"t": "x", "sp": "B", "plain": "Sorry to mention this, but isn't it time you had a new computer?", "ph": "Sorry to **bring this up**, but isn't it time you had a new computer?"}, {"t": "x", "sp": "A", "plain": "Not really. I have taken care of this one so well.", "ph": "Not really. I have **looked after** this one so well."}, {"t": "x", "sp": "B", "plain": "Well, it has been functioning erratically lately.", "ph": "Well, it has been **playing up** lately."}, {"t": "x", "sp": "A", "plain": "I know, but I can't bring myself to get rid of it.", "ph": "I know, but I can't bring myself to **throw it out**."}, {"t": "x", "sp": "B", "plain": "But having it fixed may transpire to be a waste of money.", "ph": "But having it fixed may **turn out** to be a waste of money."}, {"t": "x", "sp": "A", "plain": "I have to agree with you there.", "ph": "I have to **go along with** you there."}, {"t": "x", "sp": "B", "plain": "Why don't you discover what's wrong with it first?", "ph": "Why don't you **find out** what's wrong with it first?"}, {"t": "x", "sp": "A", "plain": "OK, I'll ask someone to come here and have a look at it.", "ph": "OK, I'll **call someone in** to have a look at it."}]}, {"n": 5, "title": "A lift to the station", "blurb": "A rushed drive, traffic and a stop for petrol.", "turns": [{"t": "x", "sp": "A", "plain": "Are you going to go and get your son after school?", "ph": "Are you going to **pick up** your son after school?"}, {"t": "c", "sp": "B", "text": "Yes, I am."}, {"t": "x", "sp": "A", "plain": "Could you give me a lift to the train station on your way, please?", "ph": "Could you **drop me off** at the train station on your way, please?"}, {"t": "x", "sp": "B", "plain": "Sure. If we leave for the station now, you'll be there at 3:00.", "ph": "Sure. If we **set off** for the station now, you'll be there at 3:00."}, {"t": "x", "sp": "A", "plain": "Oh, my train is at 3:10. We'd better do this quickly.", "ph": "Oh, my train is at 3:10. We'd better **hurry up**."}, {"t": "x", "sp": "B", "plain": "I hope we won't get stuck in traffic.", "ph": "I hope we won't **get held up** in traffic."}, {"t": "x", "sp": "A", "plain": "Do you think you could go a little faster?", "ph": "Do you think you could **speed up** a bit?"}, {"t": "x", "sp": "A", "plain": "No, I should actually go slower.", "ph": "No, I should actually **slow down**."}, {"t": "c", "sp": "B", "text": "Why is that?"}, {"t": "x", "sp": "A", "plain": "They're getting strict with people who break the speed limit.", "ph": "They're **cracking down on** people who break the speed limit."}, {"t": "x", "sp": "A", "plain": "And I haven't got much petrol left.", "ph": "And I am **running out of** petrol."}, {"t": "x", "sp": "B", "plain": "Do you mean you have to buy petrol at the next station?", "ph": "Do you mean you have to **fill up** at the next station?"}]}, {"n": 6, "title": "Going over the figures", "blurb": "Reviewing numbers and finding time to meet.", "turns": [{"t": "x", "sp": "A", "plain": "Could we review these figures, please?", "ph": "Could we **go over** these figures, please?"}, {"t": "x", "sp": "B", "plain": "Sure. Do you want to know how I have calculated them?", "ph": "Sure. Do you want to know how I have **worked them out**?"}, {"t": "x", "sp": "A", "plain": "Yes, I can't quite understand how you have produced them.", "ph": "Yes, I can't quite **figure out** how you have **come up with** them."}, {"t": "x", "sp": "B", "plain": "Why don't we arrange a meeting so I can explain the calculations?", "ph": "Why don't we **set up** a meeting so I can **take you through** the calculations?"}, {"t": "c", "sp": "A", "text": "Yes, that would be good. How about tomorrow afternoon?"}, {"t": "x", "sp": "B", "plain": "I'm afraid I have a full schedule tomorrow afternoon.", "ph": "I'm afraid I'm **tied up** tomorrow afternoon."}, {"t": "x", "sp": "A", "plain": "Can you make some time for me tomorrow morning?", "ph": "Can you **fit me in** tomorrow morning?"}, {"t": "x", "sp": "A", "plain": "By the way, have you handled that staff complaint yet?", "ph": "By the way, have you **dealt with** that staff complaint yet?"}, {"t": "x", "sp": "B", "plain": "Yes, I have already done something about it.", "ph": "Yes, I have already **seen to** it."}]}, {"n": 7, "title": "Signing up for yoga", "blurb": "Joining a class, an old hobby and a form.", "turns": [{"t": "x", "sp": "A", "plain": "I would like to enrol on your yoga course.", "ph": "I would like to **sign up for** your yoga course."}, {"t": "c", "sp": "B", "text": "Have you practised yoga before?"}, {"t": "x", "sp": "A", "plain": "Yes, I started yoga about 10 years ago.", "ph": "Yes, I **took up** yoga about 10 years ago."}, {"t": "x", "sp": "A", "plain": "Lately, however, I've lost the habit of practising it regularly.", "ph": "Lately, however, I've **got out of** the habit of practising it regularly."}, {"t": "x", "sp": "B", "plain": "And you would like to start doing it again, right?", "ph": "And you would like to **get back into** it, right?"}, {"t": "c", "sp": "A", "text": "That's right."}, {"t": "c", "sp": "B", "text": "May I ask how you've heard about us?"}, {"t": "x", "sp": "A", "plain": "I accidentally saw your advertisement in a magazine.", "ph": "I **came across** your advertisement in a magazine."}, {"t": "x", "sp": "B", "plain": "Would you also like to exercise in the gym?", "ph": "Would you also like to **work out** in the gym?"}, {"t": "c", "sp": "A", "text": "Yes, I might."}, {"t": "x", "sp": "B", "plain": "Very good. Would you mind completing this health questionnaire, please?", "ph": "Very good. Would you mind **filling in** this health questionnaire, please?"}, {"t": "x", "sp": "A", "plain": "The print is rather small. I need to wear my reading glasses.", "ph": "The print is rather small. I need to **put on** my reading glasses."}, {"t": "x", "sp": "B", "plain": "Would you like me to enlarge the form on the photocopier?", "ph": "Would you like me to **blow up** the form on the photocopier?"}, {"t": "x", "sp": "A", "plain": "I will pay you a short visit tomorrow and submit the completed form.", "ph": "I will **pop in** tomorrow and **hand in** the completed form."}]}, {"n": 8, "title": "Catching up with a neighbour", "blurb": "French lessons, new neighbours and a relationship.", "turns": [{"t": "x", "sp": "A", "plain": "What is keeping you busy these days?", "ph": "What are you **up to** these days?"}, {"t": "x", "sp": "B", "plain": "I am perfecting my French.", "ph": "I am **brushing up on** my French."}, {"t": "x", "sp": "A", "plain": "Is that because you are leaving for France soon?", "ph": "Is that because you are **off to** France soon?"}, {"t": "x", "sp": "B", "plain": "No, it's because some French people now live next door.", "ph": "No, it's because some French people have **moved in** next door."}, {"t": "x", "sp": "A", "plain": "Do you have a good relationship with them?", "ph": "Do you **get on with** them?"}, {"t": "x", "sp": "B", "plain": "Yes, their son seems to quite like me.", "ph": "Yes, their son seems to have **taken to** me."}, {"t": "x", "sp": "A", "plain": "You're not charming him with words, are you?", "ph": "You're not **chatting him up**, are you?"}, {"t": "x", "sp": "B", "plain": "No, of course not. I haven't ended my relationship with Tim yet.", "ph": "No, of course not. I haven't **broken up with** Tim yet."}, {"t": "x", "sp": "A", "plain": "Oh, that's right. Are you still considering leaving him?", "ph": "Oh, that's right. Are you still **thinking of** leaving him?"}, {"t": "x", "sp": "B", "plain": "Yes, but I haven't made a decision yet.", "ph": "Yes, but I haven't **made up my mind** yet."}]}, {"n": 9, "title": "A pupil acting up", "blurb": "A teacher's worry, then trying on a coat.", "turns": [{"t": "x", "sp": "A", "plain": "One of my pupils has started misbehaving.", "ph": "One of my pupils has started **acting up**."}, {"t": "c", "sp": "B", "text": "How is he or she acting up?"}, {"t": "x", "sp": "A", "plain": "He is disruptive in class.", "ph": "He is **messing about** in class."}, {"t": "x", "sp": "B", "plain": "What do you think has caused this?", "ph": "What do you think has **brought this about**?"}, {"t": "x", "sp": "A", "plain": "I'm not sure. I think her parents are getting divorced.", "ph": "I'm not sure. I think her parents are **splitting up**."}, {"t": "x", "sp": "B", "plain": "However, I must mention that divorce is not always the cause.", "ph": "However, I must **point out** that divorce is not always the cause."}, {"t": "x", "sp": "A", "plain": "I agree with you. Also, her parents have raised him well.", "ph": "I **go along with** you. Also, her parents have **brought him up** well."}, {"t": "x", "sp": "B", "plain": "Maybe she has met and joined a bad crowd at school.", "ph": "Maybe she has **fallen in with** a bad crowd at school."}, {"t": "x", "sp": "B", "plain": "So, how are you going to handle this?", "ph": "So, how are you going to **deal with** this?"}, {"t": "x", "sp": "A", "plain": "I think I should investigate what exactly is causing his behaviour first.", "ph": "I think I should **look into** what exactly is causing his behaviour first."}, {"t": "break"}, {"t": "x", "sp": "A", "plain": "Would you like to wear this coat to see if it fits you?", "ph": "Would you like to **try on** this coat?"}, {"t": "x", "sp": "B", "plain": "I can't wear it over my jumper.", "ph": "I can't **put it on** over my jumper."}, {"t": "x", "sp": "A", "plain": "Why don't you remove your jumper?", "ph": "Why don't you **take off** your jumper?"}, {"t": "x", "sp": "B", "plain": "I am not really searching for a coat.", "ph": "I am not really **looking for** a coat."}, {"t": "x", "sp": "A", "plain": "Look. They've reduced its price by £50. It's a bargain.", "ph": "Look. They've **knocked £50 off** the price. It's a bargain."}, {"t": "x", "sp": "B", "plain": "I'm sure we'll find a cheaper one if we look in other shops.", "ph": "I'm sure we'll find a cheaper one if we **shop around**."}, {"t": "x", "sp": "B", "plain": "Besides, it's too showy. My friends will think I'm displaying my wealth.", "ph": "Besides, it's too showy. My friends will think I'm **showing off**."}, {"t": "x", "sp": "A", "plain": "Oh, stop inventing excuses. Just try it on.", "ph": "Oh, stop **making up** excuses. Just try it on."}, {"t": "x", "sp": "B", "plain": "OK, then, but not brown. It doesn't match my other clothes.", "ph": "OK, then, but not brown. It doesn't **go with** my other clothes."}, {"t": "x", "sp": "A", "plain": "Fair enough. You can choose a different colour.", "ph": "Fair enough. You can **pick out** a different colour."}]}, {"n": 10, "title": "Checking out", "blurb": "Leaving a hotel, then news about a relative.", "turns": [{"t": "x", "sp": "A", "plain": "I'd like to leave the hotel, please.", "ph": "I'd like to **check out**, please."}, {"t": "x", "sp": "B", "plain": "How would you like to pay the bill?", "ph": "How would you like to **settle up**?"}, {"t": "x", "sp": "A", "plain": "By credit card, please. Where can I enter the airport shuttle bus?", "ph": "By credit card, please. Where do I **get on** the airport shuttle bus?"}, {"t": "x", "sp": "B", "plain": "Just outside the hotel, and you leave the bus right at the departure gate.", "ph": "Just outside the hotel, and you **get off** the bus right at the departure gate."}, {"t": "x", "sp": "B", "plain": "What time does your flight leave?", "ph": "What time does your flight **take off**?"}, {"t": "x", "sp": "B", "plain": "I could register you on the flight online, so you won't be delayed by the queues.", "ph": "I could **check you in** online, so you won't be **held up** by the queues."}, {"t": "x", "sp": "A", "plain": "That would be a great help. You're very good at finding solutions.", "ph": "That would be a great help. You're very good at **coming up with** solutions."}, {"t": "x", "sp": "A", "plain": "Would you be able to find a telephone number in the directory for me?", "ph": "Would you be able to **look up** a telephone number for me?"}, {"t": "x", "sp": "B", "plain": "Sure. I will handle that as soon as I have checked you in.", "ph": "Sure. I will **see to** that as soon as I have checked you in."}, {"t": "break"}, {"t": "x", "sp": "A", "plain": "I met your mum by chance the other day.", "ph": "I **bumped into** your mum the other day."}, {"t": "c", "sp": "B", "text": "How did you recognise her?"}, {"t": "x", "sp": "A", "plain": "You resemble her.", "ph": "You **take after** her."}, {"t": "x", "sp": "A", "plain": "She looked a bit exhausted. Is she OK?", "ph": "She looked a bit **run-down**. Is she OK?"}, {"t": "x", "sp": "B", "plain": "Not really. She is recovering from a bad cold.", "ph": "Not really. She is **getting over** a bad cold."}, {"t": "x", "sp": "B", "plain": "I know. I think I am catching a cold too.", "ph": "I know. I think I am **coming down with** a cold too."}, {"t": "x", "sp": "A", "plain": "Then you should wear warm clothes when you come out.", "ph": "Then you should **wrap up** when you come out."}, {"t": "x", "sp": "A", "plain": "Your mum said her aunt had died unexpectedly.", "ph": "Your mum said her aunt had **passed away** unexpectedly."}, {"t": "x", "sp": "B", "plain": "Yes, that was a big shock. My mum fainted when she heard the news.", "ph": "Yes, that was a big shock. My mum **passed out** when she heard the news."}, {"t": "x", "sp": "A", "plain": "How awful! Did she regain consciousness quickly?", "ph": "How awful! Did she **come round** quickly?"}, {"t": "x", "sp": "B", "plain": "Yes, she did, but she is not excited about going to the funeral at all.", "ph": "Yes, she did, but she is not **looking forward to** going to the funeral at all."}]}], "ex1": [{"n": 1, "q": "It is common for teenagers to misbehave from time to time.", "a": "act up"}, {"n": 2, "q": "I have had a full schedule the last three days.", "a": "been tied up"}, {"n": 3, "q": "Andy won't feel like swimming today?", "a": "be up for"}, {"n": 4, "q": "We shouldn't mention this subject.", "a": "bring up"}, {"n": 5, "q": "Tim ended his relationship with Gemma last week.", "a": "broke up with"}, {"n": 6, "q": "That decision caused the collapse of the company.", "a": "brought about"}, {"n": 7, "q": "I would like to perfect my writing skills.", "a": "brush up"}, {"n": 8, "q": "I was so angry it took me a while to become calm again.", "a": "calm down"}, {"n": 9, "q": "Jeremy accidentally found this shop on his way to work.", "a": "came across"}, {"n": 10, "q": "He didn't recognise anyone when he regained consciousness.", "a": "came (a)round"}, {"n": 11, "q": "I am sorry I interrupted you. Please continue.", "a": "carry on"}, {"n": 12, "q": "I must do all my unfinished homework.", "a": "catch up on my"}, {"n": 13, "q": "Judie was trying to charm him with words.", "a": "chat him up"}, {"n": 14, "q": "This is the last call for passengers for this flight to register at the flight desk.", "a": "check in"}, {"n": 15, "q": "I will be leaving the hotel at 11 a.m. tomorrow.", "a": "checking out"}, {"n": 16, "q": "She became happy again when the sun came out.", "a": "cheered up"}, {"n": 17, "q": "Bob always finds good ideas.", "a": "comes up with"}, {"n": 18, "q": "I am not feeling great. I think I am catching a cold.", "a": "coming down with"}, {"n": 19, "q": "I think we should get the cleaning done quickly.", "a": "crack on with"}, {"n": 20, "q": "The government is getting strict with tax evaders.", "a": "cracking down on"}, {"n": 21, "q": "The patient was advised to reduce his intake of coffee.", "a": "cut down/ back on"}, {"n": 22, "q": "I am rather busy. Could you handle this enquiry please?", "a": "deal with"}, {"n": 23, "q": "Could you take me and leave me at the train station?", "a": "drop me off"}, {"n": 24, "q": "I imagine that the final result was Sam doing all the work.", "a": "ended up"}, {"n": 25, "q": "Unfortunately she has met and joined a bad crowd.", "a": "fallen in with"}, {"n": 26, "q": "I can't understand these symbols.", "a": "figure out"}, {"n": 27, "q": "She needs to complete this form.", "a": "fill in / out"}, {"n": 28, "q": "Your glass is empty. Let me make it full.", "a": "fill it up"}, {"n": 29, "q": "John wants to discover more about his ancestors.", "a": "find out"}, {"n": 30, "q": "I must see you urgently. Can you make time for me today?", "a": "fit me in"}, {"n": 31, "q": "This is a habit I would like to develop.", "a": "get into"}, {"n": 32, "q": "James leaves the train at 2:45 p.m.", "a": "gets off"}, {"n": 33, "q": "Sally enters the tram outside her house.", "a": "gets on"}, {"n": 34, "q": "Do you have a good relationship with your mother-in-law?", "a": "get on with"}, {"n": 35, "q": "She is beginning to recover from her illness.", "a": "get over"}, {"n": 36, "q": "It is hard to get out of bed this morning.", "a": "get up"}, {"n": 37, "q": "Smoking is not an easy habit to lose.", "a": "give up"}, {"n": 38, "q": "Shall I proceed and book your flight?", "a": "go ahead"}, {"n": 39, "q": "I am afraid I can't agree with you.", "a": "go along with"}, {"n": 40, "q": "Shall we review the plans one more time?", "a": "go over"}, {"n": 41, "q": "This tie doesn't match your suit.", "a": "go with"}, {"n": 42, "q": "You must submit your papers by noon tomorrow.", "a": "hand in"}, {"n": 43, "q": "We were delayed by the queues at the station.", "a": "held up"}, {"n": 44, "q": "If you wait, I will put you through.", "a": "hold on"}, {"n": 45, "q": "Please be quick, or we'll miss the bus.", "a": "hurry up"}, {"n": 46, "q": "Many workers have been made redundant.", "a": "laid off"}, {"n": 47, "q": "I feel rather disappointed.", "a": "let down"}, {"n": 48, "q": "He always gets up later than usual on Sundays.", "a": "lies in"}, {"n": 49, "q": "Have you tried to find the word in the dictionary?", "a": "looked up"}, {"n": 50, "q": "I have been searching for my diamond ring for weeks.", "a": "looking for"}, {"n": 51, "q": "I am so excited about seeing him.", "a": "looking forward to"}, {"n": 52, "q": "These flowers should compensate for forgetting our anniversary.", "a": "make up for"}, {"n": 53, "q": "I can't make a decision about where to go on holiday.", "a": "make up my mind"}, {"n": 54, "q": "Fred invents the most incredible stories.", "a": "makes up"}, {"n": 55, "q": "The strike has ruined our travel plans.", "a": "messed up"}, {"n": 56, "q": "Stop being disruptive and get to work.", "a": "messing about"}, {"n": 57, "q": "When did your neighbours start living next door?", "a": "move in"}, {"n": 58, "q": "She always begins to fall asleep in the car.", "a": "nods /drops off"}, {"n": 59, "q": "He died peacefully in his sleep.", "a": "passed away / on"}, {"n": 60, "q": "I was so hungry I almost lost consciousness.", "a": "passed out"}, {"n": 61, "q": "Could you come and get me at the bus stop?", "a": "pick me up"}, {"n": 62, "q": "I have been selected to make a speech.", "a": "picked out"}, {"n": 63, "q": "My washing machine is functioning erratically again.", "a": "playing up"}, {"n": 64, "q": "He has drawn my attention to these mistakes.", "a": "pointed out"}, {"n": 65, "q": "You can come to see me at my house any time now.", "a": "pop / drop in"}, {"n": 66, "q": "The meeting has been postponed until tomorrow.", "a": "put off"}, {"n": 67, "q": "You can wear these slippers.", "a": "put on"}, {"n": 68, "q": "You should not have to tolerate this behaviour.", "a": "put up with"}, {"n": 69, "q": "We saw each other by chance at the supermarket.", "a": "ran / bumped into"}, {"n": 70, "q": "Their food supply will finish within a week.", "a": "run out"}, {"n": 71, "q": "This part of the building is in bad shape.", "a": "run-down"}, {"n": 72, "q": "Will you please do something about this complaint?", "a": "see to"}, {"n": 73, "q": "Shall we arrange another date for our meeting?", "a": "set up"}, {"n": 74, "q": "We are leaving for the Bahamas tomorrow.", "a": "setting off for"}, {"n": 75, "q": "If you give me the bill, I will pay now.", "a": "settle up"}, {"n": 76, "q": "She likes to look in different shops and compare prices.", "a": "shop around"}, {"n": 77, "q": "They love displaying their expensive sports car.", "a": "showing off"}, {"n": 78, "q": "Jan has just enrolled on a Chinese language programme.", "a": "signed up for"}, {"n": 79, "q": "You're breaking the speed limit. Please drive more slowly.", "a": "slow down"}, {"n": 80, "q": "We've managed to solve the problem.", "a": "sort out"}, {"n": 81, "q": "His parents are about to get divorced.", "a": "split up"}, {"n": 82, "q": "They didn't go to bed and waited for him all night.", "a": "stayed up"}, {"n": 83, "q": "Jane resembles her grandmother.", "a": "takes after"}, {"n": 84, "q": "I couldn't absorb any of the facts.", "a": "take in"}, {"n": 85, "q": "Please remove your shoes before coming in.", "a": "take off"}, {"n": 86, "q": "What time does your plane leave?", "a": "take off"}, {"n": 87, "q": "Why don't you begin swimming? It's a great sport.", "a": "take up"}, {"n": 88, "q": "They have taken control of the company.", "a": "taken over"}, {"n": 89, "q": "I have really become fond of painting.", "a": "taken to"}, {"n": 90, "q": "This cabinet occupies too much space.", "a": "takes up"}, {"n": 91, "q": "Have you considered setting up your own business?", "a": "thought of"}, {"n": 92, "q": "This is where you can discard your rubbish.", "a": "throw out"}, {"n": 93, "q": "Did you wear it to see if it fits?", "a": "try it on"}, {"n": 94, "q": "I asked her to decrease the volume of the TV.", "a": "turn down"}, {"n": 95, "q": "Remember to stop the computer when you have finished.", "a": "turn off"}, {"n": 96, "q": "Could you please increase the volume of the music?", "a": "turn up"}, {"n": 97, "q": "I was so tired that I went to bed at 9:00 last night.", "a": "turned in"}, {"n": 98, "q": "My sister started the engine.", "a": "turned on"}, {"n": 99, "q": "His behaviour often makes me angry.", "a": "winds me up"}, {"n": 100, "q": "It is really cold. You must wear warm clothes.", "a": "wrap up"}], "ex2": [{"n": 1, "q": "Have they called off the meeting?", "a": "Yes, they've called it off."}, {"n": 2, "q": "Do they often bump into John?", "a": "Yes, they often bump into him."}, {"n": 3, "q": "Are they going to work out the price?", "a": "Yes, they're going to work it out."}, {"n": 4, "q": "Does he take after his mother?", "a": "Yes, he takes after her."}, {"n": 5, "q": "Did you get on the bus at the station?", "a": "Yes, I got on it at the station."}, {"n": 6, "q": "Will they be looking into the complaints?", "a": "Yes, they'll be looking into them."}, {"n": 7, "q": "Has he given up smoking?", "a": "Yes, he has given it up."}, {"n": 8, "q": "Does he look after the dogs?", "a": "Yes, he looks after them."}, {"n": 9, "q": "Is she getting over her cold?", "a": "Yes, she's getting over it."}, {"n": 10, "q": "Have they gone over the figures?", "a": "Yes, they've gone over them."}, {"n": 11, "q": "Is Tom going to blow up these photos?", "a": "Yes, he's going to blow them up."}, {"n": 12, "q": "Will that speed up our connection?", "a": "Yes, it will speed it up."}, {"n": 13, "q": "Is he bringing up the children?", "a": "Yes, he's bringing them up."}, {"n": 14, "q": "Have you pointed out this issue?", "a": "Yes, I've pointed it out."}, {"n": 15, "q": "Did you take to swimming as a child?", "a": "Yes, I took to it as a child."}, {"n": 16, "q": "Shall we wind down the disco now?", "a": "Yes, let's wind it down."}, {"n": 17, "q": "Must I cut back on sweets?", "a": "Yes, you must cut back on them."}, {"n": 18, "q": "Is he getting into public speaking?", "a": "Yes, he's getting into it."}, {"n": 19, "q": "Does this colour go with my skin?", "a": "Yes, it goes with it."}, {"n": 20, "q": "Are you looking forward to this trip?", "a": "Yes, I'm looking forward to it."}]};
+const VERBS = DATA.verbs, LESSONS = DATA.lessons, EX1 = DATA.ex1, EX2 = DATA.ex2;
+
+const K = {
+  tab: "m120.tab", known: "m120.known", lesson: "m120.lesson", set: "m120.set"
+};
+function load(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+const known = new Set(load(K.known, []));
+const tabsEl = document.getElementById("tabs");
+const panel = document.getElementById("panel");
+const TABS = [
+  { id: "verbs", label: "Verbs" },
+  { id: "lessons", label: "Lessons" },
+  { id: "practice", label: "Practice" }
+];
+let currentTab = load(K.tab, "verbs");
+if (!TABS.some(t => t.id === currentTab)) currentTab = "verbs";
+
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+function marks(node, text) {
+  text.split("**").forEach((p, i) => {
+    if (!p) return;
+    if (i % 2) { const m = el("mark", "", p); node.appendChild(m); }
+    else node.appendChild(document.createTextNode(p));
+  });
+  return node;
+}
+
+function headStat() {
+  document.getElementById("headStat").textContent = known.size + " / " + VERBS.length + " verbs marked known";
+}
+
+/* ---------------- Verbs ---------------- */
+const vState = { q: "", filter: "all" };
+function renderVerbs() {
+  panel.textContent = "";
+  document.getElementById("intro").textContent =
+    "Your course's 120 phrasal verbs, with a meaning and an example for each. Search, filter, and tick the ones you know.";
+
+  const controls = el("div", "controls");
+  const search = el("div", "search");
+  const input = el("input");
+  input.type = "search";
+  input.placeholder = "Search a verb or meaning, e.g. cancel, turn, bed";
+  input.value = vState.q;
+  input.setAttribute("aria-label", "Search verbs");
+  search.appendChild(input);
+  controls.appendChild(search);
+
+  const segs = el("div", "segs");
+  segs.setAttribute("role", "group");
+  segs.setAttribute("aria-label", "Filter by type");
+  [["all", "All"], ["separable", "Separable"], ["non-separable", "Non-sep."]].forEach(([val, lab]) => {
+    const b = el("button", "seg", lab);
+    b.type = "button";
+    b.setAttribute("aria-pressed", vState.filter === val ? "true" : "false");
+    b.addEventListener("click", () => { vState.filter = val; draw(); });
+    segs.appendChild(b);
+  });
+  controls.appendChild(segs);
+  panel.appendChild(controls);
+
+  const count = el("p", "vcount");
+  count.setAttribute("aria-live", "polite");
+  panel.appendChild(count);
+  const list = el("div");
+  panel.appendChild(list);
+
+  const SECTIONS = [
+    { kind: "separable", title: "Separable", note: "The object can sit between the two parts: “turn the radio down” or “turn down the radio”." },
+    { kind: "non-separable", title: "Non-separable", note: "The two parts stay together; many take no object: “the plane took off”." }
+  ];
+
+  function draw() {
+    segs.querySelectorAll(".seg").forEach((b, i) => b.setAttribute("aria-pressed", vState.filter === ["all", "separable", "non-separable"][i] ? "true" : "false"));
+    list.textContent = "";
+    const q = vState.q.trim().toLowerCase();
+    let shown = 0;
+    SECTIONS.forEach(s => {
+      if (vState.filter !== "all" && vState.filter !== s.kind) return;
+      const rows = VERBS.map((v, i) => ({ v, i })).filter(({ v }) =>
+        v.kind === s.kind && (!q || v.p.toLowerCase().includes(q) || v.m.toLowerCase().includes(q) || v.e.toLowerCase().includes(q)));
+      if (!rows.length) return;
+      const head = el("div", "shead");
+      head.appendChild(el("h2", "", s.title));
+      head.appendChild(el("span", "pill", rows.length + ""));
+      list.appendChild(head);
+      list.appendChild(el("p", "snote", s.note));
+      rows.forEach(({ v, i }) => {
+        shown++;
+        const row = el("div", "vrow" + (known.has(i) ? " known" : ""));
+        row.id = "v-" + i;
+        const left = el("div");
+        const pv = el("p", "pv");
+        pv.appendChild(el("span", "word", v.p));
+        if (v.also.length) pv.appendChild(el("span", "alt", "also: " + v.also.join(", ")));
+        left.appendChild(pv);
+        left.appendChild(el("p", "mean", v.m));
+        const lab = el("label", "know");
+        const box = el("input"); box.type = "checkbox"; box.checked = known.has(i);
+        box.addEventListener("change", () => {
+          if (box.checked) known.add(i); else known.delete(i);
+          save(K.known, Array.from(known));
+          row.classList.toggle("known", box.checked);
+          headStat();
+        });
+        lab.appendChild(box); lab.appendChild(document.createTextNode("I know this one"));
+        left.appendChild(lab);
+        row.appendChild(left);
+        const right = el("div", "rightcol");
+        right.appendChild(marks(el("p", "ex"), v.e));
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+    });
+    count.textContent = shown + (q || vState.filter !== "all" ? " shown" : " phrasal verbs");
+    if (!shown) list.appendChild(el("p", "empty", "No verb matches that. Try a shorter word."));
+  }
+  input.addEventListener("input", () => { vState.q = input.value; draw(); });
+  draw();
+}
+
+/* ---------------- Lessons ---------------- */
+let lessonN = load(K.lesson, 1);
+if (lessonN < 1 || lessonN > LESSONS.length) lessonN = 1;
+let revealAll = false;
+function renderLessons() {
+  panel.textContent = "";
+  document.getElementById("intro").textContent =
+    "The ten video-lesson dialogues. Read the plain sentence, say the phrasal version, then tap to check. The upgraded word is highlighted.";
+
+  const pills = el("div", "lpills");
+  pills.setAttribute("role", "group");
+  pills.setAttribute("aria-label", "Choose a lesson");
+  LESSONS.forEach(l => {
+    const b = el("button", "lpill", l.n + "");
+    b.type = "button";
+    b.setAttribute("aria-pressed", l.n === lessonN ? "true" : "false");
+    b.setAttribute("aria-label", "Lesson " + l.n);
+    b.addEventListener("click", () => { lessonN = l.n; save(K.lesson, lessonN); revealAll = false; renderLessons(); });
+    pills.appendChild(b);
+  });
+  panel.appendChild(pills);
+
+  const lesson = LESSONS[lessonN - 1];
+  const head = el("div", "lhead");
+  const ht = el("div");
+  ht.appendChild(el("h2", "", "Lesson " + lesson.n + " · " + lesson.title));
+  ht.appendChild(el("p", "", lesson.blurb));
+  head.appendChild(ht);
+  const ra = el("button", "revealall", revealAll ? "Hide all" : "Show all");
+  ra.type = "button";
+  ra.setAttribute("aria-pressed", revealAll ? "true" : "false");
+  ra.addEventListener("click", () => {
+    revealAll = !revealAll;
+    panel.querySelectorAll(".xline").forEach(x => x.classList.toggle("open", revealAll));
+    ra.setAttribute("aria-pressed", revealAll ? "true" : "false");
+    ra.textContent = revealAll ? "Hide all" : "Show all";
+  });
+  head.appendChild(ra);
+  panel.appendChild(head);
+
+  const body = el("div");
+  lesson.turns.forEach(t => {
+    if (t.t === "break") {
+      body.appendChild(el("hr", "lbreak"));
+      body.appendChild(el("p", "ldivlabel", "New dialogue"));
+      return;
+    }
+    const turn = el("div", "turn");
+    const who = el("div", "who " + (t.sp.toLowerCase() === "a" ? "a" : "b"), t.sp);
+    turn.appendChild(who);
+    const bubble = el("div", "bubble");
+    if (t.t === "c") {
+      bubble.appendChild(el("p", "ctx", t.text));
+    } else {
+      const x = el("div", "xline" + (revealAll ? " open" : ""));
+      const plain = el("p", "plain");
+      plain.appendChild(document.createTextNode(t.plain));
+      plain.appendChild(el("span", "hint", "tap to reveal"));
+      plain.setAttribute("role", "button");
+      plain.tabIndex = 0;
+      const toggle = () => x.classList.toggle("open");
+      plain.addEventListener("click", toggle);
+      plain.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+      x.appendChild(plain);
+      const phrase = el("p", "phrase");
+      phrase.appendChild(el("span", "arrow", "↳"));
+      phrase.appendChild(marks(el("span", "say"), t.ph));
+      x.appendChild(phrase);
+      bubble.appendChild(x);
+    }
+    turn.appendChild(bubble);
+    body.appendChild(turn);
+  });
+  panel.appendChild(body);
+}
+
+/* ---------------- Practice ---------------- */
+const SETS = [
+  { id: "ex1", name: "Make it phrasal", desc: "100 sentences · replace the plain verb", data: EX1, tag: "Audio Exercise 1",
+    hint: "Say the sentence again using a phrasal verb, then check the answer.", ansLab: "Phrasal verb" },
+  { id: "ex2", name: "Use a pronoun", desc: "20 questions · answer with it / them", data: EX2, tag: "Audio Exercise 2",
+    hint: "Answer the question, putting the pronoun in the right place.", ansLab: "Model answer" }
+];
+let setId = load(K.set, "ex1");
+if (!SETS.some(s => s.id === setId)) setId = "ex1";
+let pOrder = [], pPos = 0, pShown = false, pResult = {};
+
+function newSession(shuffle) {
+  const set = SETS.find(s => s.id === setId);
+  pOrder = set.data.map((_, i) => i);
+  if (shuffle) for (let i = pOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pOrder[i], pOrder[j]] = [pOrder[j], pOrder[i]]; }
+  pPos = 0; pShown = false; pResult = {};
+}
+
+function renderPractice() {
+  panel.textContent = "";
+  document.getElementById("intro").textContent =
+    "Test yourself on the course's audio exercises. Reveal the answer, then mark whether you got it. Your score builds as you go.";
+
+  const setrow = el("div", "setrow");
+  SETS.forEach(s => {
+    const b = el("button", "setbtn");
+    b.type = "button";
+    b.setAttribute("aria-pressed", s.id === setId ? "true" : "false");
+    b.appendChild(document.createTextNode(s.name));
+    b.appendChild(el("small", "", s.desc));
+    b.addEventListener("click", () => { if (setId === s.id) return; setId = s.id; save(K.set, setId); newSession(false); renderPractice(); });
+    setrow.appendChild(b);
+  });
+  panel.appendChild(setrow);
+
+  const set = SETS.find(s => s.id === setId);
+  if (!pOrder.length) newSession(false);
+
+  const barwrap = el("div", "pbarwrap");
+  const bar = el("div", "pbar"); const fill = el("span"); bar.appendChild(fill); barwrap.appendChild(bar);
+  const stats = el("p", "pstats"); barwrap.appendChild(stats);
+  panel.appendChild(barwrap);
+
+  const slot = el("div");
+  panel.appendChild(slot);
+
+  const tools = el("div", "pnav");
+  const shuffleBtn = el("button", "plink", "⇄ Shuffle");
+  shuffleBtn.type = "button";
+  shuffleBtn.addEventListener("click", () => { newSession(true); drawCard(); });
+  const restartBtn = el("button", "plink", "↺ Restart");
+  restartBtn.type = "button";
+  restartBtn.addEventListener("click", () => { newSession(false); drawCard(); });
+  tools.appendChild(shuffleBtn);
+  tools.appendChild(restartBtn);
+  panel.appendChild(tools);
+
+  function updateStats() {
+    const marked = Object.keys(pResult).length;
+    const right = Object.values(pResult).filter(Boolean).length;
+    fill.style.width = (marked / pOrder.length * 100) + "%";
+    stats.innerHTML = "";
+    stats.appendChild(document.createTextNode("Scored " + marked + " / " + pOrder.length + "  ·  "));
+    const b = document.createElement("b"); b.textContent = right + " right"; stats.appendChild(b);
+    stats.appendChild(document.createTextNode("  ·  "));
+    const it = document.createElement("i"); it.textContent = (marked - right) + " to review"; stats.appendChild(it);
+  }
+
+  function drawCard() {
+    slot.textContent = "";
+    updateStats();
+    if (pPos >= pOrder.length) {
+      const d = el("div", "card done");
+      const right = Object.values(pResult).filter(Boolean).length;
+      d.appendChild(el("h3", "", "Set complete"));
+      d.appendChild(el("p", "", "You scored " + right + " out of " + pOrder.length + " on " + set.name + "."));
+      const again = el("button", "pbtn primary", "Go again");
+      again.type = "button";
+      again.style.marginTop = "12px";
+      again.addEventListener("click", () => { newSession(false); drawCard(); });
+      d.appendChild(again);
+      slot.appendChild(d);
+      return;
+    }
+    const item = set.data[pOrder[pPos]];
+    const card = el("div", "card");
+    const top = el("div", "cardtop");
+    top.appendChild(el("span", "cardtag", set.tag));
+    top.appendChild(el("span", "cardtag", "#" + (pPos + 1) + " of " + pOrder.length));
+    card.appendChild(top);
+    card.appendChild(el("p", "task", item.q));
+    card.appendChild(el("p", "taskhint", set.hint));
+
+    const ans = el("div", "answer" + (pShown ? " show" : ""));
+    ans.appendChild(el("p", "lab", set.ansLab));
+    ans.appendChild(el("p", "val", item.a));
+    card.appendChild(ans);
+
+    const actions = el("div", "pactions");
+    if (!pShown) {
+      const show = el("button", "pbtn primary", "Show answer");
+      show.type = "button";
+      show.addEventListener("click", () => { pShown = true; drawCard(); });
+      actions.appendChild(show);
+    } else {
+      const good = el("button", "pbtn good", "✓ I got it");
+      good.type = "button";
+      good.addEventListener("click", () => mark(true));
+      const bad = el("button", "pbtn bad", "✗ Missed it");
+      bad.type = "button";
+      bad.addEventListener("click", () => mark(false));
+      actions.appendChild(good); actions.appendChild(bad);
+    }
+    card.appendChild(actions);
+
+    const nav = el("div", "pnav");
+    const prev = el("button", "plink", "← Back");
+    prev.type = "button"; prev.disabled = pPos === 0;
+    prev.addEventListener("click", () => { if (pPos > 0) { pPos--; pShown = pResult[pOrder[pPos]] !== undefined; drawCard(); } });
+    const skip = el("button", "plink", "Skip →");
+    skip.type = "button";
+    skip.addEventListener("click", () => { pPos++; pShown = pResult[pOrder[pPos]] !== undefined; drawCard(); });
+    nav.appendChild(prev); nav.appendChild(skip);
+    card.appendChild(nav);
+
+    slot.appendChild(card);
+  }
+  function mark(ok) {
+    pResult[pOrder[pPos]] = ok;
+    pPos++;
+    pShown = pResult[pOrder[pPos]] !== undefined;
+    drawCard();
+  }
+  drawCard();
+}
+
+/* ---------------- Shell ---------------- */
+function buildTabs() {
+  TABS.forEach(t => {
+    const b = el("button", "tab", t.label);
+    b.type = "button"; b.id = "tab-" + t.id;
+    b.setAttribute("role", "tab");
+    b.addEventListener("click", () => showTab(t.id));
+    tabsEl.appendChild(b);
+  });
+}
+function showTab(id) {
+  currentTab = id; save(K.tab, id);
+  TABS.forEach(t => {
+    const b = document.getElementById("tab-" + t.id);
+    b.setAttribute("aria-selected", t.id === id ? "true" : "false");
+    b.tabIndex = t.id === id ? 0 : -1;
+  });
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  if (id === "verbs") renderVerbs();
+  else if (id === "lessons") renderLessons();
+  else renderPractice();
+  panel.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+headStat();
+buildTabs();
+const hash = (location.hash || "").slice(1);
+showTab(TABS.some(t => t.id === hash) ? hash : currentTab);
+</script>
+
+</body></html>
