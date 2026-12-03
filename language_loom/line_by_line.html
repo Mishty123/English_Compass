@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line by Line · Language Loom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: "Yeseva One", Georgia, serif;
+    --font-body: "Lora", Georgia, serif;
+    --font-script: "Great Vibes", "Snell Roundhand", cursive;
+    --bg: #f3f0e8; --card: #fdfbf6; --ink: #1f3a40; --muted: #566a6d; --line: #dcd5c6;
+    --loom: #2e5d63; --loom-soft: #e6eeee; --blue: #3a6a99; --blue-soft: #e6eef6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--font-body); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 8px 22px 64px; }
+  .loom-home { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 4px; text-decoration: none; font: 600 .92rem var(--font-body); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; box-shadow: 0 4px 14px rgba(31,58,64,.12); transition: transform .15s, box-shadow .15s; }
+  .loom-home:hover { transform: translateY(-1px); color: var(--loom); }
+  .loom-home:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--loom); outline-offset: 2px; }
+  header { margin: 18px 0 22px; }
+  .eyebrow { font: 400 1.9rem/1 var(--font-script); color: var(--loom); }
+  h1 { font: 400 clamp(2rem, 5vw, 2.8rem)/1.15 var(--font-display); margin: 4px 0 8px; }
+  .bar { display: block; width: 64px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--loom), var(--blue)); margin-bottom: 12px; }
+  .lead { color: var(--muted); font-style: italic; margin: 0; max-width: 640px; }
+  .glow { color: var(--loom); font-weight: 600; text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
+  .settabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .settab { font: 400 1rem var(--font-display); color: var(--muted); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+  .settab small { font: 600 .72rem var(--font-body); margin-left: 6px; opacity: .8; }
+  .settab:hover { color: var(--loom); border-color: var(--loom); }
+  .settab[aria-selected="true"] { color: #fff; background: var(--loom); border-color: var(--loom); box-shadow: 0 2px 8px rgba(46,93,99,.25); }
+  .settab.unk { --c: var(--blue); }
+  .settab.unk[aria-selected="true"] { background: var(--blue); border-color: var(--blue); box-shadow: 0 2px 8px rgba(58,106,153,.25); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+  .search { flex: 1 1 240px; }
+  .search input { width: 100%; font: 400 1rem var(--font-body); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 16px; }
+  .seg { display: inline-flex; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+  .seg button, .btn { font: 600 .88rem var(--font-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--loom); color: #fff; }
+  .btn { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
+  .btn:hover { border-color: var(--loom); color: var(--loom); }
+  .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+  .status { font-style: italic; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tile { position: relative; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 12px 10px; min-height: 170px; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(31,58,64,.05); cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .tile:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(31,58,64,.10); border-color: color-mix(in srgb, var(--loom) 40%, var(--line)); }
+  .tile.active { border-color: var(--loom); box-shadow: 0 0 0 2px color-mix(in srgb, var(--loom) 30%, transparent); }
+  .tile.known { background: color-mix(in srgb, var(--loom-soft) 60%, var(--card)); border-color: color-mix(in srgb, var(--loom) 35%, var(--line)); opacity: .82; }
+  .tile .qm { font: 400 2.4rem/0.6 var(--font-display); color: var(--loom); opacity: .45; height: 18px; margin-top: 8px; }
+  .tile .tag { position: absolute; top: 10px; right: 12px; font: 600 .66rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+  .tile .lineq { flex: 1; margin: 4px 0 0; font: italic .95rem/1.45 var(--font-body); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chips span { font: 600 .7rem var(--font-body); color: var(--loom); background: var(--loom-soft); border-radius: 999px; padding: 2px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .known-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; color: var(--muted); cursor: pointer; }
+  .known-toggle input { accent-color: var(--loom); width: 16px; height: 16px; }
+  .divider { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; color: var(--loom); font: italic 600 .9rem var(--font-body); margin-top: 6px; }
+  .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); font-style: italic; padding: 28px 0; }
+  .detail { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 22px 24px 18px; margin: 0 0 18px; box-shadow: 0 8px 26px rgba(31,58,64,.10); scroll-margin-top: 12px; }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .heard { font: 400 1.5rem/1 var(--font-script); color: var(--loom); }
+  .detail-nav { display: flex; gap: 8px; }
+  .bigq { margin: 6px 0 18px; padding: 14px 18px; border-left: 4px solid var(--loom); border-radius: 0; background: var(--loom-soft); font: italic 500 1.15rem/1.55 var(--font-body); }
+  .pat { border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px 12px; margin: 0 0 12px; background: #fff; }
+  .pat h3 { margin: 0 0 4px; font: 700 1.05rem/1.4 var(--font-body); color: var(--loom); text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
+  .pat .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--loom); color: #fff; font: 600 .72rem var(--font-body); margin-right: 8px; vertical-align: 2px; text-shadow: none; }
+  .pat .meaning { margin: 0 0 10px; color: var(--muted); }
+  .turn { display: grid; gap: 6px; }
+  .turn label { font: 400 1.15rem/1 var(--font-script); color: var(--blue); }
+  .turn textarea { width: 100%; min-height: 46px; resize: vertical; font: italic 400 .98rem/1.5 var(--font-body); color: var(--ink); background: var(--blue-soft); border: 1.5px solid transparent; border-radius: 12px; padding: 8px 12px; }
+  .turn textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+  .turn .row { display: flex; justify-content: flex-start; }
+  .ex { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .ex li { position: relative; padding-left: 18px; font-style: italic; }
+  .ex li::before { content: "•"; position: absolute; left: 4px; color: var(--loom); font-style: normal; }
+  .gnote { margin-top: 14px; border: 1.5px dashed color-mix(in srgb, var(--blue) 45%, var(--line)); border-radius: 14px; padding: 12px 16px; background: color-mix(in srgb, var(--blue-soft) 50%, #fff); }
+  .gnote h4 { margin: 0 0 4px; font: 400 1.05rem var(--font-display); color: var(--blue); }
+  .gnote p { margin: 0 0 4px; }
+  .gnote b { color: var(--blue); font-style: italic; }
+  .howto { margin-top: 34px; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 20px; color: var(--muted); font-size: .95rem; }
+  .howto h2 { font: 400 1.25rem var(--font-display); color: var(--ink); margin: 0 0 6px; }
+  .howto code { font-size: .9em; background: var(--blue-soft); color: var(--blue); padding: 1px 6px; border-radius: 6px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 440px) { .grid { gap: 8px; } .tile { padding: 10px 10px 8px; min-height: 150px; } .detail { padding: 16px 14px; } .bigq { font-size: 1.02rem; } }
+  @media (max-width: 300px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="loom-home" href="../index.html#loom" aria-label="Back to Language Loom home">&larr; Home</a>
+  <header>
+    <span class="eyebrow">Real lines, real patterns</span>
+    <h1>Line by Line</h1>
+    <span class="bar" aria-hidden="true"></span>
+    <p class="lead">Lines you heard in shows and real talk, taken apart into <span class="glow">patterns you can reuse</span>. Open a line, try your own example, then check the ones given.</p>
+  </header>
+
+  <div class="settabs" id="setTabs" role="tablist" aria-label="Line sets"></div>
+
+  <div class="toolbar">
+    <div class="search"><input id="q" type="search" placeholder="Search lines and patterns, e.g. run away" aria-label="Search lines"></div>
+  </div>
+
+  <div class="meta"><span id="count"></span><span class="status" id="status">Loading lines…</span></div>
+
+  <section class="detail" id="detail" hidden aria-live="polite"></section>
+
+  <div id="grid" class="grid"></div>
+
+  <div class="howto">
+    <h2>Adding new lines</h2>
+    Use the <em>Lines</em> tab in your <em>Page to Phrase</em> Google Sheet. Row 1 holds the headings <code>Line</code>, <code>Pattern</code>, <code>Meaning</code>, <code>Example 1</code>, <code>Example 2</code> and <code>Grammar note</code>. Put one pattern on each row. When a line has more than one pattern, leave <code>Line</code> empty on the rows below and they join the line above. Every 12 lines make a new set. New rows show up within a few seconds: just refresh this page.
+  </div>
+</div>
+<script src="line_by_line.js"></script>
+</body>
+</html>
