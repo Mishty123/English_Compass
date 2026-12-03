@@ -13,7 +13,7 @@
     --font-body: "Lora", Georgia, serif;
     --font-script: "Great Vibes", "Snell Roundhand", cursive;
     --bg: #f3f0e8; --card: #fdfbf6; --ink: #1f3a40; --muted: #566a6d; --line: #dcd5c6;
-    --loom: #1f7a70; --loom-soft: #e3f1ee; --blue: #3a6a99; --blue-soft: #e6eef6;
+    --loom: #2e5d63; --loom-soft: #e6eeee; --blue: #3a6a99; --blue-soft: #e6eef6;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -27,14 +27,14 @@
   h1 { font: 400 clamp(2rem, 5vw, 2.8rem)/1.15 var(--font-display); margin: 4px 0 8px; }
   .bar { display: block; width: 64px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--loom), var(--blue)); margin-bottom: 12px; }
   .lead { color: var(--muted); font-style: italic; margin: 0; max-width: 640px; }
-  .glow { color: var(--loom); font-weight: 600; text-shadow: 0 0 1px currentColor, 0 0 10px rgba(31,122,112,.35); }
+  .glow { color: var(--loom); font-weight: 600; text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
   .settabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
   .settab { font: 400 1rem var(--font-display); color: var(--muted); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
   .settab small { font: 600 .72rem var(--font-body); margin-left: 6px; opacity: .8; }
   .settab:hover { color: var(--loom); border-color: var(--loom); }
-  .settab[aria-selected="true"] { color: #fff; background: var(--loom); border-color: var(--loom); box-shadow: 0 0 14px rgba(31,122,112,.35); }
+  .settab[aria-selected="true"] { color: #fff; background: var(--loom); border-color: var(--loom); box-shadow: 0 2px 8px rgba(46,93,99,.25); }
   .settab.unk { --c: var(--blue); }
-  .settab.unk[aria-selected="true"] { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 14px rgba(58,106,153,.35); }
+  .settab.unk[aria-selected="true"] { background: var(--blue); border-color: var(--blue); box-shadow: 0 2px 8px rgba(58,106,153,.25); }
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
   .search { flex: 1 1 240px; }
   .search input { width: 100%; font: 400 1rem var(--font-body); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 16px; }
@@ -54,7 +54,7 @@
   .tile .front, .tile .back { flex: 1; }
   .tile .basic { margin: 0; font-size: .98rem; line-height: 1.4; }
   .tile .hint { margin: 6px 0 0; font: italic .78rem var(--font-body); color: var(--muted); }
-  .tile .natural { margin: 0; font: italic 600 1.05rem/1.35 var(--font-body); color: var(--loom); text-shadow: 0 0 1px currentColor, 0 0 10px rgba(31,122,112,.25); }
+  .tile .natural { margin: 0; font: italic 600 1.05rem/1.35 var(--font-body); color: var(--loom); text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
   .tile .was { margin: 0 0 4px; font-size: .76rem; color: var(--muted); }
   .tile .note { margin: 6px 0 0; font: italic .82rem/1.4 var(--font-body); color: var(--muted); }
   .tile .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
@@ -67,7 +67,7 @@
   .flash { width: min(560px, 100%); min-height: 250px; background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 28px; display: grid; place-items: center; text-align: center; cursor: pointer; box-shadow: 0 8px 26px rgba(31,58,64,.10); }
   .flash .ico { font-size: 3rem; line-height: 1; margin-bottom: 10px; }
   .flash .q { font: 400 1.6rem/1.3 var(--font-display); margin: 0; }
-  .flash .natural { margin: 0; font: italic 600 1.6rem/1.35 var(--font-body); color: var(--loom); text-shadow: 0 0 1px currentColor, 0 0 12px rgba(31,122,112,.28); }
+  .flash .natural { margin: 0; font: italic 600 1.6rem/1.35 var(--font-body); color: var(--loom); text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
   .flash .note { color: var(--muted); font-style: italic; margin: 8px 0 0; }
   .flash .hint { color: var(--muted); font-style: italic; font-size: .9rem; margin-top: 10px; }
   .flash-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }

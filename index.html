@@ -132,7 +132,7 @@
     .empty p { margin: 6px 0 0; }
     footer { margin-top: 36px; color: var(--muted); font-size: .85rem; }
     /* ---- Two main tabs: English Grammar | Language Loom ---- */
-    :root { --gram: #3a6a99; --loom: #1f7a70; --phr: #1f7a70; --pat: #2c6b78; }
+    :root { --gram: #3a6a99; --loom: #2e5d63; --phr: #2e5d63; --pat: #2c6b78; }
     .card.phrases { --c: var(--phr); } .card.patterns { --c: var(--pat); }
     .maintabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; margin: 0 0 22px; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(31,58,64,.06); }
     .mtab { --t: var(--gram); font: 400 1.12rem var(--font-display); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 11px 14px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
@@ -145,7 +145,7 @@
     body[data-tab="loom"] .bar { background: linear-gradient(90deg, var(--loom), var(--pat)); }
     body[data-tab="loom"] .chip[aria-pressed="true"] { background: var(--loom); border-color: var(--loom); }
     body[data-tab="loom"] .search input:focus-visible { border-color: var(--loom); outline-color: var(--loom); }
-    .glow { color: var(--c, var(--loom)); text-shadow: 0 0 1px currentColor, 0 0 10px color-mix(in srgb, currentColor 35%, transparent); }
+    .glow { color: var(--c, var(--loom)); text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
     .panel[hidden] { display: none !important; }
     /* Smaller side picture */
     .layout { max-width: 1000px; grid-template-columns: 260px minmax(0, 1fr); gap: 44px; }
