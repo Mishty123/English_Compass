@@ -159,7 +159,21 @@
       .art { position: static; max-width: 340px; margin: 0 auto; }
     }
     @media (max-width: 520px) { .card { padding: 12px 14px 12px 18px; gap: 12px; } .arrow { display: none; } .count { margin-left: 0; width: 100%; } }
-  </style>
+  
+    /* ---- Colours taken from the two pictures ----
+       English Grammar: the shelf picture (walnut, taupe, antique gold, a touch of dusty rose)
+       Language Loom: the knitted picture (dusty rose, caramel, sage leaves) */
+    :root {
+      --bg: #f5efe7; --card: #fdf9f4; --ink: #3b2a22; --muted: #6e5a4c; --line: #e2d5c5;
+      --glow1: rgba(150, 115, 85, .16); --glow2: rgba(190, 160, 120, .20);
+      --verbs: #6b4a35; --pron: #7a5a44; --small: #7a5a44; --practice: #8a6a4a; --ok: #8c5a5e; --ok-soft: #f2e6e2;
+      --gram: #6b4a35;
+      --loom: #8c5a5e; --phr: #94606a; --pat: #5f6e4c;
+    }
+    body[data-tab="loom"] { --glow1: rgba(196, 130, 130, .18); --glow2: rgba(120, 140, 100, .14); --line: #e8d6cf; }
+    body[data-tab="loom"] .art figure { border-color: #ead3cc; }
+    .glow { text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px color-mix(in srgb, var(--c, var(--loom)) 18%, transparent); }
+</style>
 </head>
 <body>
   <div class="layout">
