@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clauses · Sentences Grammar</title>
-<meta name="description" content="">
+<title>Questions &amp;amp; Answers · Sentences Grammar</title>
+<meta name="description" content="Follow-up questions and their answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Yeseva+One&display=swap" rel="stylesheet">
@@ -301,96 +301,81 @@ table.vt td:nth-child(4){font-style:italic}
 </head>
 <body class="pg">
 <header class="site"><div class="site-in">
-<a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
+<a class="gh-home" href="../../index.html" aria-label="Back to the home page">&larr; Home</a>
 <a class="brand" href="index.html"><span class="script">Sentences</span> Grammar</a>
-<nav aria-label="Notes"><a href="index.html">Index</a><a href="sentence-patterns.html">Sentence Pattern</a><a href="phrases.html">Phrases</a><a href="clauses.html" aria-current="page">Clauses</a><a href="fundamental-dimensions.html">Fundamental Dimensions</a><a href="sentence-skeleton.html">Sentence Skeleton</a><a href="exercises.html">Exercises</a></nav>
+<nav aria-label="Notes"><a href="index.html">Index</a><a href="sentence-patterns.html">Sentence Pattern</a><a href="phrases.html">Phrases</a><a href="clauses.html">Clauses</a><a href="fundamental-dimensions.html">Fundamental Dimensions</a><a href="sentence-skeleton.html" aria-current="page">Sentence Skeleton</a><a href="exercises.html">Exercises</a></nav>
 </div></header>
 <main>
-
+<nav class="subtabs" aria-label="Sections"><a href="sentence-skeleton.html">Sentence Skeleton</a><a href="building-blocks.html">Building-Block Patterns</a><a href="skeleton-qa.html" aria-current="page">Questions &amp; Answers</a></nav>
 <div class="page-head">
-<p class="eyebrow">The Building Blocks of Sentences</p>
-<h1>Clauses</h1>
-<p class="sub"></p>
+<p class="eyebrow">Sentence Skeleton</p>
+<h1>Questions &amp; Answers</h1>
+<p class="sub">Follow-up questions and their answers.</p>
 <div class="rule-line"></div>
 </div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
-<p class="lead">A <b class="kw kw1">clause</b> is a group of words that contains a <b class="kw">subject</b> and a <b class="kw">verb</b>. It can stand alone as a sentence, or be part of a larger one.</p>
-<p class="lead"><mark class="lab">Quick check</mark>: does it have a <b class="kw">subject</b>, and does it have a <b class="kw">verb</b>? If yes to both, it's a clause.</p>
 
-<h2 id="two-types">Two main types</h2>
-<div class="grid2 split">
-  <div class="card"><h3>Independent Clause <span class="st st1">stands alone</span></h3>
-    <p>A clause that can stand alone as a complete sentence. It has a subject and a verb and expresses a complete thought.</p>
-    <ul><li><em class="ex">She loves reading.</em></li><li><em class="ex">The sun is shining.</em></li><li><em class="ex">They went to the park.</em></li></ul></div>
-  <div class="card"><h3>Dependent Clause <span class="st st2">cannot stand alone &mdash; also called a subordinate clause</span></h3>
-    <p>A clause that cannot stand alone as a sentence. It begins with a subordinating conjunction and depends on an independent clause to complete its meaning.</p>
-    <ul><li><em class="ex">Because it was raining.</em></li><li><em class="ex">When I finish my homework.</em></li><li><em class="ex">Although she was tired.</em></li></ul></div>
+<h3>Q1. With 15 Minor Fixed Structures and 3 slots, shouldn't combinations be finite, not infinite?</h3>
+<div class="card">
+<p><b>Question:</b> <em>With only 15 Minor Fixed Structures and 3 slots (Subject, Verb, Object/Complement), shouldn't the number of possible sentence combinations be a large but finite number &mdash; not infinite?</em></p>
+<p><b>Answer:</b> You're right that 15 structures &times; 3 slots alone would only give a large, but finite, number of combinations. The real reason sentences are technically infinite isn't the slot count &mdash; it's something else: <b class="t t1">recursion</b>.</p>
+<p><b>What actually causes &ldquo;infinite&rdquo;:</b> The Object slot can be filled by a whole clause. That clause itself has its own Subject, Verb, and Object slots, which can again be filled by another clause. This can repeat without limit.</p>
+<p><b>A plain example showing the repeat:</b></p>
+<ul>
+<li><em class="ex">&ldquo;I know that he left.&rdquo;</em> &rarr; Object slot filled by a clause: &ldquo;he left&rdquo;</li>
+<li><em class="ex">&ldquo;I know that he said that he left.&rdquo;</em> &rarr; Object slot filled by a bigger clause, which itself contains another Object slot, filled by another clause</li>
+<li><em class="ex">&ldquo;I know that he said that she believed that he left.&rdquo;</em> &rarr; Same thing again, one more layer deep</li>
+</ul>
+<p>You can keep nesting &ldquo;that he said that she believed that&hellip;&rdquo; forever. Nothing in English grammar blocks this. That's what makes it infinite &mdash; not the 15 structures or 3 slots themselves, but the fact that a slot can be filled by a whole sentence, which has slots of its own.</p>
+<div class="rule"><b class="lab">Rule to know:</b> A slot can be filled by a clause &rarr; that clause has its own slots &rarr; repeat forever. This is called <b>recursion</b> in grammar &mdash; a structure that can contain a smaller copy of itself.</div>
+<p><b>Direct answer:</b> No &mdash; 15 structures and 3 slots by themselves would <em>not</em> be infinite; that part is finite math. The infinity comes specifically from clauses being able to sit inside other clauses' slots, over and over, with no fixed stopping point.</p>
 </div>
 
-<h2 id="types">Types of dependent clauses</h2>
-<p><em>eleven functional categories</em></p>
-<div class="tw types"><table>
-<thead><tr><th>Type</th><th>Function</th><th>Begins with</th><th>Examples</th></tr></thead>
-<tbody>
-<tr><td><b class="t t1">Noun Clause</b></td><td>Acts as a noun (subject, object, complement).</td><td class="begins">that, whether, if, who, whom, whose, what, which, whoever, whatever, etc.</td><td><em class="ex">I know that you are right.</em><br><em class="ex">What he said is true.</em><br><em class="ex">Whoever comes will enjoy the party.</em></td></tr>
-<tr><td><b class="t t1">Adjective Clause (Relative)</b></td><td>Modifies a noun or pronoun.</td><td class="begins">who, whom, whose, which, that, where, when, why</td><td><em class="ex">The girl who won the race is my sister.</em><br><em class="ex">This is the book that I read.</em></td></tr>
-<tr><td><b class="t t1">Adverb Clause</b></td><td>Modifies a verb, adjective, or another adverb.</td><td class="begins">subordinating conjunctions</td><td><em class="ex">I will call you when I arrive.</em><br><em class="ex">She studied hard because she wanted to pass.</em></td></tr>
-<tr><td><b class="t t1">Conditional Clause</b></td><td>Shows a condition or possible result.</td><td class="begins">if, unless, provided that, as long as</td><td><em class="ex">If it rains, we will stay home.</em><br><em class="ex">You can go out as long as you finish your homework.</em></td></tr>
-<tr><td><b class="t t1">Temporal Clause (Time)</b></td><td>Expresses time or duration.</td><td class="begins">when, while, after, before, until, since, as soon as</td><td><em class="ex">When the bell rings, class will start.</em><br><em class="ex">I will call you after I finish dinner.</em></td></tr>
-<tr><td><b class="t t1">Cause Clause</b></td><td>Shows reason or cause.</td><td class="begins">because, since, as, for, now that</td><td><em class="ex">I stayed home because I was sick.</em><br><em class="ex">Since you are late, you must hurry.</em></td></tr>
-<tr><td><b class="t t1">Concessive Clause</b></td><td>Shows contrast or an unexpected situation.</td><td class="begins">although, though, even though, while, whereas</td><td><em class="ex">Although it was late, she kept studying.</em><br><em class="ex">He is rich, while I am poor.</em></td></tr>
-<tr><td><b class="t t1">Place Clause</b></td><td>Indicates place or location.</td><td class="begins">where, wherever, everywhere</td><td><em class="ex">This is the place where I was born.</em><br><em class="ex">Go wherever you like.</em></td></tr>
-<tr><td><b class="t t1">Manner Clause</b></td><td>Describes the manner or way.</td><td class="begins">as, as if, as though</td><td><em class="ex">He sings as if he were a professional.</em><br><em class="ex">She looked at me as though she knew me.</em></td></tr>
-<tr><td><b class="t t1">Purpose Clause</b></td><td>Explains the goal or reason something is done.</td><td class="begins">so that, in order that</td><td><em class="ex">He works hard so that he can succeed.</em><br><em class="ex">She whispered so as not to wake the baby.</em></td></tr>
-<tr><td><b class="t t1">Result Clause</b></td><td>Shows the result or outcome of something.</td><td class="begins">so&hellip;that, such&hellip;that</td><td><em class="ex">She was so tired that she slept early.</em><br><em class="ex">It was such a loud noise that everyone turned around.</em></td></tr>
+<h3>Q2. Do all 15 tools work in every slot?</h3>
+<div class="card">
+<p><b>Question:</b> <em>If we take a Subject slot, do all the 15 tools go there? If we take a Verb slot, do all the 15 tools go there? If we take an Object/Complement slot, do all the 15 tools go there? (Not all at once &mdash; one at a time.)</em></p>
+<p><b>Answer:</b> No, not all 15 (or 20, counting the 5 Fundamental Dimensions) tools can fill every slot. Each tool has a specific &ldquo;home&rdquo; &mdash; some only work in one slot, some can appear in two, and several don't fit into the 3-slot model at all because they operate on the whole sentence, not a single slot.</p>
+</div>
+
+<h4>Subject slot &mdash; which tools can go here?</h4>
+<div class="tw"><table><thead><tr><th>Tool</th><th>Can it fill Subject?</th><th>Example</th></tr></thead><tbody>
+<tr><td>Gerund/Infinitive patterns</td><td>Yes</td><td><em class="ex">Learning English takes time.</em></td></tr>
+<tr><td>Embedded/Indirect Questions</td><td>Yes</td><td><em class="ex">What he did surprised me.</em></td></tr>
+<tr><td>Existential &ldquo;There&rdquo;</td><td>Yes (as dummy subject)</td><td><em class="ex">There were three friends.</em></td></tr>
+<tr><td>Cleft Sentences</td><td>Yes (can spotlight the subject)</td><td><em class="ex">It was Mario who won.</em></td></tr>
+<tr><td>Correlative Conjunctions</td><td>Yes (joining two subjects)</td><td><em class="ex">Both Mario and Guneet tried.</em></td></tr>
+<tr><td>Comparative Correlative</td><td>Yes (each half has its own subject)</td><td><em class="ex">The longer he tried, the more they laughed.</em></td></tr>
 </tbody></table></div>
 
-<div class="cols2" id="connecting-words">
-<div class="col">
-<p class="tag">&ndash;&ndash;&ndash; grouped by what relationship they signal &ndash;&ndash;&ndash;</p>
-<h3>Subordinating conjunctions</h3><p><em>introduce adverb clauses; &ldquo;that/if/whether&rdquo; are also reused for noun clauses</em></p>
-<div class="tw"><table><thead><tr><th>Category</th><th>Subordinating words</th></tr></thead><tbody>
-<tr><td><b class="t t2">Time</b></td><td>when, while, after, before, until, since, as soon as</td></tr>
-<tr><td><b class="t t2">Reason</b></td><td>because, since, as, now that</td></tr>
-<tr><td><b class="t t2">Contrast</b></td><td>although, though, even though, while, whereas</td></tr>
-<tr><td><b class="t t2">Condition</b></td><td>if, unless, as long as, provided that</td></tr>
-<tr><td><b class="t t2">Place</b></td><td>where, wherever, everywhere</td></tr>
-<tr><td><b class="t t2">Manner</b></td><td>as, as if, as though</td></tr>
-<tr><td><b class="t t2">Purpose</b></td><td>so that, in order that</td></tr></tbody></table></div>
-<div class="pair"><div><h3>Relative Pronouns</h3><p><em>introduce adjective clauses; also reused for noun clauses</em></p>
-<div class="tw"><table><thead><tr><th>Role in the clause</th><th>Words</th></tr></thead><tbody>
-<tr><td>Subject</td><td>who, which, that</td></tr><tr><td>Object</td><td>whom, which, that</td></tr><tr><td>Possessive</td><td>whose</td></tr></tbody></table></div></div><div><h3>Relative Adverbs</h3><p><em>introduce adjective clauses; also reused for noun clauses</em></p>
-<div class="tw"><table><thead><tr><th>Refers to</th><th>Word</th></tr></thead><tbody>
-<tr><td>Place</td><td>where</td></tr><tr><td>Time</td><td>when</td></tr><tr><td>Reason</td><td>why</td></tr></tbody></table></div></div></div>
-</div>
-<div class="col" id="combining">
-<h3>Combining clauses</h3>
-<p><em>These are the three main ways to connect two related sentences into one.</em></p>
-<h3>1. Using subordinating conjunctions</h3><p>Join a dependent clause to an independent clause.</p>
-<p><b>Dependent:</b> <em class="ex">Because it was raining</em><br><b>Independent:</b> <em class="ex">We stayed home.</em><br><b>Combined:</b> <em class="ex">Because it was raining, we stayed home.</em></p>
-<h3>2. Using relative pronouns</h3><p>Join an adjective clause to a noun.</p>
-<p><em class="ex">The boy broke the window. The boy apologized.</em><br><b>Combined:</b> <em class="ex">The boy who broke the window apologized.</em></p>
-<h3>3. Using semicolons or connectors</h3><p>For joining two independent clauses without a subordinating conjunction.</p>
-<p><em class="ex">I wanted to go out; it was raining.</em><br><em class="ex">I wanted to go out; however, it was raining.</em></p>
-<div class="note"><p><b>Note:</b> common connectors: <em>however, therefore, moreover, nevertheless, consequently, meanwhile</em></p></div>
-</div>
-</div>
+<h4>Verb slot &mdash; which tools can go here?</h4>
+<div class="tw"><table><thead><tr><th>Tool</th><th>Can it fill Verb?</th><th>Example</th></tr></thead><tbody>
+<tr><td>Voice (active/passive)</td><td>Yes</td><td><em class="ex">The chair was tested.</em></td></tr>
+<tr><td>Mood (indicative/imperative/subjunctive)</td><td>Yes</td><td><em class="ex">Take it.</em> / <em class="ex">It's essential that he sit still.</em></td></tr>
+</tbody></table></div>
 
-<h2 id="mistakes">Common mistakes</h2>
-<div class="mistake"><span class="g bad">&#10007;</span><span class="bad">Because that is not my pen. <span class="why">(Incomplete &mdash; a dependent clause left dangling on its own)</span></span>
-<span class="g ok">&#10003;</span><span class="ok">That is not my pen. <span class="why">(Complete &mdash; an independent clause)</span></span></div>
-<div class="mistake"><span class="g bad">&#10007;</span><span class="bad">Because he was tired. <span class="why">(Incomplete)</span></span>
-<span class="g ok">&#10003;</span><span class="ok">Because he was tired, he went to bed. <span class="why">(Complete)</span></span></div>
-<div class="mistake"><span class="g bad">&#10007;</span><span class="bad">She left early which I was surprised. <span class="why">(Incorrect &mdash; &ldquo;which&rdquo; needs a noun or clause to modify)</span></span>
-<span class="g ok">&#10003;</span><span class="ok">She left early, which surprised me. <span class="why">(Correct)</span></span></div>
+<h4>Object/Complement slot &mdash; which tools can go here?</h4>
+<div class="tw"><table><thead><tr><th>Tool</th><th>Can it fill Object/Complement?</th><th>Example</th></tr></thead><tbody>
+<tr><td>Degrees of Comparison</td><td>Yes</td><td><em class="ex">Mario is as brave as his friends.</em></td></tr>
+<tr><td>So&hellip;that / Such&hellip;that</td><td>Yes</td><td><em class="ex">The chair was so strange that nobody believed him.</em></td></tr>
+<tr><td>Too&hellip;to / Enough&hellip;to</td><td>Yes</td><td><em class="ex">He was brave enough to try again.</em></td></tr>
+<tr><td>Gerund vs Infinitive Patterns</td><td>Yes (as object)</td><td><em class="ex">He avoided sitting incorrectly.</em></td></tr>
+<tr><td>Embedded/Indirect Questions</td><td>Yes</td><td><em class="ex">I wonder if he'll try again.</em></td></tr>
+<tr><td>Reported Speech</td><td>Yes</td><td><em class="ex">He said that he was happy.</em></td></tr>
+<tr><td>Wish / If Only</td><td>Yes</td><td><em class="ex">I wish I had real friends.</em></td></tr>
+</tbody></table></div>
 
-<div class="remember"><h3>Remember</h3><ul>
-<li>A clause must have a subject and a verb &mdash; that's what separates it from a phrase.</li>
-<li>Independent clauses can stand alone; dependent clauses need an independent clause to complete their meaning.</li>
-<li>Subordinating conjunctions signal the relationship between the two ideas &mdash; time, reason, contrast, condition, place, or manner.</li>
-<li>Practice combining clauses for stronger, more varied sentences.</li></ul></div>
+<h4>Tools that don't fill any single slot &mdash; they operate on the whole sentence</h4>
+<div class="tw"><table><thead><tr><th>Tool</th><th>Why it doesn't fit a slot</th></tr></thead><tbody>
+<tr><td>Conditionals (if-clauses)</td><td>Connects two whole clauses, not one slot</td></tr>
+<tr><td>Purpose Clauses (so that / in order to)</td><td>Attaches extra info to the whole clause (adverbial)</td></tr>
+<tr><td>Concessive Clauses (although/despite)</td><td>Same &mdash; adverbial, attached to the whole clause</td></tr>
+<tr><td>Word Order/Inversion</td><td>Changes overall clause word order, not one slot</td></tr>
+<tr><td>Question Tags</td><td>Attached to the end of a full sentence, not inside any slot</td></tr>
+</tbody></table></div>
 
-<div class="pager"><a href="phrases.html"><span class="script">previous</span><br>&larr; Phrases</a><a href="fundamental-dimensions.html" style="text-align:right"><span class="script">next</span><br>Fundamental Dimensions &rarr;</a></div>
+<div class="remember"><h3>Summary</h3><p>Not all tools are universal. Each tool has a specific home: Subject-only, Verb-only, Object/Complement-only, some flexible, and some outside the slot system entirely.</p></div>
+
+<div class="pager"><a href="building-blocks.html"><span class="script">previous</span><br>&larr; Building-Block Patterns</a><a href="exercises.html" style="text-align:right"><span class="script">next</span><br>Exercises &rarr;</a></div>
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
 </main>
 <script>
