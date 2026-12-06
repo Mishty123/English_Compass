@@ -3,7 +3,7 @@
   var SHEET_LIVE = 'https://docs.google.com/spreadsheets/d/1M2sRm-pwJTl4-x2Ht2OhwfA5PqVOJboLJjTg5KKwaDM/gviz/tq?tqx=out:csv&headers=1&sheet=Lines';
   var SET_SIZE = 12;
   var STARTER = [
-    { line: "I don't think that's something for you to say when you ran away from home in high school.", pats: [
+    { line: "I don't think that's something for you to say when you ran away from home in high school.", img: "images/for_you_to.png", pats: [
       { p: "for + object pronoun + to-infinitive (for you to say)", m: "In the frame \"That's not something for you to say\", it calls out hypocrisy: the other person can't criticise this, because of their own past actions. Similar: \"You're not one to talk.\"",
         e: ["I don't think that's something for you to say when you always show up late.", "You're not one to talk. You haven't started your part yet either."],
         g: "\"for you to say\" = for + object pronoun + to-infinitive. \"you\" is the doer of \"to say\", and the whole phrase describes \"something\"." },
