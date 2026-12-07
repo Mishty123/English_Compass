@@ -61,6 +61,8 @@ main{max-width:1600px;margin:0 auto;padding:30px clamp(18px,4vw,56px) 70px}
 .toc ol{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
 .toc a{display:inline-block;font-size:.84rem;text-decoration:none;color:var(--teal);background:var(--th);border-radius:999px;padding:3px 11px}
 .toc a:hover{background:#d4e3e6}
+.toc .sub{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:8px;padding-left:10px;border-left:2px solid var(--line);vertical-align:middle}
+.toc .sub a{background:#fff;border:1px solid var(--line);font-size:.8rem}
 
 /* ---- cards & layout ---- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
@@ -342,22 +344,22 @@ table.vt td:nth-child(4){font-style:italic}
 <p>Everything else (extra phrases, clauses, adjectives, adverbs) adds detail onto these parts or onto the clause as a whole. A few verbs also need an adverbial to be complete (SVA, SVOA). Once you can spot these parts, you can understand almost any sentence, no matter how complicated it looks.</p>
 <div class="note"><p><b>Exceptions:</b> commands drop the subject (<em class="ex">Close the door.</em>), and minor sentences have no finite verb (<em class="ex">To the library.</em> &mdash; see Section E, vi).</p></div>
 
-<h2 id="subject">Part 1 &mdash; The Subject</h2>
+<h3 id="subject">Part 1 &mdash; The Subject</h3>
 <p>The subject is who or what the sentence is about. It can be built in a few ways:</p>
-<h3>1. Subject + Phrase(s)</h3>
+<h4>1. Subject + Phrase(s)</h4>
 <p>A phrase is a small group of words (no subject + verb of its own) that adds detail.</p>
 <ul>
 <li><em class="ex">&ldquo;The very tall man arrived.&rdquo;</em> (adjective phrase: &ldquo;very tall&rdquo;)</li>
 <li><em class="ex">&ldquo;The man in the blue shirt arrived.&rdquo;</em> (prepositional phrase)</li>
 <li><em class="ex">&ldquo;The man standing near the door arrived.&rdquo;</em> (participial phrase)</li>
 </ul>
-<h3>2. Subject + Clause</h3>
+<h4>2. Subject + Clause</h4>
 <p>A clause is a bigger unit &mdash; it has its own subject + verb inside it. It can work in two ways:</p>
 <ul>
 <li><b>A relative clause modifies a noun in the subject:</b> <em class="ex">&ldquo;The man who called me yesterday arrived.&rdquo;</em> (it modifies &ldquo;man&rdquo;)</li>
 <li><b>A noun clause is the subject itself:</b> <em class="ex">&ldquo;What he said surprised me.&rdquo;</em></li>
 </ul>
-<h3>3. The subject is itself a phrase</h3>
+<h4>3. The subject is itself a phrase</h4>
 <ul>
 <li><em class="ex">&ldquo;Learning English takes time.&rdquo;</em> (gerund phrase)</li>
 <li><em class="ex">&ldquo;To succeed requires patience.&rdquo;</em> (infinitive phrase)</li>
@@ -366,7 +368,7 @@ table.vt td:nth-child(4){font-style:italic}
 <ul class="formulas"><li>Subject + [phrase(s)] &nbsp;and/or&nbsp; [clause] &nbsp;&mdash;&nbsp; or the whole subject is a phrase or noun clause</li></ul>
 <p>The two can combine: <em class="ex">&ldquo;The tall man who called me yesterday arrived.&rdquo;</em></p>
 
-<h2 id="verb">Part 2 &mdash; What Comes in the Verb</h2>
+<h3 id="verb">Part 2 &mdash; What Comes in the Verb</h3>
 
 <div class="cols2 verbcols">
 <div class="col">
@@ -384,7 +386,7 @@ table.vt td:nth-child(4){font-style:italic}
 </div>
 </div>
 
-<h3>What each piece of the verb phrase does</h3>
+<h4>What each piece of the verb phrase does</h4>
 <div class="tw"><table><thead><tr><th>Position</th><th>Piece</th><th>The next word takes</th><th>What it adds</th><th>Example</th></tr></thead><tbody>
 <tr><td>1</td><td><b>Modal</b> (can, could, may, might, will, would, shall, should, must)</td><td>base verb</td><td>ability, possibility, permission, obligation, prediction</td><td><em class="ex">She might sing.</em></td></tr>
 <tr><td>2</td><td><b>Have</b> (perfect)</td><td>past participle (V3)</td><td>action completed, or still relevant now</td><td><em class="ex">She has sung.</em></td></tr>
@@ -394,7 +396,7 @@ table.vt td:nth-child(4){font-style:italic}
 </tbody></table></div>
 <div class="note"><p><b>Do-support:</b> questions and negatives with no other helper borrow <em>do / does / did</em> as the auxiliary: <em class="ex">Do you sing?</em> / <em class="ex">She doesn't sing.</em></p></div>
 
-<h3>Which grammar tools work inside the Verb slot</h3>
+<h4>Which grammar tools work inside the Verb slot</h4>
 <div class="tw"><table><thead><tr><th>Tool</th><th>What it controls in the verb phrase</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Tense</b></td><td>The form of the first verb in the phrase: present or past.</td><td><em class="ex">She sings.</em> / <em class="ex">She sang.</em></td></tr>
 <tr><td><b>Aspect</b></td><td>Simple, progressive (be + -ing), perfect (have + V3), perfect continuous.</td><td><em class="ex">She has been singing.</em></td></tr>
@@ -405,7 +407,7 @@ table.vt td:nth-child(4){font-style:italic}
 </tbody></table></div>
 <p class="note"><b>Not in this table:</b> causative constructions, preference structures and gerund vs. infinitive patterns start with a verb, but what makes them work is what comes <em>after</em> it (an object, or a non-finite verb in the Object/Complement slot). They are covered in Part 3 and in Q2 on the Questions &amp; Answers tab.</p>
 
-<h2 id="after-verb">Part 3 &mdash; What Comes After the Verb</h2>
+<h3 id="after-verb">Part 3 &mdash; What Comes After the Verb</h3>
 <p>This is the slot that directly controls your clause pattern slots (S-V-O-C-A). It dictates what must follow the verb to make the clause grammatically complete. What follows the verb depends entirely on what type of verb it is.</p>
 <div class="tw"><table class="vt"><thead><tr><th>Verb type</th><th>Required slots</th><th>What it does</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Intransitive</b></td><td><span class="chip s">S</span> + <span class="chip v">V</span><br><em>or</em> <span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip a">A</span></td><td>Takes no object; the action stays with the subject. A few intransitive verbs also need an adverbial to be complete.</td><td>The rain <sub class="lbl">S</sub> stopped <sub class="lbl">V</sub>.<br>She <sub class="lbl">S</sub> lives <sub class="lbl">V</sub> in Raleigh <sub class="lbl">A</sub>.</td></tr>
@@ -418,7 +420,7 @@ table.vt td:nth-child(4){font-style:italic}
 
 <p class="note"><b>More detail:</b> see <em>Verb Basics</em> &rarr; <em>Verb Types</em> &rarr; <em>Lexical verbs</em> for the full breakdown of what follows each verb type.</p>
 
-<h3>Full Combined Formula</h3>
+<h4>Full Combined Formula</h4>
 <ul class="formulas"><li>Subject + [phrase(s) or clause] + verb phrase (0&ndash;3 aux verbs + main verb) + {nothing / C / O / IO + DO / O + OC / A}</li></ul>
 <p>The last part depends on the verb type: intransitive (nothing, or an adverbial), copular (complement or adverbial), monotransitive (object), ditransitive (two objects), or complex transitive (object plus complement or adverbial).</p>
 
@@ -503,7 +505,10 @@ table.vt td:nth-child(4){font-style:italic}
   var hs=document.querySelectorAll('main h2[id]'), toc=document.getElementById('toc');
   if(!toc||hs.length<3)return;
   var ol=toc.querySelector('ol');
-  hs.forEach(function(h){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.getAttribute('data-short')||h.textContent;li.appendChild(a);ol.appendChild(li);});
+  hs.forEach(function(h){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.getAttribute('data-short')||h.textContent;li.appendChild(a);
+    var subs=[],n=h.nextElementSibling;while(n&&n.tagName!=='H2'){if(n.tagName==='H3'&&n.id)subs.push(n);n=n.nextElementSibling;}
+    if(subs.length){var g=document.createElement('span');g.className='sub';subs.forEach(function(x){var b=document.createElement('a');b.href='#'+x.id;b.textContent=x.textContent;g.appendChild(b);});li.appendChild(g);}
+    ol.appendChild(li);});
   toc.hidden=false;
 })();
 </script>
