@@ -299,6 +299,23 @@ table.vt td:nth-child(4){font-style:italic}
 .imgcols>.col:first-child{border-right:0}
 .sfsvg{max-width:520px}
 
+
+/* ---- sticky tab bar + in-page tab panels ---- */
+.tabbar{position:sticky;top:var(--hh,58px);z-index:20;background:var(--bg);margin:14px 0 18px;padding:8px 0 0;border-bottom:2px solid var(--teal)}
+.trow{display:flex;flex-wrap:wrap;gap:6px}
+.trow.main button{font-family:var(--display);font-size:1.02rem;color:var(--teal);background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:9px 20px 8px;cursor:pointer;margin-bottom:-2px;transition:background .15s}
+.trow.main button:hover{background:var(--th)}
+.trow.main button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.trow.tier2{padding:8px 0 10px;gap:6px 8px;background:var(--card);margin:0 -2px;padding-left:12px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.trow.tier2[hidden]{display:none}
+.trow.tier2 button{font-family:var(--serif);font-size:.88rem;color:var(--teal);background:var(--th);border:1px solid transparent;border-radius:999px;padding:4px 13px;cursor:pointer}
+.trow.tier2 button:hover{border-color:var(--teal)}
+.trow.tier2 button[aria-selected="true"]{background:#fff;border-color:var(--teal);font-weight:700;box-shadow:inset 0 -3px 0 var(--teal)}
+.tabbar button:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+@media(max-width:700px){.trow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.trow::-webkit-scrollbar{display:none}.trow button{flex:0 0 auto;white-space:nowrap}.trow.main button{padding:7px 14px;font-size:.95rem}.trow.tier2{padding-bottom:8px;margin:0}}
+.tp[hidden]{display:none}
+.tp>h3:first-child{font-size:1.65rem;margin:8px 0 10px}
+.tp>h2:first-child{margin-top:8px}
 </style>
 </head>
 <body class="pg">
@@ -315,10 +332,24 @@ table.vt td:nth-child(4){font-style:italic}
 <p class="sub">Where each grammar tool goes inside a sentence &mdash; which slot it can fill, and how to combine them.</p>
 <div class="rule-line"></div>
 </div>
-<nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
 <div class="note"><p><b>How this note relates to &ldquo;Fundamental Dimensions &amp; Minor Fixed Structures&rdquo;:</b> that note lists individual grammar tools (passive voice, so&hellip;that, cleft sentences, etc.) &mdash; each with its own fixed formula. This note explains <em>where</em> those tools go inside a sentence &mdash; which slot (Subject, Verb, Object/Complement) each one can fill, and how to combine them.</p>
 <p><em>Related notes:</em> <a href="fundamental-dimensions.html">Fundamental Dimensions</a>, <a href="clauses.html">Clauses</a> and <a href="phrases.html">Phrases</a> (types and examples of the building blocks).</p></div>
 
+<div class="tabbar" id="tabbar">
+<div class="trow main" role="tablist" aria-label="Sentence Skeleton sections">
+<button type="button" role="tab" data-t="tools-vs-blocks">Tools vs. Blocks</button>
+<button type="button" role="tab" data-t="big-picture">The Big Picture</button>
+<button type="button" role="tab" data-t="slot-reference">Reference</button>
+</div>
+<div class="trow tier2" id="subrow" role="tablist" aria-label="Inside The Big Picture" hidden>
+<button type="button" role="tab" data-t="big-picture">Overview</button>
+<button type="button" role="tab" data-t="subject">Part 1 &mdash; The Subject</button>
+<button type="button" role="tab" data-t="verb">Part 2 &mdash; What Comes in the Verb</button>
+<button type="button" role="tab" data-t="after-verb">Part 3 &mdash; What Comes After the Verb</button>
+<button type="button" role="tab" data-t="self-check">Self-check</button>
+</div>
+</div>
+<section class="tp" data-p="tools-vs-blocks" hidden>
 <h2 id="tools-vs-blocks">Visual: Tools vs. Blocks</h2>
 <p><b class="t t1">Tools</b> (from Fundamental Dimensions &amp; Minor Fixed Structures) are fixed formulas. <b class="t t3">Blocks</b> are the slots of the sentence skeleton: Subject, Verb, Object / Complement, and the Adverbial (required in some patterns, an optional extra in others). Each tool has its own home: most fit one slot, a few fit two or three, and some belong to the whole sentence instead. The shaded, italic chips are dependent clause types (from the Clauses page) &mdash; they follow the same idea.</p>
 <div class="map">
@@ -337,13 +368,17 @@ table.vt td:nth-child(4){font-style:italic}
   <div class="mwhole"><div class="mh">Whole sentence<small>no single slot &mdash; these work on the full clause</small></div><div class="mrow"><span class="mc">Conditionals</span><span class="mc">Word order / inversion</span><span class="mc">Purpose clauses</span><span class="mc">Concessive clauses</span><span class="mc">Question tags</span></div></div>
   <p class="mkey"><span class="mc cl">shaded italic</span> = a dependent clause type, not a tool &nbsp;&middot;&nbsp; <span class="mc multi">dotted outline</span> = the tool can also go in another slot, or work on the whole sentence</p>
 </div>
+</section>
 
+<section class="tp" data-p="big-picture" data-group="big-picture" hidden>
 <h2 id="big-picture">The Big Picture</h2>
 <p>Almost every full clause &mdash; no matter how long or complex &mdash; is built around this core skeleton:</p>
 <ul class="formulas"><li><b>SUBJECT + VERB + (COMPLEMENT / OBJECT)</b></li></ul>
 <p>Everything else (extra phrases, clauses, adjectives, adverbs) adds detail onto these parts or onto the clause as a whole. A few verbs also need an adverbial to be complete (SVA, SVOA). Once you can spot these parts, you can understand almost any sentence, no matter how complicated it looks.</p>
 <div class="note"><p><b>Exceptions:</b> commands drop the subject (<em class="ex">Close the door.</em>), and minor sentences have no finite verb (<em class="ex">To the library.</em> &mdash; see Section E, vi).</p></div>
+</section>
 
+<section class="tp" data-p="subject" data-group="big-picture" hidden>
 <h3 id="subject">Part 1 &mdash; The Subject</h3>
 <p>The subject is who or what the sentence is about. It can be built in a few ways:</p>
 <h4>1. Subject + Phrase(s)</h4>
@@ -367,7 +402,9 @@ table.vt td:nth-child(4){font-style:italic}
 <div class="note"><p>A clause is made of phrases plus its own subject/verb &mdash; so a clause is not a separate, unrelated category from a phrase; it's a bigger structure that contains phrases.</p></div>
 <ul class="formulas"><li>Subject + [phrase(s)] &nbsp;and/or&nbsp; [clause] &nbsp;&mdash;&nbsp; or the whole subject is a phrase or noun clause</li></ul>
 <p>The two can combine: <em class="ex">&ldquo;The tall man who called me yesterday arrived.&rdquo;</em></p>
+</section>
 
+<section class="tp" data-p="verb" data-group="big-picture" hidden>
 <h3 id="verb">Part 2 &mdash; What Comes in the Verb</h3>
 
 <div class="cols2 verbcols">
@@ -406,7 +443,9 @@ table.vt td:nth-child(4){font-style:italic}
 <tr><td><b>Phrasal verbs</b></td><td>Verb + particle that act as one unit.</td><td><em class="ex">They gave up the plan.</em></td></tr>
 </tbody></table></div>
 <p class="note"><b>Not in this table:</b> causative constructions, preference structures and gerund vs. infinitive patterns start with a verb, but what makes them work is what comes <em>after</em> it (an object, or a non-finite verb in the Object/Complement slot). They are covered in Part 3 and in Q2 on the Questions &amp; Answers tab.</p>
+</section>
 
+<section class="tp" data-p="after-verb" data-group="big-picture" hidden>
 <h3 id="after-verb">Part 3 &mdash; What Comes After the Verb</h3>
 <p>This is the slot that directly controls your clause pattern slots (S-V-O-C-A). It dictates what must follow the verb to make the clause grammatically complete. What follows the verb depends entirely on what type of verb it is.</p>
 <div class="tw"><table class="vt"><thead><tr><th>Verb type</th><th>Required slots</th><th>What it does</th><th>Example</th></tr></thead><tbody>
@@ -423,8 +462,10 @@ table.vt td:nth-child(4){font-style:italic}
 <h4>Full Combined Formula</h4>
 <ul class="formulas"><li>Subject + [phrase(s) or clause] + verb phrase (0&ndash;3 aux verbs + main verb) + {nothing / C / O / IO + DO / O + OC / A}</li></ul>
 <p>The last part depends on the verb type: intransitive (nothing, or an adverbial), copular (complement or adverbial), monotransitive (object), ditransitive (two objects), or complex transitive (object plus complement or adverbial).</p>
+</section>
 
-<h3>Quick Self-Check Questions</h3>
+<section class="tp" data-p="self-check" data-group="big-picture" hidden>
+<h3 id="self-check">Quick Self-Check Questions</h3>
 <ul>
 <li>What is the subject? Is it modified by a phrase or a clause?</li>
 <li>How many auxiliary verbs are there (0&ndash;3)? What's the main verb?</li>
@@ -432,7 +473,9 @@ table.vt td:nth-child(4){font-style:italic}
 <li>Based on that, what comes after &mdash; nothing, an object (or two), a complement, or an adverbial?</li>
 <li>Which of the 7 patterns (SV, SVC, SVO, SVOO, SVOC, SVA, SVOA) does it match?</li>
 </ul>
+</section>
 
+<section class="tp" data-p="slot-reference" hidden>
 <h2 id="slot-reference">Reference: What Fills Each Slot, and What Reshapes the Clause</h2>
 <p>Every other grammar topic belongs to one of two groups on top of the basic clause patterns (<a href="sentence-patterns.html#patterns">Sentence Patterns, Part 2</a>). <b><em>Layer A</em></b> fills a slot inside a pattern. <b><em>Layer B</em></b> is a transformation applied to a whole clause, independent of which pattern it uses.</p>
 <h3>Layer A &mdash; Slot-Fillers <small>(fill the S / V / O-C / A slots)</small></h3>
@@ -496,20 +539,40 @@ table.vt td:nth-child(4){font-style:italic}
 
 <div class="remember"><h3>The full picture, in one line</h3>
 <p>A sentence = one or more basic patterns (<a href="sentence-patterns.html#patterns">Sentence Patterns, Part 2</a>), each slot optionally filled by a phrase or dependent clause (Layer A) instead of a single word, with the whole clause optionally reshaped by voice, mood, a conditional pairing, inversion, or reported speech (Layer B) &mdash; and the whole thing has a purpose and a structure (see <a href="sentence-types.html">Sentence Types</a>).</p></div>
+</section>
 
 <div class="pager"><a href="minor-structures.html"><span class="script">previous</span><br>&larr; Minor Fixed Structures</a><a href="building-blocks.html" style="text-align:right"><span class="script">next</span><br>Building-Block Patterns &rarr;</a></div>
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
 </main>
 <script>
 (function(){
-  var hs=document.querySelectorAll('main h2[id]'), toc=document.getElementById('toc');
-  if(!toc||hs.length<3)return;
-  var ol=toc.querySelector('ol');
-  hs.forEach(function(h){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.getAttribute('data-short')||h.textContent;li.appendChild(a);
-    var subs=[],n=h.nextElementSibling;while(n&&n.tagName!=='H2'){if(n.tagName==='H3'&&n.id)subs.push(n);n=n.nextElementSibling;}
-    if(subs.length){var g=document.createElement('span');g.className='sub';subs.forEach(function(x){var b=document.createElement('a');b.href='#'+x.id;b.textContent=x.textContent;g.appendChild(b);});li.appendChild(g);}
-    ol.appendChild(li);});
-  toc.hidden=false;
+  var bar=document.getElementById('tabbar'), site=document.querySelector('.site'), sub=document.getElementById('subrow');
+  var panels=[].slice.call(document.querySelectorAll('.tp')), ids=panels.map(function(p){return p.getAttribute('data-p');});
+  function setHH(){document.documentElement.style.setProperty('--hh',(site?site.offsetHeight:58)+'px');}
+  setHH(); window.addEventListener('resize',setHH);
+  function show(id,scroll){
+    if(ids.indexOf(id)<0)id=ids[0];
+    var p=panels.filter(function(x){return x.getAttribute('data-p')===id;})[0];
+    var inBP=p.getAttribute('data-group')==='big-picture';
+    panels.forEach(function(x){x.hidden=(x!==p);});
+    sub.hidden=!inBP;
+    [].forEach.call(bar.querySelectorAll('button'),function(b){
+      var t=b.getAttribute('data-t'), main=b.parentNode.classList.contains('main');
+      var on=main?(t===(inBP?'big-picture':id)):(t===id);
+      b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; if(on&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-40);
+    });
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+    if(scroll){var top=bar.getBoundingClientRect().top+window.pageYOffset-(site?site.offsetHeight:58)-8; if(window.pageYOffset>top)window.scrollTo({top:top,behavior:'auto'});}
+  }
+  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-t]'); if(b)show(b.getAttribute('data-t'),true);});
+  bar.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    var row=e.target.closest('.trow'); if(!row)return;
+    var bs=[].slice.call(row.querySelectorAll('button')), i=bs.indexOf(e.target); if(i<0)return;
+    var n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length]; n.focus(); n.click(); e.preventDefault();
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),false);});
+  show(location.hash.slice(1),false);
 })();
 </script>
 </body>
