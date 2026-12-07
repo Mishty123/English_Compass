@@ -201,10 +201,12 @@ h2{border-bottom:1px solid var(--line);padding-bottom:6px}
 .cols2 td:first-child{font-weight:700}
 .cols2 .tw td:nth-child(2){color:var(--c3)}
 /* sub-tabs */
-.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding-top:4px}
-.subtabs a{font-family:var(--display);font-size:1rem;text-decoration:none;color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 18px;transition:background .15s,border-color .15s}
-.subtabs a:hover{border-color:var(--c1)}
-.subtabs a[aria-current="page"]{background:var(--th);border-color:var(--teal);font-weight:700;box-shadow:inset 0 -3px 0 var(--teal)}
+.subtabs{display:flex;flex-wrap:wrap;gap:2px 6px;margin:20px 0 0;padding:0;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:var(--hh,58px);z-index:20}
+.subtabs.static{position:static}
+.subtabs a{font-family:var(--display);font-size:1rem;text-decoration:none;color:var(--muted);padding:10px 16px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.subtabs a:hover{color:var(--teal)}
+.subtabs a[aria-current="page"]{color:var(--teal);background:var(--th);border-bottom-color:var(--teal);border-radius:10px 10px 0 0}
+@media(max-width:700px){.subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subtabs::-webkit-scrollbar{display:none}.subtabs a{white-space:nowrap;padding:9px 12px 8px}}
 /* tools-vs-blocks map */
 .map{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 12px;margin:14px 0}
 .map-top{background:var(--th);border-radius:10px;padding:10px 16px;text-align:center;color:var(--teal);box-shadow:inset 0 4px 0 var(--teal)}
@@ -315,15 +317,16 @@ table.vt td:nth-child(4){font-style:italic}
 <nav aria-label="Notes"><a href="index.html">Index</a><a href="sentence-patterns.html">Sentence Pattern</a><a href="phrases.html" aria-current="page">Clause Builder</a><a href="sentence-skeleton.html">Sentence Skeleton</a><a href="exercises.html">Exercises</a></nav>
 </div></header>
 <main>
-<nav class="subtabs" aria-label="Clause Builder"><a href="phrases.html">Phrases</a><a href="clauses.html">Clauses</a><a href="fundamental-dimensions.html" aria-current="page">Fundamental Dimensions</a><a href="minor-structures.html">Minor Fixed Structures</a></nav>
-<div class="dim-layout">
-<div class="dim-intro">
 <div class="page-head">
 <p class="eyebrow">English Grammar Reference</p>
 <h1>Fundamental Dimensions</h1>
 <p class="sub">Five major systems that govern how a clause's meaning is built. Every clause you write sits somewhere on each of these five scales at once.</p>
 <div class="rule-line"></div>
 </div>
+<nav class="subtabs" aria-label="Clause Builder"><a href="phrases.html">Phrases</a><a href="clauses.html">Clauses</a><a href="fundamental-dimensions.html" aria-current="page">Fundamental Dimensions</a><a href="minor-structures.html">Minor Fixed Structures</a></nav>
+<div class="dim-layout">
+<div class="dim-intro">
+
 <figure class="dim-map"><a href="img/dimensions-map.png" target="_blank" rel="noopener" aria-label="Open the map larger"><img src="img/dimensions-map.png" width="1900" height="985" alt="Chart of where each tool and clause sits in a sentence: Subject, Verb, Object or Complement, Adverbial and Whole sentence. The five Fundamental Dimensions are highlighted and numbered: 1 Voice and 2 Mood in the Verb column, 3 Conditionals in Adverbial and Whole sentence, 4 Word order in Whole sentence, 5 Reported speech in Object or Complement."></a><figcaption>The five Fundamental Dimensions are highlighted and numbered 1&ndash;5. Tap the picture to see it larger.</figcaption></figure>
 </div>
 <div class="card" id="voice"><p class="kicker">1 &middot; Fundamental Dimension</p><h3>Voice — Active & Passive</h3><p>Whether the subject performs the action (active) or receives it (passive), across all four aspects.</p><div class="tw"><table><thead><tr><th>Aspect</th><th>Active</th><th>Passive</th></tr></thead><tbody><tr><td><b>Simple</b></td><td>Subject + verb</td><td>Subject + is/was + V3</td></tr><tr><td><b>Progressive</b></td><td>Subject + is/was + V-ing</td><td>Subject + is/was + being + V3</td></tr><tr><td><b>Perfect</b></td><td>Subject + has/had + V3</td><td>Subject + has/had + been + V3</td></tr><tr><td><b>Perfect Continuous</b></td><td>Subject + has/had + been + V-ing</td><td>rarely used in modern English</td></tr></tbody></table></div><ul class="exs"><li><em class="ex">Mario tests his friends. → His friends are tested (by Mario).</em></li><li><em class="ex">Mario is testing his friends. → His friends are being tested.</em></li><li><em class="ex">Mario has tested his friends. → His friends have been tested.</em></li></ul><div class="rule"><b class="lab">Rule to know:</b> Passive voice shifts focus away from the doer. Only include “by + agent” when the doer genuinely matters to the meaning.</div></div>
@@ -344,5 +347,6 @@ table.vt td:nth-child(4){font-style:italic}
   toc.hidden=false;
 })();
 </script>
+<script>(function(){var s=document.querySelector('.site');function h(){document.documentElement.style.setProperty('--hh',(s?s.offsetHeight:58)+'px');}h();window.addEventListener('resize',h);})();</script>
 </body>
 </html>
