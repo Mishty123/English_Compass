@@ -338,11 +338,10 @@ table.vt td:nth-child(4){font-style:italic}
 <div class="tabbar" id="tabbar">
 <div class="trow main" role="tablist" aria-label="Sentence Skeleton sections">
 <button type="button" role="tab" data-t="tools-vs-blocks">Tools vs. Blocks</button>
-<button type="button" role="tab" data-t="big-picture">The Big Picture</button>
+<button type="button" role="tab" data-t="subject">The Big Picture</button>
 <button type="button" role="tab" data-t="slot-reference">Reference</button>
 </div>
 <div class="trow tier2" id="subrow" role="tablist" aria-label="Inside The Big Picture" hidden>
-<button type="button" role="tab" data-t="big-picture">Overview</button>
 <button type="button" role="tab" data-t="subject">Part 1 &mdash; The Subject</button>
 <button type="button" role="tab" data-t="verb">Part 2 &mdash; What Comes in the Verb</button>
 <button type="button" role="tab" data-t="after-verb">Part 3 &mdash; What Comes After the Verb</button>
@@ -368,10 +367,8 @@ table.vt td:nth-child(4){font-style:italic}
   <div class="mwhole"><div class="mh">Whole sentence<small>no single slot &mdash; these work on the full clause</small></div><div class="mrow"><span class="mc">Conditionals</span><span class="mc">Word order / inversion</span><span class="mc">Purpose clauses</span><span class="mc">Concessive clauses</span><span class="mc">Question tags</span></div></div>
   <p class="mkey"><span class="mc cl">shaded italic</span> = a dependent clause type, not a tool &nbsp;&middot;&nbsp; <span class="mc multi">dotted outline</span> = the tool can also go in another slot, or work on the whole sentence</p>
 </div>
-</section>
 
-<section class="tp" data-p="big-picture" data-group="big-picture" hidden>
-<h2 id="big-picture">The Big Picture</h2>
+<h2 id="core-skeleton">The Core Skeleton</h2>
 <p>Almost every full clause &mdash; no matter how long or complex &mdash; is built around this core skeleton:</p>
 <ul class="formulas"><li><b>SUBJECT + VERB + (COMPLEMENT / OBJECT)</b></li></ul>
 <p>Everything else (extra phrases, clauses, adjectives, adverbs) adds detail onto these parts or onto the clause as a whole. A few verbs also need an adverbial to be complete (SVA, SVOA). Once you can spot these parts, you can understand almost any sentence, no matter how complicated it looks.</p>
@@ -551,6 +548,7 @@ table.vt td:nth-child(4){font-style:italic}
   function setHH(){document.documentElement.style.setProperty('--hh',(site?site.offsetHeight:58)+'px');}
   setHH(); window.addEventListener('resize',setHH);
   function show(id,scroll){
+    if(id==='big-picture')id='subject'; if(id==='core-skeleton')id='tools-vs-blocks';
     if(ids.indexOf(id)<0)id=ids[0];
     var p=panels.filter(function(x){return x.getAttribute('data-p')===id;})[0];
     var inBP=p.getAttribute('data-group')==='big-picture';
@@ -558,7 +556,7 @@ table.vt td:nth-child(4){font-style:italic}
     sub.hidden=!inBP;
     [].forEach.call(bar.querySelectorAll('button'),function(b){
       var t=b.getAttribute('data-t'), main=b.parentNode.classList.contains('main');
-      var on=main?(t===(inBP?'big-picture':id)):(t===id);
+      var on=main?(t===(inBP?'subject':id)):(t===id);
       b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; if(on&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-40);
     });
     try{history.replaceState(null,'','#'+id);}catch(e){}
