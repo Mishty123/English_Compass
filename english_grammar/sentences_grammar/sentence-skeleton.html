@@ -110,7 +110,7 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 /* ---- notes, rules, mistakes ---- */
 .note{border-left:4px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
 .note>:last-child{margin-bottom:0}
-.keypts ul{margin:4px 0 0;padding-left:1.2em}.keypts li{margin:4px 0}
+.fit{margin:4px 0 12px;padding-left:1.2em}.fit ul{margin:4px 0 0;padding-left:1.2em}.fit li{margin:5px 0}.keypts p{margin:4px 0}
 .rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
 .rule b.lab{font-family:var(--display);font-weight:400;color:var(--ochre)}
 .remember{background:var(--olive-soft);border:1px solid #d9dcb2;border-radius:14px;padding:16px 22px;margin:26px 0}
@@ -333,7 +333,7 @@ table.vt td:nth-child(4){font-style:italic}
 <nav class="subtabs" aria-label="Sections"><a href="sentence-skeleton.html" aria-current="page">Sentence Skeleton</a><a href="building-blocks.html">Building-Block Patterns</a><a href="skeleton-qa.html">Questions &amp; Answers</a></nav>
 <div class="tabbar" id="tabbar">
 <div class="trow main" role="tablist" aria-label="Sentence Skeleton sections">
-<button type="button" role="tab" data-t="tools-vs-blocks">Tools vs. Blocks</button>
+<button type="button" role="tab" data-t="tools-vs-blocks">The Master Map</button>
 <button type="button" role="tab" data-t="subject">The Big Picture</button>
 <button type="button" role="tab" data-t="slot-reference">Reference</button>
 </div>
@@ -347,21 +347,26 @@ table.vt td:nth-child(4){font-style:italic}
 </div>
 <div class="page-head">
 <h1>Subject &ndash; Verb &ndash; O/C/A Framework</h1>
-<p class="sub">Where each grammar tool (Fundamental Dimensions &amp; Minor Fixed Structures) goes inside a sentence: which slot it can fill, and how to combine them.</p>
+<p class="sub">The master map showing how every building block fits into a clause&rsquo;s core slots.</p>
 <div class="rule-line"></div>
 </div>
 <section class="tp" data-p="tools-vs-blocks" hidden>
-<div class="note keypts" id="core-skeleton"><p><b>Main points</b></p>
+<h2 id="tools-vs-blocks">How the Pieces Fit Together</h2>
+<ul class="fit">
+<li><b>Slots</b> (<code>S</code>, <code>V</code>, <code>O/C</code>, <code>A</code>): the structural positions created by the Sentence Pattern.</li>
+<li><b>Building blocks</b>
 <ul>
-<li>Almost every full clause is built around one core skeleton: <b>SUBJECT + VERB + (O / C / A)</b></li>
-<li>Everything else (phrases, clauses, adjectives, adverbs) adds detail to these parts or to the whole clause. A few verbs also need an adverbial to be complete (SVA, SVOA).</li>
-<li><b>Exceptions:</b> commands drop the subject (<em class="ex">Close the door.</em>); minor sentences have no finite verb (<em class="ex">To the library.</em> &mdash; see Section E, vi).</li>
-</ul></div>
-<h2 id="tools-vs-blocks">Visual: Tools vs. Blocks</h2>
-<p><b class="t t1">Tools</b> (from Fundamental Dimensions &amp; Minor Fixed Structures) are fixed formulas. <b class="t t3">Blocks</b> are the slots of the sentence skeleton: Subject, Verb, Object / Complement, and the Adverbial (required in some patterns, an optional extra in others). Each tool has its own home: most fit one slot, a few fit two or three, and some belong to the whole sentence instead. The shaded, italic chips are dependent clause types (from the Clauses page) &mdash; they follow the same idea.</p>
+<li><b>Core Units</b> (<em>Phrases</em> &amp; <em>Clauses</em>): the basic grammatical units that fill those slots or add extra detail.</li>
+<li><b>Fixed Templates</b> (<em>Minor Fixed Structures</em>): ready-made phrase and clause formulas that usually plug into one slot.</li>
+<li><b>Meaning Lenses</b> (<em>5 Fundamental Dimensions</em>): overarching systems (numbered 1&ndash;5 on the Fundamental Dimensions page) that shape the verb, adverbial, or whole clause.</li>
+</ul></li>
+</ul>
+<div class="note keypts" id="core-skeleton"><p>Almost every full clause is built around one core skeleton: <b>SUBJECT + VERB + (O / C / A)</b>. Everything else adds detail to these parts or to the whole clause; a few verbs also need an adverbial to be complete (SVA, SVOA).</p>
+<p><b>Exceptions:</b> commands drop the subject (<em class="ex">Close the door.</em>); minor sentences have no finite verb (<em class="ex">To the library.</em> &mdash; see Section E, vi).</p></div>
+<p>Each <b class="t t1">building block</b> has its own home among the <b class="t t3">slots</b>: most fit one slot, a few fit two or three, and some belong to the whole sentence instead. The shaded, italic chips are dependent clause types (from the Clauses page) &mdash; they follow the same idea.</p>
 <div class="map">
-  <div class="map-top"><b>TOOLS</b> <span>Fundamental Dimensions &amp; Minor Fixed Structures</span> <b class="plus">+</b> <b>CLAUSES</b> <span>dependent clause types</span></div>
-  <div class="map-arrow"><span class="script">each tool and clause finds its home</span> <i>&#8595;</i></div>
+  <div class="map-top"><b>FIXED TEMPLATES &amp; MEANING LENSES</b> <span>Minor Fixed Structures &amp; Fundamental Dimensions</span> <b class="plus">+</b> <b>CORE UNITS</b> <span>dependent clause types</span></div>
+  <div class="map-arrow"><span class="script">each building block finds its home</span> <i>&#8595;</i></div>
   <div class="map-cols">
     <div class="mcol s"><div class="mh">Subject<small>who or what it is about</small></div><span class="mc multi">Gerund / infinitive as subject</span><span class="mc multi">Embedded questions</span><span class="mc">Existential &ldquo;There&rdquo;</span><span class="mc">Cleft sentences</span><span class="mc">Correlative conjunctions</span><span class="mc">Comparative correlative</span><span class="mc cl multi">Noun clause<small>as the subject</small></span><span class="mc cl multi">Relative clause<small>modifies the subject noun</small></span></div>
     <div class="mcol v"><div class="mh">Verb<small>0&ndash;3 auxiliaries + main verb</small></div><span class="mc">Voice (active / passive)</span><span class="mc">Mood</span></div>
@@ -373,7 +378,7 @@ table.vt td:nth-child(4){font-style:italic}
       <span class="mc cl">Adverb clauses<small>time &middot; cause &middot; place &middot; manner &middot; result</small></span></div>
   </div>
   <div class="mwhole"><div class="mh">Whole sentence<small>no single slot &mdash; these work on the full clause</small></div><div class="mrow"><span class="mc">Conditionals</span><span class="mc">Word order / inversion</span><span class="mc">Purpose clauses</span><span class="mc">Concessive clauses</span><span class="mc">Question tags</span></div></div>
-  <p class="mkey"><span class="mc cl">shaded italic</span> = a dependent clause type, not a tool &nbsp;&middot;&nbsp; <span class="mc multi">dotted outline</span> = the tool can also go in another slot, or work on the whole sentence</p>
+  <p class="mkey"><span class="mc cl">shaded italic</span> = a dependent clause type, not a template or lens &nbsp;&middot;&nbsp; <span class="mc multi">dotted outline</span> = it can also go in another slot, or work on the whole sentence</p>
 </div>
 
 </section>
