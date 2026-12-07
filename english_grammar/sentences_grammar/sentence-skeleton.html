@@ -110,6 +110,19 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 /* ---- notes, rules, mistakes ---- */
 .note{border-left:4px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
 .note>:last-child{margin-bottom:0}
+/* clause pattern diagram */
+.cp{margin:14px 0 18px}
+.cp-top{display:flex;align-items:center;gap:10px;color:var(--teal);font-family:var(--display);font-size:1.05rem;border-top:3px solid var(--teal);border-left:3px solid var(--teal);border-right:3px solid var(--teal);border-radius:12px 12px 0 0;padding:6px 14px;margin-bottom:0}
+.cp-top small{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.9rem}
+.cp-row{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:8px;padding:10px;border:1px solid var(--line);background:#fff}
+.cp-row>div{border-radius:10px;padding:10px 12px;border:1px solid var(--line);min-height:84px}
+.cp-row b{display:block;font-family:var(--display);font-size:1rem;margin-bottom:4px}
+.cp-row small{display:block;font-style:italic;color:var(--muted);line-height:1.4}
+.cp-row .s{background:#e8f0f1;border-color:#b9cfd2}.cp-row .v{background:#eef1e0;border-color:#cfd7ad}.cp-row .o{background:#f6efd9;border-color:#e0d2a0}.cp-row .a{background:#edf1f6;border-color:#bccbdc}
+.cp-bot{border:3px solid var(--teal);border-top:0;border-radius:0 0 12px 12px;padding:8px 14px;color:var(--teal);font-size:.95rem}
+.cp-bot b{font-family:var(--display);font-weight:400}
+@media(max-width:700px){.cp-row{grid-template-columns:1fr 1fr}}
+.rules{padding-left:1.4em}.rules li{margin:5px 0}
 .fit{margin:4px 0 12px;padding-left:1.2em}.fit ul{margin:4px 0 0;padding-left:1.2em}.fit li{margin:5px 0}.keypts p{margin:4px 0}
 .rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
 .rule b.lab{font-family:var(--display);font-weight:400;color:var(--ochre)}
@@ -363,6 +376,34 @@ table.vt td:nth-child(4){font-style:italic}
 </ul>
 <div class="note keypts" id="core-skeleton"><p>Almost every full clause is built around one core skeleton: <b>SUBJECT + VERB + (O / C / A)</b>. Everything else adds detail to these parts or to the whole clause; a few verbs also need an adverbial to be complete (SVA, SVOA).</p>
 <p><b>Exceptions:</b> commands drop the subject (<em class="ex">Close the door.</em>); minor sentences have no finite verb (<em class="ex">To the library.</em> &mdash; see Section E, vi).</p></div>
+<div class="cp">
+<div class="cp-top">Clause Pattern <small>at most four slots, each with its own job</small></div>
+<div class="cp-row">
+<div class="s"><b>Subject</b><small>who or what the clause is about</small></div>
+<div class="v"><b>Verb phrase</b><small>Tense &middot; Voice (active / passive) &middot; Mood</small></div>
+<div class="o"><b>Object / Complement</b><small>decided by the lexical (main) verb</small></div>
+<div class="a"><b>Adverbial</b><small>decided by the lexical (main) verb</small></div>
+</div>
+<div class="cp-bot"><b>Whole clause:</b> Conditionals &middot; Word order / inversion &middot; Purpose clauses &middot; Concessive clauses &middot; Question tags</div>
+</div>
+<p><b>Slots and fillers: the overview</b></p>
+<ol class="rules">
+<li><b>Slots</b> &ndash; S, V, O/C, A. A clause has at most four, and each does its own job.</li>
+<li><b>Basic order</b> &ndash; S &rarr; V &rarr; O/C &rarr; A. The adverbial can often move; questions invert the order.</li>
+<li><b>Required or optional</b> &ndash; S and V are always needed (commands drop S). The verb decides whether O/C is needed; A is optional unless the verb demands it (SVA, SVOA).</li>
+<li><b>Fillers</b> &ndash; words, phrases and clauses fill the slots. The same kind of filler can sit in different slots.</li>
+</ol>
+<p><b>Slots and fillers: the rules</b></p>
+<ol class="rules">
+<li><b>Subject</b> &ndash; who or what the clause is about. Fillers: noun, pronoun, noun phrase, gerund or infinitive, noun clause. It agrees with the finite verb.</li>
+<li><b>Verb</b> &ndash; filled only by a verb phrase (0&ndash;3 helping verbs + the lexical verb). The lexical verb decides what comes after it.</li>
+<li><b>Object</b> &ndash; receives the action. Fillers: noun phrase, pronoun, gerund or infinitive, noun clause.</li>
+<li><b>Complement</b> &ndash; describes or renames the subject, or the object. Fillers: noun phrase, adjective phrase.</li>
+<li><b>Adverbial</b> &ndash; when, where, how or why. Fillers: adverb, prepositional phrase, noun phrase (<em class="ex">yesterday</em>), adverb clause.</li>
+<li><b>Verb decides the pattern</b> &ndash; intransitive needs nothing; linking verbs take C or A; monotransitive takes O; ditransitive takes IO + DO; complex transitive takes O + C.</li>
+<li><b>Whole-clause tools</b> &ndash; conditionals, word order / inversion, purpose clauses and question tags work on the whole clause, not on one slot.</li>
+<li><b>One job each</b> &ndash; a filler does one job at a time in a clause. A gerund is a subject in one sentence and an object in another, never both at once.</li>
+</ol>
 <p>Each <b class="t t1">building block</b> has its own home among the <b class="t t3">slots</b>: most fit one slot, a few fit two or three, and some belong to the whole sentence instead. The shaded, italic chips are dependent clause types (from the Clauses page) &mdash; they follow the same idea.</p>
 <div class="map">
   <div class="map-top"><b>FIXED TEMPLATES &amp; MEANING LENSES</b> <span>Minor Fixed Structures &amp; Fundamental Dimensions</span> <b class="plus">+</b> <b>CORE UNITS</b> <span>dependent clause types</span></div>
