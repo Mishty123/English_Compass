@@ -127,6 +127,9 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .cp-bot{border:3px solid var(--teal);border-top:0;border-radius:0 0 12px 12px;padding:8px 14px;color:var(--teal);font-size:.95rem}
 .cp-bot b{font-family:var(--display);font-weight:400}
 @media(max-width:700px){.cp-row{grid-template-columns:1fr 1fr}}
+.slotcard{border:1px solid #b9cfd2;background:#e8f0f1;border-radius:12px;padding:12px 18px 8px;margin:10px 0 18px}
+.slotcard .sc-head{font-family:var(--display);color:var(--teal);font-size:1.12rem;margin-bottom:4px}.slotcard .sc-head span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem}
+.slotcard .sc-rule{margin:4px 0 6px}.slotcard ul{margin:4px 0 6px;padding-left:1.2em}.slotcard li{margin:5px 0}
 .rules{padding-left:1.4em}.rules li{margin:5px 0}
 .fit{margin:4px 0 12px;padding-left:1.2em}.fit ul{margin:4px 0 0;padding-left:1.2em}.fit li{margin:5px 0}.keypts p{margin:4px 0}
 .rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
@@ -356,7 +359,7 @@ table.vt td:nth-child(4){font-style:italic}
 <button type="button" role="tab" data-t="slot-reference">Reference</button>
 </div>
 <div class="trow tier2" id="subrow" role="tablist" aria-label="Inside The Big Picture" hidden>
-<button type="button" role="tab" data-t="subject">Part 1 &mdash; The Subject</button>
+<button type="button" role="tab" data-t="subject">Slot 1 &mdash; The Subject</button>
 <button type="button" role="tab" data-t="verb">Part 2 &mdash; What Comes in the Verb</button>
 <button type="button" role="tab" data-t="after-verb">Part 3 &mdash; What Comes After the Verb</button>
 <button type="button" role="tab" data-t="self-check">Self-check</button>
@@ -430,7 +433,21 @@ table.vt td:nth-child(4){font-style:italic}
 </section>
 
 <section class="tp" data-p="subject" data-group="big-picture" hidden>
-<h3 id="subject">Part 1 &mdash; The Subject</h3>
+<h3 id="subject">Slot 1 &mdash; The Subject</h3>
+<div class="slotcard s">
+<div class="sc-head"><b>Subject (<code>S</code>)</b> <span>&mdash; who or what the clause is about</span></div>
+<p class="sc-rule"><b>Core rule:</b> must be a noun-like unit; it controls verb agreement. Heavy subjects shift to the end after the dummy <em>It</em>.</p>
+<ul>
+<li><b>Gerund / infinitive as subject:</b> turns an action into a topic; takes a singular verb (<em class="ex">&ldquo;Walking daily helps.&rdquo;</em>).</li>
+<li><b>Embedded questions:</b> a question tucked inside the subject slot, in statement order (<em class="ex">&ldquo;What she decided surprised us.&rdquo;</em>).</li>
+<li><b>Existential &ldquo;There&rdquo;:</b> dummy <em>there</em> fills the subject slot; the verb agrees with the real subject after it (<em class="ex">&ldquo;There are two books.&rdquo;</em>).</li>
+<li><b>Cleft sentences:</b> splits a clause (<em>It is/was&hellip;</em> or <em>What&hellip;is&hellip;</em>) to spotlight one piece (<em class="ex">&ldquo;It was John who called.&rdquo;</em>).</li>
+<li><b>Correlative conjunctions:</b> paired links (<em>either&hellip;or, neither&hellip;nor</em>); the verb agrees with the closer subject (not <em>both&hellip;and</em>, which takes a plural verb).</li>
+<li><b>Comparative correlative:</b> <em>the + comparative&hellip;, the + comparative&hellip;</em> (<em class="ex">&ldquo;The more you practice, the easier it gets.&rdquo;</em>).</li>
+<li><em>Noun clause (subject):</em> a full clause acting as a single noun (<em class="ex">&ldquo;That she passed is great.&rdquo;</em>).</li>
+<li><em>Relative clause (modifies subject):</em> an adjective clause defining the subject noun (<em class="ex">&ldquo;The book that you lent me is great.&rdquo;</em>).</li>
+</ul>
+</div>
 <p>The subject is who or what the sentence is about. It can be built in a few ways:</p>
 <h4>1. Subject + Phrase(s)</h4>
 <p>A phrase is a small group of words (no subject + verb of its own) that adds detail.</p>
