@@ -142,6 +142,7 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .pt-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pt-row3>div{display:flex;flex-direction:column;align-items:center;gap:3px}
 .pt small{color:var(--muted);font-style:italic;line-height:1.3}
 @media(max-width:800px){.slotcard.two{grid-template-columns:1fr}}
+.build{padding-left:1.5em}.build>li{margin:8px 0}.build ul{margin:6px 0 4px;padding-left:1.6em}.build ul li{margin:6px 0}.build code{font-size:.88em;background:#f1ede4;border-radius:5px;padding:1px 6px}
 .rules{padding-left:1.4em}.rules li{margin:5px 0}
 .fit{margin:4px 0 12px;padding-left:1.2em}.fit ul{margin:4px 0 0;padding-left:1.2em}.fit li{margin:5px 0}.keypts p{margin:4px 0}
 .rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
@@ -500,31 +501,26 @@ table.vt td:nth-child(4){font-style:italic}
 </div>
 
 <p>The verb can be built in a few ways:</p>
-<h4>1. Main verb alone</h4>
+<ol class="build">
+<li><b>Main verb alone:</b> <em class="ex">&ldquo;She <b>sings</b>.&rdquo;</em> <em>A single lexical verb (finite because it is first).</em></li>
+<li><b>Auxiliary + main verb:</b> <em>One helping verb comes first:</em>
 <ul>
-<li><em class="ex">&ldquo;She sings.&rdquo;</em> A single lexical verb, which is finite because it is the first verb.</li>
-</ul>
-<h4>2. Auxiliary + main verb</h4>
-<p>One helping verb comes first.</p>
+<li><b>Modal:</b> <em class="ex">&ldquo;She <b>can</b> sing.&rdquo;</em></li>
+<li><b>Semi-modal:</b> <em class="ex">&ldquo;She <b>is supposed to</b> sing.&rdquo;</em> / <em class="ex">&ldquo;She <b>used to</b> sing.&rdquo;</em></li>
+<li><b>Perfect</b> (<code>have + V3</code>)<b>:</b> <em class="ex">&ldquo;She <b>has</b> sung.&rdquo;</em></li>
+<li><b>Progressive</b> (<code>be + V4</code>)<b>:</b> <em class="ex">&ldquo;She <b>is</b> singing.&rdquo;</em></li>
+<li><b>Passive</b> (<code>be + V3</code>)<b>:</b> <em class="ex">&ldquo;The song <b>is</b> sung.&rdquo;</em></li>
+<li><b>Do-support:</b> <em class="ex">&ldquo;<b>Does</b> she sing?&rdquo;</em> / <em class="ex">&ldquo;She <b>doesn&rsquo;t</b> sing.&rdquo;</em></li>
+</ul></li>
+<li><b>Stacked auxiliaries:</b> <em>Two or more helpers in the fixed order</em> <code>Modal &rarr; Perfect &rarr; Progressive &rarr; Passive</code><em>:</em>
 <ul>
-<li><b>Modal:</b> <em class="ex">&ldquo;She can sing.&rdquo;</em></li>
-<li><b>Perfect</b> (<em>have</em> + V3)<b>:</b> <em class="ex">&ldquo;She has sung.&rdquo;</em></li>
-<li><b>Progressive</b> (<em>be</em> + V4)<b>:</b> <em class="ex">&ldquo;She is singing.&rdquo;</em></li>
-<li><b>Passive</b> (<em>be</em> + V3)<b>:</b> <em class="ex">&ldquo;The song is sung.&rdquo;</em></li>
-<li><b>Do-support:</b> <em class="ex">&ldquo;Does she sing?&rdquo;</em> <em class="ex">&ldquo;She doesn&rsquo;t sing.&rdquo;</em></li>
-</ul>
-<h4>3. Stacked auxiliaries</h4>
-<p>Two or more helpers (usually up to three), in the fixed order Modal &rarr; Perfect &rarr; Progressive &rarr; Passive.</p>
-<ul>
-<li><em class="ex">&ldquo;She has been singing.&rdquo;</em></li>
-<li><em class="ex">&ldquo;She might have been singing.&rdquo;</em></li>
-</ul>
-<h4>4. Main verb + particle (multi-word verbs)</h4>
-<ul>
-<li><em class="ex">&ldquo;give up&rdquo;</em>, <em class="ex">&ldquo;look after&rdquo;</em>: the verb phrase is one unit even though it has two words.</li>
-</ul>
+<li><em class="ex">&ldquo;She <b>has been</b> singing.&rdquo;</em></li>
+<li><em class="ex">&ldquo;She <b>might have been</b> singing.&rdquo;</em></li>
+</ul></li>
+<li><b>Main verb + particle (multi-word verbs):</b> <em class="ex">&ldquo;give up&rdquo;</em>, <em class="ex">&ldquo;look after&rdquo;</em> &mdash; <em>acts as one lexical verb unit even though it has two words.</em></li>
+</ol>
 <ul class="formulas"><li>Verb = [auxiliaries (0&ndash;4)] + main verb (+ particle)</li></ul>
-<p class="note"><b>Not part of the verb slot:</b> causative constructions, preference structures and gerund vs. infinitive patterns start with a verb, but what makes them work is what comes <em>after</em> it (an object, or a non-finite verb in the Object/Complement slot). They are covered in Part 3 and in Q2 on the Questions &amp; Answers tab.</p>
+<p class="note"><b>Not part of the verb slot:</b> <em>causative constructions, preference structures, and gerund vs. infinitive patterns start with a verb, but what makes them work is what comes after it (an object or a non-finite verb in <b>Slot 3 &mdash; Object / Complement</b>). They are covered in <b>Slot 3</b> and in Q2 on the Questions &amp; Answers tab.</em></p>
 </section>
 
 <section class="tp" data-p="after-verb" data-group="big-picture" hidden>
