@@ -54,6 +54,11 @@ main{max-width:1600px;margin:0 auto;padding:30px clamp(18px,4vw,56px) 70px}
 .eyebrow{font-family:var(--script);font-size:1.7rem;color:var(--c1);line-height:1;margin:0 0 4px}
 .sub{font-size:1.04rem;color:var(--muted);font-style:italic;margin:10px 0 0;max-width:62ch}
 .rule-line{height:1px;background:linear-gradient(90deg,var(--teal),transparent);opacity:.35;margin:18px 0 6px}
+.page-head.banner{background:linear-gradient(135deg,#2c4c53 0%,#36606a 100%);border-radius:14px;border-bottom:4px solid #8fc0c6;padding:22px 28px 20px;margin:6px 0 16px;box-shadow:0 2px 10px rgba(44,76,83,.18)}
+.page-head.banner h1{color:#fff;margin:0;text-shadow:0 0 14px rgba(180,225,230,.35)}
+.page-head.banner .sub{color:rgba(255,255,255,.86);margin:8px 0 0}
+.page-head.banner .rule-line,.page-head.banner .eyebrow{display:none}
+@media(max-width:700px){.page-head.banner{padding:16px 16px 14px;border-radius:12px}}
 
 /* ---- on-this-page ---- */
 .toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0 8px}
@@ -308,8 +313,7 @@ table.vt td:nth-child(4){font-style:italic}
 </div></header>
 <main>
 <nav class="subtabs" aria-label="Sections"><a href="sentence-skeleton.html">Sentence Skeleton</a><a href="building-blocks.html">Building-Block Patterns</a><a href="skeleton-qa.html" aria-current="page">Questions &amp; Answers</a></nav>
-<div class="page-head">
-<p class="eyebrow">Sentence Skeleton</p>
+<div class="page-head banner">
 <h1>Questions &amp; Answers</h1>
 <p class="sub">Follow-up questions and their answers.</p>
 <div class="rule-line"></div>
