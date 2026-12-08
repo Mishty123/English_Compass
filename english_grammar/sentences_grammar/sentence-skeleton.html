@@ -130,6 +130,18 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .slotcard{border:1px solid #b9cfd2;background:#e8f0f1;border-radius:12px;padding:12px 18px 8px;margin:10px 0 18px}
 .slotcard .sc-head{font-family:var(--display);color:var(--teal);font-size:1.12rem;margin-bottom:4px}.slotcard .sc-head span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem}
 .slotcard .sc-rule{margin:4px 0 6px}.slotcard ul{margin:4px 0 6px;padding-left:1.2em}.slotcard li{margin:5px 0}
+.slotcard.v{background:#eef1e0;border-color:#cfd7ad}.slotcard.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.pt{background:#fff;border:1px solid #cfd7ad;border-radius:12px;padding:12px 10px;text-align:center;font-size:.85rem}
+.pt-top{font-family:var(--display);color:var(--teal);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.pt-bar{height:10px;border:2px solid var(--teal);border-bottom:0;margin:6px 22% 8px}.pt-bar.wide{margin:0 12% 8px}
+.pt-row{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}.pt-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pt-box{display:inline-block;border:1.5px solid var(--teal);border-radius:7px;padding:2px 10px;background:#fff;font-family:var(--display);font-size:.92rem}
+.pt-box.s{background:#e8f0f1}.pt-box.p{background:#fff}.pt-box.v{background:#eef1e0;border-color:#8a9a4a}.pt-box.o{background:#f6efd9;border-color:#c9b46a}.pt-box.a{background:#edf1f6;border-color:#8ea6c0}
+.pt-pill{border:1.5px solid var(--teal);border-radius:999px;padding:3px 10px;background:#f4f7f0;font-style:italic}
+.pt-stem{height:12px;width:2px;background:var(--teal);margin:0 0 0 62%}
+.pt-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pt-row3>div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pt small{color:var(--muted);font-style:italic;line-height:1.3}
+@media(max-width:800px){.slotcard.two{grid-template-columns:1fr}}
 .rules{padding-left:1.4em}.rules li{margin:5px 0}
 .fit{margin:4px 0 12px;padding-left:1.2em}.fit ul{margin:4px 0 0;padding-left:1.2em}.fit li{margin:5px 0}.keypts p{margin:4px 0}
 .rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
@@ -190,7 +202,7 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .card .kicker+h3{margin-top:0}
 .exs{margin:10px 0 12px}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0}
-.cols2>.col{padding:0 28px}
+.cols2>.col{padding:0 28px;min-width:0}
 .cols2>.col:first-child{padding-left:0;border-right:2px solid var(--teal)}
 .cols2>.col:last-child{padding-right:0}
 .cols2 .col>h3:first-child{margin-top:0}
@@ -360,7 +372,7 @@ table.vt td:nth-child(4){font-style:italic}
 </div>
 <div class="trow tier2" id="subrow" role="tablist" aria-label="Inside The Big Picture" hidden>
 <button type="button" role="tab" data-t="subject">Slot 1 &mdash; The Subject</button>
-<button type="button" role="tab" data-t="verb">Part 2 &mdash; What Comes in the Verb</button>
+<button type="button" role="tab" data-t="verb">Slot 2 &mdash; The Verb</button>
 <button type="button" role="tab" data-t="after-verb">Part 3 &mdash; What Comes After the Verb</button>
 <button type="button" role="tab" data-t="self-check">Self-check</button>
 </div>
@@ -473,7 +485,35 @@ table.vt td:nth-child(4){font-style:italic}
 </section>
 
 <section class="tp" data-p="verb" data-group="big-picture" hidden>
-<h3 id="verb">Part 2 &mdash; What Comes in the Verb</h3>
+<h3 id="verb">Slot 2 &mdash; The Verb</h3>
+<div class="slotcard v two">
+<div class="sc-text">
+<div class="sc-head"><b>Verb (<code>V</code>)</b> <span>&mdash; 0&ndash;3 helping verbs + the main verb</span></div>
+<p class="sc-rule"><b>Core rule:</b> the Verb slot holds a verb phrase, never a lone floating word. The main (lexical) verb always comes last and decides what follows it. The Verb slot starts the <b>predicate</b>: the verb plus everything that follows it (O / C / A).</p>
+<ul>
+<li><b>Tense:</b> only the first verb changes for tense (<em class="ex">&ldquo;has eaten &rarr; had eaten&rdquo;</em>).</li>
+<li><b>Voice (active / passive):</b> active puts the doer first; passive (<em>be + V3</em>) moves the receiver into the Subject slot.</li>
+<li><b>Mood:</b> frames reality. <em>Indicative</em> is fact, <em>imperative</em> is a command (it drops the subject), <em>subjunctive</em> is a wish or hypothetical.</li>
+<li><b>Semi-modals:</b> <em>used to</em>, <em>had better</em>, <em>be about to</em>, <em>be supposed to</em> sit inside the verb group.</li>
+</ul>
+</div>
+<div class="pt" aria-label="Sentence splits into Subject and Predicate; the predicate holds Verb, O/C and A">
+<div class="pt-top">Sentence</div>
+<div class="pt-bar"></div>
+<div class="pt-row">
+<div class="pt-col"><span class="pt-box s">Subject</span><small>(who / what)</small></div>
+<div class="pt-col"><span class="pt-box p">Predicate</span><span class="pt-pill">Verb + what comes after</span></div>
+</div>
+<div class="pt-stem"></div>
+<div class="pt-bar wide"></div>
+<div class="pt-row3">
+<div><span class="pt-box v">Verb</span><small>(Action)</small></div>
+<div><span class="pt-box o">O / C</span><small>(Receiver / State)</small></div>
+<div><span class="pt-box a">A</span><small>(Time, Place, Manner)</small></div>
+</div>
+</div>
+</div>
+
 
 <div class="cols2 verbcols">
 <div class="col">
