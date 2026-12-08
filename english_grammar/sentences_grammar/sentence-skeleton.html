@@ -143,6 +143,10 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .pt small{color:var(--muted);font-style:italic;line-height:1.3}
 @media(max-width:800px){.slotcard.two{grid-template-columns:1fr}}
 .build{padding-left:1.5em}.build>li{margin:8px 0}.build ul{margin:6px 0 4px;padding-left:1.6em}.build ul li{margin:6px 0}.build code{font-size:.88em;background:#f1ede4;border-radius:5px;padding:1px 6px}
+.xtra{position:relative;padding:8px 22px 4px 22px;margin:8px 0}
+.xtra:before,.xtra:after{content:"";position:absolute;top:0;bottom:0;width:11px;border:2.5px solid #4e7a2f}
+.xtra:before{left:0;border-right:0;border-radius:5px 0 0 5px}.xtra:after{right:0;border-left:0;border-radius:0 5px 5px 0}
+.xtra .xt-label{margin:0 0 2px;font-size:.88rem;font-style:italic;color:#4e7a2f}.xtra ul{margin:2px 0 4px}
 .rules{padding-left:1.4em}.rules li{margin:5px 0}
 .fit{margin:4px 0 12px;padding-left:1.2em}.fit ul{margin:4px 0 0;padding-left:1.2em}.fit li{margin:5px 0}.keypts p{margin:4px 0}
 .rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
@@ -490,10 +494,13 @@ table.vt td:nth-child(4){font-style:italic}
 <div class="slotcard v">
 <div class="sc-head"><b>Verb (<code>V</code>)</b> <span>&mdash; 0&ndash;4 auxiliaries + main verb</span></div>
 <p class="sc-rule"><b>Core rule:</b> starts the <b>predicate</b> and dictates the clause pattern (<code>SV</code>, <code>SVO</code>, <code>SVC</code>, <code>SVA</code>, etc.).</p>
+<div class="xtra"><p class="xt-label">Extra info &mdash; rules about the verb group, not what fills the slot</p>
 <ul>
 <li><b>Fixed auxiliary order:</b> <em>Modal &rarr; Perfect &rarr; Progressive &rarr; Passive &rarr; Main Verb</em> (up to 3 in everyday use; 4 when all slots combine).</li>
 <li><b>The first-verb rule:</b> whichever verb comes <b>first</b> in the verb group is <b>finite</b> &mdash; it carries tense and subject agreement. Every verb after it is non-finite.</li>
 <li><b>Negation</b> (<em>not / n&rsquo;t</em>)<b>:</b> always attaches right after the first auxiliary (<em class="ex">&ldquo;She <b>hasn&rsquo;t</b> been singing.&rdquo;</em>).</li>
+</ul></div>
+<ul>
 <li><b>Voice (active / passive):</b> active highlights the doer; passive (<em>be + V3</em>) moves the receiver into the Subject slot.</li>
 <li><b>Mood:</b> frames reality &mdash; <em>Indicative</em> (fact), <em>Imperative</em> (command; drops subject), <em>Subjunctive</em> (wish / hypothetical).</li>
 <li><b>Semi-modal / aspect frames:</b> <em>used to / be used to / get used to</em>, <em>had better</em>, and <em>be about to / be supposed to</em> sit inside the verb group.</li>
