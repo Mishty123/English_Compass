@@ -256,11 +256,14 @@ nav.sub button[aria-current="true"] { border-color: var(--teal); background: col
 td.ex, .ex { font-style: italic; }
 .grid-fit { min-width: 640px; }
 .big { min-width: 760px; }
-table.slots { min-width: 860px; }
-table.slots thead th:nth-child(1), table.slots tbody th { min-width: 11em; white-space: nowrap; }
-table.slots td:nth-child(2) { min-width: 13em; white-space: nowrap; line-height: 1.9; }
-table.slots td:nth-child(3) { min-width: 13em; }
-table.slots td:nth-child(4) { min-width: 17em; }
+table.slots { min-width: 0; table-layout: fixed; }
+table.slots th:nth-child(1) { width: 38%; } table.slots th:nth-child(2) { width: 31%; } table.slots th:nth-child(3) { width: 31%; }
+table.slots tbody th, table.slots tbody th .vt-what { white-space: normal !important; overflow-wrap: break-word; }
+table.slots tbody th { font-weight: 700; }
+table.slots .vt-what { display: block; font-weight: 400; font-style: italic; color: var(--muted); font-size: .92rem; margin-top: 3px; }
+table.slots .need { display: block; margin-bottom: 3px; }
+table.slots td:nth-child(2) { white-space: normal; line-height: 1.9; }
+@media (max-width: 640px) { table.slots { min-width: 600px; } }
 #pattern .note a { color: var(--blue); font-weight: 700; }
 table.slots tbody th { white-space: nowrap; }
 .chip { display: inline-block; font-family: var(--h); font-size: .85rem; border-radius: 7px; padding: 0 .5em; line-height: 1.55; margin: 0 1px; font-style: normal; background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--c); }
@@ -632,13 +635,15 @@ body.vt-on { transition: background-color .2s; }
 <section id="pattern">
   <div class="sh"><span class="no shine" style="--c: var(--blue)">2</span><h2>A lexical verb decides the clause pattern</h2><p>The lexical verb decides what, if anything, must follow it. A = adverbial.</p></div>
   <div class="scroll"><table class="slots">
-    <thead><tr><th>Verb type</th><th>Required slots</th><th>What it does</th><th>Example</th></tr></thead>
+    <thead><tr><th>Verb type</th><th>Required slots</th><th>Example</th></tr></thead>
     <tbody>
-      <tr><th>Intransitive</th><td><span class="chip s">S</span> + <span class="chip v">V</span><br><em>or</em> <span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip a">A</span></td><td>Takes no object; the action stays with the subject. A few intransitive verbs also need an adverbial to be complete.</td><td><span class="eg">The rain <sub class="sl">S</sub> stopped <sub class="sl">V</sub>.</span><span class="eg">She <sub class="sl">S</sub> lives <sub class="sl">V</sub> in Raleigh <sub class="sl">A</sub>.</span></td></tr>
-      <tr><th>Monotransitive</th><td><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span></td><td>Transfers the action onto one direct object.</td><td><span class="eg">She <sub class="sl">S</sub> read <sub class="sl">V</sub> the letter <sub class="sl">O</sub>.</span></td></tr>
-      <tr><th>Ditransitive</th><td><span class="chip s">S</span> + <span class="chip v">V</span> + IO + DO</td><td>Takes both an indirect object and a direct object.</td><td><span class="eg">He <sub class="sl">S</sub> sent <sub class="sl">V</sub> her <sub class="sl">IO</sub> a message <sub class="sl">DO</sub>.</span></td></tr>
-      <tr><th>Complex transitive</th><td><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span> + OC<br><em>or</em> <span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span> + <span class="chip a">A</span></td><td>Takes a direct object plus an object complement (or an obligatory adverbial) that describes or locates the object.</td><td><span class="eg">They <sub class="sl">S</sub> named <sub class="sl">V</sub> him <sub class="sl">O</sub> captain <sub class="sl">OC</sub>.</span><span class="eg">She <sub class="sl">S</sub> put <sub class="sl">V</sub> the keys <sub class="sl">O</sub> on the table <sub class="sl">A</sub>.</span></td></tr>
-      <tr><th>Copular (linking)</th><td><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip c">C</span><br><em>or</em> <span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip a">A</span></td><td>Connects the subject to a subject complement (a noun or adjective renaming or describing the subject), or to a place with <em>be</em>.</td><td><span class="eg">The sky <sub class="sl">S</sub> grew <sub class="sl">V</sub> dark <sub class="sl">C</sub>.</span><span class="eg">The keys <sub class="sl">S</sub> are <sub class="sl">V</sub> on the table <sub class="sl">A</sub>.</span></td></tr>
+      <tr><th>Intransitive<span class="vt-what">Takes no object; the action stays with the subject.</span></th><td><span class="need">Needs nothing after it.</span><span class="chip s">S</span> + <span class="chip v">V</span></td><td><span class="eg">The rain <sub class="sl">S</sub> stopped <sub class="sl">V</sub>.</span></td></tr>
+      <tr><th>Monotransitive<span class="vt-what">Transfers the action onto one direct object.</span></th><td><span class="need">Needs one direct object.</span><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span></td><td><span class="eg">She <sub class="sl">S</sub> read <sub class="sl">V</sub> the letter <sub class="sl">O</sub>.</span></td></tr>
+      <tr><th>Ditransitive<span class="vt-what">Takes both an indirect object and a direct object.</span></th><td><span class="need">Needs two objects: indirect, then direct.</span><span class="chip s">S</span> + <span class="chip v">V</span> + IO + DO</td><td><span class="eg">He <sub class="sl">S</sub> sent <sub class="sl">V</sub> her <sub class="sl">IO</sub> a message <sub class="sl">DO</sub>.</span></td></tr>
+      <tr><th>Complex transitive<span class="vt-what">Takes a direct object plus a complement that describes or renames it.</span></th><td><span class="need">Needs an object and an object complement.</span><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span> + OC</td><td><span class="eg">They <sub class="sl">S</sub> named <sub class="sl">V</sub> him <sub class="sl">O</sub> captain <sub class="sl">OC</sub>.</span></td></tr>
+      <tr><th>Copular (linking)<span class="vt-what">Connects the subject to a noun or adjective that renames or describes it.</span></th><td><span class="need">Needs a subject complement.</span><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip c">C</span></td><td><span class="eg">The sky <sub class="sl">S</sub> grew <sub class="sl">V</sub> dark <sub class="sl">C</sub>.</span></td></tr>
+      <tr><th>Verb + adverbial<span class="vt-what">Feels unfinished without a place, time or manner: <em>She lives.</em></span></th><td><span class="need">Needs an adverbial.</span><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip a">A</span></td><td><span class="eg">She <sub class="sl">S</sub> lives <sub class="sl">V</sub> in Raleigh <sub class="sl">A</sub>.</span><span class="eg">The keys <sub class="sl">S</sub> are <sub class="sl">V</sub> on the table <sub class="sl">A</sub>.</span></td></tr>
+      <tr><th>Transitive + adverbial<span class="vt-what">Takes an object plus an adverbial that locates it: <em>She put the keys.</em> feels unfinished.</span></th><td><span class="need">Needs an object and an adverbial.</span><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span> + <span class="chip a">A</span></td><td><span class="eg">She <sub class="sl">S</sub> put <sub class="sl">V</sub> the keys <sub class="sl">O</sub> on the table <sub class="sl">A</sub>.</span></td></tr>
     </tbody>
   </table></div>
   <p class="note" style="--c: var(--blue)">What can fill each slot (nouns, adjectives, phrases and clauses) is covered in detail in <a href="sentences_grammar/sentence-skeleton.html#after-verb">Slot 3 &mdash; Object / Complement</a> of the Sentence Skeleton.</p>
