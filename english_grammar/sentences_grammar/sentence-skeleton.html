@@ -146,6 +146,15 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .slotcard .sc-head{font-family:var(--display);color:var(--teal);font-size:1.12rem;margin-bottom:4px}.slotcard .sc-head span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem}
 .slotcard .sc-rule{margin:4px 0 6px}.slotcard ul{margin:4px 0 6px;padding-left:1.2em}.slotcard li{margin:5px 0}
 .slotcard.o{background:#f6efd9;border-color:#e0d2a0}
+.pdemo{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px;margin:12px 0 16px;align-items:stretch}
+.pdemo .pb{border:1px solid;border-radius:10px;padding:8px 12px;text-align:center}
+.pdemo .pb b{display:block;font-style:italic;font-weight:400;font-size:1.05rem}.pdemo .pb small{display:block;font-size:.78rem;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.pdemo .ps{background:#e3eeef;border-color:#b9cfd2}
+.pdemo .pp{border-color:#c9bfae;background:#fbf8f2;padding:8px;border-radius:12px}
+.pdemo .pp>small.cap{display:block;text-align:center;font-family:var(--display);color:var(--teal);font-size:.9rem;margin:0 0 6px}
+.pdemo .pr{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:6px;justify-content:center}
+.pdemo .pv{background:#eef1e0;border-color:#cfd7ad}.pdemo .po{background:#f6efd9;border-color:#e0d2a0}.pdemo .pa{background:#edf1f6;border-color:#bccbdc}
+@media(max-width:640px){.pdemo{grid-template-columns:1fr}.pdemo .pr{grid-template-columns:1fr}}
 .slotcard.a{background:#edf1f6;border-color:#bccbdc}
 .slotcard.v{background:#eef1e0;border-color:#cfd7ad}.slotcard.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
 .pt{background:#fff;border:1px solid #cfd7ad;border-radius:12px;padding:12px 10px;text-align:center;font-size:.85rem}
@@ -404,6 +413,7 @@ table.vt td:nth-child(4){font-style:italic}
 </div>
 <div class="trow tier2" id="subrow" role="tablist" aria-label="Inside The Big Picture" hidden>
 <button type="button" role="tab" data-t="subject">Slot 1 &mdash; The Subject</button>
+<button type="button" role="tab" data-t="predicate">Predicate</button>
 <button type="button" role="tab" data-t="verb">Slot 2 &mdash; The Verb</button>
 <button type="button" role="tab" data-t="after-verb">Slot 3 &mdash; Object / Complement</button>
 <button type="button" role="tab" data-t="adverbial">Slot 4 &mdash; The Adverbial</button>
@@ -515,6 +525,49 @@ table.vt td:nth-child(4){font-style:italic}
 <div class="nt know nt-lg"><span class="nt-l">Good to know</span><p>A clause is made of phrases plus its own subject/verb &mdash; so a clause is not a separate, unrelated category from a phrase; it's a bigger structure that contains phrases.</p></div>
 <ul class="formulas"><li>Subject + [phrase(s)] &nbsp;and/or&nbsp; [clause] &nbsp;&mdash;&nbsp; or the whole subject is a phrase or noun clause</li></ul>
 <p>The two can combine: <em class="ex">&ldquo;The tall man who called me yesterday arrived.&rdquo;</em></p>
+</section>
+
+<section class="tp" data-p="predicate" data-group="big-picture" hidden>
+<h3 id="predicate">Predicate &mdash; Overview &amp; Types</h3>
+<div class="slotcard">
+<div class="sc-head"><b>The Predicate</b> <span>&mdash; everything in a clause except the Subject</span></div>
+<p class="sc-rule"><b>Core rule:</b> the predicate is <code>Slots 2 + 3 + 4</code>: <b>Verb</b> + <b>Object / Complement</b> + <b>Adverbial</b>. While the Subject names <b>who or what</b> the clause is about, the predicate tells <b>what the subject does, is, or has</b>.</p>
+<div class="pdemo" role="img" aria-label="She is the subject; has been studying grammar every morning is the predicate">
+<div class="pb ps"><b>She</b><small>Subject &middot; Slot 1</small></div>
+<div class="pb pp"><small class="cap">Predicate &middot; Slots 2 + 3 + 4</small>
+<div class="pr">
+<div class="pb pv"><b>has been studying</b><small>Verb &middot; Slot 2</small></div>
+<div class="pb po"><b>grammar</b><small>Object &middot; Slot 3</small></div>
+<div class="pb pa"><b>every morning</b><small>Adverbial &middot; Slot 4</small></div>
+</div></div>
+</div>
+</div>
+<h4 class="sub-h">Why it matters</h4>
+<ul>
+<li><b>Clause test:</b> a finite predicate paired with a Subject is what makes a true clause rather than a phrase.</li>
+<li><b>Questions &amp; negatives:</b> English forms questions and negatives by splitting the predicate &mdash; moving the first auxiliary before the subject (<em class="ex">&ldquo;Has she been studying?&rdquo;</em>) or attaching <em>not</em> after it (<em class="ex">&ldquo;She has not been studying.&rdquo;</em>).</li>
+</ul>
+<h4 class="sub-h">Types of predicates <span class="tagline">(4 ways to look at it)</span></h4>
+<ol class="build">
+<li><b>Simple predicate</b> <em>(just the verb group itself &mdash; <code>Slot 2</code>)</em>
+<ul><li><em class="ex">&ldquo;She <b>has been studying</b>.&rdquo;</em></li></ul></li>
+<li><b>Complete predicate</b> <em>(the verb group plus all its objects, complements and adverbials &mdash; <code>Slots 2 + 3 + 4</code>)</em>
+<ul><li><em class="ex">&ldquo;She <b>has been studying grammar every morning</b>.&rdquo;</em></li></ul></li>
+<li><b>Compound predicate</b> <em>(two or more predicates sharing one Subject, joined by a coordinating conjunction with no comma)</em>
+<ul><li><em class="ex">&ldquo;She <b>opened her notes</b> and <b>wrote three examples</b>.&rdquo;</em></li></ul></li>
+<li><b>Verbal vs. linking predicate</b>
+<ul>
+<li><b>Verbal</b> (action or process)<b>:</b> <em class="ex">&ldquo;She wrote a guide.&rdquo;</em></li>
+<li><b>Linking</b> (nominal)<b>:</b> connects the subject to a description or identity through a subject complement: <em class="ex">&ldquo;The notes look clear.&rdquo;</em></li>
+</ul></li>
+</ol>
+<div class="nt key nt-lg fsum"><span class="nt-l">Key point</span>
+<h4 class="fs-h">Formula summary</h4>
+<p class="fs-sub">The predicate</p>
+<ul class="formulas"><li>Predicate (<code>Slots 2 + 3 + 4</code>) = Verb + [Object / Complement] + [Adverbial]</li></ul>
+<p class="fs-sub">The clause</p>
+<ul class="formulas"><li>Clause = Subject (<code>Slot 1</code>) + Predicate</li></ul>
+</div>
 </section>
 
 <section class="tp" data-p="verb" data-group="big-picture" hidden>
