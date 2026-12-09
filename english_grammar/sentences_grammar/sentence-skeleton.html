@@ -145,7 +145,7 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 @media(max-width:800px){.slotcard.two{grid-template-columns:1fr}}
 .tp h4{font-family:var(--display);font-weight:400;font-size:1.12rem;color:var(--teal);margin:22px 0 8px;padding:2px 0 3px 12px;border-left:4px solid var(--teal);line-height:1.3}
 .build{counter-reset:none}
-.nf{padding-left:1.4em}.nf li{margin:6px 0}.build{padding-left:1.5em}.build>li{margin:8px 0}.build ul{margin:6px 0 4px;padding-left:1.6em}.build ul li{margin:6px 0}.build code{font-size:.88em;background:#f1ede4;border-radius:5px;padding:1px 6px}
+.tagline{font-family:var(--serif);font-size:.9rem;color:var(--muted)}.nf{padding-left:1.4em}.nf li{margin:6px 0}.build{padding-left:1.5em}.build>li{margin:8px 0}.build ul{margin:6px 0 4px;padding-left:1.6em}.build ul li{margin:6px 0}.build code{font-size:.88em;background:#f1ede4;border-radius:5px;padding:1px 6px}
 .xtra{position:relative;padding:8px 22px 4px 22px;margin:8px 0}
 .xtra:before,.xtra:after{content:"";position:absolute;top:0;bottom:0;width:11px;border:2.5px solid #4e7a2f}
 .xtra:before{left:0;border-right:0;border-radius:5px 0 0 5px}.xtra:after{right:0;border-left:0;border-radius:0 5px 5px 0}
@@ -565,6 +565,61 @@ table.vt td:nth-child(4){font-style:italic}
 <li><em>Relative clause (modifies object):</em> attaches to the object noun to specify it (<em class="ex">&ldquo;I met the author who wrote this.&rdquo;</em>).</li>
 </ul>
 </div>
+<h4 class="sub-h">How the Object slot can be built in a few ways <span class="tagline">(<code>O</code>, <code>IO</code>, <code>DO</code>)</span></h4>
+<p>An object always acts like a noun (answering <em>whom?</em> or <em>what?</em> after an action verb), so it can be built in 5 ways:</p>
+<ol class="build">
+<li><b>Single noun or pronoun</b>
+<ul><li><em class="ex">&ldquo;She read books.&rdquo;</em> / <em class="ex">&ldquo;He called her.&rdquo;</em></li></ul></li>
+<li><b>Noun phrase</b> <em>(determiner + modifiers + head noun + post-modifiers)</em>
+<ul><li><em class="ex">&ldquo;She read the long letter on the desk.&rdquo;</em></li></ul></li>
+<li><b>Non-finite verb phrase</b> <em>(gerund <code>-ing</code> or <code>to</code>-infinitive &mdash; including verb patterns, preference frames and causatives)</em>
+<ul>
+<li><b>Gerund:</b> <em class="ex">&ldquo;She enjoys reading mystery novels.&rdquo;</em></li>
+<li><b>To-infinitive:</b> <em class="ex">&ldquo;She decided to start early.&rdquo;</em></li>
+<li><b>Object + non-finite verb</b> (causative / preference): <em class="ex">&ldquo;She had her brother fix the bike.&rdquo;</em> / <em class="ex">&ldquo;I would prefer you to stay.&rdquo;</em></li>
+</ul></li>
+<li><b>Full dependent clause</b> <em>(a finite clause acting as one noun unit)</em>
+<ul>
+<li><b>That-clause / reported speech:</b> <em class="ex">&ldquo;She believes that practice builds fluency.&rdquo;</em></li>
+<li><b>Embedded question:</b> <em class="ex">&ldquo;I don&rsquo;t know where she went.&rdquo;</em></li>
+<li><b>Nominal relative</b> (<em>what</em>-clause): <em class="ex">&ldquo;Take whatever you need.&rdquo;</em></li>
+</ul></li>
+<li><b>Dummy <em>it</em> + delayed clause / infinitive</b> <em>(when an object has an object complement after it)</em>
+<ul><li><em class="ex">&ldquo;I find it hard to explain this rule.&rdquo;</em> <em><code>it</code> holds the Object slot; <code>hard</code> is the object complement; <code>to explain this rule</code> is the real object, pushed to the end.</em></li></ul></li>
+</ol>
+<h4 class="sub-h">How the Complement slot can be built in a few ways <span class="tagline">(<code>SC</code>, <code>OC</code>)</span></h4>
+<p>A complement renames or describes the subject (<code>SC</code>) or the object (<code>OC</code>), so it can be built from noun-like or adjective-like units in 6 ways:</p>
+<ol class="build">
+<li><b>Adjective or adjective phrase</b> <em>(including degrees of comparison, so&hellip;that, and too&hellip;to / enough&hellip;to)</em>
+<ul>
+<li><b>Simple / modified:</b> <em class="ex">&ldquo;The sky grew dark.&rdquo;</em> / <em class="ex">&ldquo;The notes look remarkably clear.&rdquo;</em></li>
+<li><b>Comparison &amp; degree frames:</b> <em class="ex">&ldquo;This chapter is much easier than the last one.&rdquo;</em> / <em class="ex">&ldquo;She was too tired to walk.&rdquo;</em></li>
+</ul></li>
+<li><b>Noun or noun phrase</b> <em>(renaming the subject or object)</em>
+<ul>
+<li><b>Subject complement</b> (<code>SC</code>)<b>:</b> <em class="ex">&ldquo;Raleigh is the capital of North Carolina.&rdquo;</em></li>
+<li><b>Object complement</b> (<code>OC</code>)<b>:</b> <em class="ex">&ldquo;They named him team captain.&rdquo;</em></li>
+</ul></li>
+<li><b>Pronoun</b>
+<ul><li><em class="ex">&ldquo;That book is mine.&rdquo;</em> / <em class="ex">&ldquo;It was she who called.&rdquo;</em></li></ul></li>
+<li><b>Prepositional phrase</b> <em>(describing a state, condition or role)</em>
+<ul><li><em class="ex">&ldquo;She is in good health.&rdquo;</em> / <em class="ex">&ldquo;The machine is out of order.&rdquo;</em></li></ul></li>
+<li><b>Non-finite verb phrase</b> <em>(gerund, <code>to</code>-infinitive or participle acting as a description or identity)</em>
+<ul>
+<li><b>To-infinitive / gerund</b> (renaming): <em class="ex">&ldquo;Her main goal is to speak fluently.&rdquo;</em> / <em class="ex">&ldquo;Seeing is believing.&rdquo;</em></li>
+<li><b>Participle</b> (describing): <em class="ex">&ldquo;The movie was thrilling.&rdquo;</em> (<code>SC</code>) / <em class="ex">&ldquo;She kept us waiting.&rdquo;</em> (<code>OC</code>)</li>
+</ul></li>
+<li><b>Full dependent clause</b> <em>(renaming or completing a state or wish)</em>
+<ul>
+<li><b>Noun clause:</b> <em class="ex">&ldquo;The truth is that we need more time.&rdquo;</em></li>
+<li><b>Wish / If only frame</b> (after <em>wish</em>): <em class="ex">&ldquo;I wish I knew the answer.&rdquo;</em></li>
+</ul></li>
+</ol>
+<h4 class="sub-h">Quick formula summary for Slot 3</h4>
+<ul class="formulas">
+<li>Object (<code>O</code>) = Noun / Pronoun / Noun Phrase / Non-finite Verb Phrase / Noun Clause</li>
+<li>Complement (<code>C</code>) = Adjective Phrase / Noun Phrase / Pronoun / Prepositional Phrase / Non-finite Phrase / Noun Clause</li>
+</ul>
 <h4 class="sub-h">What comes after the verb depends on the verb type</h4>
 <p>The verb decides which clause pattern slots follow it (S-V-O-C-A), and so what is needed to make the clause grammatically complete. What follows the verb depends entirely on what type of verb it is.</p>
 <div class="tw"><table class="vt"><thead><tr><th>Verb type</th><th>Required slots</th><th>What it does</th><th>Example</th></tr></thead><tbody>
