@@ -320,10 +320,9 @@ table.vt td:nth-child(4){font-style:italic}
 </div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
 
-<h3>Q1. With 15 Minor Fixed Structures and 3 slots, shouldn't combinations be finite, not infinite?</h3>
+<h3>Q1. With 15 Minor Fixed Structures and 4 slots, shouldn't combinations be finite, not infinite?</h3>
 <div class="card">
-<p><b>Question:</b> <em>With only 15 Minor Fixed Structures and 3 slots (Subject, Verb, Object/Complement), shouldn't the number of possible sentence combinations be a large but finite number &mdash; not infinite?</em></p>
-<p><b>Answer:</b> You're right that 15 structures &times; 3 slots alone would only give a large, but finite, number of combinations. The real reason sentences are technically infinite isn't the slot count &mdash; it's something else: <b class="t t1">recursion</b>.</p>
+<p><b>Answer:</b> You're right that 15 structures &times; 4 slots alone would only give a large, but finite, number of combinations. The real reason sentences are technically infinite isn't the slot count &mdash; it's something else: <b class="t t1">recursion</b>.</p>
 <p><b>What actually causes &ldquo;infinite&rdquo;:</b> The Object slot can be filled by a whole clause. That clause itself has its own Subject, Verb, and Object slots, which can again be filled by another clause. This can repeat without limit.</p>
 <p><b>A plain example showing the repeat:</b></p>
 <ul>
@@ -331,9 +330,9 @@ table.vt td:nth-child(4){font-style:italic}
 <li><em class="ex">&ldquo;I know that he said that he left.&rdquo;</em> &rarr; Object slot filled by a bigger clause, which itself contains another Object slot, filled by another clause</li>
 <li><em class="ex">&ldquo;I know that he said that she believed that he left.&rdquo;</em> &rarr; Same thing again, one more layer deep</li>
 </ul>
-<p>You can keep nesting &ldquo;that he said that she believed that&hellip;&rdquo; forever. Nothing in English grammar blocks this. That's what makes it infinite &mdash; not the 15 structures or 3 slots themselves, but the fact that a slot can be filled by a whole sentence, which has slots of its own.</p>
+<p>You can keep nesting &ldquo;that he said that she believed that&hellip;&rdquo; forever. Nothing in English grammar blocks this. That's what makes it infinite &mdash; not the 15 structures or 4 slots themselves, but the fact that a slot can be filled by a whole sentence, which has slots of its own.</p>
 <div class="rule"><b class="lab">Rule to know:</b> A slot can be filled by a clause &rarr; that clause has its own slots &rarr; repeat forever. This is called <b>recursion</b> in grammar &mdash; a structure that can contain a smaller copy of itself.</div>
-<p><b>Direct answer:</b> No &mdash; 15 structures and 3 slots by themselves would <em>not</em> be infinite; that part is finite math. The infinity comes specifically from clauses being able to sit inside other clauses' slots, over and over, with no fixed stopping point.</p>
+<p><b>Direct answer:</b> No &mdash; 15 structures and 4 slots by themselves would <em>not</em> be infinite; that part is finite math. The infinity comes specifically from clauses being able to sit inside other clauses' slots, over and over, with no fixed stopping point.</p>
 </div>
 
 <h3>Q2. Do all 15 tools work in every slot?</h3>
@@ -341,44 +340,6 @@ table.vt td:nth-child(4){font-style:italic}
 <p><b>Question:</b> <em>If we take a Subject slot, do all the 15 tools go there? If we take a Verb slot, do all the 15 tools go there? If we take an Object/Complement slot, do all the 15 tools go there? (Not all at once &mdash; one at a time.)</em></p>
 <p><b>Answer:</b> No, not all 15 (or 20, counting the 5 Fundamental Dimensions) tools can fill every slot. Each tool has a specific &ldquo;home&rdquo; &mdash; some only work in one slot, some can appear in two, and several don't fit into the 3-slot model at all because they operate on the whole sentence, not a single slot.</p>
 </div>
-
-<h4>Subject slot &mdash; which tools can go here?</h4>
-<div class="tw"><table><thead><tr><th>Tool</th><th>Can it fill Subject?</th><th>Example</th></tr></thead><tbody>
-<tr><td>Gerund/Infinitive patterns</td><td>Yes</td><td><em class="ex">Learning English takes time.</em></td></tr>
-<tr><td>Embedded/Indirect Questions</td><td>Yes</td><td><em class="ex">What he did surprised me.</em></td></tr>
-<tr><td>Existential &ldquo;There&rdquo;</td><td>Yes (as dummy subject)</td><td><em class="ex">There were three friends.</em></td></tr>
-<tr><td>Cleft Sentences</td><td>Yes (can spotlight the subject)</td><td><em class="ex">It was Mario who won.</em></td></tr>
-<tr><td>Correlative Conjunctions</td><td>Yes (joining two subjects)</td><td><em class="ex">Both Mario and Guneet tried.</em></td></tr>
-<tr><td>Comparative Correlative</td><td>Yes (each half has its own subject)</td><td><em class="ex">The longer he tried, the more they laughed.</em></td></tr>
-</tbody></table></div>
-
-<h4>Verb slot &mdash; which tools can go here?</h4>
-<div class="tw"><table><thead><tr><th>Tool</th><th>Can it fill Verb?</th><th>Example</th></tr></thead><tbody>
-<tr><td>Voice (active/passive)</td><td>Yes</td><td><em class="ex">The chair was tested.</em></td></tr>
-<tr><td>Mood (indicative/imperative/subjunctive)</td><td>Yes</td><td><em class="ex">Take it.</em> / <em class="ex">It's essential that he sit still.</em></td></tr>
-</tbody></table></div>
-
-<h4>Object/Complement slot &mdash; which tools can go here?</h4>
-<div class="tw"><table><thead><tr><th>Tool</th><th>Can it fill Object/Complement?</th><th>Example</th></tr></thead><tbody>
-<tr><td>Degrees of Comparison</td><td>Yes</td><td><em class="ex">Mario is as brave as his friends.</em></td></tr>
-<tr><td>So&hellip;that / Such&hellip;that</td><td>Yes</td><td><em class="ex">The chair was so strange that nobody believed him.</em></td></tr>
-<tr><td>Too&hellip;to / Enough&hellip;to</td><td>Yes</td><td><em class="ex">He was brave enough to try again.</em></td></tr>
-<tr><td>Gerund vs Infinitive Patterns</td><td>Yes (as object)</td><td><em class="ex">He avoided sitting incorrectly.</em></td></tr>
-<tr><td>Embedded/Indirect Questions</td><td>Yes</td><td><em class="ex">I wonder if he'll try again.</em></td></tr>
-<tr><td>Reported Speech</td><td>Yes</td><td><em class="ex">He said that he was happy.</em></td></tr>
-<tr><td>Wish / If Only</td><td>Yes</td><td><em class="ex">I wish I had real friends.</em></td></tr>
-</tbody></table></div>
-
-<h4>Tools that don't fill any single slot &mdash; they operate on the whole sentence</h4>
-<div class="tw"><table><thead><tr><th>Tool</th><th>Why it doesn't fit a slot</th></tr></thead><tbody>
-<tr><td>Conditionals (if-clauses)</td><td>Connects two whole clauses, not one slot</td></tr>
-<tr><td>Purpose Clauses (so that / in order to)</td><td>Attaches extra info to the whole clause (adverbial)</td></tr>
-<tr><td>Concessive Clauses (although/despite)</td><td>Same &mdash; adverbial, attached to the whole clause</td></tr>
-<tr><td>Word Order/Inversion</td><td>Changes overall clause word order, not one slot</td></tr>
-<tr><td>Question Tags</td><td>Attached to the end of a full sentence, not inside any slot</td></tr>
-</tbody></table></div>
-
-<div class="remember"><h3>Summary</h3><p>Not all tools are universal. Each tool has a specific home: Subject-only, Verb-only, Object/Complement-only, some flexible, and some outside the slot system entirely.</p></div>
 
 <div class="pager"><a href="building-blocks.html"><span class="script">previous</span><br>&larr; Building Pattern by Slot</a><a href="exercises.html" style="text-align:right"><span class="script">next</span><br>Exercises &rarr;</a></div>
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
