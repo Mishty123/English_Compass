@@ -62,15 +62,14 @@ p { margin: 8px 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: 0 10px 26px -22px rgba(20,50,55,.6); }
 .lbl { display: inline-block; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; font-style: normal; color: #fff; background: color-mix(in srgb, var(--c, var(--teal)) 86%, #000); border-radius: 5px; padding: 1px 8px; margin-right: 6px; }
 @media (prefers-color-scheme: dark) { .lbl { color: #12191c; background: var(--c, var(--teal)); } }
-/* Note styles: ref (See also), key, know (Good to know), mind (Keep in mind) */
-.nt { --c: var(--teal); border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--card)); padding: 10px 14px; border-radius: 4px 10px 10px 4px; font-style: italic; margin: 14px 0; }
-.nt .nt-l { font-family: var(--h); font-style: normal; font-size: .92rem; color: var(--c); margin-right: .55em; white-space: nowrap; text-shadow: 0 0 9px color-mix(in srgb, var(--c) 45%, transparent); }
-.nt .nt-l:before { margin-right: .3em; }
-.nt.key { --c: var(--teal); } .nt.key .nt-l:before { content: "\2605"; }
-.nt.know { --c: var(--sage); } .nt.know .nt-l:before { content: "\2726"; }
-.nt.mind { --c: var(--ochre); } .nt.mind .nt-l:before { content: "\25C6"; }
-.nt.ref { --c: var(--blue); background: none; border-left: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 2px 0; }
-.nt.ref .nt-l:before { content: "\2192"; }
+/* Note styles: badge tag + icon circle. ref (See also), key, know (Good to know), mind (Keep in mind) */
+.nt { --c: var(--teal); background: color-mix(in srgb, var(--c) 7%, var(--card)); padding: 14px 16px 12px; border-radius: 12px; font-style: italic; margin: 16px 0; }
+.nt .nt-l { position: relative; display: flex; width: fit-content; align-items: center; height: 36px; padding: 0 20px 0 48px; margin: 0 0 9px; border: 2px solid var(--c); border-left: 0; border-radius: 0 18px 18px 0; background: color-mix(in srgb, var(--c) 10%, var(--card)); font-family: var(--h); font-style: normal; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; color: var(--c); white-space: nowrap; text-shadow: 0 0 9px color-mix(in srgb, var(--c) 45%, transparent); }
+.nt .nt-l:before { content: ""; position: absolute; left: -6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--c) 7%, var(--card)); background-color: var(--c); background-repeat: no-repeat; background-position: center; background-size: 22px; }
+.nt.key { --c: var(--teal); } .nt.key .nt-l:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z'/%3E%3C/svg%3E"); }
+.nt.know { --c: var(--sage); } .nt.know .nt-l:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }
+.nt.mind { --c: var(--ochre); } .nt.mind .nt-l:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6l-1 6 3 3H7l3-3zM12 13v7'/%3E%3C/svg%3E"); }
+.nt.ref { --c: var(--blue); } .nt.ref .nt-l:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
 .nt a { color: var(--blue); font-weight: 700; }
 .note { border-left: 3px solid var(--c, var(--teal)); background: color-mix(in srgb, var(--c, var(--teal)) 8%, var(--card)); padding: 10px 14px; border-radius: 4px 10px 10px 4px; font-style: italic; margin: 14px 0; }
 .eg { font-style: italic; font-weight: 500; }
