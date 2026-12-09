@@ -273,6 +273,7 @@ table.slots { min-width: 0; table-layout: fixed; }
 table.slots th:nth-child(1) { width: 38%; } table.slots th:nth-child(2) { width: 31%; } table.slots th:nth-child(3) { width: 31%; }
 table.slots tbody th, table.slots tbody th .vt-what { white-space: normal !important; overflow-wrap: break-word; }
 table.slots tbody th { font-weight: 700; }
+table.slots tbody th .vt-what, table.slots tbody th .vt-what em { font-weight: 400 !important; }
 table.slots .vt-what { display: block; font-weight: 400; font-style: italic; color: var(--muted); font-size: .92rem; margin-top: 3px; }
 table.slots .need { display: block; margin-bottom: 3px; }
 table.slots td:nth-child(2) { white-space: normal; line-height: 1.9; }
@@ -646,7 +647,7 @@ body.vt-on { transition: background-color .2s; }
 </section>
 
 <section id="pattern">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">2</span><h2>A lexical verb decides the clause pattern</h2><p>The lexical verb decides what, if anything, must follow it. A = adverbial.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">2</span><h2>A lexical verb decides the clause pattern</h2><p>The lexical verb type decides which of the 7 basic clause patterns follows (nothing / C / O / IO + DO / O + OC / A / O + A).</p></div>
   <div class="scroll"><table class="slots">
     <thead><tr><th>Verb type</th><th>Required slots</th><th>Example</th></tr></thead>
     <tbody>
@@ -1666,6 +1667,37 @@ else showVB("pn");
       var t = l.querySelectorAll('[role="tab"]')[S[li]];
       if (t && t.getAttribute('aria-selected') !== 'true') t.click();
     });
+  } catch (e) {}
+})();
+</script>
+<script>
+/* Remember the open page, sub-tab and scroll position across refreshes (this browser tab only). */
+(function () {
+  var K = 'vbstate:' + location.pathname;
+  function vis(sel) { var r = null; document.querySelectorAll(sel).forEach(function (e) { if (!e.hidden && !r) r = e; }); return r; }
+  function save() {
+    try {
+      var st = { subs: {}, y: Math.round(window.pageYOffset) };
+      var p = vis('.panel'); if (p) st.p = p.id.replace('panel-', '');
+      document.querySelectorAll('.panel, .vtp').forEach(function (pn) { var s = vis('#' + pn.id + ' section'); if (s) st.subs[pn.id] = s.id; });
+      sessionStorage.setItem(K, JSON.stringify(st));
+    } catch (e) {}
+  }
+  document.addEventListener('click', function () { setTimeout(save, 60); }, true);
+  var t; window.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(save, 150); }, { passive: true });
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', save);
+  try {
+    if (location.hash) return;
+    var st = JSON.parse(sessionStorage.getItem(K) || 'null'); if (!st) return;
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (st.p && st.p !== 'p1') { var a = document.querySelector('a[href="#go-' + st.p + '"]'); if (a) a.click(); }
+    Object.keys(st.subs || {}).forEach(function (pid) {
+      var id = st.subs[pid], pn = document.getElementById(pid); if (!pn || pn.hidden && pid.indexOf('panel-p') === 0 && 'panel-' + st.p !== pid) { if (pn && window.__setSub && pid.indexOf('panel-p') === 0) window.__setSub(pn, id); return; }
+      var b = pn.querySelector('nav.sub button[data-sec="' + id + '"]') || pn.querySelector('nav.toc a[href="#' + id + '"]');
+      if (b) b.click();
+    });
+    setTimeout(function () { window.scrollTo(0, st.y || 0); document.documentElement.style.scrollBehavior = ''; }, 80);
   } catch (e) {}
 })();
 </script>
