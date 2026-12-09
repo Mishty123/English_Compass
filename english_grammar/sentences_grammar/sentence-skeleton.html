@@ -166,6 +166,8 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 
 /* ---- formula lines (minor structures) ---- */
 .formulas{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
+.dep{border-bottom:2px dashed var(--c1);padding-bottom:1px}
+.dep-note{text-align:right;font-style:italic;color:var(--c1);margin:-2px 6px 14px;font-weight:600}
 .formulas li{background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:6px 12px;margin:0;font-style:italic}
 
 /* ---- index list ---- */
@@ -616,17 +618,16 @@ table.vt td:nth-child(4){font-style:italic}
 </ul></li>
 </ol>
 <h4 class="sub-h">Quick formula summary for Slot 3</h4>
+<div class="note"><p>&ldquo;Complement&rdquo; and &ldquo;Object&rdquo; are <b>not</b> the same thing. Complement = describes/renames the subject (<code>SC</code>) or the object (<code>OC</code>). Object = receives the action of the verb (used with action/transitive verbs).</p></div>
 <ul class="formulas">
 <li>Object (<code>O</code>) = Noun / Pronoun / Noun Phrase / Non-finite Verb Phrase / Noun Clause</li>
 <li>Complement (<code>C</code>) = Adjective Phrase / Noun Phrase / Pronoun / Prepositional Phrase / Non-finite Phrase / Noun Clause</li>
 </ul>
-<div class="note"><p>&ldquo;Complement&rdquo; and &ldquo;Object&rdquo; are <b>not</b> the same thing. Complement = describes/renames the subject (<code>SC</code>) or the object (<code>OC</code>). Object = receives the action of the verb (used with action/transitive verbs).</p></div>
-
-<p class="note"><b>See also:</b> <a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
 
 <h4>Full Combined Formula</h4>
-<ul class="formulas"><li>Subject + [phrase(s) or clause] + verb phrase (0&ndash;4 aux verbs + main verb) + {nothing / C / O / IO + DO / O + OC / A}</li></ul>
-<p>The last part depends on the verb type: intransitive (nothing, or an adverbial), copular (complement or adverbial), monotransitive (object), ditransitive (two objects), or complex transitive (object plus complement or adverbial).</p>
+<ul class="formulas"><li>Subject + [phrase(s) or clause] + verb phrase (0&ndash;4 aux verbs + main verb) + <span class="dep">{nothing / C / O / IO + DO / O + OC / A}</span></li></ul>
+<p class="dep-note"><span aria-hidden="true">&uarr;</span> This part depends on the lexical verb type</p>
+<p class="note"><b>See also:</b> <a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
 </section>
 
 <section class="tp" data-p="self-check" data-group="big-picture" hidden>
