@@ -62,6 +62,16 @@ p { margin: 8px 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: 0 10px 26px -22px rgba(20,50,55,.6); }
 .lbl { display: inline-block; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; font-style: normal; color: #fff; background: color-mix(in srgb, var(--c, var(--teal)) 86%, #000); border-radius: 5px; padding: 1px 8px; margin-right: 6px; }
 @media (prefers-color-scheme: dark) { .lbl { color: #12191c; background: var(--c, var(--teal)); } }
+/* Note styles: ref (See also), key, know (Good to know), mind (Keep in mind) */
+.nt { --c: var(--teal); border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--card)); padding: 10px 14px; border-radius: 4px 10px 10px 4px; font-style: italic; margin: 14px 0; }
+.nt .nt-l { font-family: var(--h); font-style: normal; font-size: .92rem; color: var(--c); margin-right: .55em; white-space: nowrap; text-shadow: 0 0 9px color-mix(in srgb, var(--c) 45%, transparent); }
+.nt .nt-l:before { margin-right: .3em; }
+.nt.key { --c: var(--teal); } .nt.key .nt-l:before { content: "\2605"; }
+.nt.know { --c: var(--sage); } .nt.know .nt-l:before { content: "\2726"; }
+.nt.mind { --c: var(--ochre); } .nt.mind .nt-l:before { content: "\25C6"; }
+.nt.ref { --c: var(--blue); background: none; border-left: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 2px 0; }
+.nt.ref .nt-l:before { content: "\2192"; }
+.nt a { color: var(--blue); font-weight: 700; }
 .note { border-left: 3px solid var(--c, var(--teal)); background: color-mix(in srgb, var(--c, var(--teal)) 8%, var(--card)); padding: 10px 14px; border-radius: 4px 10px 10px 4px; font-style: italic; margin: 14px 0; }
 .eg { font-style: italic; font-weight: 500; }
 small, .sm { font-size: .84rem; color: var(--muted); font-weight: 400; font-style: normal; }
@@ -646,9 +656,9 @@ body.vt-on { transition: background-color .2s; }
       <tr><th>Transitive + adverbial<span class="vt-what">Takes an object plus an adverbial that locates it: <em>She put the keys.</em> feels unfinished.</span></th><td><span class="need">Needs an object and an adverbial.</span><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span> + <span class="chip a">A</span></td><td><span class="eg">She <sub class="sl">S</sub> put <sub class="sl">V</sub> the keys <sub class="sl">O</sub> on the table <sub class="sl">A</sub>.</span></td></tr>
     </tbody>
   </table></div>
-  <p class="note" style="--c: var(--blue)">What can fill each slot (nouns, adjectives, phrases and clauses) is covered in detail in <a href="sentences_grammar/sentence-skeleton.html#after-verb">Slot 3 &mdash; Object / Complement</a> of the Sentence Skeleton.</p>
-  <p class="note" style="--c: var(--blue)">Most adverbials are optional extras: <span class="eg">She sang <span class="k">yesterday</span>.</span> You can drop them and the pattern stays the same. A few verbs need one to be complete (<span class="eg">She lives <span class="k">in Boston</span></span>), and then it is part of the pattern.</p>
-  <p class="note" style="--c: var(--blue)">In a passive sentence the object becomes the subject, so the clause shows <b>None</b>: <span class="eg">She kicked the ball → The ball <span class="f">was</span> <span class="l">kicked</span>.</span></p>
+  <p class="nt ref"><span class="nt-l">See also</span>What can fill each slot (nouns, adjectives, phrases and clauses) is covered in detail in <a href="sentences_grammar/sentence-skeleton.html#after-verb">Slot 3 &mdash; Object / Complement</a> of the Sentence Skeleton.</p>
+  <p class="nt know"><span class="nt-l">Good to know</span>Most adverbials are optional extras: <span class="eg">She sang <span class="k">yesterday</span>.</span> You can drop them and the pattern stays the same. A few verbs need one to be complete (<span class="eg">She lives <span class="k">in Boston</span></span>), and then it is part of the pattern.</p>
+  <p class="nt know"><span class="nt-l">Good to know</span>In a passive sentence the object becomes the subject, so the clause shows <b>None</b>: <span class="eg">She kicked the ball → The ball <span class="f">was</span> <span class="l">kicked</span>.</span></p>
 </section>
 
 <!-- QUIZ -->
@@ -703,7 +713,7 @@ body.vt-on { transition: background-color .2s; }
       </ul>
     </div>
   </div>
-  <p class="note" style="--c: var(--teal)">Quick test: turn the sentence into a question or add <em>not</em>. The verb that moves or takes <em>not</em> is the finite verb. With no helper, borrow <em>do</em>: <span class="eg">She plays → Does she play?</span> (the lexical verb was finite).</p>
+  <p class="nt key"><span class="nt-l">Key point</span>Quick test: turn the sentence into a question or add <em>not</em>. The verb that moves or takes <em>not</em> is the finite verb. With no helper, borrow <em>do</em>: <span class="eg">She plays → Does she play?</span> (the lexical verb was finite).</p>
   <h3>Tense: from Role 1 only</h3>
   <p>Only the finite verb, Role 1 (<span class="f">teal</span>), gives the tense.</p>
   <div class="scroll"><table>
@@ -714,8 +724,8 @@ body.vt-on { transition: background-color .2s; }
       <tr><th class="h-fut">Future</th><td><span class="f">will</span> + V1 <small>(will is the finite verb of the future)</small></td></tr>
     </tbody>
   </table></div>
-  <p class="note" style="--c: var(--teal)"><b>Passive voice uses these same finite forms.</b> The finite verb is still the first verb, a form of <em>be</em> (or <em>have</em>, or <em>will</em>), and it alone gives the tense: <span class="eg">The cake <span class="f">is</span> <span class="n">eaten</span>.</span> (present) &middot; <span class="eg">The cake <span class="f">was</span> <span class="n">eaten</span>.</span> (past) &middot; <span class="eg">The cake <span class="f">will</span> <span class="n">be</span> <span class="n">eaten</span>.</span> (future)</p>
-  <p class="note" style="--c: var(--ochre)">Strictly, <em>will</em> is a modal with a present form, but it is the finite verb that carries the time. That is why the future row starts with it.</p>
+  <p class="nt know"><span class="nt-l">Good to know</span><b>Passive voice uses these same finite forms.</b> The finite verb is still the first verb, a form of <em>be</em> (or <em>have</em>, or <em>will</em>), and it alone gives the tense: <span class="eg">The cake <span class="f">is</span> <span class="n">eaten</span>.</span> (present) &middot; <span class="eg">The cake <span class="f">was</span> <span class="n">eaten</span>.</span> (past) &middot; <span class="eg">The cake <span class="f">will</span> <span class="n">be</span> <span class="n">eaten</span>.</span> (future)</p>
+  <p class="nt mind"><span class="nt-l">Keep in mind</span>Strictly, <em>will</em> is a modal with a present form, but it is the finite verb that carries the time. That is why the future row starts with it.</p>
 </section>
 
 <section id="aspect">
@@ -738,7 +748,7 @@ body.vt-on { transition: background-color .2s; }
         <td><span class="f">has / have / had</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n">V3</span> <small>(rare)</small><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n">V3</span> <small>(rare)</small></td><td><span class="f">have</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n">V3</span></td></tr>
     </tbody>
   </table></div>
-  <p class="note" style="--c: var(--slate)">The finite verb gives the <b>tense</b>. The helper (<em>be</em> or <em>have</em>) together with the form after it gives the <b>aspect</b>. In the passive, the last verb is always <b>V3</b>, and a <em>be</em> before it (<b>be</b>, <b>been</b> or <b>being</b>) shows the voice. In the active simple present and past there is no helper at all, so the aspect is simple.</p>
+  <p class="nt key"><span class="nt-l">Key point</span>The finite verb gives the <b>tense</b>. The helper (<em>be</em> or <em>have</em>) together with the form after it gives the <b>aspect</b>. In the passive, the last verb is always <b>V3</b>, and a <em>be</em> before it (<b>be</b>, <b>been</b> or <b>being</b>) shows the voice. In the active simple present and past there is no helper at all, so the aspect is simple.</p>
   <h3>Trap: the finite verb in two clauses</h3>
   <p>Where the finite verb is easy to miss.</p>
   <div class="traps">
@@ -895,7 +905,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>Needs an adverbial</th><td>a required adverbial</td><td>A (S V A)</td><td>She <span class="l">lives</span> in Boston.</td></tr>
     <tr><th>Transitive + adverbial</th><td>an object and a required adverbial</td><td>O + A</td><td>She <span class="l">put</span> the book on the table.</td></tr>
   </tbody>
-</table></div><div class="cols2" style="margin-top:14px"><div class="card" style="--c: var(--teal)"><span class="lbl" style="--c: var(--teal)">Test for an object</span><p>After the verb ask <em>what?</em> or <em>whom?</em> If there is an answer, the verb is <b>transitive</b>.</p><p class="eg">She kicked <span class="k">the ball</span>. <small>(kicked what?)</small></p></div><div class="card" style="--c: var(--blue)"><span class="lbl" style="--c: var(--blue)">Linking verbs</span><p>A linking verb connects the subject to a description. The commonest are <em>be, seem, become, look, feel, sound, taste, smell, appear, remain, get</em> and <em>turn</em>.</p><p class="eg">She <span class="l">seems</span> tired. The cake <span class="l">smells</span> good.</p></div></div><p class="note" style="--c: var(--teal)"><b>Complement and object are not the same thing.</b> A complement describes or renames the subject (after a linking verb). An object receives the action (after a transitive verb).</p><p class="watch"><span class="lbl" style="--c: var(--ochre)">Watch out</span> The same verb can change type with its meaning. <span class="eg">She <span class="l">looks</span> tired. (linking) She <span class="l">felt</span> the sound. (transitive)</span> Look at what follows the verb, not at the verb alone.</p>
+</table></div><div class="cols2" style="margin-top:14px"><div class="card" style="--c: var(--teal)"><span class="lbl" style="--c: var(--teal)">Test for an object</span><p>After the verb ask <em>what?</em> or <em>whom?</em> If there is an answer, the verb is <b>transitive</b>.</p><p class="eg">She kicked <span class="k">the ball</span>. <small>(kicked what?)</small></p></div><div class="card" style="--c: var(--blue)"><span class="lbl" style="--c: var(--blue)">Linking verbs</span><p>A linking verb connects the subject to a description. The commonest are <em>be, seem, become, look, feel, sound, taste, smell, appear, remain, get</em> and <em>turn</em>.</p><p class="eg">She <span class="l">seems</span> tired. The cake <span class="l">smells</span> good.</p></div></div><p class="nt key"><span class="nt-l">Key point</span><b>Complement and object are not the same thing.</b> A complement describes or renames the subject (after a linking verb). An object receives the action (after a transitive verb).</p><p class="nt mind"><span class="nt-l">Keep in mind</span> The same verb can change type with its meaning. <span class="eg">She <span class="l">looks</span> tired. (linking) She <span class="l">felt</span> the sound. (transitive)</span> Look at what follows the verb, not at the verb alone.</p>
 </section>
 
 <section id="l-meaning">
@@ -934,7 +944,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>let</th><td>let + object + <b>bare infinitive</b></td><td>He <span class="l">let</span> me <span class="n">go</span>.</td></tr>
     <tr><th>get</th><td>get + object + <b>to-infinitive</b></td><td>I <span class="l">got</span> him <span class="n">to wash</span> the car.</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--ochre)">Causative verbs sit in the <b>Verb</b> slot. What follows them is a non-finite verb. See the Non-finite tab for the bare infinitive.</p>
+</table></div><p class="nt know"><span class="nt-l">Good to know</span>Causative verbs sit in the <b>Verb</b> slot. What follows them is a non-finite verb. See the Non-finite tab for the bare infinitive.</p>
 </section>
 
 <section id="l-form">
@@ -948,7 +958,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>V4</th><td>-ing form</td><td>walking</td><td>writing</td></tr>
     <tr><th>V5</th><td>3rd person singular, present (-s / -es)</td><td>walks</td><td>writes</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--teal)"><b>Regular</b> verbs have the same V2 and V3 (<em>walked, walked</em>). <b>Irregular</b> verbs often differ (<em>write, wrote, written</em>), and some do not change at all (<em>put, put, put</em>).</p>
+</table></div><p class="nt know"><span class="nt-l">Good to know</span><b>Regular</b> verbs have the same V2 and V3 (<em>walked, walked</em>). <b>Irregular</b> verbs often differ (<em>write, wrote, written</em>), and some do not change at all (<em>put, put, put</em>).</p>
 </section>
 
 <section id="l-overlap">
@@ -966,7 +976,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th><span class="l">put</span></th><td>transitive + adverbial</td><td>action</td><td>&mdash;</td><td>irregular <small>(put, put)</small></td></tr>
     <tr><th><span class="l">look after</span></th><td>transitive</td><td>action</td><td>phrasal, inseparable</td><td>regular <small>(looked after)</small></td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--slate)">The four ways of sorting are <b>not</b> rival lists. <em>Kick</em> is a transitive verb, an action verb and a regular verb all at the same time.</p>
+</table></div><p class="nt key"><span class="nt-l">Key point</span>The four ways of sorting are <b>not</b> rival lists. <em>Kick</em> is a transitive verb, an action verb and a regular verb all at the same time.</p>
 </section>
 
 <section id="l-quiz">
@@ -988,7 +998,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>Modal</th><td>no, never</td><td>no: <em>she can</em>, not <s>she cans</s></td></tr>
     <tr><th>Semi-modal</th><td>some can: <em>have to, be able to</em></td><td>the first word does: <em>she has to</em></td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--teal)">In a verb phrase the helper is the first verb, so it is <b>finite</b> (Role 1). It gives the tense. The lexical verb at the end is the head of the phrase.</p>
+</table></div><p class="nt key"><span class="nt-l">Key point</span>In a verb phrase the helper is the first verb, so it is <b>finite</b> (Role 1). It gives the tense. The lexical verb at the end is the head of the phrase.</p>
 </section>
 
 <section id="h-pm">
@@ -1020,7 +1030,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>be about to</th><td>very soon</td><td>The film <span class="f">is about to</span> <span class="n">start</span>.</td></tr>
     <tr><th>be able to</th><td>ability, in any tense</td><td>He <span class="f">will be able to</span> <span class="n">come</span>.</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--ochre)">Also used with a bare infinitive: <em>had better, would rather, would sooner</em>. <span class="eg">You <span class="f">had better</span> <span class="n">hurry</span>.</span></p>
+</table></div><p class="nt know"><span class="nt-l">Good to know</span>Also used with a bare infinitive: <em>had better, would rather, would sooner</em>. <span class="eg">You <span class="f">had better</span> <span class="n">hurry</span>.</span></p>
 </section>
 
 <section id="h-quiz">
@@ -1051,7 +1061,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>She has been singing.</th><td><span class="f">has</span></td><td><span class="n">been, singing</span></td></tr>
     <tr><th>She might have been singing.</th><td><span class="f">might</span></td><td><span class="n">have, been, singing</span></td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--teal)"><b>Why it matters:</b> only the finite verb takes the tense and agrees with the subject. <em>She <b>has</b> been singing</em> (has, not <s>have</s>) and <em>She <b>was</b> singing</em>. The later verbs never change for the subject.</p>
+</table></div><p class="nt key"><span class="nt-l">Key point</span><b>Why it matters:</b> only the finite verb takes the tense and agrees with the subject. <em>She <b>has</b> been singing</em> (has, not <s>have</s>) and <em>She <b>was</b> singing</em>. The later verbs never change for the subject.</p>
 </section>
 
 <section id="f-mood">
@@ -1063,7 +1073,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>Imperative</th><td>giving a command, request or advice</td><td>bare verb (V1); the subject <em>you</em> is understood</td><td><span class="f">Close</span> the door.</td></tr>
     <tr><th>Subjunctive</th><td>expressing a wish, a demand or an unreal situation</td><td>V1 for every person, or <em>were</em> for every person</td><td>If I <span class="f">were</span> you, I would wait.</td></tr>
   </tbody>
-</table></div><div class="note" style="--c: var(--ochre)"><b>Note: mood is not the same as sentence type.</b> <b>Mood</b> belongs to the <b>verb</b> (indicative, imperative, subjunctive). <b>Sentence type</b> belongs to the <b>whole sentence</b> (declarative, interrogative, imperative, exclamative). <em>Imperative</em> is the only word on both lists.</div>
+</table></div><div class="nt mind"><span class="nt-l">Keep in mind</span><b>Mood is not the same as sentence type.</b> <b>Mood</b> belongs to the <b>verb</b> (indicative, imperative, subjunctive). <b>Sentence type</b> belongs to the <b>whole sentence</b> (declarative, interrogative, imperative, exclamative). <em>Imperative</em> is the only word on both lists.</div>
 <div class="scroll"><table class="grid-fit">
   <thead><tr><th>Sentence type</th><th>What it does</th><th>Mood of its verb</th><th>Example</th></tr></thead>
   <tbody>
@@ -1081,14 +1091,14 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>In <em>if</em> clauses and after <em>wish</em>, <em>as if</em></th><td><em>were</em> for every person</td><td>If I <span class="f">were</span> you, I would wait. I wish it <span class="f">were</span> Friday.</td></tr>
     <tr><th>Set phrases</th><td>old fixed forms</td><td><span class="f">God</span> help us. <span class="f">Long</span> live the king. So <span class="f">be</span> it.</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--ochre)"><b>Everyday English often skips it.</b> Many speakers say <em>If I was you</em> and <em>I suggest he leaves</em>. Both are common in speech, but the subjunctive forms (<em>were</em> and <em>leave</em>) are the careful, formal choice.</p><h3>The same idea in three moods</h3><div class="scroll"><table class="grid-fit">
+</table></div><p class="nt know"><span class="nt-l">Good to know</span><b>Everyday English often skips it.</b> Many speakers say <em>If I was you</em> and <em>I suggest he leaves</em>. Both are common in speech, but the subjunctive forms (<em>were</em> and <em>leave</em>) are the careful, formal choice.</p><h3>The same idea in three moods</h3><div class="scroll"><table class="grid-fit">
   <thead><tr><th>Mood</th><th>Sentence</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><th>Indicative</th><td>You <span class="f">are</span> quiet.</td><td>states a fact</td></tr>
     <tr><th>Imperative</th><td><span class="f">Be</span> quiet.</td><td>gives a command</td></tr>
     <tr><th>Subjunctive</th><td>It is vital that you <span class="f">be</span> quiet.</td><td>expresses a demand</td></tr>
   </tbody>
-</table></div><p class="watch"><span class="lbl" style="--c: var(--ochre)">Watch out</span> In the subjunctive, <em>he leave</em> and <em>she be</em> are correct. Normal subject agreement (<em>he leaves, she is</em>) is switched off.</p>
+</table></div><p class="nt mind"><span class="nt-l">Keep in mind</span> In the subjunctive, <em>he leave</em> and <em>she be</em> are correct. Normal subject agreement (<em>he leaves, she is</em>) is switched off.</p>
 </section>
 
 <section id="f-quiz">
@@ -1110,7 +1120,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>Gerund</th><td>verbal noun</td><td>verb + <em>-ing</em>, works as a noun</td><td>V4</td><td><span class="n">Swimming</span> is fun.</td></tr>
     <tr><th>Participle</th><td>verbal adjective</td><td>verb + <em>-ing</em> / <em>-ed</em> / <em>-en</em></td><td>V4 / V3</td><td>a <span class="n">crying</span> baby, a <span class="n">broken</span> window</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--slate)"><b>Key idea:</b> each type keeps its verb qualities (it can take an object or an adverb) while also acting as another part of speech: a noun, an adjective or an adverb.</p><p class="note" style="--c: var(--teal)">In the verb phrase, every role after Role 1 is non-finite. That is why <em>been</em> in <em>has been waiting</em> and <em>waiting</em> are slate, and only <em>has</em> is teal.</p>
+</table></div><p class="nt key"><span class="nt-l">Key point</span>each type keeps its verb qualities (it can take an object or an adverb) while also acting as another part of speech: a noun, an adjective or an adverb.</p><p class="nt know"><span class="nt-l">Good to know</span>In the verb phrase, every role after Role 1 is non-finite. That is why <em>been</em> in <em>has been waiting</em> and <em>waiting</em> are slate, and only <em>has</em> is teal.</p>
 </section>
 
 <section id="n-inf">
@@ -1135,7 +1145,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>Negative</th><td>not to write</td><td>not to be written</td><td>put <em>not</em> before <em>to</em></td></tr>
     <tr><th>Split</th><td>to <em>quickly</em> write</td><td>to be <em>carefully</em> written</td><td>an adverb between <em>to</em> and the verb</td></tr>
   </tbody>
-</table></div><h3>Bare infinitive: when <em>to</em> is dropped</h3><ul class="tick"><li>After modal verbs (<em>can, could, may, might, shall, should, will, would, must</em>): <span class="eg">You must <span class="n">go</span>.</span></li><li>After <em>do, does, did</em> (questions, negatives, emphasis): <span class="eg">I did not <span class="n">see</span> him.</span></li><li>After <em>let, make</em> and <em>have</em> (causative) + object: <span class="eg">She made him <span class="n">laugh</span>.</span></li><li>After perception verbs + object (<em>see, hear, watch, notice, feel</em>): <span class="eg">I saw him <span class="n">leave</span>.</span> <small>(the whole action)</small></li><li>After <em>help</em> (<em>to</em> is optional): <span class="eg">He helped me (to) <span class="n">carry</span> it.</span></li><li>After <em>had better, would rather, would sooner, why not, why</em>: <span class="eg">You had better <span class="n">hurry</span>.</span></li><li>After <em>than</em> and <em>but / except</em> when a bare verb comes before: <span class="eg">He did nothing but <span class="n">complain</span>.</span></li></ul><p class="note" style="--c: var(--ochre)"><b>Passive note:</b> in the passive, <em>make</em> and perception verbs take <em>to</em>. <span class="eg">He was made <span class="n">to apologise</span>. He was seen <span class="n">to leave</span>.</span></p><h3>Uses of the to-infinitive</h3><div class="scroll"><table class="grid-fit">
+</table></div><h3>Bare infinitive: when <em>to</em> is dropped</h3><ul class="tick"><li>After modal verbs (<em>can, could, may, might, shall, should, will, would, must</em>): <span class="eg">You must <span class="n">go</span>.</span></li><li>After <em>do, does, did</em> (questions, negatives, emphasis): <span class="eg">I did not <span class="n">see</span> him.</span></li><li>After <em>let, make</em> and <em>have</em> (causative) + object: <span class="eg">She made him <span class="n">laugh</span>.</span></li><li>After perception verbs + object (<em>see, hear, watch, notice, feel</em>): <span class="eg">I saw him <span class="n">leave</span>.</span> <small>(the whole action)</small></li><li>After <em>help</em> (<em>to</em> is optional): <span class="eg">He helped me (to) <span class="n">carry</span> it.</span></li><li>After <em>had better, would rather, would sooner, why not, why</em>: <span class="eg">You had better <span class="n">hurry</span>.</span></li><li>After <em>than</em> and <em>but / except</em> when a bare verb comes before: <span class="eg">He did nothing but <span class="n">complain</span>.</span></li></ul><p class="nt mind"><span class="nt-l">Keep in mind</span><b>Passive note:</b> in the passive, <em>make</em> and perception verbs take <em>to</em>. <span class="eg">He was made <span class="n">to apologise</span>. He was seen <span class="n">to leave</span>.</span></p><h3>Uses of the to-infinitive</h3><div class="scroll"><table class="grid-fit">
   <thead><tr><th>Function</th><th>Example</th></tr></thead>
   <tbody>
     <tr><th>Subject</th><td><span class="n">To err</span> is human.</td></tr>
@@ -1175,7 +1185,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>After a possessive or object</th><td>I dislike <span class="n">his leaving</span> early. / I dislike <span class="n">him leaving</span> early.</td></tr>
     <tr><th>With <em>go</em> for activities</th><td>Let's go <span class="n">shopping</span>.</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--blue)"><b>Possessive with a gerund:</b> the possessive (<em>his, Mary's</em>) is more formal. The object form (<em>him, Mary</em>) is common in speech. When the gerund is the subject of the sentence, use the possessive: <span class="eg">His leaving surprised us.</span></p><h3>Fixed gerund expressions</h3><ul class="tick"><li><em>It's no use / no good / not worth</em> + gerund: <span class="eg">It's no use <span class="n">crying</span>.</span></li><li><em>can't help / can't stand / can't bear</em>: <span class="eg">I can't help <span class="n">laughing</span>.</span></li><li><em>There's no</em> + gerund: <span class="eg">There's no <span class="n">denying</span> it.</span> &nbsp; <em>be worth</em>: <span class="eg">The film is worth <span class="n">watching</span>.</span></li><li><em>be busy / spend / waste (time)</em>: <span class="eg">She spent an hour <span class="n">cleaning</span>.</span></li><li>Prepositional <em>to</em> + gerund (<em>look forward to, be used to, get used to, object to, in addition to</em>): <span class="eg">I look forward to <span class="n">meeting</span> you.</span></li><li>After other prepositions (<em>in spite of, instead of, before, after, without, by, on</em>): <span class="eg">He left without <span class="n">saying</span> goodbye.</span></li></ul><h3>Participles <small>(a verb form used as an adjective or adverbial)</small></h3><p>A participle also helps form verb tenses.</p><div class="scroll"><table class="big">
+</table></div><p class="nt know"><span class="nt-l">Good to know</span><b>Possessive with a gerund:</b> the possessive (<em>his, Mary's</em>) is more formal. The object form (<em>him, Mary</em>) is common in speech. When the gerund is the subject of the sentence, use the possessive: <span class="eg">His leaving surprised us.</span></p><h3>Fixed gerund expressions</h3><ul class="tick"><li><em>It's no use / no good / not worth</em> + gerund: <span class="eg">It's no use <span class="n">crying</span>.</span></li><li><em>can't help / can't stand / can't bear</em>: <span class="eg">I can't help <span class="n">laughing</span>.</span></li><li><em>There's no</em> + gerund: <span class="eg">There's no <span class="n">denying</span> it.</span> &nbsp; <em>be worth</em>: <span class="eg">The film is worth <span class="n">watching</span>.</span></li><li><em>be busy / spend / waste (time)</em>: <span class="eg">She spent an hour <span class="n">cleaning</span>.</span></li><li>Prepositional <em>to</em> + gerund (<em>look forward to, be used to, get used to, object to, in addition to</em>): <span class="eg">I look forward to <span class="n">meeting</span> you.</span></li><li>After other prepositions (<em>in spite of, instead of, before, after, without, by, on</em>): <span class="eg">He left without <span class="n">saying</span> goodbye.</span></li></ul><h3>Participles <small>(a verb form used as an adjective or adverbial)</small></h3><p>A participle also helps form verb tenses.</p><div class="scroll"><table class="big">
   <thead><tr><th>Type</th><th>Active</th><th>Passive</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><th>Present participle</th><td>writing</td><td>being written</td><td>action happening at the same time</td></tr>
@@ -1183,7 +1193,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>Perfect participle</th><td>having written</td><td>having been written</td><td>action finished before the lexical verb</td></tr>
     <tr><th>Negative</th><td>not writing</td><td>not having written</td><td>the same, negated</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--blue)"><b>Past participle spelling:</b> regular verbs add <em>-ed</em> (<em>walked</em>). Irregular verbs vary (<em>written, broken, gone, taught, put, cut</em>).</p><div class="scroll"><table class="grid-fit">
+</table></div><p class="nt know"><span class="nt-l">Good to know</span><b>Past participle spelling:</b> regular verbs add <em>-ed</em> (<em>walked</em>). Irregular verbs vary (<em>written, broken, gone, taught, put, cut</em>).</p><div class="scroll"><table class="grid-fit">
   <thead><tr><th>Function of the participle</th><th>Example</th></tr></thead>
   <tbody>
     <tr><th>Adjective before a noun</th><td>a <span class="n">sleeping</span> child, a <span class="n">broken</span> window</td></tr>
@@ -1219,7 +1229,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><th>In compounds</th><td>a <span class="n">swimming</span> pool <small>(a pool for swimming)</small></td><td>a <span class="n">swimming</span> dog <small>(a dog that is swimming)</small></td></tr>
     <tr><th>Example</th><td>I like <span class="n">dancing</span>.</td><td>I saw her <span class="n">dancing</span>.</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--teal)"><b>Quick test:</b> replace the <em>-ing</em> word with <em>it</em>. If the sentence still works, it is a gerund. <em>I like it.</em> works, so <em>dancing</em> is a gerund. <em>I saw her it.</em> does not work, so <em>dancing</em> is a participle.</p>
+</table></div><p class="nt key"><span class="nt-l">Key point</span><b>Quick test:</b> replace the <em>-ing</em> word with <em>it</em>. If the sentence still works, it is a gerund. <em>I like it.</em> works, so <em>dancing</em> is a gerund. <em>I saw her it.</em> does not work, so <em>dancing</em> is a participle.</p>
 </section>
 
 <section id="n-follow">
@@ -1267,7 +1277,7 @@ body.vt-on { transition: background-color .2s; }
     <tr><td><s>Having finished the work, the day was free.</s></td><td>Having finished the work, <b>she</b> had a free day.</td></tr>
     <tr><td><s>To pass the exam, hard work is needed.</s></td><td>To pass the exam, <b>you</b> need hard work.</td></tr>
   </tbody>
-</table></div><p class="note" style="--c: var(--sage)"><b>Exceptions:</b> fixed phrases such as <em>generally speaking, considering everything</em> and <em>judging by his looks</em> are accepted as they stand.</p>
+</table></div><p class="nt know"><span class="nt-l">Good to know</span><b>Exceptions:</b> fixed phrases such as <em>generally speaking, considering everything</em> and <em>judging by his looks</em> are accepted as they stand.</p>
 </section>
 
 <section id="n-practice">
