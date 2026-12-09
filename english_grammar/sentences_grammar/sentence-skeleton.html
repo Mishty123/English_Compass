@@ -182,6 +182,8 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 /* ---- formula lines (minor structures) ---- */
 .formulas{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
 .dep{border-bottom:2px dashed var(--c1);padding-bottom:1px}
+.dep{position:relative}
+@media(min-width:760px){.dep-li{margin-bottom:34px!important}.dep::after{content:"\2191  This part depends on the lexical verb type";position:absolute;left:0;top:100%;margin-top:8px;white-space:nowrap;font-style:italic;font-weight:600;color:var(--c1)}.dep-note{display:none}}
 .dep-note{text-align:right;font-style:italic;color:var(--c1);margin:-2px 6px 14px;font-weight:600}
 .formulas li{background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:6px 12px;margin:0;font-style:italic}
 
@@ -640,9 +642,9 @@ table.vt td:nth-child(4){font-style:italic}
 </ul>
 
 <h4>Full Combined Formula</h4>
-<ul class="formulas"><li>Subject + [phrase(s) or clause] + verb phrase (0&ndash;4 aux verbs + main verb) + <span class="dep">{nothing / C / O / IO + DO / O + OC / A}</span></li></ul>
+<ul class="formulas"><li class="dep-li">Subject + [phrase(s) or clause] + verb phrase (0&ndash;4 aux verbs + main verb) + <span class="dep">{nothing / C / O / IO + DO / O + OC / A}</span></li></ul>
 <p class="dep-note"><span aria-hidden="true">&uarr;</span> This part depends on the lexical verb type</p>
-<p class="nt ref nt-lg"><span class="nt-l">See also</span><a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
+<p class="nt ref nt-s"><span class="nt-l">See also</span><a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
 </section>
 
 <section class="tp" data-p="self-check" data-group="big-picture" hidden>
