@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercises on Sentences · Sentences Grammar</title>
+<title>Structures in Action · Sentences Grammar</title>
 <meta name="description" content="Worked notes and examples &amp;mdash; tense and time markers, and a gerund-phrase sentence pattern for definitions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,10 +201,11 @@ h2{border-bottom:1px solid var(--line);padding-bottom:6px}
 .cols2 td:first-child{font-weight:700}
 .cols2 .tw td:nth-child(2){color:var(--c3)}
 /* sub-tabs */
-.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding-top:4px}
-.subtabs a{font-family:var(--display);font-size:1rem;text-decoration:none;color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 18px;transition:background .15s,border-color .15s}
-.subtabs a:hover{border-color:var(--c1)}
-.subtabs a[aria-current="page"]{background:var(--th);border-color:var(--teal);font-weight:700;box-shadow:inset 0 -3px 0 var(--teal)}
+.subtabs{display:flex;flex-wrap:wrap;gap:2px 6px;margin:0 0 6px;padding:0;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:var(--hh,58px);z-index:20}
+.subtabs a{font-family:var(--display);font-size:1rem;text-decoration:none;color:var(--muted);padding:10px 16px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.subtabs a:hover{color:var(--teal)}
+.subtabs a[aria-current="page"]{color:var(--teal);background:var(--th);border-bottom-color:var(--teal);border-radius:10px 10px 0 0}
+@media(max-width:700px){.subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subtabs::-webkit-scrollbar{display:none}.subtabs a{white-space:nowrap;padding:9px 12px 8px}}
 /* tools-vs-blocks map */
 .map{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 12px;margin:14px 0}
 .map-top{background:var(--th);border-radius:10px;padding:10px 16px;text-align:center;color:var(--teal);box-shadow:inset 0 4px 0 var(--teal)}
@@ -303,13 +304,14 @@ table.vt td:nth-child(4){font-style:italic}
 <header class="site"><div class="site-in">
 <a class="gh-home" href="../../index.html" aria-label="Back to the home page">&larr; Home</a>
 <a class="brand" href="index.html"><span class="script">Sentences</span> Grammar</a>
-<nav aria-label="Notes"><a href="index.html">Index</a><a href="sentence-patterns.html">Sentence Pattern</a><a href="phrases.html">Clause Builder</a><a href="sentence-skeleton.html">Sentence Skeleton</a><a href="skeleton-qa.html">Questions &amp; Answers</a><a href="exercises.html" aria-current="page">Exercises</a></nav>
+<nav aria-label="Notes"><a href="index.html">Index</a><a href="sentence-patterns.html">Sentence Pattern</a><a href="phrases.html">Clause Builder</a><a href="sentence-skeleton.html">Sentence Skeleton</a><a aria-current="page" href="exercises.html">Applied Grammar</a></nav>
 </div></header>
 <main>
+<nav class="subtabs" aria-label="Applied Grammar"><a href="exercises.html" aria-current="page">Structures in Action</a><a href="skeleton-qa.html">Questions &amp; Answers</a></nav>
 
 <div class="page-head">
 <p class="eyebrow">Sentence Structure notes</p>
-<h1>Exercises on Sentences</h1>
+<h1>Structures in Action</h1>
 <p class="sub">Worked notes and examples &mdash; tense and time markers, and a gerund-phrase sentence pattern for definitions.</p>
 <div class="rule-line"></div>
 </div>
@@ -384,7 +386,7 @@ table.vt td:nth-child(4){font-style:italic}
 <ul><li>involves</li><li>requires</li><li>means</li><li>includes</li><li>entails</li></ul>
 <div class="remember"><h3>Remember</h3><p>This structure is very useful for writing definitions, explanations, and academic answers, because it lets you clearly connect <em>what something is</em> with <em>what it requires or consists of</em>.</p></div>
 
-<div class="pager"><a href="skeleton-qa.html"><span class="script">previous</span><br>&larr; Questions &amp; Answers</a><span></span></div>
+<div class="pager"><a href="building-blocks.html"><span class="script">previous</span><br>&larr; Building Pattern by Slot</a><a href="skeleton-qa.html" style="text-align:right"><span class="script">next</span><br>Questions &amp; Answers &rarr;</a></div>
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
 </main>
 <script>
