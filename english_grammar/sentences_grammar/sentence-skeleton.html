@@ -130,6 +130,7 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .slotcard{border:1px solid #b9cfd2;background:#e8f0f1;border-radius:12px;padding:12px 18px 8px;margin:10px 0 18px}
 .slotcard .sc-head{font-family:var(--display);color:var(--teal);font-size:1.12rem;margin-bottom:4px}.slotcard .sc-head span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem}
 .slotcard .sc-rule{margin:4px 0 6px}.slotcard ul{margin:4px 0 6px;padding-left:1.2em}.slotcard li{margin:5px 0}
+.slotcard.o{background:#f6efd9;border-color:#e0d2a0}
 .slotcard.v{background:#eef1e0;border-color:#cfd7ad}.slotcard.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
 .pt{background:#fff;border:1px solid #cfd7ad;border-radius:12px;padding:12px 10px;text-align:center;font-size:.85rem}
 .pt-top{font-family:var(--display);color:var(--teal);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
@@ -380,7 +381,7 @@ table.vt td:nth-child(4){font-style:italic}
 <div class="trow tier2" id="subrow" role="tablist" aria-label="Inside The Big Picture" hidden>
 <button type="button" role="tab" data-t="subject">Slot 1 &mdash; The Subject</button>
 <button type="button" role="tab" data-t="verb">Slot 2 &mdash; The Verb</button>
-<button type="button" role="tab" data-t="after-verb">Part 3 &mdash; What Comes After the Verb</button>
+<button type="button" role="tab" data-t="after-verb">Slot 3 &mdash; Object / Complement</button>
 <button type="button" role="tab" data-t="self-check">Self-check</button>
 </div>
 </div>
@@ -546,8 +547,26 @@ table.vt td:nth-child(4){font-style:italic}
 </section>
 
 <section class="tp" data-p="after-verb" data-group="big-picture" hidden>
-<h3 id="after-verb">Part 3 &mdash; What Comes After the Verb</h3>
-<p>This is the slot that directly controls your clause pattern slots (S-V-O-C-A). It dictates what must follow the verb to make the clause grammatically complete. What follows the verb depends entirely on what type of verb it is.</p>
+<h3 id="after-verb">Slot 3 &mdash; Object / Complement</h3>
+<div class="slotcard o">
+<div class="sc-head"><b>Object / Complement (<code>O / C</code>)</b> <span>&mdash; what the verb needs next</span></div>
+<p class="sc-rule"><b>Core rule:</b> completes the verb inside the <b>predicate</b>. <b>Objects</b> (<code>O</code>) receive the action; <b>complements</b> (<code>C</code>) describe or rename the subject (<code>SC</code>) or the object (<code>OC</code>).</p>
+<ul>
+<li><b>Degrees of comparison:</b> comparative (<em>-er / more&hellip;than</em>) and superlative (<em>-est / most</em>) modifier phrases.</li>
+<li><b>So&hellip;that / Such&hellip;that:</b> result frames &mdash; <em>so + adj/adv + that</em> vs. <em>such + (a/an) + noun phrase + that</em>.</li>
+<li><b>Too&hellip;to / Enough&hellip;to:</b> excess or sufficiency leading to a result (<em class="ex">&ldquo;too tired to walk&rdquo;</em>, <em class="ex">&ldquo;old enough to drive&rdquo;</em>).</li>
+<li><b>Gerund / infinitive as object:</b> verb patterns &mdash; some verbs take <em>-ing</em>, some take <em>to + V</em>, and some change meaning.</li>
+<li><b>Causative constructions:</b> the subject arranges for something to happen (<em class="ex">&ldquo;She had the car repaired.&rdquo;</em>).</li>
+<li><b>Preference structures:</b> state a preference between actions (<em class="ex">&ldquo;I&rsquo;d rather stay home.&rdquo;</em>).</li>
+<li><b>Embedded questions:</b> indirect questions in the object slot, with no inversion (<em class="ex">&ldquo;I know where she went.&rdquo;</em>).</li>
+<li><b>Reported speech:</b> delivers speech or thought as a noun-clause object, usually backshifting the tense.</li>
+<li><b>Wish / If only:</b> unreal desires &mdash; past simple for present wishes, past perfect for past regrets, <em>would</em> for change.</li>
+<li><em>Noun clause (object / complement):</em> a full clause answering <em>what?</em> after the verb (<em class="ex">&ldquo;I believe that she will win.&rdquo;</em>).</li>
+<li><em>Relative clause (modifies object):</em> attaches to the object noun to specify it (<em class="ex">&ldquo;I met the author who wrote this.&rdquo;</em>).</li>
+</ul>
+</div>
+<h4 class="sub-h">What comes after the verb depends on the verb type</h4>
+<p>The verb decides which clause pattern slots follow it (S-V-O-C-A), and so what is needed to make the clause grammatically complete. What follows the verb depends entirely on what type of verb it is.</p>
 <div class="tw"><table class="vt"><thead><tr><th>Verb type</th><th>Required slots</th><th>What it does</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Intransitive</b></td><td><span class="chip s">S</span> + <span class="chip v">V</span><br><em>or</em> <span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip a">A</span></td><td>Takes no object; the action stays with the subject. A few intransitive verbs also need an adverbial to be complete.</td><td>The rain <sub class="lbl">S</sub> stopped <sub class="lbl">V</sub>.<br>She <sub class="lbl">S</sub> lives <sub class="lbl">V</sub> in Raleigh <sub class="lbl">A</sub>.</td></tr>
 <tr><td><b>Monotransitive</b></td><td><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span></td><td>Transfers the action onto one direct object.</td><td>She <sub class="lbl">S</sub> read <sub class="lbl">V</sub> the letter <sub class="lbl">O</sub>.</td></tr>
@@ -555,7 +574,7 @@ table.vt td:nth-child(4){font-style:italic}
 <tr><td><b>Complex transitive</b></td><td><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span> + OC<br><em>or</em> <span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">O</span> + <span class="chip a">A</span></td><td>Takes a direct object plus an object complement (or an obligatory adverbial) that describes or locates the object.</td><td>They <sub class="lbl">S</sub> named <sub class="lbl">V</sub> him <sub class="lbl">O</sub> captain <sub class="lbl">OC</sub>.<br>She <sub class="lbl">S</sub> put <sub class="lbl">V</sub> the keys <sub class="lbl">O</sub> on the table <sub class="lbl">A</sub>.</td></tr>
 <tr><td><b>Copular (linking)</b></td><td><span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip o">C</span><br><em>or</em> <span class="chip s">S</span> + <span class="chip v">V</span> + <span class="chip a">A</span></td><td>Connects the subject to a subject complement (a noun or adjective renaming or describing the subject), or to a place with <em>be</em>.</td><td>The sky <sub class="lbl">S</sub> grew <sub class="lbl">V</sub> dark <sub class="lbl">C</sub>.<br>The keys <sub class="lbl">S</sub> are <sub class="lbl">V</sub> on the table <sub class="lbl">A</sub>.</td></tr>
 </tbody></table></div>
-<div class="note"><p>&ldquo;Complement&rdquo; and &ldquo;Object&rdquo; are <b>not</b> the same thing. Complement = describes/renames the subject (used with linking verbs). Object = receives the action of the verb (used with action/transitive verbs).</p></div>
+<div class="note"><p>&ldquo;Complement&rdquo; and &ldquo;Object&rdquo; are <b>not</b> the same thing. Complement = describes/renames the subject (<code>SC</code>) or the object (<code>OC</code>). Object = receives the action of the verb (used with action/transitive verbs).</p></div>
 
 <p class="note"><b>More detail:</b> see <em>Verb Basics</em> &rarr; <em>Verb Types</em> &rarr; <em>Lexical verbs</em> for the full breakdown of what follows each verb type.</p>
 
