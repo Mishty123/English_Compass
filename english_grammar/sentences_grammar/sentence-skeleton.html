@@ -115,6 +115,21 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 /* ---- notes, rules, mistakes ---- */
 .note{border-left:4px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
 .note>:last-child{margin-bottom:0}
+/* Notes: short = folder tab (.nt-s), long = side panel (.nt-lg). Types: ref, key, know, mind */
+.nt{--c:var(--c1);--nton:#fff;position:relative;background:color-mix(in srgb,var(--c) 8%,var(--card));font-style:italic;margin:30px 0 16px}
+.nt p{margin:0}.nt p+p{margin-top:6px}
+.nt.key{--c:var(--c1);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z'/%3E%3C/svg%3E")}.nt.know{--c:var(--c3);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h1M12 3v1M20 12h1M5.6 5.6l.7 .7M18.4 5.6l-.7 .7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3M9.7 17h4.6'/%3E%3C/svg%3E")}.nt.mind{--c:var(--c4);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4M9 15l-4.5 4.5M14.5 4l5.5 5.5'/%3E%3C/svg%3E")}.nt.ref{--c:var(--c2);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 18l6 -6M13 6l6 6'/%3E%3C/svg%3E")}
+.nt .nt-l{font-family:var(--display);font-style:normal;text-transform:uppercase;color:var(--nton);background:var(--c)}
+.nt .nt-l:before{content:"";background-color:var(--nton);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.nt.nt-s{padding:24px 16px 12px;border-radius:4px 12px 12px 12px}
+.nt.nt-s .nt-l{position:absolute;top:-15px;left:0;display:flex;align-items:center;gap:8px;height:30px;padding:0 30px 0 12px;border-radius:8px 0 0 0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%);font-size:.86rem;letter-spacing:.06em;white-space:nowrap}
+.nt.nt-s .nt-l:before{width:20px;height:20px;flex:none}
+.nt.nt-lg{padding:14px 16px 14px 100px;border-radius:12px;overflow:hidden;min-height:92px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.nt.nt-lg .nt-l{position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;font-size:.68rem;letter-spacing:.05em;text-align:center;line-height:1.2}
+.nt.nt-lg .nt-l:before{width:32px;height:32px}
+.nt a{color:var(--c2);font-weight:700}
+@media(max-width:480px){.nt.nt-lg{padding-left:92px}.nt.nt-lg .nt-l{width:76px}}
+
 /* clause pattern diagram */
 .cp{margin:14px 0 18px}
 .cp-top{display:flex;align-items:center;gap:10px;color:var(--teal);font-family:var(--display);font-size:1.05rem;border-top:3px solid var(--teal);border-left:3px solid var(--teal);border-right:3px solid var(--teal);border-radius:12px 12px 0 0;padding:6px 14px;margin-bottom:0}
@@ -404,7 +419,7 @@ table.vt td:nth-child(4){font-style:italic}
 <li><b>Meaning Lenses</b> (<em>5 Fundamental Dimensions</em>): overarching systems (numbered 1&ndash;5 on the Fundamental Dimensions page) that shape the verb, adverbial, or whole clause.</li>
 </ul></li>
 </ul>
-<div class="note keypts" id="core-skeleton"><p>Almost every full clause is built around one core skeleton: <b>SUBJECT + VERB + (O / C / A)</b>. Everything else adds detail to these parts or to the whole clause; a few verbs also need an adverbial to be complete (SVA, SVOA).</p>
+<div class="nt key nt-lg keypts" id="core-skeleton"><span class="nt-l">Key point</span><p>Almost every full clause is built around one core skeleton: <b>SUBJECT + VERB + (O / C / A)</b>. Everything else adds detail to these parts or to the whole clause; a few verbs also need an adverbial to be complete (SVA, SVOA).</p>
 <p><b>Exceptions:</b> commands drop the subject (<em class="ex">Close the door.</em>); minor sentences have no finite verb (<em class="ex">To the library.</em> &mdash; see Section E, vi).</p></div>
 <div class="cp">
 <div class="cp-top">Clause Pattern <small>at most four slots, each with its own job</small></div>
@@ -489,7 +504,7 @@ table.vt td:nth-child(4){font-style:italic}
 <li><em class="ex">&ldquo;Learning English takes time.&rdquo;</em> (gerund phrase)</li>
 <li><em class="ex">&ldquo;To succeed requires patience.&rdquo;</em> (infinitive phrase)</li>
 </ul>
-<div class="note"><p>A clause is made of phrases plus its own subject/verb &mdash; so a clause is not a separate, unrelated category from a phrase; it's a bigger structure that contains phrases.</p></div>
+<div class="nt know nt-lg"><span class="nt-l">Good to know</span><p>A clause is made of phrases plus its own subject/verb &mdash; so a clause is not a separate, unrelated category from a phrase; it's a bigger structure that contains phrases.</p></div>
 <ul class="formulas"><li>Subject + [phrase(s)] &nbsp;and/or&nbsp; [clause] &nbsp;&mdash;&nbsp; or the whole subject is a phrase or noun clause</li></ul>
 <p>The two can combine: <em class="ex">&ldquo;The tall man who called me yesterday arrived.&rdquo;</em></p>
 </section>
@@ -545,7 +560,7 @@ table.vt td:nth-child(4){font-style:italic}
 <li><b>-ing (gerund / present participle):</b> <em class="ex">singing, having sung, being sung, having been sung</em></li>
 <li><b>Past participle</b> (<code>V3</code>)<b>:</b> <em class="ex">sung</em> (in reduced passive clauses, e.g. <em class="ex">&ldquo;The song sung by her&hellip;&rdquo;</em>)</li>
 </ul>
-<p class="note"><b>Not part of the verb slot:</b> <em>causative constructions, preference structures, and gerund vs. infinitive patterns start with a verb, but what makes them work is what comes after it (an object or a non-finite verb in <b>Slot 3 &mdash; Object / Complement</b>). Gerund vs. infinitive patterns appear in the Object / Complement column of The Master Map and in Q2 on the Questions &amp; Answers tab. Causative and preference structures also sit in that column, and are explained in the Reference tab and on the Minor Fixed Structures page.</em></p>
+<p class="nt mind nt-lg"><span class="nt-l">Keep in mind</span><b>Not part of the verb slot:</b> <em>causative constructions, preference structures, and gerund vs. infinitive patterns start with a verb, but what makes them work is what comes after it (an object or a non-finite verb in <b>Slot 3 &mdash; Object / Complement</b>). Gerund vs. infinitive patterns appear in the Object / Complement column of The Master Map and in Q2 on the Questions &amp; Answers tab. Causative and preference structures also sit in that column, and are explained in the Reference tab and on the Minor Fixed Structures page.</em></p>
 </section>
 
 <section class="tp" data-p="after-verb" data-group="big-picture" hidden>
@@ -618,7 +633,7 @@ table.vt td:nth-child(4){font-style:italic}
 </ul></li>
 </ol>
 <h4 class="sub-h">Quick formula summary for Slot 3</h4>
-<div class="note"><p>&ldquo;Complement&rdquo; and &ldquo;Object&rdquo; are <b>not</b> the same thing. Complement = describes/renames the subject (<code>SC</code>) or the object (<code>OC</code>). Object = receives the action of the verb (used with action/transitive verbs).</p></div>
+<div class="nt mind nt-lg"><span class="nt-l">Keep in mind</span><p>&ldquo;Complement&rdquo; and &ldquo;Object&rdquo; are <b>not</b> the same thing. Complement = describes/renames the subject (<code>SC</code>) or the object (<code>OC</code>). Object = receives the action of the verb (used with action/transitive verbs).</p></div>
 <ul class="formulas">
 <li>Object (<code>O</code>) = Noun / Pronoun / Noun Phrase / Non-finite Verb Phrase / Noun Clause</li>
 <li>Complement (<code>C</code>) = Adjective Phrase / Noun Phrase / Pronoun / Prepositional Phrase / Non-finite Phrase / Noun Clause</li>
@@ -627,7 +642,7 @@ table.vt td:nth-child(4){font-style:italic}
 <h4>Full Combined Formula</h4>
 <ul class="formulas"><li>Subject + [phrase(s) or clause] + verb phrase (0&ndash;4 aux verbs + main verb) + <span class="dep">{nothing / C / O / IO + DO / O + OC / A}</span></li></ul>
 <p class="dep-note"><span aria-hidden="true">&uarr;</span> This part depends on the lexical verb type</p>
-<p class="note"><b>See also:</b> <a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
+<p class="nt ref nt-lg"><span class="nt-l">See also</span><a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
 </section>
 
 <section class="tp" data-p="self-check" data-group="big-picture" hidden>
