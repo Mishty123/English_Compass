@@ -396,12 +396,8 @@ table.vt td:nth-child(4){font-style:italic}
 </div></header>
 <main>
 <div class="dock">
-<nav class="subtabs" aria-label="Sections"><a href="sentence-skeleton.html" aria-current="page">Sentence Skeleton</a><a href="building-blocks.html">Building Blocks</a><a href="skeleton-qa.html">Questions &amp; Answers</a></nav>
+<nav class="subtabs" id="skbar" aria-label="Sentence Skeleton"><a href="#tools-vs-blocks" data-t="tools-vs-blocks">The Master Map</a><a href="#subject" data-t="subject">The Big Picture</a><a href="building-blocks.html">Building Pattern by Slot</a><a href="skeleton-qa.html">Questions &amp; Answers</a></nav>
 <div class="tabbar" id="tabbar">
-<div class="trow main" role="tablist" aria-label="Sentence Skeleton sections">
-<button type="button" role="tab" data-t="tools-vs-blocks">The Master Map</button>
-<button type="button" role="tab" data-t="subject">The Big Picture</button>
-</div>
 <div class="trow tier2" id="subrow" role="tablist" aria-label="Inside The Big Picture" hidden>
 <button type="button" role="tab" data-t="subject">Slot 1 &mdash; The Subject</button>
 <button type="button" role="tab" data-t="predicate">Predicate</button>
@@ -768,32 +764,34 @@ table.vt td:nth-child(4){font-style:italic}
 </div>
 </section>
 
-<div class="pager"><a href="minor-structures.html"><span class="script">previous</span><br>&larr; Minor Fixed Structures</a><a href="building-blocks.html" style="text-align:right"><span class="script">next</span><br>Building Blocks &rarr;</a></div>
+<div class="pager"><a href="slot-topics.html"><span class="script">previous</span><br>&larr; Topic &ndash; Which Slot</a><a href="building-blocks.html" style="text-align:right"><span class="script">next</span><br>Building Blocks &rarr;</a></div>
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
 </main>
 <script>
 (function(){
-  var bar=document.getElementById('tabbar'), site=document.querySelector('.site'), sub=document.getElementById('subrow');
+  var bar=document.getElementById('tabbar'), site=document.querySelector('.site'), sub=document.getElementById('subrow'), sk=document.getElementById('skbar');
   var panels=[].slice.call(document.querySelectorAll('.tp')), ids=panels.map(function(p){return p.getAttribute('data-p');});
   function setHH(){document.documentElement.style.setProperty('--hh',(site?site.offsetHeight:58)+'px');}
   setHH(); window.addEventListener('resize',setHH);
   function show(id,scroll){
-    if(id==='slot-reference'){location.replace('building-blocks.html#reference');return;}
+    if(id==='slot-reference'){location.replace('slot-topics.html');return;}
     if(id==='self-check')id='tools-vs-blocks';
     if(id==='big-picture')id='subject'; if(id==='core-skeleton')id='tools-vs-blocks';
     if(ids.indexOf(id)<0)id=ids[0];
     var p=panels.filter(function(x){return x.getAttribute('data-p')===id;})[0];
     var inBP=p.getAttribute('data-group')==='big-picture';
     panels.forEach(function(x){x.hidden=(x!==p);});
-    sub.hidden=!inBP;
+    sub.hidden=!inBP; bar.hidden=!inBP;
+    [].forEach.call(sk.querySelectorAll('a[data-t]'),function(a){var on=a.getAttribute('data-t')===(inBP?'subject':id); if(on)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');});
     [].forEach.call(bar.querySelectorAll('button'),function(b){
-      var t=b.getAttribute('data-t'), main=b.parentNode.classList.contains('main');
-      var on=main?(t===(inBP?'subject':id)):(t===id);
+      var t=b.getAttribute('data-t');
+      var on=(t===id);
       b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; if(on&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-40);
     });
     if(scroll){try{history.replaceState(null,'','#'+id);}catch(e){}}
-    if(scroll){var top=bar.getBoundingClientRect().top+window.pageYOffset-(site?site.offsetHeight:58)-8; if(window.pageYOffset>top)window.scrollTo({top:top,behavior:'auto'});}
+    if(scroll){var top=sk.getBoundingClientRect().top+window.pageYOffset-(site?site.offsetHeight:58)-8; if(window.pageYOffset>top)window.scrollTo({top:top,behavior:'auto'});}
   }
+  sk.addEventListener('click',function(e){var a=e.target.closest('a[data-t]'); if(a){e.preventDefault();show(a.getAttribute('data-t'),true);}});
   bar.addEventListener('click',function(e){var b=e.target.closest('button[data-t]'); if(b)show(b.getAttribute('data-t'),true);});
   bar.addEventListener('keydown',function(e){
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
