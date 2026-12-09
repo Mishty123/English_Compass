@@ -182,6 +182,10 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 /* ---- formula lines (minor structures) ---- */
 .formulas{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
 .dep{border-bottom:2px dashed var(--c1);padding-bottom:1px}
+.fsum .fs-h{font-size:1.15rem;margin:0 0 2px;font-style:normal}
+.fsum .fs-sub{font-style:normal;font-weight:600;color:var(--muted);font-size:.92rem;margin:10px 0 2px}
+.fsum .formulas{margin:4px 0 6px}
+@media(min-width:760px){.fsum .dep::after{display:none}.fsum .dep-note{display:block}.fsum .dep-li{margin-bottom:0!important}}
 .dep{position:relative}
 @media(min-width:760px){.dep-li{margin-bottom:34px!important}.dep::after{content:"\2191  This part depends on the lexical verb type";position:absolute;left:0;top:100%;margin-top:8px;white-space:nowrap;font-style:italic;font-weight:600;color:var(--c1)}.dep-note{display:none}}
 .dep-note{text-align:right;font-style:italic;color:var(--c1);margin:-2px 6px 14px;font-weight:600}
@@ -634,16 +638,18 @@ table.vt td:nth-child(4){font-style:italic}
 <li><b>Wish / If only frame</b> (after <em>wish</em>): <em class="ex">&ldquo;I wish I knew the answer.&rdquo;</em></li>
 </ul></li>
 </ol>
-<h4 class="sub-h">Quick formula summary for Slot 3</h4>
 <div class="nt mind nt-lg"><span class="nt-l">Keep in mind</span><p>&ldquo;Complement&rdquo; and &ldquo;Object&rdquo; are <b>not</b> the same thing. Complement = describes/renames the subject (<code>SC</code>) or the object (<code>OC</code>). Object = receives the action of the verb (used with action/transitive verbs).</p></div>
+<div class="nt key nt-lg fsum"><span class="nt-l">Key point</span>
+<h4 class="fs-h">Formula summary</h4>
+<p class="fs-sub">Slot 3: what can fill each part</p>
 <ul class="formulas">
 <li>Object (<code>O</code>) = Noun / Pronoun / Noun Phrase / Non-finite Verb Phrase / Noun Clause</li>
 <li>Complement (<code>C</code>) = Adjective Phrase / Noun Phrase / Pronoun / Prepositional Phrase / Non-finite Phrase / Noun Clause</li>
 </ul>
-
-<h4>Full Combined Formula</h4>
+<p class="fs-sub">The full clause in one line</p>
 <ul class="formulas"><li class="dep-li">Subject + [phrase(s) or clause] + verb phrase (0&ndash;4 aux verbs + main verb) + <span class="dep">{nothing / C / O / IO + DO / O + OC / A}</span></li></ul>
 <p class="dep-note"><span aria-hidden="true">&uarr;</span> This part depends on the lexical verb type</p>
+</div>
 <p class="nt ref nt-s"><span class="nt-l">See also</span><a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
 </section>
 
