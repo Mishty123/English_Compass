@@ -1427,7 +1427,8 @@ document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)
  if(m){e.preventDefault();show(m[1],m[2]);return;}
 });
 var st=(location.hash.match(/^#go-(p\d)/)||[])[1]||document.body.getAttribute("data-start")||"p1";
-show(st);
+var m0=location.hash.match(/^#go-(p\d)-(\w+)$/);
+show(st,m0&&m0[2]);
 })();
 </script>
 <script>
