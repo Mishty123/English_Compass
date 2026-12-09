@@ -146,6 +146,7 @@ table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);fil
 .slotcard .sc-head{font-family:var(--display);color:var(--teal);font-size:1.12rem;margin-bottom:4px}.slotcard .sc-head span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem}
 .slotcard .sc-rule{margin:4px 0 6px}.slotcard ul{margin:4px 0 6px;padding-left:1.2em}.slotcard li{margin:5px 0}
 .slotcard.o{background:#f6efd9;border-color:#e0d2a0}
+.slotcard.a{background:#edf1f6;border-color:#bccbdc}
 .slotcard.v{background:#eef1e0;border-color:#cfd7ad}.slotcard.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
 .pt{background:#fff;border:1px solid #cfd7ad;border-radius:12px;padding:12px 10px;text-align:center;font-size:.85rem}
 .pt-top{font-family:var(--display);color:var(--teal);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
@@ -405,6 +406,7 @@ table.vt td:nth-child(4){font-style:italic}
 <button type="button" role="tab" data-t="subject">Slot 1 &mdash; The Subject</button>
 <button type="button" role="tab" data-t="verb">Slot 2 &mdash; The Verb</button>
 <button type="button" role="tab" data-t="after-verb">Slot 3 &mdash; Object / Complement</button>
+<button type="button" role="tab" data-t="adverbial">Slot 4 &mdash; The Adverbial</button>
 <button type="button" role="tab" data-t="self-check">Self-check</button>
 </div>
 </div>
@@ -651,6 +653,77 @@ table.vt td:nth-child(4){font-style:italic}
 <p class="dep-note"><span aria-hidden="true">&uarr;</span> This part depends on the lexical verb type</p>
 </div>
 <p class="nt ref nt-s"><span class="nt-l">See also</span><a href="../verb_basics.html#go-p2-pattern">Verb Basics &rarr; A lexical verb decides the clause pattern</a> &mdash; what follows the verb depends on the verb type, with all 7 patterns in one table.</p>
+</section>
+
+<section class="tp" data-p="adverbial" data-group="big-picture" hidden>
+<h3 id="adverbial">Slot 4 &mdash; The Adverbial</h3>
+<div class="slotcard a">
+<div class="sc-head"><b>The Adverbial (<code>A</code>)</b> <span>&mdash; when, where, how, why, and under what condition</span></div>
+<p class="sc-rule"><b>Core rule:</b> completes the <b>predicate</b> by adding the circumstances around the verb, or by connecting the clause to the wider context. Unlike <code>S</code>, <code>V</code>, <code>O</code> and <code>C</code>, adverbials are <b>mobile</b> and <b>stackable</b> (you can use more than one in a single clause).</p>
+<ul>
+<li><b>Obligatory vs. optional:</b> a few verbs need an adverbial to make a grammatical clause (<code>SVA</code> and <code>SVOA</code>, e.g. <em class="ex">&ldquo;She lives in Raleigh.&rdquo;</em> &mdash; <em>&ldquo;She lives&rdquo;</em> feels unfinished). In all other patterns, adverbials are optional extras.</li>
+<li><b>Default end-position order:</b> when several adverbials stack at the end of a clause, English follows <b>Manner &rarr; Place &rarr; Time</b>: <em class="ex">&ldquo;She sang beautifully <code>M</code> at the concert <code>P</code> last night <code>T</code>.&rdquo;</em></li>
+<li><b>Three positions in a clause:</b>
+<ul>
+<li><b>End</b> (default): <em class="ex">&ldquo;She reviewed her notes every morning.&rdquo;</em></li>
+<li><b>Front</b> (emphasis / transition): <em class="ex">&ldquo;Every morning, she reviewed her notes.&rdquo;</em></li>
+<li><b>Mid</b> (frequency / degree adverbs): sits before the main verb, or right after the first auxiliary: <em class="ex">&ldquo;She always reviews her notes.&rdquo;</em> / <em class="ex">&ldquo;She has always reviewed her notes.&rdquo;</em></li>
+</ul></li>
+</ul>
+</div>
+<h4 class="sub-h">What goes in: the 3 functional roles</h4>
+<p>Everything in Slot 4 does one of three jobs, depending on how tightly it connects to the verb:</p>
+<ol class="build">
+<li><b>Circumstantial adverbials</b> <em>(adjuncts &mdash; details of the action itself)</em>
+<ul>
+<li>Answer <em>when, where, how, why, how often</em> or <em>to what degree</em>: <em class="ex">yesterday, in Raleigh, carefully, to save time, because it rained</em>.</li>
+<li>Include conditionals, purpose clauses and concessive clauses.</li>
+</ul></li>
+<li><b>Stance adverbials</b> <em>(disjuncts &mdash; the speaker&rsquo;s comment or attitude)</em>
+<ul><li>Evaluate the whole statement rather than the verb: <em class="ex">&ldquo;Honestly, I agree.&rdquo;</em> / <em class="ex">&ldquo;Fortunately, the rain stopped.&rdquo;</em></li></ul></li>
+<li><b>Linking adverbials</b> <em>(conjuncts &mdash; logical bridges between sentences)</em>
+<ul><li>Connect the current clause to the previous sentence: <em class="ex">&ldquo;However, we kept practicing.&rdquo;</em> / <em class="ex">&ldquo;Therefore, the rule applies.&rdquo;</em></li></ul></li>
+</ol>
+<h4 class="sub-h">How the Adverbial slot can be built in a few ways <span class="tagline">(<code>A</code>)</span></h4>
+<p>An adverbial can be built from a single word all the way up to a full dependent clause, in 6 ways:</p>
+<ol class="build">
+<li><b>Single adverb or adverb phrase</b> <em>(intensifier + head adverb)</em>
+<ul><li><em class="ex">&ldquo;She spoke clearly.&rdquo;</em> / <em class="ex">&ldquo;She finished remarkably quickly.&rdquo;</em></li></ul></li>
+<li><b>Prepositional phrase</b> <em>(preposition + noun phrase or gerund &mdash; the most common way to express place, time and concession)</em>
+<ul>
+<li><b>Place &amp; time:</b> <em class="ex">&ldquo;She lives in Raleigh.&rdquo;</em> / <em class="ex">&ldquo;We meet after dinner.&rdquo;</em></li>
+<li><b>Concession / purpose phrase:</b> <em class="ex">&ldquo;We walked despite the rain.&rdquo;</em> / <em class="ex">&ldquo;In spite of feeling tired, she finished.&rdquo;</em></li>
+</ul></li>
+<li><b>Noun phrase</b> <em>(specific time, frequency, distance or duration, without a preposition)</em>
+<ul><li><em class="ex">&ldquo;She practices every morning.&rdquo;</em> / <em class="ex">&ldquo;We walked three miles.&rdquo;</em> / <em class="ex">&ldquo;They stayed all week.&rdquo;</em></li></ul></li>
+<li><b>Non-finite verb phrase</b> <em>(to-infinitive, <code>-ing</code> participle or <code>-ed</code> participle &mdash; when its subject is the same as the main clause&rsquo;s)</em>
+<ul>
+<li><b>To-infinitive</b> (purpose)<b>:</b> <em class="ex">&ldquo;She studies daily to improve her fluency.&rdquo;</em> / <em class="ex">&ldquo;He left early in order to catch the train.&rdquo;</em></li>
+<li><b>Present participle</b> (<code>-ing</code>: time / reason / manner)<b>:</b> <em class="ex">&ldquo;Walking home, she reviewed the grammar rules.&rdquo;</em></li>
+<li><b>Past participle</b> (<code>-ed</code>: passive reason / condition)<b>:</b> <em class="ex">&ldquo;Written clearly, the notes are easy to scan.&rdquo;</em></li>
+</ul></li>
+<li><b>Adverb clause</b> <em>(finite dependent clause: subordinating conjunction + <code>S + V</code>)</em>
+<ul>
+<li><b>Time:</b> <em class="ex">&ldquo;Call me when you arrive.&rdquo;</em></li>
+<li><b>Cause / reason:</b> <em class="ex">&ldquo;She stayed home because it was raining.&rdquo;</em></li>
+<li><b>Conditional:</b> <em class="ex">&ldquo;If you practice daily, your confidence grows.&rdquo;</em> / <em class="ex">&ldquo;Unless it rains, we will walk.&rdquo;</em></li>
+<li><b>Purpose:</b> <em class="ex">&ldquo;Speak slowly so that everyone can follow.&rdquo;</em></li>
+<li><b>Concession:</b> <em class="ex">&ldquo;Although she was tired, she finished the guide.&rdquo;</em></li>
+<li><b>Manner / comparison:</b> <em class="ex">&ldquo;He acts as if he owned the place.&rdquo;</em></li>
+</ul></li>
+<li><b>Verbless / reduced clause</b> <em>(conjunction + adjective or phrase, with <code>subject + be</code> dropped)</em>
+<ul><li><em class="ex">&ldquo;When in doubt, check the verb pattern.&rdquo;</em> / <em class="ex">&ldquo;Though exhausted, she kept writing.&rdquo;</em></li></ul></li>
+</ol>
+<p class="nt mind nt-lg"><span class="nt-l">Keep in mind</span><b>Not part of Slot 4:</b> a prepositional phrase or relative clause attached directly to a noun (<em class="ex">&ldquo;The book on the desk is mine.&rdquo;</em>) is a noun modifier sitting inside Slot 1 or Slot 3. It is not an adverbial modifying the verb.</p>
+<div class="nt key nt-lg fsum"><span class="nt-l">Key point</span>
+<h4 class="fs-h">Formula summary</h4>
+<p class="fs-sub">Slot 4: what can fill the adverbial</p>
+<ul class="formulas">
+<li>Adverbial (<code>A</code>) = Adverb Phrase / Prepositional Phrase / Noun Phrase / Non-finite Verb Phrase / Adverb Clause / Reduced Clause</li>
+</ul>
+<p class="fs-sub">Stacking order at the end of a clause</p>
+<ul class="formulas"><li>Manner (<code>M</code>) + Place (<code>P</code>) + Time (<code>T</code>)</li></ul>
+</div>
 </section>
 
 <section class="tp" data-p="self-check" data-group="big-picture" hidden>
