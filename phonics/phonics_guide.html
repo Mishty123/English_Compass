@@ -58,6 +58,8 @@ article.pg{background:var(--surface);border:1px solid var(--line);border-top:4px
 ul.snds{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
 ul.snds li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .sp{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);background:var(--cs);padding:3px 12px;border-radius:999px;white-space:nowrap}
+#index-pg .partlinks{display:none!important}
+.pgtabs{margin-bottom:-24px}
 .hint{flex-basis:100%;color:var(--muted);font-size:.88rem;margin-top:-2px}
 .pnote{background:var(--chip);border-radius:12px;padding:8px 12px;font-size:.95rem}
 nav.index .pl{display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:6px}
@@ -678,6 +680,18 @@ mainG.innerHTML=GPARTS.map(function(p,i){
 document.getElementById('index-pg').innerHTML='<div class="partlinks">'+GPARTS.map(function(p){return '<a href="#'+p.id+'">'+p.t+'</a>'}).join('')+'</div>'+GPARTS.map(function(p){
   return '<h2><a href="#'+p.id+'" style="color:inherit;text-decoration:none">'+p.t+'</a></h2><div class="pl">'+p.items.map(function(x){return '<a class="r" href="#pg-'+x[0]+'">'+x[0]+'</a>'}).join('')+'</div>';
 }).join('');
+var pgSel=0;try{var _ps=parseInt(sessionStorage.getItem('pgSec'),10);if(_ps>=0&&_ps<GPARTS.length)pgSel=_ps}catch(e){}
+(function(){var row=document.createElement('div');row.className='stabs pgtabs';row.id='pgtabs';row.setAttribute('role','tablist');row.setAttribute('aria-label','Phonogram sections');
+ row.innerHTML=GPARTS.map(function(p,i){return '<button type="button" class="tab" role="tab" data-i="'+i+'" aria-selected="false">'+p.t+' <span>'+p.items.length+'</span></button>'}).join('');
+ mainG.insertBefore(row,mainG.firstChild);
+ row.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b){setPG(+b.getAttribute('data-i'));window.scrollTo(0,0)}});
+ document.getElementById('index-pg').addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();var sec=t.closest('section.part');var i=GPARTS.findIndex(function(p){return p.id===sec.id});if(i>=0)setPG(i);t.scrollIntoView({block:'start'});});
+})();
+function setPG(i){pgSel=i;try{sessionStorage.setItem('pgSec',i)}catch(e){}syncPG()}
+function syncPG(){var searching=q.value.trim()!=='';var row=document.getElementById('pgtabs');
+ row.hidden=searching;
+ [].forEach.call(row.querySelectorAll('button'),function(b){b.setAttribute('aria-selected',+b.getAttribute('data-i')===pgSel?'true':'false')});
+ GPARTS.forEach(function(p,i){var sec=document.getElementById(p.id);if(!searching)sec.hidden=(i!==pgSel)})}
 var INV=[
 ["Consonants: voiced (15)","Your throat buzzes. Put your fingers on your throat and say /z/, then /s/.",[["/b/","bag,ball"],["/d/","dog,door"],["/g/","get,go"],["/v/","van,voice"],["/z/","zoo,zebra"],["/zh/","measure,vision"],["/j/","jam,giraffe"],["/th/","this,them","voiced"],["/m/","man,moon"],["/n/","no,night"],["/ng/","sing,ring"],["/l/","light,leg"],["/r/","red,run"],["/w/","wet,win"],["/y/","yes,yellow"]]],
 ["Consonants: voiceless (9)","Only air comes out. No buzz in your throat.",[["/p/","pen,pet"],["/t/","top,tea"],["/k/","kite,cat"],["/f/","fish,fox"],["/s/","sun,sit"],["/sh/","ship,shoe"],["/ch/","chip,cheese"],["/th/","think,three","unvoiced"],["/h/","hat,house"]]],
@@ -726,6 +740,7 @@ function filter(){
   root.querySelectorAll(v.sel).forEach(function(a){var m=!t||a.textContent.toLowerCase().indexOf(t)>-1;a.hidden=!m;if(m)any=true});
   root.querySelectorAll('section.part').forEach(function(s){s.hidden=!s.querySelector(v.sel+':not([hidden])')});
   document.getElementById(v.none).hidden=any;
+  if(cur==='pg')syncPG();
 }
 var searchEl=document.querySelector('label.search');
 function show(k,keep){
