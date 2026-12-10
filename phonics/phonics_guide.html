@@ -718,7 +718,8 @@ function show(k,keep){
   var nv=document.getElementById(VIEWS[k].view).querySelector('nav.index');if(nv){nv.insertBefore(searchEl,nv.firstChild);q.placeholder=VIEWS[k].ph}
   filter();
   try{localStorage.setItem('phonicsTab',k)}catch(e){}
-  if(!keep)window.scrollTo(0,0);
+  try{sessionStorage.setItem('phonicsTab',k)}catch(e){}
+  if(!keep){try{history.replaceState(null,'','#'+k)}catch(e){}window.scrollTo(0,0)}
 }
 document.getElementById('tab-intro').addEventListener('click',function(){show('intro')});
 document.getElementById('tab-sounds').addEventListener('click',function(){show('sounds')});
@@ -727,7 +728,8 @@ document.getElementById('tab-pg').addEventListener('click',function(){show('pg')
 document.getElementById('tab-kt').addEventListener('click',function(){show('kt')});
 document.getElementById('tab-dd').addEventListener('click',function(){show('dd')});
 q.addEventListener('input',filter);
-var start='intro';try{var sv=localStorage.getItem('phonicsTab');if(sv&&VIEWS[sv])start=sv}catch(e){}
+var start='intro';try{var sv=sessionStorage.getItem('phonicsTab')||localStorage.getItem('phonicsTab');if(sv&&VIEWS[sv])start=sv}catch(e){}
+var hm=location.hash.match(/^#(intro|sounds|pg|rules|kt|dd)$/);if(hm)start=hm[1];
 if(location.hash.indexOf('#pg')===0||/^#g-/.test(location.hash))start='pg';
 if(/^#(kt|t-)/.test(location.hash))start='kt';
 if(location.hash==='#sounds')start='sounds';
