@@ -1,0 +1,734 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Phonics Guide · English Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Telugu:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+/* Kid-friendly: chunky rounded cards, a colour for each part, bubble chips. Layout is unchanged. */
+:root{
+  --bg:#faf6f0; --surface:#fdfaf5; --ink:#33302a; --muted:#6b6459; --line:#e2d5c5;
+  --accent:#385233; --accent-soft:#e6eee0; --chip:#f1ece2; --warn-soft:#FFF6D6; --warn-ink:#7A5A00;
+  --c:#A8C8FF; --cs:#EAF2FF; --ct:#3B67B8; --ntx:#3B67B8;
+  --display:"Fredoka","Trebuchet MS",Arial,sans-serif;
+  --body:"Nunito","Trebuchet MS",Arial,sans-serif;
+  --mono:"Fredoka","Trebuchet MS",Arial,sans-serif;
+}
+section.p0{--c:#A8C8FF;--cs:#EAF2FF;--ct:#3B67B8;--ntx:#17356F}
+section.p1{--c:#A8E0CC;--cs:#E6F7F1;--ct:#2A7A66;--ntx:#0F4A3B}
+section.p2{--c:#BFD9DE;--cs:#EAF4F5;--ct:#2C6B78;--ntx:#174049}
+section.p3{--c:#EBD9A0;--cs:#FBF4DD;--ct:#7D6212;--ntx:#4D3B08}
+section.p4{--c:#E3CDB0;--cs:#F8F0E4;--ct:#7A5430;--ntx:#4D3219}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;padding-inline:16px;margin:0}
+.wrap{max-width:1080px;margin-inline:auto;padding-block:40px 72px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+header.top{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;max-width:820px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;margin:0;text-wrap:balance;color:var(--ink)}
+h1 .l{display:inline-block}
+h1{color:var(--ink)}h1 .l:nth-child(-n+7){color:var(--accent)}
+.lede{margin:0;color:var(--muted);font-size:1.1rem;max-width:56ch}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:3px solid var(--line);border-radius:999px;padding:10px 18px;max-width:440px}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;outline:none}
+.search:focus-within{border-color:var(--accent)}
+nav.index{position:sticky;top:calc(24px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;padding-right:8px;font-size:.95rem}
+nav.index h2{font-family:var(--display);font-size:.95rem;font-weight:600;color:var(--accent);margin:18px 0 6px}
+nav.index h2:first-child{margin-top:0}
+nav.index a{display:flex;gap:8px;padding:3px 6px;margin-inline:-6px;border-radius:10px;color:var(--muted);text-decoration:none}
+nav.index a b{font-family:var(--display);font-weight:600;min-width:1.8em;color:var(--ink)}
+nav.index a:hover,nav.index a:focus-visible{color:var(--ink);background:var(--chip)}
+main{min-width:0;display:flex;flex-direction:column;gap:56px}
+.part-head{margin:0 0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.part-head .ic{width:56px;height:56px;border-radius:18px;background:var(--cs);display:grid;place-items:center;font-size:1.9rem;flex:none}
+.part-head div{flex:1;min-width:14ch}
+.part-head h2{font-family:var(--display);font-weight:700;font-size:1.9rem;margin:0;color:var(--ct)}
+.part-head p{margin:2px 0 0;color:var(--muted)}
+article.rule{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:20px 24px 22px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:24px}
+.rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--ntx);background:var(--c);border-radius:999px;min-width:2.8rem;height:2.8rem;display:grid;place-items:center;padding-inline:10px}
+.rhead h3{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:0;line-height:1.2;flex:1;min-width:12ch;text-wrap:balance}
+.sound{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);background:var(--cs);padding:3px 14px;border-radius:999px;white-space:nowrap}
+#v-pg .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+#v-rules .cards{display:flex;flex-direction:column;gap:20px}
+.view{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;align-items:start}
+[hidden]{display:none!important}
+article.pg{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px}
+.pgh{display:flex;align-items:center;gap:10px}
+.big{font-family:var(--display);font-weight:700;font-size:2.3rem;line-height:1;background:var(--cs);color:var(--ink);border-radius:14px;padding:6px 16px}
+.cnt{flex:1;color:var(--muted);font-size:.9rem}
+ul.snds{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.snds li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sp{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);background:var(--cs);padding:3px 12px;border-radius:999px;white-space:nowrap}
+.hint{flex-basis:100%;color:var(--muted);font-size:.88rem;margin-top:-2px}
+.pnote{background:var(--chip);border-radius:12px;padding:8px 12px;font-size:.95rem}
+nav.index .pl{display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:6px}
+nav.index .pl a.r{display:inline-flex;padding:1px 8px;margin:0;border-radius:8px;background:var(--chip);color:var(--ink);font-family:var(--display);font-weight:500}
+nav.index .pl a.r:hover{background:var(--cs)}
+.hear{border:0;background:var(--chip);border-radius:999px;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer;padding:0;flex:none}
+.hear:hover{background:var(--c)}
+.chip{cursor:pointer;user-select:none}
+.chip.on,.hear.on{outline:3px solid var(--c);outline-offset:1px}
+.intro{margin:0;font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ct)}
+.intro b{color:var(--ntx);background:var(--c);padding:1px 9px;border-radius:9px}
+ul.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+ul.pts li{position:relative;padding-left:30px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+ul.pts li::before{content:"\2605";position:absolute;left:2px;top:0;color:var(--ct);font-size:1.05rem}
+ul.pts b{font-weight:800;color:var(--ink);background:var(--cs);padding:1px 8px;border-radius:8px}
+ul.pts li.note{background:var(--chip);border-radius:12px;padding:9px 14px 9px 42px;font-size:.98rem}
+ul.pts li.note::before{content:"\1F4A1";left:14px;top:9px;font-size:1rem}
+ul.pts li.note b{background:var(--surface);color:var(--ink)}
+.groups{display:flex;flex-direction:column;gap:0;border-top:2px dashed var(--cs);margin-top:4px}
+.grp{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:2px dashed var(--cs)}
+.grp .lab{align-self:flex-start;font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ct);background:var(--cs);padding:2px 14px;border-radius:999px;min-width:0;max-width:none}
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{background:var(--chip);color:var(--ink);border:0;border-radius:12px;padding:2px 12px;font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.35;transition:transform .15s}
+.chip:hover{transform:translateY(-2px) rotate(-2deg)}
+.exc{background:var(--warn-soft);color:var(--ink);border-radius:18px;padding:12px 16px;font-size:1rem}
+.exc span{font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--warn-ink);margin-right:8px}
+.exc span::before{content:"\26A0\FE0F  "}
+.empty{color:var(--muted);padding:24px 0}
+footer{grid-column:1/-1;color:var(--muted);font-size:.92rem;border-top:3px dotted var(--line);padding-top:18px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.chip{transition:none}.chip:hover{transform:none}}
+@media (max-width:860px){
+  .wrap{gap:28px;padding-block:28px 56px}
+  .view{grid-template-columns:minmax(0,1fr);gap:28px}
+  nav.index{position:static;max-height:none;overflow:visible}
+  nav.index a.r{display:none}
+  nav.index h2{display:inline-block;margin:0 6px 0 0}
+  nav.index h2 a{display:inline}
+  nav.index .partlinks{display:flex;flex-wrap:wrap;gap:8px}
+  nav.index .partlinks a{display:inline-block;padding:6px 14px;margin:0;border:3px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700}
+  article.rule{padding:16px 16px 20px;border-radius:22px}
+}
+@media (min-width:861px){ nav.index .partlinks{display:none} }
+@media print{ nav.index,.search{display:none} .wrap{display:block} article.rule{break-inside:avoid;margin-bottom:12px;box-shadow:none} }
+.refs{margin:0;font-size:.98rem;color:var(--muted)}
+.rlab{font-family:var(--display);font-weight:600}
+.refs a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent-soft);white-space:nowrap}
+.refs a:hover{border-bottom-color:var(--accent)}
+.sep{margin:0 6px}
+nav.index .search{max-width:none;margin:0 0 18px;padding:8px 12px;border-width:2px;gap:8px}
+nav.index .search input{font-size:.95rem}
+.search input:focus-visible{outline:none}
+.view.single{grid-template-columns:minmax(0,820px)}
+#main-intro{gap:44px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:14px 16px}
+.stat p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.num2{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1;color:var(--ink)}
+.sl{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;color:var(--ink)}
+.stat>.sp{display:inline-block;margin-top:10px;font-size:1.05rem}
+.ab{font-size:1rem;font-weight:600;color:var(--muted);margin-right:4px}
+.arrow{align-self:center;font-size:1.5rem;color:var(--muted)}
+.small{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.box{background:var(--chip);border-radius:14px;padding:12px 16px}
+.box b{background:var(--cs);padding:1px 8px;border-radius:8px}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card2{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:16px 18px 18px}
+.card2 h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0 0 4px}
+.card2 p{margin:0 0 12px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table.cmp2{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.cmp2 th{font-family:var(--display);font-weight:600;text-align:left;background:var(--cs);padding:10px 14px;color:var(--ink)}
+table.cmp2 td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.invh{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:22px 0 4px}
+.invh:first-child{margin-top:0}
+.invn{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.invg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.invg .snds{display:contents}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.view.single{grid-template-columns:minmax(0,1fr)}}
+#main-dd{gap:28px}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.subview{display:flex;flex-direction:column;gap:56px}
+#v-dd .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--muted);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:7px 18px;cursor:pointer}
+.tab span{font-weight:500;font-size:.85rem;margin-left:4px;opacity:.8}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);background:var(--accent-soft);border-color:var(--accent)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Key terms tab */
+#v-kt .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;container-type:inline-size}
+article.term{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px;min-width:0}
+article.term.wide{grid-column:1/-1}
+.th{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.tname{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;overflow-wrap:anywhere}
+.pr{color:var(--muted);font-size:.9rem}
+.fig{background:var(--cs);border-radius:14px;padding:10px 8px;display:grid;place-items:center}
+.fig svg{width:100%;max-width:250px;height:auto;display:block}
+.mn{margin:0;background:var(--warn-soft);border-radius:14px;padding:10px 14px;font-size:1rem}
+.mnl{font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--warn-ink);margin-right:8px}
+.def{margin:0;font-size:1.02rem}
+.sub{margin:8px 0 0;padding-top:16px;border-top:2px dashed var(--cs);font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ct);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.sub .pr{font-family:var(--body);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .sp{font-size:1.05rem;padding:5px 16px;white-space:normal}
+.def b{font-weight:800;background:var(--cs);padding:1px 8px;border-radius:8px}
+.tw{overflow-x:auto}
+.cmp{border-collapse:collapse;width:100%;min-width:460px;font-size:.98rem}
+.cmp th{font-family:var(--display);font-weight:600;text-align:left;color:var(--ct);padding:8px 10px;border-bottom:3px solid var(--c);white-space:nowrap}
+.cmp td{padding:9px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+.cmp td:first-child{font-family:var(--display);font-weight:600}
+.cmp.tight{min-width:0}
+.cmp.tight th,.cmp.tight td{white-space:nowrap}
+.cmp.tight .chips{flex-wrap:nowrap}
+svg .a{fill:var(--c)}
+svg .s{fill:var(--surface);stroke:var(--ct);stroke-width:2.5}
+svg .l{fill:none;stroke:var(--ct);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+svg .d{fill:var(--ct)}
+svg .sl{fill:none;stroke:var(--c);stroke-width:10;stroke-linecap:round}
+svg .o1{fill:var(--c);fill-opacity:.85}
+svg .o2{fill:var(--ct);fill-opacity:.35}
+svg .t{font-family:var(--display);font-weight:600;fill:var(--ink);text-anchor:middle}
+svg .tn{font-family:var(--display);font-weight:600;fill:var(--ntx);text-anchor:middle}
+svg .tm{font-family:var(--display);font-weight:600;fill:var(--muted);text-anchor:middle}
+svg .gh{fill:none;stroke:var(--ct);stroke-width:1.6;stroke-dasharray:3 3}
+/* wide cards with a picture: picture on the left, text on the right, when there is room */
+@container (min-width:640px){
+  article.term.hasfig{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);column-gap:24px;row-gap:12px;align-items:start}
+  article.term.hasfig>.th{grid-column:1/-1}
+  article.term.hasfig>.fig{grid-column:1;grid-row:2 / span 4;align-self:start}
+  article.term.hasfig>:not(.th):not(.fig){grid-column:2}
+}
+/* small screens: keep two cards per row, with tighter spacing */
+@media (max-width:600px){
+  #v-kt .cards{gap:10px}
+  #v-kt article.term{padding:12px 12px 14px;gap:10px;border-radius:16px}
+  #v-kt .tname{font-size:1.2rem}
+  #v-kt article.term.wide .tname{font-size:1.4rem}
+  #v-kt .pr{font-size:.78rem}
+  #v-kt .th{gap:6px}
+  #v-kt .th .sp{font-size:.8rem;padding:2px 9px}
+  #v-kt .hear{width:2rem;height:2rem;font-size:1rem}
+  #v-kt .fig{padding:6px 4px}
+  #v-kt .mn{padding:8px 10px;font-size:.9rem}
+  #v-kt .def{font-size:.92rem}
+  #v-kt .def b{padding:1px 5px}
+  #v-kt .pnote{font-size:.85rem;padding:6px 10px}
+  #v-kt .chip{font-size:1rem;padding:1px 9px}
+  #v-kt .cmp{min-width:0;font-size:.88rem}
+  #v-kt .cmp th,#v-kt .cmp td{padding:7px 6px}
+  #v-kt .cmp.tight{font-size:.8rem}
+  #v-kt .cmp.tight th,#v-kt .cmp.tight td{padding:6px 5px}
+  #v-kt .cmp.tight .chip{font-size:.85rem;padding:1px 7px}
+}
+@media (max-width:340px){ #v-kt .cards{grid-template-columns:minmax(0,1fr)} }
+/* Text style: Yeseva One headings, Lora text, italic for examples and key words, calligraphy accents, soft glow on key terms */
+:root{--head:"Yeseva One",Georgia,serif;--script:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;--display:"Lora",Georgia,serif;--body:"Lora",Georgia,serif;--mono:"Lora",Georgia,serif;
+  --glow:0 0 .3em color-mix(in srgb,currentColor 10%,transparent),0 0 .08em color-mix(in srgb,currentColor 15%,transparent)}
+body{font-size:17px}
+h1,.part-head h2,.rhead h3,.card2 h3,.invh,.tname,.sub,.sl,.num2,.num,nav.index h2{font-family:var(--head);font-weight:400}
+h1{font-family:var(--script);font-size:clamp(3.2rem,9vw,5.2rem);line-height:1}
+.mnl,.rlab{font-family:var(--script);font-weight:400;font-size:1.3rem;letter-spacing:.01em}
+.mnl{text-shadow:var(--glow)}
+.chip{font-style:italic;font-weight:500}
+.sp,.sound{font-style:italic}
+.big,.def b,ul.pts b,.pnote b,.intro b,.box b{font-style:italic;font-weight:700}
+.big,.def b,ul.pts b,.pnote b,.intro b,.box b,.tname,.sl,.part-head h2,.card2 h3,.rhead h3{color:var(--ct);text-shadow:var(--glow)}
+:root{--i-vol:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 5 6 9H2v6h4l5 4V5z%22/%3E%3Cpath d=%22M15.5 8.5a5 5 0 0 1 0 7%22/%3E%3Cpath d=%22M19 5a10 10 0 0 1 0 14%22/%3E%3C/svg%3E");--i-search:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%227%22/%3E%3Cpath d=%22m21 21-4.3-4.3%22/%3E%3C/svg%3E");--i-check:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m5 12 5 5L20 7%22/%3E%3C/svg%3E");--i-bulb:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18h6%22/%3E%3Cpath d=%22M10 22h4%22/%3E%3Cpath d=%22M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z%22/%3E%3C/svg%3E");--i-alert:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z%22/%3E%3Cpath d=%22M12 9v4%22/%3E%3Cpath d=%22M12 17h.01%22/%3E%3C/svg%3E");}
+/* pastel palette: soft fills, muted headings (all text passes contrast) */
+section.p0{--c:#BFD7F5;--cs:#EEF5FD;--ct:#3F6797;--ntx:#1F3F6B}
+section.p1{--c:#BDE5D5;--cs:#ECF8F3;--ct:#2F7260;--ntx:#17463A}
+section.p2{--c:#BFD9DE;--cs:#EAF4F5;--ct:#2C6B78;--ntx:#174049}
+section.p3{--c:#EBD9A0;--cs:#FBF4DD;--ct:#7D6212;--ntx:#4D3B08}
+section.p4{--c:#E3CDB0;--cs:#F8F0E4;--ct:#7A5430;--ntx:#4D3219}
+
+/* line icons instead of emoji */
+.part-head .ic{color:var(--ct)}
+.part-head .ic svg{display:block;width:30px;height:30px}
+.hear,#v-kt .hear{font-size:0;position:relative}
+.hear::before{content:"";position:absolute;inset:0;margin:auto;width:1.15rem;height:1.15rem;background:var(--ct,var(--accent));-webkit-mask:var(--i-vol) center/contain no-repeat;mask:var(--i-vol) center/contain no-repeat}
+.search>span[aria-hidden]{font-size:0;width:1.15rem;height:1.15rem;flex:none;background:var(--muted);-webkit-mask:var(--i-search) center/contain no-repeat;mask:var(--i-search) center/contain no-repeat}
+ul.pts li::before{content:"";top:.42em;width:.95rem;height:.95rem;background:var(--ct);-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+ul.pts li.note::before{content:"";top:12px;left:14px;width:1.05rem;height:1.05rem;background:var(--ct);-webkit-mask:var(--i-bulb) center/contain no-repeat;mask:var(--i-bulb) center/contain no-repeat}
+.exc span::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.45em;vertical-align:-.18em;background:var(--warn-ink);-webkit-mask:var(--i-alert) center/contain no-repeat;mask:var(--i-alert) center/contain no-repeat}
+.pnote.bulb::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.5em;vertical-align:-.15em;background:var(--ct,var(--accent));-webkit-mask:var(--i-bulb) center/contain no-repeat;mask:var(--i-bulb) center/contain no-repeat}
+/* Deep dive: denser layout, same content */
+#v-dd.view.single{grid-template-columns:minmax(0,1fr)}
+#main-dd{gap:20px}
+.subview{gap:34px}
+#v-dd .part-head{margin-bottom:12px}
+#v-dd .part-head .ic{width:48px;height:48px;border-radius:15px}
+#v-dd .part-head .ic svg{width:26px;height:26px}
+#v-dd .part-head h2{font-size:1.65rem}
+#v-dd .cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+#v-dd article.pg{padding:12px 14px 14px;gap:9px}
+#v-dd .big{font-size:2rem;padding:4px 14px}
+#v-dd ul.snds{gap:8px}
+#v-dd ul.snds li.oth{padding-top:2px}
+#v-dd ul.snds li.oth span{font-size:1.15rem}
+#v-dd .twocol{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+#v-dd .card2{padding:12px 14px 14px}
+#v-dd .card2 p{margin-bottom:8px}
+#v-dd article.term{padding:14px 16px 16px;gap:10px}
+#v-dd .chip{font-size:1.05rem;padding:1px 10px}
+#v-dd .pnote{padding:6px 10px;font-size:.92rem}
+@media (max-width:600px){
+  .subview{gap:26px}
+  #v-dd .cards{gap:10px}
+  #v-dd .part-head h2{font-size:1.4rem}
+}
+[lang=te]{font-family:"Noto Sans Telugu","Telugu MN","Telugu Sangam MN",sans-serif;font-style:normal;font-weight:600}
+.tab{font-size:.98rem;padding:7px 16px}
+ul.snds li.oth{display:block;border-top:2px dashed var(--cs);padding-top:6px;margin-top:2px}
+ul.snds li.oth span{font-family:var(--script);font-size:1.3rem;color:var(--muted)}
+.back{align-self:flex-start;display:inline-block;font-family:var(--display);font-weight:700;font-size:1rem;text-decoration:none;color:var(--accent);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 16px;margin-bottom:-4px}.back:hover{border-color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html#phonics">&larr; Home</a>
+    <h1 aria-label="Phonics Guide"><span aria-hidden="true"><span class="l">P</span><span class="l">h</span><span class="l">o</span><span class="l">n</span><span class="l">i</span><span class="l">c</span><span class="l">s</span> <span class="l">G</span><span class="l">u</span><span class="l">i</span><span class="l">d</span><span class="l">e</span></span></h1>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" class="tab" role="tab" id="tab-intro" aria-controls="v-intro" aria-selected="true">Intro</button>
+      <button type="button" class="tab" role="tab" id="tab-pg" aria-controls="v-pg" aria-selected="false">Phonograms <span>75</span></button>
+      <button type="button" class="tab" role="tab" id="tab-rules" aria-controls="v-rules" aria-selected="false">Spelling rules <span>36</span></button>
+      <button type="button" class="tab" role="tab" id="tab-kt" aria-controls="v-kt" aria-selected="false">Key terms <span>12</span></button>
+      <button type="button" class="tab" role="tab" id="tab-dd" aria-controls="v-dd" aria-selected="false">Deep dive</button>
+    </div>
+    <p class="lede" id="lede-rules" hidden>Rules 1 to 35, plus a bonus rule on ce and se. Sounds are written in /slashes/. Tap a word to hear it. Example words sit next to each point, and notes (the light-bulb boxes) sit at the bottom of a rule.</p>
+    <p class="lede" id="lede-pg" hidden>All 75 phonograms: the letters and letter groups that spell a sound. Sounds are written in /slashes/. Example words sit next to each sound, and the note under a card adds extra detail. Tap a word to hear it.</p>
+    <p class="lede" id="lede-kt" hidden>12 key terms for how letters and sounds work. Each card has a memory picture, a plain definition and example words. Tap a word to hear it.</p>
+    <p class="lede" id="lede-dd" hidden>Longer notes on one sound or pattern at a time. Pick a topic below. Sounds are written in /slashes/. Tap a word to hear it.</p>
+    <p class="refs" id="refs-pg" hidden><span class="rlab">For reference:</span> <a href="https://logicofenglish.com/pages/phonogram-chart" target="_blank" rel="noopener noreferrer">Logic of English phonogram chart &#8599;</a> <span class="sep" aria-hidden="true">&middot;</span> <a href="https://www.youtube.com/watch?v=UTWhRvnLms4&amp;list=PLS3Gm3vhh6iT0jDrQ0bZb93LQ8kSgvFUz&amp;index=13" target="_blank" rel="noopener noreferrer">Reference video on YouTube &#8599;</a></p>
+  </header>
+  <div class="view single" id="v-intro" role="tabpanel" aria-labelledby="tab-intro">
+    <main id="main-intro">
+      <section class="part p0">
+        <div class="part-head"><span class="ic" aria-hidden="true">&#128065;&#65039;</span><div><h2>Sounds, letters and phonograms</h2><p>Three words that are easy to mix up.</p></div></div>
+        <div class="flow">
+          <div class="stat"><div class="sl">Letters</div><span class="sp">26</span><p>The written symbols a to z.</p></div>
+          <div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="stat"><div class="sl">Sounds</div><span class="sp">about 44</span><p>The separate sounds you hear when English is spoken. Written between slashes, like /k/.</p></div>
+          <div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="stat"><div class="sl">Phonograms</div><span class="sp">about 70 to 75</span><p>The letters and letter teams that spell those sounds, like c, k, ck and ch.</p></div>
+        </div>
+        <article class="term wide"><p class="mn"><span class="mnl">Memory trick</span>Few letters, more sounds, even more spellings. That is why one letter can say several sounds, and one sound can be spelled in several ways.</p>
+<p class="def">English has about <b>44 sounds</b>: roughly 20 vowel sounds and 24 consonant sounds. A phonics program teaches the main ways to spell them. The number of spellings is not fixed. The Phonograms tab in this guide has 75, and other programs teach about 70. If you counted every spelling that appears in English words, including rare ones, the total would be more than 200.</p>
+<div class="pnote">Counts change with the accent and with the program, so say "about" and not "exactly".</div></article>
+      </section>
+      <section class="part p1">
+        <div class="part-head"><span class="ic" aria-hidden="true">&#129300;</span><div><h2>Why are there more phonograms than sounds?</h2><p>For two reasons.</p></div></div>
+        <div class="twocol">
+          <div class="card2">
+            <h3>A. One sound, many phonograms</h3>
+            <p>One sound can be spelled in several ways.</p>
+            <ul class="snds">
+              <li><span class="sp">/f/</span><span class="chips"><span class="chip">fish</span><span class="chip">cliff</span><span class="chip">phone</span><span class="chip">laugh</span></span><span class="hint">spelled f, ff, ph and gh</span></li>
+              <li><span class="sp">/k/</span><span class="chips"><span class="chip">cat</span><span class="chip">kite</span><span class="chip">back</span><span class="chip">school</span></span><span class="hint">spelled c, k, ck and ch</span></li>
+            </ul>
+          </div>
+          <div class="card2">
+            <h3>B. One phonogram, many sounds</h3>
+            <p>One phonogram can make more than one sound.</p>
+            <ul class="snds">
+              <li><span class="sp">ch</span><span class="chips"><span class="chip">chip</span><span class="chip">school</span><span class="chip">chef</span></span><span class="hint">says /ch/, /k/ or /sh/</span></li>
+              <li><span class="sp">ou</span><span class="chips"><span class="chip">house</span><span class="chip">soul</span><span class="chip">soup</span><span class="chip">touch</span></span><span class="hint">says /ow/, /oh/, /oo/ or /uh/</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="part p3">
+        <div class="part-head"><span class="ic" aria-hidden="true">&#128266;</span><div><h2>The sounds of English</h2><p>24 consonant sounds and 20 vowel sounds. Tap a word to hear it.</p></div></div>
+        <div id="inv"></div>
+      </section>
+    </main>
+  </div>
+  <div class="view" id="v-rules" role="tabpanel" aria-labelledby="tab-rules">
+    <label class="search"><span aria-hidden="true">&#128269;</span><input id="q" type="search" placeholder="Search rules" aria-label="Search"></label>
+    <nav class="index" id="index-rules" aria-label="Rule index"></nav>
+    <main id="main-rules"></main>
+  </div>
+  <div class="view" id="v-pg" role="tabpanel" aria-labelledby="tab-pg" hidden>
+    <nav class="index" id="index-pg" aria-label="Phonogram index"></nav>
+    <main id="main-pg"></main>
+  </div>
+  <div class="view" id="v-kt" role="tabpanel" aria-labelledby="tab-kt" hidden>
+    <nav class="index" id="index-kt" aria-label="Key terms index"></nav>
+    <main id="main-kt">
+
+<section id="t-basics" class="part p0"><div class="part-head"><span class="ic" aria-hidden="true">&#128292;</span><div><h2>Letters, sounds and beats</h2><p>The words everything else builds on. A letter is written. A sound is heard.</p></div></div><div class="cards">
+
+
+
+<article class="term" id="t-phoneme" data-name="Phoneme (sound)"><div class="th"><div class="tt"><span class="tname">Phoneme</span><span class="pr">say it: FOH-neem (the ph says /f/)</span></div><span class="sp">heard</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="A phone showing the sound b, with sound waves on both sides"><rect class="s" x="90" y="8" width="60" height="114" rx="12"/><text class="t" x="120" y="76" font-size="28">/b/</text><circle class="d" cx="120" cy="108" r="4"/><path class="l" d="M72 48 Q58 65 72 82"/><path class="l" d="M60 36 Q38 65 60 94"/><path class="l" d="M168 48 Q182 65 168 82"/><path class="l" d="M180 36 Q202 65 180 94"/></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>Phoneme starts like phone and headphones. It is about sound you hear. Letters you see, phonemes you hear.</p>
+<p class="def">The smallest <b>single sound</b> that can change a word. English has about 44.</p>
+<span class="chips"><span class="chip">bat</span><span class="chip">pat</span><span class="chip">ship</span></span>
+<div class="pnote">bat and pat differ by one phoneme: /b/ and /p/. ship has 3 phonemes: /sh/ /i/ /p/. The exact count of phonemes depends on the accent.</div></article>
+
+<article class="term" id="t-phonogram" data-name="Phonogram"><div class="th"><div class="tt"><span class="tname">Phonogram</span><span class="pr">say it: FOH-noh-gram</span></div><span class="sp">written</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="The sound f at the top, connected to three ways of writing it: f, ph and gh"><rect class="a" x="85" y="6" width="70" height="28" rx="14"/><text class="tn" x="120" y="26" font-size="18">/f/</text><path class="l" d="M120 36 V68 M120 52 H50 V68 M120 52 H190 V68" style="stroke-width:2.5"/><rect class="s" x="22" y="70" width="56" height="48" rx="11"/><rect class="s" x="92" y="70" width="56" height="48" rx="11"/><rect class="s" x="162" y="70" width="56" height="48" rx="11"/><text class="t" x="50" y="104" font-size="30">f</text><text class="t" x="120" y="104" font-size="30">ph</text><text class="t" x="190" y="104" font-size="30">gh</text></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>PHONO means sound. GRAM means written. A phonogram is the written picture of a sound. One sound can have several pictures.</p>
+<p class="def">A letter or group of letters that <b>spells one sound</b>. Also called a grapheme.</p>
+<span class="chips"><span class="chip">fish</span><span class="chip">phone</span><span class="chip">laugh</span></span>
+<div class="pnote">f, ph and gh all spell /f/. Digraphs and trigraphs are phonograms with 2 or 3 letters. The Phonograms tab lists 75 of them.</div></article>
+
+<article class="term" id="t-vowel" data-name="Vowel"><div class="th"><div class="tt"><span class="tname">Vowel</span></div><span class="sp">sound</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="A face with a wide open mouth and air flowing freely out to the right"><circle class="s" cx="78" cy="65" r="44"/><circle class="d" cx="63" cy="52" r="4.5"/><circle class="d" cx="93" cy="52" r="4.5"/><ellipse class="d" cx="78" cy="82" rx="13" ry="16"/><path class="l" d="M128 70 H212"/><path class="l" d="M202 62 L213 70 L202 78"/><path class="l" d="M128 84 H212"/><path class="l" d="M202 76 L213 84 L202 92"/><path class="l" d="M128 98 H212"/><path class="l" d="M202 90 L213 98 L202 106"/></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>Vowel = open wide and let it flow. Say ah, ee, oo: your mouth stays open.</p>
+<p class="def">A sound made with the mouth open and the air <b>flowing freely</b>, with nothing blocking it. The letters a, e, i, o, u (and sometimes y) are called vowel letters because they usually spell vowel sounds.</p>
+<span class="chips"><span class="chip">cat</span><span class="chip">bed</span><span class="chip">sit</span></span>
+<div class="pnote">y spells a vowel sound in gym and sky, but a consonant sound in yes.</div></article>
+
+<article class="term" id="t-consonant" data-name="Consonant"><div class="th"><div class="tt"><span class="tname">Consonant</span></div><span class="sp">sound</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="Air flowing through a pipe that is squeezed shut by a gate"><rect class="s" x="12" y="42" width="216" height="46" rx="10"/><rect class="d" x="112" y="42" width="18" height="17" rx="3"/><rect class="d" x="112" y="71" width="18" height="17" rx="3"/><path class="l" d="M26 65 H100"/><path class="l" d="M90 57 L101 65 L90 73"/><path class="l" d="M138 65 H205" style="stroke-width:2.5;stroke-dasharray:4 8"/></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>Consonant: your mouth blocks or squeezes the air. Say b, t, s and feel it.</p>
+<p class="def">A sound made by <b>blocking or squeezing</b> the air with your lips, tongue, teeth or throat. The other letters (b, c, d, f and so on) usually spell consonant sounds.</p>
+<span class="chips"><span class="chip">bat</span><span class="chip">top</span><span class="chip">sun</span></span>
+<div class="pnote">Say /b/: your lips close and stop the air. Say /s/: your tongue squeezes the air, so it keeps hissing.</div></article>
+
+<article class="term wide" id="t-syllable" data-name="Syllable and its types"><div class="th"><div class="tt"><span class="tname">Syllable</span><span class="pr">and its six types</span></div><span class="sp">sound</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="Three drums labelled ba, na, na, numbered one, two, three"><circle class="a" cx="46" cy="52" r="33"/><circle class="a" cx="120" cy="52" r="33"/><circle class="a" cx="194" cy="52" r="33"/><text class="tn" x="46" y="62" font-size="26">ba</text><text class="tn" x="120" y="62" font-size="26">na</text><text class="tn" x="194" y="62" font-size="26">na</text><text class="tm" x="46" y="116" font-size="20">1</text><text class="tm" x="120" y="116" font-size="20">2</text><text class="tm" x="194" y="116" font-size="20">3</text></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>One beat of a word, usually built around one vowel sound.</p>
+<span class="chips"><span class="chip">cat</span><span class="chip">table</span><span class="chip">banana</span></span>
+<div class="pnote">Clap once for each beat: cat = 1, table = 2 (ta-ble), banana = 3 (ba-na-na). In a few words like bottle, the l does the job of a vowel in the last beat.</div>
+<h4 class="sub">Six syllable types <span class="pr">how a syllable is built</span></h4>
+<p class="def">Every syllable has one vowel sound. The type depends on <b>what comes after the vowel</b> and how the letters are arranged.</p>
+<div class="tw"><table class="cmp tight"><thead><tr><th>Type</th><th>Pattern</th><th>Vowel</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Closed</td><td>vowel + consonant</td><td>short</td><td><span class="chips"><span class="chip">cat</span><span class="chip">sit</span></span></td></tr>
+<tr><td>Open</td><td>ends in a vowel</td><td>long</td><td><span class="chips"><span class="chip">me</span><span class="chip">go</span></span></td></tr>
+<tr><td>Magic e</td><td>vowel + consonant + e</td><td>long</td><td><span class="chips"><span class="chip">cake</span><span class="chip">hope</span></span></td></tr>
+<tr><td>Vowel team</td><td>2+ letters, 1 vowel sound</td><td>varies</td><td><span class="chips"><span class="chip">rain</span><span class="chip">boat</span></span></td></tr>
+<tr><td>R-controlled</td><td>vowel + r</td><td>new sound</td><td><span class="chips"><span class="chip">car</span><span class="chip">bird</span></span></td></tr>
+<tr><td>Consonant-le</td><td>consonant + le</td><td>/uhl/</td><td><span class="chips"><span class="chip">table</span><span class="chip">little</span></span></td></tr>
+</tbody></table></div>
+<div class="pnote">Why it helps: the type tells you how to read the vowel. There are exceptions: find, gold and most are closed but say a long vowel (Rule 14). See also Rule 4 (magic e), Rule 15 (open syllable) and Rule 16 (/uhl/ endings).</div></article>
+
+</div></section>
+
+<section id="t-vowels" class="part p1"><div class="part-head"><span class="ic" aria-hidden="true">&#128266;</span><div><h2>Vowel sound types</h2><p>A vowel sound can stay steady, glide, or go weak.</p></div></div><div class="cards">
+
+<article class="term" id="t-monophthong" data-name="Monophthong"><div class="th"><div class="tt"><span class="tname">Monophthong</span><span class="pr">say it: MON-uh-thong</span></div><span class="sp">sound</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="A train labelled sit on a perfectly straight rail"><rect class="a" x="70" y="46" width="100" height="36" rx="9"/><text class="tn" x="120" y="72" font-size="22">sit</text><circle class="d" cx="92" cy="90" r="8"/><circle class="d" cx="148" cy="90" r="8"/><path class="l" d="M16 98 H224"/><path class="l" d="M16 110 H224" style="stroke-width:8;stroke-dasharray:4 14"/></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>MONO means one. One steady sound, like a train on one straight rail.</p>
+<p class="def">A vowel sound that <b>stays the same</b> from start to finish within one syllable, however it is spelled. Also called a pure vowel.</p>
+<span class="chips"><span class="chip">sit</span><span class="chip">cup</span><span class="chip">moon</span></span>
+<div class="pnote">Say sit slowly. Your mouth stays still while the vowel sounds.</div></article>
+
+<article class="term" id="t-diphthong" data-name="Diphthong"><div class="th"><div class="tt"><span class="tname">Diphthong</span><span class="pr">say it: DIF-thong (or DIP-thong)</span></div><span class="sp">sound</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="A playground slide from the sound ah at the top down to the sound ee at the bottom, with the word my"><rect class="d" x="14" y="38" width="46" height="7" rx="3"/><path class="l" d="M24 45 V112 M50 45 V112"/><path class="l" d="M24 62 H50 M24 80 H50 M24 98 H50" style="stroke-width:2.5"/><path class="sl" d="M60 40 C130 38 170 70 206 108"/><text class="t" x="37" y="28" font-size="20">ah</text><text class="t" x="120" y="32" font-size="22">my</text><text class="t" x="216" y="126" font-size="20">ee</text></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>DI means two. The sound starts at the top of the slide and slides down to a second vowel sound. In my, ah slides to ee.</p>
+<p class="def">A vowel sound that <b>glides from one vowel sound to another</b> within a single syllable, no matter how many letters spell it.</p>
+<span class="chips"><span class="chip">day</span><span class="chip">my</span><span class="chip">boy</span><span class="chip">cow</span><span class="chip">go</span></span>
+<div class="pnote">A diphthong is about sound. A digraph is about spelling. They are different ideas, even though the words look alike.</div></article>
+
+<article class="term wide hasfig" id="t-schwa" data-name="Schwa"><div class="th"><div class="tt"><span class="tname">Schwa</span><span class="pr">say it: SHWAH (rhymes with spa)</span></div><span class="sp">sound</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="A sleepy face with closed eyes and the schwa symbol beside it"><circle class="s" cx="84" cy="70" r="46"/><path class="l" d="M58 62 q10 9 22 0"/><path class="l" d="M90 62 q10 9 22 0"/><path class="l" d="M72 90 h24"/><text class="tm" x="132" y="38" font-size="22">z</text><text class="tm" x="148" y="26" font-size="17">z</text><text class="tm" x="161" y="16" font-size="13">z</text><text class="t" x="180" y="104" font-size="76">&#601;</text></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>The sleepy vowel. It is too weak and lazy to say a clear sound, so it just says uh.</p>
+<p class="def">The weak <b>uh sound</b> in a part of a word that you do not stress. It is the most common vowel sound in English.</p>
+<span class="chips"><span class="chip">about</span><span class="chip">taken</span><span class="chip">banana</span><span class="chip">lemon</span></span>
+<div class="pnote">To stress a part of a word means to say it louder and longer. In ba-NA-na, the stressed part is NA, so the first and last a are weak: they are schwas. Dictionaries write the schwa as &#601;. Any vowel letter can hide a schwa.</div></article>
+
+</div></section>
+
+<section id="t-groups" class="part p2"><div class="part-head"><span class="ic" aria-hidden="true">&#129513;</span><div><h2>Letter groups</h2><p>How letters team up, stay separate, or go silent.</p></div></div><div class="cards">
+
+<article class="term" id="t-digraph" data-name="Digraph"><div class="th"><div class="tt"><span class="tname">Digraph</span><span class="pr">say it: DY-graf (DY as in my)</span></div><span class="sp">written</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="The letters s and h holding hands, with an arrow down to the single sound sh"><rect class="s" x="60" y="10" width="56" height="58" rx="12"/><rect class="s" x="124" y="10" width="56" height="58" rx="12"/><rect class="d" x="110" y="32" width="20" height="12" rx="6"/><text class="t" x="88" y="54" font-size="38">s</text><text class="t" x="152" y="54" font-size="38">h</text><path class="l" d="M120 76 V92"/><path class="l" d="M113 86 L120 94 L127 86"/><rect class="a" x="72" y="98" width="96" height="28" rx="14"/><text class="tn" x="120" y="118" font-size="19">/sh/</text></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>DI means two. GRAPH means written. Two letters hold hands to make one sound.</p>
+<p class="def">Two letters that together spell <b>one sound</b>.</p>
+<span class="chips"><span class="chip">ship</span><span class="chip">chair</span><span class="chip">thin</span><span class="chip">eat</span><span class="chip">moon</span></span>
+<div class="pnote">Consonant digraphs: sh, ch, th. Vowel digraphs: ea, oo, ai. Double letters like ss in miss also make one sound, but many teachers just call them double letters.</div></article>
+
+<article class="term" id="t-trigraph" data-name="Trigraph"><div class="th"><div class="tt"><span class="tname">Trigraph</span><span class="pr">say it: TRY-graf</span></div><span class="sp">written</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="The letters i, g and h sitting together on one bench, making the sound eye"><rect class="s" x="34" y="8" width="50" height="50" rx="11"/><rect class="s" x="95" y="8" width="50" height="50" rx="11"/><rect class="s" x="156" y="8" width="50" height="50" rx="11"/><text class="t" x="59" y="44" font-size="32">i</text><text class="t" x="120" y="44" font-size="32">g</text><text class="t" x="181" y="44" font-size="32">h</text><rect class="d" x="22" y="62" width="196" height="9" rx="4.5"/><rect class="d" x="38" y="71" width="9" height="22" rx="3"/><rect class="d" x="193" y="71" width="9" height="22" rx="3"/><rect class="a" x="80" y="98" width="80" height="26" rx="13"/><text class="tn" x="120" y="117" font-size="18">/eye/</text></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>TRI means three. Three friends squeeze onto one bench and make one sound.</p>
+<p class="def">Three letters that together spell <b>one sound</b>.</p>
+<span class="chips"><span class="chip">night</span><span class="chip">match</span><span class="chip">bridge</span></span>
+<div class="pnote">igh says /eye/, tch says /ch/, dge says /j/.</div></article>
+
+<article class="term" id="t-blend" data-name="Blend"><div class="th"><div class="tt"><span class="tname">Blend</span></div><span class="sp">sounds + letters</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="Two overlapping circles holding the letters s and t, both still visible"><circle class="o1" cx="94" cy="58" r="40"/><circle class="o2" cx="146" cy="58" r="40"/><text class="tn" x="70" y="72" font-size="42">s</text><text class="t" x="170" y="72" font-size="42">t</text><text class="tm" x="120" y="118" font-size="15">/s/ + /t/ both heard</text></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>Two neighbors, both heard. A blend keeps both sounds. A digraph turns two letters into one new sound.</p>
+<p class="def">Two or more consonants side by side where <b>each sound is still heard</b>. Also called a consonant cluster.</p>
+<span class="chips"><span class="chip">black</span><span class="chip">stop</span><span class="chip">street</span></span>
+<div class="pnote">stop: you hear /s/ then /t/. Compare ship: sh is one new sound, so it is a digraph. Careful: in phonics, blending can also mean joining sounds to read a word (s-i-t, sit). That is a different meaning.</div></article>
+
+<article class="term" id="t-silent" data-name="Silent letter"><div class="th"><div class="tt"><span class="tname">Silent letter</span></div><span class="sp">written</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div>
+<div class="fig"><svg viewBox="0 0 240 130" role="img" aria-label="The word knee with the k drawn as a faint dotted outline, next to a ghost"><text class="gh" x="14" y="84" font-size="58" style="font-family:var(--display);font-weight:700">k</text><text x="46" y="84" font-size="58" style="font-family:var(--display);font-weight:700;fill:var(--ink)">nee</text><path class="s" d="M168 104 V56 a24 24 0 0 1 48 0 V104 l-8-9 l-8 9 l-8-9 l-8 9 l-8-9 l-8 9 z"/><circle class="d" cx="180" cy="60" r="3.5"/><circle class="d" cx="204" cy="60" r="3.5"/><circle class="d" cx="192" cy="76" r="4"/></svg></div>
+<p class="mn"><span class="mnl">Memory trick</span>A ghost letter. You can see it on the page, but you never hear it.</p>
+<p class="def">A letter that is <b>written but not pronounced</b>.</p>
+<span class="chips"><span class="chip">knee</span><span class="chip">lamb</span><span class="chip">cake</span></span>
+<div class="pnote">k in knee, b in lamb, e at the end of cake. Many silent letters were pronounced long ago: knee used to be said k-nee.</div></article>
+
+</div></section>
+
+<section id="t-compare" class="part p3"><div class="part-head"><span class="ic" aria-hidden="true">&#9878;&#65039;</span><div><h2>Quick comparison</h2><p>The terms people mix up most, side by side.</p></div></div><div class="cards">
+
+<article class="term wide" id="t-table" data-name="Comparison table">
+<p class="mn"><span class="mnl">Rule of thumb</span>Sound words describe how a word is said: phoneme, vowel, consonant, syllable, monophthong, diphthong, schwa. Letter words describe how it is written: letter, phonogram, digraph, trigraph, silent letter. A blend is about sounds, but you spot it by the letters.</p>
+<div class="tw"><table class="cmp"><thead><tr><th>Term</th><th>What it is</th><th>Sounds you hear</th><th>Example</th></tr></thead><tbody>
+<tr><td>Monophthong</td><td>One steady vowel sound</td><td>1 steady sound</td><td><span class="chip">sit</span></td></tr>
+<tr><td>Diphthong</td><td>One vowel sound that glides to another</td><td>1 gliding sound</td><td><span class="chip">boy</span></td></tr>
+<tr><td>Digraph</td><td>2 letters, 1 sound</td><td>1</td><td><span class="chip">ship</span></td></tr>
+<tr><td>Trigraph</td><td>3 letters, 1 sound</td><td>1</td><td><span class="chip">night</span></td></tr>
+<tr><td>Blend</td><td>2 or more consonants, each heard</td><td>2 or more</td><td><span class="chip">stop</span></td></tr>
+</tbody></table></div></article>
+
+</div></section>
+
+<p class="empty" id="none-kt" hidden>No term matches that search.</p>
+    </main>
+  </div>
+  <div class="view single" id="v-dd" role="tabpanel" aria-labelledby="tab-dd" hidden>
+    <main id="main-dd">
+      <div class="stabs" role="tablist" aria-label="Deep dive topics"><span class="rlab">Topics</span><button type="button" class="tab" role="tab" id="stab-longe" aria-controls="sv-longe" aria-selected="true">Long e</button></div>
+      <div class="subview" id="sv-longe" role="tabpanel" aria-labelledby="stab-longe">
+<section class="part p0"><div class="part-head"><span class="ic" aria-hidden="true">&#127919;</span><div><h2>Long e: the /ee/ sound</h2><p>The sound in see. It has more than one spelling.</p></div></div><article class="term wide"><p class="mn"><span class="mnl">Memory trick</span>Long e is the e that says its own name: /ee/.</p><p class="def">The long e sound is the one you hear in <b>see</b>. In this guide it is written /ee/. Here are the seven main ways to spell it, then the extra and rare ones.</p><span class="chips"><span class="chip">see</span><span class="chip">tea</span><span class="chip">happy</span><span class="chip">key</span><span class="chip">thief</span></span><div class="pnote">&#128161; <b>Most common:</b> ee, ea and the ending -y. <b>Least common:</b> magic e.</div><div class="pnote">&#128161; <b>Open syllable:</b> a vowel at the end of a syllable often says its long sound. That is why a single e works in se-cret, re-cess, e-qual and e-ven.</div></article></section>
+<section class="part p1"><div class="part-head"><span class="ic" aria-hidden="true">&#127752;</span><div><h2>The seven main spellings</h2><p>From most to least common. Tap a word to hear it.</p></div></div><div class="cards"><article class="pg"><div class="pgh"><span class="big">ee</span><span class="cnt">middle or end of a word</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div><ul class="snds"><li><span class="sp">/ee/</span><span class="chips"><span class="chip">bee</span><span class="chip">tree</span><span class="chip">three</span><span class="chip">sleep</span><span class="chip">green</span><span class="chip">coffee</span></span><span class="hint">the most dependable spelling</span></li></ul><div class="pnote">&#128161; ee almost always says /ee/.</div></article><article class="pg"><div class="pgh"><span class="big">ea</span><span class="cnt">a common vowel team</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div><ul class="snds"><li><span class="sp">/ee/</span><span class="chips"><span class="chip">leaf</span><span class="chip">feast</span><span class="chip">seal</span><span class="chip">scream</span></span><span class="hint">most common</span></li><li class="oth"><span>Also says</span></li><li><span class="sp">/e/</span><span class="chips"><span class="chip">bread</span><span class="chip">head</span><span class="chip">heavy</span></span></li><li><span class="sp">/ay/</span><span class="chips"><span class="chip">great</span><span class="chip">break</span><span class="chip">steak</span></span></li><li><span class="sp">ear</span><span class="chips"><span class="chip">hear</span><span class="chip">learn</span><span class="chip">bear</span><span class="chip">heart</span></span><span class="hint">says /eer/, /er/, /air/ or /ar/</span></li></ul><div class="pnote">&#128161; ea is tricky. It has three main sounds, and more before r.</div></article><article class="pg"><div class="pgh"><span class="big">y</span><span class="cnt">end of a longer word</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div><ul class="snds"><li><span class="sp">/ee/</span><span class="chips"><span class="chip">tiny</span><span class="chip">happy</span><span class="chip">sunny</span><span class="chip">bunny</span><span class="chip">puppy</span><span class="chip">January</span><span class="chip">February</span></span><span class="hint">end of a word with 2 or more syllables</span></li><li class="oth"><span>Also says</span></li><li><span class="sp">/eye/</span><span class="chips"><span class="chip">my</span><span class="chip">sky</span><span class="chip">try</span></span><span class="hint">end of a short word</span></li><li><span class="sp">/i/</span><span class="chips"><span class="chip">gym</span><span class="chip">myth</span></span></li><li><span class="sp">/y/</span><span class="chips"><span class="chip">yes</span><span class="chip">yarn</span></span><span class="hint">as a consonant</span></li></ul><div class="pnote">&#128161; y can be a vowel or a consonant, so listen for the sound.</div></article><article class="pg"><div class="pgh"><span class="big">e</span><span class="cnt">end of an open syllable</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div><ul class="snds"><li><span class="sp">/ee/</span><span class="chips"><span class="chip">me</span><span class="chip">he</span><span class="chip">she</span><span class="chip">we</span><span class="chip">be</span><span class="chip">equal</span><span class="chip">secret</span><span class="chip">even</span><span class="chip">recess</span></span><span class="hint">open syllable</span></li><li class="oth"><span>Also says</span></li><li><span class="sp">/e/</span><span class="chips"><span class="chip">bed</span><span class="chip">echo</span><span class="chip">end</span></span><span class="hint">closed syllable</span></li></ul><div class="pnote">&#128161; In a closed syllable, e says short /e/.</div></article><article class="pg"><div class="pgh"><span class="big">ey</span><span class="cnt">end of a word</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div><ul class="snds"><li><span class="sp">/ee/</span><span class="chips"><span class="chip">key</span><span class="chip">turkey</span><span class="chip">honey</span><span class="chip">money</span><span class="chip">monkey</span></span></li><li class="oth"><span>Also says</span></li><li><span class="sp">/ay/</span><span class="chips"><span class="chip">they</span><span class="chip">obey</span><span class="chip">prey</span><span class="chip">hey</span></span><span class="hint">only a few words</span></li></ul><div class="pnote">&#128161; Most ey words say /ee/. Only a few say /ay/.</div></article><article class="pg"><div class="pgh"><span class="big">ie</span><span class="cnt">middle or end of a word</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div><ul class="snds"><li><span class="sp">/ee/</span><span class="chips"><span class="chip">thief</span><span class="chip">field</span><span class="chip">shield</span><span class="chip">believe</span><span class="chip">piece</span></span><span class="hint">in the middle</span></li><li><span class="sp">/ee/</span><span class="chips"><span class="chip">cookie</span><span class="chip">movie</span><span class="chip">zombie</span></span><span class="hint">at the end</span></li><li class="oth"><span>Also says</span></li><li><span class="sp">/eye/</span><span class="chips"><span class="chip">tie</span><span class="chip">pie</span><span class="chip">die</span></span><span class="hint">at the end of short words</span></li></ul><div class="pnote">&#128161; See the I before E box below.</div></article><article class="pg"><div class="pgh"><span class="big">e_e</span><span class="cnt">magic e, the least common</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">&#128266;</button></div><ul class="snds"><li><span class="sp">/ee/</span><span class="chips"><span class="chip">these</span><span class="chip">theme</span><span class="chip">scene</span><span class="chip">complete</span><span class="chip">extreme</span><span class="chip">athlete</span><span class="chip">centipede</span><span class="chip">trapeze</span></span><span class="hint">the silent e jumps over one consonant</span></li></ul><div class="pnote">&#128161; Magic e (Rule 4) can make /ee/, but it is rare. Not every e_e word follows it: there, where and were do not say /ee/.</div></article></div></section>
+<section class="part p2"><div class="part-head"><span class="ic" aria-hidden="true">&#128260;</span><div><h2>I before E</h2><p>One rhyme covers ie and ei. It only works when the sound is /ee/.</p></div></div><article class="term wide"><p class="mn"><span class="mnl">Memory trick</span>I before E, except after C, when it says /ee/.</p><div class="twocol"><div class="card2"><h3>ie after most letters</h3><p>Write i before e.</p><ul class="snds"><li><span class="sp">ie</span><span class="chips"><span class="chip">thief</span><span class="chip">field</span><span class="chip">shield</span><span class="chip">believe</span><span class="chip">piece</span><span class="chip">chief</span></span></li></ul></div><div class="card2"><h3>ei after c</h3><p>Write e before i.</p><ul class="snds"><li><span class="sp">cei</span><span class="chips"><span class="chip">ceiling</span><span class="chip">receive</span><span class="chip">deceive</span><span class="chip">receipt</span><span class="chip">conceive</span></span></li></ul></div></div><div class="exc"><span>Exceptions</span>seize, weird, either, neither, protein, caffeine, leisure</div><div class="pnote">&#128161; The rhyme does not apply when ei says /ay/: eight, vein, neighbor, weigh.</div></article></section>
+<section class="part p3"><div class="part-head"><span class="ic" aria-hidden="true">&#127829;</span><div><h2>More ways to spell /ee/</h2><p>i and a few rare spellings.</p></div></div><div class="twocol"><div class="card2"><h3>A. i before another vowel</h3><p>The i says /ee/.</p><ul class="snds"><li><span class="sp">i</span><span class="chips"><span class="chip">radio</span><span class="chip">alien</span><span class="chip">stadium</span><span class="chip">genius</span><span class="chip">serious</span><span class="chip">curious</span></span></li></ul></div><div class="card2"><h3>B. i in borrowed words</h3><p>Words from other languages.</p><ul class="snds"><li><span class="sp">i</span><span class="chips"><span class="chip">ski</span><span class="chip">pizza</span><span class="chip">police</span><span class="chip">machine</span><span class="chip">magazine</span><span class="chip">routine</span></span></li><li><span class="sp">ique</span><span class="chips"><span class="chip">antique</span><span class="chip">unique</span><span class="chip">technique</span></span><span class="hint">says /eek/</span></li></ul></div><div class="card2"><h3>C. Rare spellings</h3><p>Often from Greek or Latin.</p><ul class="snds"><li><span class="sp">eo</span><span class="chips"><span class="chip">people</span></span></li><li><span class="sp">oe</span><span class="chips"><span class="chip">amoeba</span><span class="chip">phoenix</span></span></li><li><span class="sp">ae</span><span class="chips"><span class="chip">algae</span><span class="chip">Caesar</span></span></li><li><span class="sp">ay</span><span class="chips"><span class="chip">quay</span></span><span class="hint">says /kee/</span></li></ul></div></div><div class="pnote" style="margin-top:12px">&#128161; -ine usually says /een/ in borrowed words (machine, routine). Not every -ine word does: engine and medicine say /in/.</div></section>
+<section class="part p4"><div class="part-head"><span class="ic" aria-hidden="true">&#129517;</span><div><h2>Which spelling do I write?</h2><p>Two quick helps.</p></div></div><div class="twocol"><div class="card2"><h3>At the end of a longer word</h3><p>y is the best first guess.</p><ul class="snds"><li><span class="sp">y</span><span class="chips"><span class="chip">happy</span><span class="chip">puppy</span><span class="chip">sunny</span></span></li><li><span class="sp">ey</span><span class="chips"><span class="chip">turkey</span><span class="chip">money</span><span class="chip">honey</span></span></li><li><span class="sp">ie</span><span class="chips"><span class="chip">cookie</span><span class="chip">movie</span><span class="chip">zombie</span></span></li><li><span class="sp">ee</span><span class="chips"><span class="chip">coffee</span><span class="chip">agree</span><span class="chip">committee</span></span></li></ul></div><div class="card2"><h3>Same sound, different spelling</h3><p>ee and ea sound the same, so learn the meaning.</p><ul class="snds"><li><span class="sp">ee / ea</span><span class="chips"><span class="chip">see/sea</span><span class="chip">meet/meat</span><span class="chip">week/weak</span><span class="chip">be/bee</span><span class="chip">feet/feat</span><span class="chip">leak/leek</span></span></li><li><span class="sp">ie / ea</span><span class="chips"><span class="chip">piece/peace</span></span></li></ul></div></div></section>
+      </div>
+    </main>
+  </div>
+  <footer>Most rules have exceptions, and some phonograms make more sounds in rare words, so check a dictionary when a word looks odd.</footer>
+</div>
+
+<script>
+var RPARTS=[
+{id:"consonants",t:"Consonants",d:"Which letters to write for /k/, /ch/ and /j/, and when to double them.",rules:[
+{n:"1",t:"/k/ at the start of a word",s:"/k/",p:["Write **c** when the next letter is a, o, u or a consonant|cat,cot,cup,clip,crane","Write **k** when the next letter is e or i|kit,keep,kind,key","~Almost no common word starts with **ky**, so y after k mostly happens after an s (see the next point)","A /k/ sound that comes right after an s still counts as the start of the word: **sk** before e, i, y and **sc** before a, o, u|sky,skip,skin,scab,scoop,scum","Never write **ck** at the start of a word","In the middle of a word, write **ck** instead of c when e, i or y comes next, so the c stays hard|pocket,rocket,locket,panicking,garlicky"],x:"Words that use k before a, o or u because they aren't pure English: kangaroo, koala, kayak, skull, skate, skunk"},
+{n:"2",t:"/k/ at the end of a word",s:"/k/",p:["Write **ck** in a one-syllable word, right after one short vowel|back,deck,pick,lock,luck","Write **k** in a one-syllable word, after a consonant or a vowel team|milk,look,soak,seek,drink","Write **ke** after a long vowel with a magic e|lake,bike,snake,make","Write **c** at the end of most longer words. A few longer words still end in ck after a short vowel (attack)|panic,magic,picnic,cubic","~Quick check: How many syllables? Is the vowel short, long or a team? Is there a consonant before the /k/?"]},
+{n:"3",t:"Floss rule",s:"/f/ /l/ /s/ /z/",p:["Double **f, l, s or z** at the end of a one-syllable word, right after one short vowel","**ff**|cuff,puff,sniff","**ll**|hill,bell,pull","**ss**|miss,dress,kiss","**zz**|buzz,jazz,fizz"],x:"bus, gas, us, plus, pal, if, this, chef. In is, as, was and has, the single s says /z/"},
+{n:"4",t:"Magic e",s:"long vowel",p:["Magic e works after a short vowel + one consonant: the vowel says its long sound (its name)","**a_e**|gate,name,tale","**e_e**|theme,Pete","**i_e**|like,bike,kite","**o_e**|bone,hope,rope","**u_e**|cute,huge,fume","~Magic e is blocked by two consonants: hope has one p (long o), hopped has two (short o)","~Magic e has other jobs too (see Rule 18)"]},
+{n:"5",t:"Soft c and hard c",s:"/s/ /k/",p:["**c** says /s/ when the next letter is e, i or y|cent,city,cycle,face","**c** says /k/ when the next letter is a, o, u or a consonant|cat,cot,cup,clock","~This tells you how to read a c. It does not tell you when to write c instead of s (cent, sent)"]},
+{n:"6",t:"Soft g and hard g",s:"/j/ /g/",p:["**g** may say /j/ when the next letter is e, i or y|gem,giant,gym,cage","**g** says /g/ when the next letter is a, o, u or a consonant|gap,goat,gum,glass,grin"],x:"g stays hard before e, i or y in: get, give, girl, gift, giggle, finger, together"},
+{n:"7",t:"tch and ch",s:"/ch/",p:["Write **tch** at the end of a one-syllable word, right after one short vowel|match,catch,pitch,notch","Write **ch** in every other case|chips,bench,lunch","Never write **tch** at the start of a word","~**ch** says /ch/ (chips), /k/ (school, Greek words) or /sh/ (chef, French words). Check a dictionary"],x:"ch after a short vowel: such, much, rich, which, sandwich. tch in longer words: satchel, hatchet, kitchen"},
+{n:"8",t:"dge and ge",s:"/j/",p:["Write **dge** at the end of a one-syllable word, right after one short vowel|badge,edge,bridge,lodge,judge","Write **ge** after a long vowel or a consonant|change,charge,large","~Same conditions as tch, so teach them together","~Why dge? English words don't end in the letter j, and the **d** keeps the vowel short. Without it, \"bage\" would say /bayj/, like cage"],x:"dge in longer words: budget, fidget, gadget"},
+{n:"9",t:"English words don't end in the letters i, u, v or j",p:["At the end of a word, write **ie, igh** or **y** for long i /eye/|tie,high,my","At the end of a word, write **ue** or **ew** for long u|cue,few","At the end of a word, write **ve** (a silent e) for /v/|live,have","At the end of a word, write **dge** or **ge** for /j/|badge,change"],x:"I, you, hi. Loan words: ski, spaghetti, tofu, sushi"},
+{n:"10",t:"Rabbit rule",p:["Double the consonant in a two-syllable word with a short vowel in the first syllable and one consonant between the vowels|rabbit,muffin,ladder,summer,hammer","~This is a tendency, not a firm rule. Many words break it"],x:"No doubling in: body, camel, cabin, habit, lemon"},
+{n:"11",t:"Doubling before -le",p:["Double the consonant before **-le** when the first syllable has a short vowel and one consonant sits between the syllables|puddle,bubble,cuddle,paddle","Don't double the consonant after a long vowel|cable,title","Don't double the consonant after two different consonants|handle,jungle,candle"]}
+]},
+{id:"vowels",t:"Vowels and letter jobs",d:"How y, o, i, e and w change what a word sounds like.",rules:[
+{n:"12",t:"Four sounds of y",s:"/y/ /i/ /eye/ /ee/",p:["**y** as a consonant /y/: at the start of a word|yes,yell,yellow","**y** as short vowel i /i/: in the middle of a word|gym,symbol,system","**y** as long vowel i /eye/: at the end of a one-syllable word or a syllable|my,fly,cy/cle","**y** as long vowel e /ee/: at the end of a word with two or more syllables|baby,happy,funny","**-fy** and **-ply** endings: long vowel i /eye/|simplify,magnify,multiply","**-y** suffix: means \"inclined to\" or \"having the quality of\"|glossy,healthy"]},
+{n:"13",t:"o says /uh/",s:"/uh/",p:["**o** says /uh/ when the next letter is m, n, v, th or z","**m**|some,come","**n**|son,month","**v**|love,dove","**th**|other,mother","**z**|dozen"]},
+{n:"14",t:"Find and gold rule",p:["**i** may say its long sound when two consonants follow","**o** may say its long sound when two consonants follow","**i** is usually long before ld or nd|find,kind,wild,child","**o** is usually long before ld, lt or st|gold,fold,most,ghost","~This isn't always true. Say the word both ways and keep the one that sounds like a real word"],x:"Short vowel before two consonants: ink, pink, milk, stock"},
+{n:"15",t:"Open syllable",p:["A vowel at the end of a syllable says its long sound (its name)|a/corn,ti/ger,he,o/pen,e/ven","A vowel in an unstressed syllable often says the schwa /uh/"],x:"i says /ee/ in sta/di/um and ra/di/o. The schwa /uh/ in e/vent and da/ta"},
+{n:"16",t:"/uhl/ at the end of a word",s:"/uhl/",p:["~These are tips, not rules","Write **le** after a consonant (the most common)|table,maple,handle,whistle,puzzle","Write **el** after m, n, r, v or w (\"most nuns run very well\")|camel,tunnel,squirrel,travel,towel","Write **al** as a suffix added to a base word (tribe + al = tribal)|tribal,national,seasonal,rental"]},
+{n:"17",t:"i before e, except after c",s:"/ee/",p:["Write **ie** when the sound is long e|piece,brief,thief,achieve","Write **ei** after the letter c|receive,deceive,receipt,ceiling","Don't use this rule when ei says long a|weigh,neighbor","Exceptions exist|weird,seize"]},
+{n:"18",t:"Jobs of the silent final e",p:["The silent e stops a word ending in the letters v, u, i or j|have,cue,tie","The silent e keeps c and g soft|notice,change","The silent e gives every syllable a vowel|table,giggle","The silent e makes the vowel before it long|name,time","The silent e makes th say its voiced sound /th/ (as in this), not its unvoiced sound (as in thin)|clothe,breathe","The silent e stops a singular word looking plural|house,horse"]},
+{n:"19",t:"How w changes vowels",p:["**a** says /o/ after the letter w|want,wash,water,watch","**or** says /er/ after the letter w|word,work,world,worse","**ar** says /or/ after the letter w|war,ward,warm,warn"]}
+]},
+{id:"patterns",t:"Spelling vowel sounds",d:"Most of these have no firm rule. Word lists and a dictionary work best.",rules:[
+{n:"20",t:"Long a",s:"/ay/",p:["Write **ay** at the end of a word|day,play","Write **ai** at the start or in the middle of a word, never at the end|aim,rain,paid","~No rule decides between ai and a_e. Use word lists","**a**|acorn,baby","**a_e**|cake,name","**ea**|steak,great","**ey**|they,prey","**ei**|vein,reign","**eigh**|eight,weigh","**et**|ballet,buffet"]},
+{n:"21",t:"Long e",s:"/ee/",p:["Write **y** for /ee/ at the end of a word with two or more syllables|funny,baby","~Watch the homophones|see/sea,meet/meat","**e**|he,she","**ee**|tree,feet","**ea**|tea,beach","**e_e**|theme,meme","**ey**|key,money","**ei, ie**|receive,piece","**i**|piano,radio"]},
+{n:"22",t:"Long i",s:"/eye/",p:["Write **ie** at the end of only about four common words|tie,pie,die,lie","Write **igh** at the end of a word or before t|high,light","Write **y** at the end of a one-syllable word|sky,my","**i**|ti/ger,find","**i_e**|bike,like"],x:"In magazine the i says /ee/. In intestine it says short i"},
+{n:"23",t:"Long o",s:"/oh/",p:["Write **ow**, **oe** or **o** at the end of a word|snow,toe,go","Write **oa** in the middle or at the start of a word, never at the end|boat,coat,oak","**o_e**|bone,hope","**o** + two consonants|cold,most"]},
+{n:"24",t:"Long u",s:"/yoo/ /oo/",p:["Long u says /yoo/ in some words|cue,cube","Long u says /oo/ in others|blue,rule","~No rule tells you which. Check a dictionary","**u**|cu/pid","**ew**|new,flew"]},
+{n:"25",t:"oi and oy",s:"/oi/",p:["Write **oy** at the end of a word|toy,boy","Write **oi** at the start or in the middle of a word, never at the end|oil,coin"]},
+{n:"26",t:"ow",s:"/oh/ /ow/",p:["**ow** says /oh/ at the end of most words|low,snow,throw","**ow** says /ow/ in some common words|how,cow,now","**ow** says /ow/ more often before l or n|owl,down,crown"]},
+{n:"27",t:"ou",s:"/ow/ /or/ /oo/ /uh/",p:["**ou** says five different sounds","~No rule tells you which sound","~Teach /ow/ first, then try the others until the word sounds right","**/ow/**|out,house","**/or/**|four,court","**/oo/**|soup,group","**/uh/**|country,cousin","**short /oo/**|could,would"]},
+{n:"28",t:"The /aw/ sound",s:"/aw/",p:["Write **aw** at the end of a word, or before n, l or k|saw,paw,lawn,hawk,crawl","Write **au** at the start or in the middle of a word, never at the end|auto,autumn,cause,sauce","Write **al** in some common words|walk,talk,ball,small,salt","~These spellings have no r. They sound like the vowel in saw"]},
+{n:"29",t:"The /or/ sound",s:"/or/","p":["Write **or** in the middle of a word (the most common spelling)|fork,born,corn","Write **ore** at the end of a word|more,shore,store","Write **oar** in a few words|roar,board","Write **our** or **oor** in a few words|four,court,door,floor","~/or/ is /aw/ plus a soft r. In British English the r is silent, so /or/ sounds the same as /aw/"]},
+{n:"30",t:"The /er/ sound",s:"/er/",p:["Write **er** for /er/ at the end of a word (the most common)|her,better","Write **ur** for /er/ in the middle of a word (the most common)|hurt,burn","Write **ir** for /er/ less often. It rarely ends a word|bird,girl","Write **ear** for /er/ least often|earn,learn","**or** says /er/ at the end of a longer word|doctor,actor","**wor** says /wer/|word,work,world"]},
+{n:"31",t:"The ar sound",s:"/ar/",p:["**ar** has no alternative spellings|car,far,park,bark,card,hard,jar,art,part,cart,dark,mark,farm,start,spark,target,market","~**ar** is r-controlled and sounds a little different in American and British English"]}
+]},
+{id:"endings",t:"Adding endings",d:"What happens at the end of a word when you add -ing, -ed, -er or -s.",rules:[
+{n:"32",t:"Dropping the final e",p:["Drop the **e** before a suffix that starts with a vowel (-ing, -ed, -er, -est, -able)|make → making,bake → baked,game → gamer","Keep the **e** before -able when it protects a soft c or g|notice → noticeable,change → changeable","Drop the **e** before -ing, -er and -est even in those words, because i and e also keep c and g soft|notice → noticing,change → changing","Keep the **e** when dropping it would cause confusion|singe → singeing"]},
+{n:"33",t:"Doubling the final consonant (1+1+1)",p:["Double the last consonant in a one-syllable word with one vowel and one final consonant, before a vowel suffix|stop → stopper,hug → hugged,swim → swimming,big → biggest","Double the last consonant in a longer word when the last syllable is stressed and ends in vowel + consonant|begin → beginner,regret → regretted,control → controlling","Don't double the last consonant when the stress is on an earlier syllable|open → opening"]},
+{n:"34",t:"Changing y to i",p:["Change **y** to **i** after a consonant, before a suffix|cry → cried,happy → happily,berry → berries","Keep **y** after a vowel|boys,plays,delayed","Keep **y** before -ing|crying,carrying","Change **ie** to **y** before -ing|tie → tying,die → dying,lie → lying"]},
+{n:"35",t:"Making plurals",p:["**Most nouns:** add -s|dogs,beds","**Ends in s, ss, z, sh, ch or x:** add -es|buses,dishes,benches","**Ends in f or fe:** change to -ves|wife → wives,calf → calves,thief → thieves","**Ends in o:** check a dictionary|potatoes,tomatoes,heroes,videos,photos,radios","**Ends in consonant + y:** change y to i, add -es|bunnies,families","**Ends in vowel + y:** add -s|toys,bays","**Ends in -us:** change to -i|cactus → cacti,radius → radii","**Ends in -is:** change to -es|crisis → crises,basis → bases","**Stays the same**|fish,sheep,deer,species,series","**Changes completely**|foot → feet,child → children,goose → geese,mouse → mice,tooth → teeth"],x:"Exceptions to -ves: roofs, beliefs, chefs, chiefs. Exception to -us → -i: octopus → octopuses"},
+{n:"+",t:"ce and se at the end",s:"/s/",p:["In British spelling, write **ce** for the noun and **se** for the verb|practice (noun) / practise (verb),licence (noun) / license (verb)","Write **ce** after a long vowel, after n, after r, and in -ice words","**After a long vowel**|nice,juice,face","**After n**|chance,once,fence","**After r**|force,fierce,source","**-ice**|justice,office,notice","**Spelled ace, not ice**|palace,furnace,surface,terrace,menace,necklace"]}
+]}
+];
+var GPARTS=[
+{id:"g-vowels",t:"Single vowels",d:"The five vowels and y. Each one makes several sounds.",ic:"🅰️",items:[
+["a",[["/a/","cat,apple,hat"],["/ay/","acorn,paper,baby"],["/ah/","father,spa,want"]]],
+["e",[["/e/","egg,bed,red"],["/ee/","me,he,she"]]],
+["i",[["/i/","sit,pig,if"],["/eye/","find,tiger,child"],["/ee/","radio,piano"],["/y/","onion,million","consonant sound"]]],
+["o",[["/o/","hot,top,box"],["/oh/","go,open,cold"],["/oo/","to,do,who"]],"o also says /uh/ before m, n, v, th and z: some, son, love, other, dozen."],
+["u",[["/uh/","up,sun,cup"],["/yoo/","unit,music,cupid"],["short /oo/","put,pull,full"],["long /oo/","truth,flu,rule"]]],
+["y",[["/y/","yes,yellow,yard","consonant sound"],["/i/","gym,system,symbol"],["/eye/","my,fly,cry"],["/ee/","baby,happy,funny"]]]
+]},
+{id:"g-consonants",t:"Single consonants",d:"One letter, usually one sound. c, g, s and x make two.",ic:"🔤",items:[
+["b",[["/b/","bat,cab,baby"]]],
+["c",[["/k/","cat,cup,clip","before a, o, u or a consonant"],["/s/","city,cent,cycle","before e, i or y"]]],
+["d",[["/d/","dog,bed,duck"]]],
+["f",[["/f/","fish,leaf,fan"]]],
+["g",[["/g/","go,gum,glass","before a, o, u or a consonant"],["/j/","gem,giant,gym","before e, i or y (not always)"]]],
+["h",[["/h/","hat,hop,help"]]],
+["j",[["/j/","jump,jam,jet"]]],
+["k",[["/k/","kit,key,kind"]]],
+["l",[["/l/","lip,ball,lamp"]]],
+["m",[["/m/","map,jam,milk"]]],
+["n",[["/n/","net,sun,nest"]]],
+["p",[["/p/","pig,cap,pen"]]],
+["r",[["/r/","red,run,rain"]]],
+["s",[["/s/","sun,bus,sit"],["/z/","is,has,rose"]]],
+["t",[["/t/","top,cat,ten"]]],
+["v",[["/v/","van,love,five"]]],
+["w",[["/w/","web,win,wet"]]],
+["x",[["/ks/","box,fox,six"],["/gz/","exam,example"]]],
+["z",[["/z/","zoo,buzz,zip"]]]
+]},
+{id:"g-teams",t:"Vowel teams",d:"Two or more letters that team up to make a vowel sound.",ic:"🤝",items:[
+["ai",[["/ay/","aim,rain,paid","start or middle of a word, never the end"]]],
+["au",[["/aw/","auto,autumn,cause","start or middle of a word, never the end"]]],
+["augh",[["/aw/","caught,taught"],["/af/","laugh"]]],
+["aw",[["/aw/","saw,paw,lawn","end of a word, or before n, l or k"]]],
+["ay",[["/ay/","day,play,stay","end of a word"]]],
+["ea",[["/ee/","eat,tea,beach"],["/e/","head,bread"],["/ay/","steak,great"]]],
+["ee",[["/ee/","tree,feet,green"]]],
+["ei",[["/ay/","vein,reign"],["/ee/","receive,ceiling"],["/eye/","either,neither","in some accents"]]],
+["eigh",[["/ay/","eight,weigh"],["/eye/","height"]]],
+["ew",[["/oo/","new,flew,chew"],["/yoo/","few,pew"]]],
+["ey",[["/ay/","they,prey"],["/ee/","key,money"]]],
+["ie",[["/ee/","piece,brief,thief"],["/eye/","tie,pie,die","end of a word"]]],
+["igh",[["/eye/","high,light,night"]]],
+["oa",[["/oh/","boat,coat,oak","start or middle of a word, never the end"]]],
+["oe",[["/oh/","toe,foe"],["/oo/","shoe,canoe"]]],
+["oi",[["/oi/","oil,coin,soil","start or middle of a word"]]],
+["oo",[["/oo/","moon,food,zoo"],["short /oo/","book,foot,good"],["/uh/","blood,flood"]]],
+["ow",[["/oh/","snow,low,throw"],["/ow/","cow,how,owl"]]],
+["ou",[["/ow/","out,house,cloud"],["/oh/","soul,shoulder"],["/oo/","soup,group"],["/uh/","country,cousin"],["short /oo/","could,would,should"]],"Before r, ou says /or/: four, court."],
+["ough",[["/oh/","though,dough"],["/oo/","through"],["/aw/","thought,bought"],["/uf/","tough,rough"],["/of/","cough,trough"],["/ow/","bough,plough"]]],
+["oy",[["/oi/","toy,boy,enjoy","end of a word"]]],
+["ui",[["/oo/","fruit,suit,juice"]]]
+]},
+{id:"g-rcontrolled",t:"R-controlled vowels",d:"The r changes the vowel sound before it. Telugu sounds are approximate.",ic:"🔄",items:[
+["ar",[["/ar/","car,park,farm","Telugu: <span lang='te'>ఆర్</span> (aar)"]]],
+["ear",[["/er/","earn,learn,earth","Telugu: <span lang='te'>అర్</span> (ar, a long relaxed vowel)"]],"ear also says /eer/ in hear, /air/ in bear and /ar/ in heart."],
+["er",[["/er/","her,better,teacher","Telugu: <span lang='te'>అర్</span> (ar, a long relaxed vowel)"]]],
+["ir",[["/er/","bird,girl,first","Telugu: <span lang='te'>అర్</span> (ar, a long relaxed vowel)"]]],
+["or",[["/or/","fork,born,corn","Telugu: <span lang='te'>ఓర్</span> (or)"]],"or says /er/ at the end of longer words (doctor, actor) and after w (word)."],
+["ur",[["/er/","hurt,burn,turn","Telugu: <span lang='te'>అర్</span> (ar, a long relaxed vowel)"]]],
+["wor",[["/wer/","word,work,world","Telugu: <span lang='te'>వర్</span> (war)"]]]
+]},
+{id:"g-cgroups",t:"Consonant groups",d:"Letters that team up to make a consonant sound.",ic:"🧩",items:[
+["bu",[["/b/","build,buy"]]],
+["cei",[["/see/","receive,ceiling,receipt"]]],
+["ch",[["/ch/","chip,lunch,much"],["/k/","school,chorus","Greek words"],["/sh/","chef,machine","French words"]]],
+["ci",[["/sh/","special,social"]]],
+["ck",[["/k/","back,pocket,duck","right after a short vowel"]]],
+["dge",[["/j/","badge,bridge,judge","right after a short vowel"]]],
+["es",[["/ez/","boxes,benches,wishes"],["/z/","tomatoes,heroes"]]],
+["ed",[["/ed/","wanted,needed"],["/d/","played,called"],["/t/","jumped,asked"]]],
+["gn",[["/n/","gnat,sign,gnome"]]],
+["gu",[["/g/","guess,guide"],["/gw/","language,penguin"]]],
+["kn",[["/n/","knee,knife,know"]]],
+["ng",[["/ng/","ring,long,song"]]],
+["ph",[["/f/","phone,graph,elephant"]]],
+["qu",[["/kw/","queen,quick,quiet"]]],
+["sh",[["/sh/","ship,fish,shell"]]],
+["si",[["/zh/","vision,television"],["/sh/","mission,mansion"]]],
+["tch",[["/ch/","match,catch,kitchen","right after a short vowel"]]],
+["th",[["/th/","this,mother,that","voiced: your throat buzzes"],["/th/","thin,math,thumb","unvoiced: only air comes out"]]],
+["ti",[["/sh/","nation,station,action"]]],
+["wh",[["/w/","what,when,white"]]],
+["wr",[["/r/","write,wrap,wrong"]]]
+]}
+];
+
+function bold(s){return s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function card(r){
+  var h='<article class="rule" id="r'+(r.n==="+"?"bonus":r.n.replace(/\u2013/,"-"))+'"><div class="rhead"><span class="num">'+r.n+'</span><h3>'+r.t+'</h3>'+(r.s?'<span class="sound">'+r.s+'</span>':'')+((r.p||[]).some(function(x){return x.indexOf('|')>-1})?'<button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">\uD83D\uDD0A</button>':'')+'</div>';
+    if(r.p){var pp=r.p.filter(function(x){return x.charAt(0)!=='~'}).concat(r.p.filter(function(x){return x.charAt(0)==='~'}));h+='<ul class="pts">'+pp.map(function(x){var nt=x.charAt(0)==='~';if(nt)x=x.slice(1);var a=x.split('|');return '<li'+(nt?' class="note"':'')+'><span class="t">'+bold(a[0])+'</span>'+(a[1]?'<span class="chips">'+a[1].split(',').map(function(w){return '<span class="chip">'+w+'</span>'}).join('')+'</span>':'')+'</li>'}).join('')+'</ul>'}
+  if(r.g){h+='<div class="groups">'+r.g.map(function(x){var a=x.split('|');return '<div class="grp"><span class="lab">'+a[0]+'</span><span class="chips">'+a[1].split(',').map(function(w){return '<span class="chip">'+w+'</span>'}).join('')+'</span></div>'}).join('')+'</div>'}
+  if(r.x){h+='<div class="exc"><span>Exceptions</span>'+r.x+'</div>'}
+  return h+'</article>';
+}
+function pcard(p){
+  var tot=p[1].length,id='pg-'+p[0];
+  var h='<article class="pg" id="'+id+'"><div class="pgh"><span class="big">'+p[0]+'</span><span class="cnt">'+tot+(tot===1?' sound':' sounds')+'</span><button type="button" class="hear" aria-label="Hear the example words" title="Hear the example words">\uD83D\uDD0A</button></div><ul class="snds">';
+  p[1].forEach(function(s){h+='<li><span class="sp">'+s[0]+'</span><span class="chips">'+s[1].split(',').map(function(w){return '<span class="chip">'+w+'</span>'}).join('')+'</span>'+(s[2]?'<span class="hint">'+s[2]+'</span>':'')+'</li>'});
+  h+='</ul>';
+  if(p[2])h+='<div class="pnote">\uD83D\uDCA1 '+p[2]+'</div>';
+  return h+'</article>';
+}
+
+var RICONS=["\uD83D\uDD24","\uD83C\uDF08","\uD83D\uDD0A","\uD83E\uDDE9"];
+var mainR=document.getElementById('main-rules'),mainG=document.getElementById('main-pg');
+mainR.innerHTML=RPARTS.map(function(p,i){
+  return '<section id="'+p.id+'" class="part p'+(i%4)+'"><div class="part-head"><span class="ic" aria-hidden="true">'+RICONS[i%4]+'</span><div><h2>'+p.t+'</h2><p>'+p.d+'</p></div></div><div class="cards">'+p.rules.map(card).join('')+'</div></section>';
+}).join('')+'<p class="empty" id="none-rules" hidden>No rule matches that search.</p>';
+document.getElementById('index-rules').innerHTML='<div class="partlinks">'+RPARTS.map(function(p){return '<a href="#'+p.id+'">'+p.t+'</a>'}).join('')+'</div>'+RPARTS.map(function(p){
+  return '<h2><a href="#'+p.id+'" style="color:inherit;text-decoration:none">'+p.t+'</a></h2>'+p.rules.map(function(r){return '<a class="r" href="#r'+(r.n==="+"?"bonus":r.n.replace(/\u2013/,"-"))+'"><b>'+r.n+'</b><span>'+r.t+'</span></a>'}).join('');
+}).join('');
+mainG.innerHTML=GPARTS.map(function(p,i){
+  return '<section id="'+p.id+'" class="part p'+i+'"><div class="part-head"><span class="ic" aria-hidden="true">'+p.ic+'</span><div><h2>'+p.t+' <span style="font-weight:500;font-size:1rem;color:var(--muted)">('+p.items.length+')</span></h2><p>'+p.d+'</p></div></div><div class="cards">'+p.items.map(pcard).join('')+'</div></section>';
+}).join('')+'<p class="empty" id="none-pg" hidden>No phonogram matches that search.</p>';
+document.getElementById('index-pg').innerHTML='<div class="partlinks">'+GPARTS.map(function(p){return '<a href="#'+p.id+'">'+p.t+'</a>'}).join('')+'</div>'+GPARTS.map(function(p){
+  return '<h2><a href="#'+p.id+'" style="color:inherit;text-decoration:none">'+p.t+'</a></h2><div class="pl">'+p.items.map(function(x){return '<a class="r" href="#pg-'+x[0]+'">'+x[0]+'</a>'}).join('')+'</div>';
+}).join('');
+var INV=[
+["Consonants: voiced (15)","Your throat buzzes. Put your fingers on your throat and say /z/, then /s/.",[["/b/","bag,ball"],["/d/","dog,door"],["/g/","get,go"],["/v/","van,voice"],["/z/","zoo,zebra"],["/zh/","measure,vision"],["/j/","jam,giraffe"],["/th/","this,them","voiced"],["/m/","man,moon"],["/n/","no,night"],["/ng/","sing,ring"],["/l/","light,leg"],["/r/","red,run"],["/w/","wet,win"],["/y/","yes,yellow"]]],
+["Consonants: voiceless (9)","Only air comes out. No buzz in your throat.",[["/p/","pen,pet"],["/t/","top,tea"],["/k/","kite,cat"],["/f/","fish,fox"],["/s/","sun,sit"],["/sh/","ship,shoe"],["/ch/","chip,cheese"],["/th/","think,three","unvoiced"],["/h/","hat,house"]]],
+["Vowels: short (7)","",[["/a/","cat,bat"],["/e/","pen,bed"],["/i/","sit,pin"],["/o/","hot,dog","often sounds like /ah/ in American English"],["short /oo/","book,put"],["/uh/","cup,bus"],["/uh/","about,teacher","the weak, unstressed /uh/ (schwa)"]]],
+["Vowels: long (5)","",[["/ee/","see,tea"],["/ah/","father,spa"],["/aw/","saw,door"],["/oo/","too,blue"],["/er/","bird,fern"]]],
+["Vowels: gliding (8)","Each one glides from one vowel sound to another in the same syllable.",[["/ay/","day,make"],["/eye/","my,high"],["/oi/","boy,coin"],["/ow/","cow,house"],["/oh/","go,home"],["/eer/","near,here"],["/air/","hair,care"],["/oor/","poor,tour","many speakers say /or/"]]]
+];
+document.getElementById('inv').innerHTML=INV.map(function(g){
+  return '<h3 class="invh">'+g[0]+'</h3>'+(g[1]?'<p class="invn">'+g[1]+'</p>':'')+'<div class="invg"><ul class="snds">'+g[2].map(function(s){return '<li><span class="sp">'+s[0]+'</span><span class="chips">'+s[1].split(',').map(function(w){return '<span class="chip">'+w+'</span>'}).join('')+'</span>'+(s[2]?'<span class="hint">'+s[2]+'</span>':'')+'</li>'}).join('')+'</ul></div>';
+}).join('')+'<p class="small" style="margin-top:14px">In American English, /eer/, /air/ and /oor/ are a vowel followed by r.</p>';
+/* key terms index */
+(function(){var nav=document.getElementById('index-kt'),parts=[].slice.call(document.querySelectorAll('#main-kt section.part'));
+nav.innerHTML='<div class="partlinks">'+parts.map(function(s){return '<a href="#'+s.id+'">'+s.querySelector('h2').textContent+'</a>'}).join('')+'</div>'+parts.map(function(s){
+  return '<h2><a href="#'+s.id+'" style="color:inherit;text-decoration:none">'+s.querySelector('h2').textContent+'</a></h2>'+[].slice.call(s.querySelectorAll('article.term')).map(function(a){return '<a class="r" href="#'+a.id+'"><span>'+a.getAttribute('data-name')+'</span></a>'}).join('');
+}).join('');
+})();
+/* audio: tap a word, or the speaker button for a whole card */
+var synth=window.speechSynthesis,HOMO={"see/sea":1,"meet/meat":1,"week/weak":1,"be/bee":1,"feet/feat":1,"leak/leek":1,"piece/peace":1},canSay=!!(synth&&window.SpeechSynthesisUtterance);
+function clean(t){t=t.replace(/\(.*?\)/g,'').replace(/\u2192/g,',');if(HOMO[t])return t.replace('/',', ');return t.replace(/(\S)\/(\S)/g,'$1$2').replace(/\//g,',')}
+function clearOn(){document.querySelectorAll('.on').forEach(function(e){e.classList.remove('on')})}
+function say(items,els){
+  if(!canSay)return;
+  synth.cancel();clearOn();
+  items.forEach(function(t,i){var u=new SpeechSynthesisUtterance(clean(t));u.lang='en-US';u.rate=.8;
+    u.onstart=function(){clearOn();if(els[i])els[i].classList.add('on')};
+    u.onend=function(){if(els[i])els[i].classList.remove('on')};synth.speak(u)});
+}
+document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('title','Tap to hear')});
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.chip'),b=e.target.closest('.hear');
+  if(c){say([c.textContent],[c])}
+  else if(b){var els=[].slice.call(b.closest('article').querySelectorAll('.chip'));say(els.map(function(x){return x.textContent}),els)}
+});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('chip')){e.preventDefault();e.target.click()}});
+if(!canSay){document.querySelectorAll('.hear').forEach(function(b){b.hidden=true})}
+/* tabs + search */
+var VIEWS={intro:{tab:'tab-intro',view:'v-intro'},
+           rules:{tab:'tab-rules',view:'v-rules',lede:'lede-rules',none:'none-rules',sel:'article.rule',ph:'Search rules'},
+           pg:{tab:'tab-pg',view:'v-pg',lede:'lede-pg',none:'none-pg',refs:'refs-pg',sel:'article.pg',ph:'Search phonograms'},
+           kt:{tab:'tab-kt',view:'v-kt',lede:'lede-kt',none:'none-kt',sel:'article.term',ph:'Search key terms'},
+           dd:{tab:'tab-dd',view:'v-dd',lede:'lede-dd'}};
+var cur='intro',q=document.getElementById('q');
+function filter(){
+  var v=VIEWS[cur];if(!v.sel)return;
+  var t=q.value.trim().toLowerCase(),any=false,root=document.getElementById(v.view);
+  root.querySelectorAll(v.sel).forEach(function(a){var m=!t||a.textContent.toLowerCase().indexOf(t)>-1;a.hidden=!m;if(m)any=true});
+  root.querySelectorAll('section.part').forEach(function(s){s.hidden=!s.querySelector(v.sel+':not([hidden])')});
+  document.getElementById(v.none).hidden=any;
+}
+var searchEl=document.querySelector('label.search');
+function show(k,keep){
+  cur=k;if(canSay)synth.cancel();clearOn();
+  Object.keys(VIEWS).forEach(function(n){var v=VIEWS[n],on=n===k;
+    document.getElementById(v.view).hidden=!on;if(v.lede)document.getElementById(v.lede).hidden=!on;if(v.refs)document.getElementById(v.refs).hidden=!on;
+    document.getElementById(v.tab).setAttribute('aria-selected',on?'true':'false')});
+  var nv=document.getElementById(VIEWS[k].view).querySelector('nav.index');if(nv){nv.insertBefore(searchEl,nv.firstChild);q.placeholder=VIEWS[k].ph}
+  filter();
+  try{localStorage.setItem('phonicsTab',k)}catch(e){}
+  if(!keep)window.scrollTo(0,0);
+}
+document.getElementById('tab-intro').addEventListener('click',function(){show('intro')});
+document.getElementById('tab-rules').addEventListener('click',function(){show('rules')});
+document.getElementById('tab-pg').addEventListener('click',function(){show('pg')});
+document.getElementById('tab-kt').addEventListener('click',function(){show('kt')});
+document.getElementById('tab-dd').addEventListener('click',function(){show('dd')});
+q.addEventListener('input',filter);
+var start='intro';try{var sv=localStorage.getItem('phonicsTab');if(sv&&VIEWS[sv])start=sv}catch(e){}
+if(location.hash.indexOf('#pg')===0||/^#g-/.test(location.hash))start='pg';
+if(/^#(kt|t-)/.test(location.hash))start='kt';
+/* line icons for the section headings; notes get a bulb icon */
+var IC={"eye": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "vol": "<path d=\"M11 5 6 9H2v6h4l5 4V5z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 5a10 10 0 0 1 0 14\"/>", "type": "<path d=\"M4 7V4h16v3\"/><path d=\"M9 20h6\"/><path d=\"M12 4v16\"/>", "rainbow": "<path d=\"M3 18a9 9 0 0 1 18 0\"/><path d=\"M7 18a5 5 0 0 1 10 0\"/><path d=\"M11 18a1 1 0 0 1 2 0\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "a": "<path d=\"m4 20 8-16 8 16\"/><path d=\"M7.5 14h9\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "refresh": "<path d=\"M21 12a9 9 0 0 0-15-6.7L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M3 12a9 9 0 0 0 15 6.7l3-2.7\"/><path d=\"M21 21v-5h-5\"/>", "scale": "<circle cx=\"9\" cy=\"12\" r=\"6\"/><circle cx=\"15\" cy=\"12\" r=\"6\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "plus": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v8\"/><path d=\"M8 12h8\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 8-2 6-6 2 2-6z\"/>", "bulb": "<path d=\"M9 18h6\"/><path d=\"M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "check": "<path d=\"m5 12 5 5L20 7\"/>"},ICMAP={'\uD83D\uDC41':'eye','\uD83E\uDD14':'help','\uD83D\uDD0A':'vol','\uD83D\uDD24':'type','\uD83C\uDF08':'rainbow','\uD83E\uDDE9':'grid','\uD83C\uDD70':'a','\uD83E\uDD1D':'link','\uD83D\uDD04':'refresh','\u2696':'scale','\uD83C\uDFAF':'target','\uD83C\uDF55':'plus','\uD83E\uDDED':'compass'};
+document.querySelectorAll('.ic').forEach(function(e){var n=ICMAP[e.textContent.replace(/[\uFE0F\s]/g,'')];if(n)e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'});
+document.querySelectorAll('.pnote').forEach(function(e){var t=e.firstChild;if(t&&t.nodeType===3&&/^\s*\uD83D\uDCA1\s*/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/^\s*\uD83D\uDCA1\s*/,'');e.classList.add('bulb')}});
+show(start,true);
+</script>
+
+
+</body></html>

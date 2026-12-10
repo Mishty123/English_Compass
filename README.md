@@ -33,4 +33,4 @@ All about English Grammar
 
 ### Phonics
 
-- Coming soon. The home page has a third tab, Phonics (the sounds), ready for pages.
+- [Phonics Guide](https://mishty123.github.io/English_Compass/phonics/phonics_guide.html) (intro, 75 phonograms, spelling rules, key terms, deep dive)
