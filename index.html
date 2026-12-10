@@ -132,11 +132,13 @@
     .empty p { margin: 6px 0 0; }
     footer { margin-top: 36px; color: var(--muted); font-size: .85rem; }
     /* ---- Two main tabs: English Grammar | Language Loom ---- */
-    :root { --gram: #3a6a99; --loom: #2e5d63; --phr: #2e5d63; --pat: #2c6b78; }
+    :root { --gram: #3a6a99; --loom: #2e5d63; --phon: #5b7a54; --phr: #2e5d63; --pat: #2c6b78; }
     .card.phrases { --c: var(--phr); } .card.patterns { --c: var(--pat); }
-    .maintabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; margin: 0 0 22px; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(31,58,64,.06); }
+    .maintabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; margin: 0 0 22px; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(31,58,64,.06); }
     .mtab { --t: var(--gram); font: 400 1.12rem var(--font-display); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 11px 14px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
     .mtab[data-tab="loom"] { --t: var(--loom); }
+    .mtab[data-tab="phonics"] { --t: var(--phon); }
+    @media (max-width: 520px) { .mtab { font-size: .92rem; padding: 10px 6px; } .mtab small { font-size: .66rem; } }
     .mtab:hover { color: var(--t); background: color-mix(in srgb, var(--t) 8%, transparent); }
     .mtab:focus-visible { outline: 3px solid var(--t); outline-offset: 2px; }
     .mtab[aria-selected="true"] { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--t) 82%, #fff), var(--t)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t) 60%, transparent), 0 0 16px color-mix(in srgb, var(--t) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 0 8px rgba(255,255,255,.35); }
@@ -145,6 +147,15 @@
     body[data-tab="loom"] .bar { background: linear-gradient(90deg, var(--loom), var(--pat)); }
     body[data-tab="loom"] .chip[aria-pressed="true"] { background: var(--loom); border-color: var(--loom); }
     body[data-tab="loom"] .search input:focus-visible { border-color: var(--loom); outline-color: var(--loom); }
+    body[data-tab="phonics"] .eyebrow { color: var(--phon); }
+    body[data-tab="phonics"] .bar { background: linear-gradient(90deg, var(--phon), #b8963e); }
+    body[data-tab="phonics"] .chip[aria-pressed="true"] { background: var(--phon); border-color: var(--phon); }
+    body[data-tab="phonics"] .search input:focus-visible { border-color: var(--phon); outline-color: var(--phon); }
+    .soon { text-align: center; padding: 30px 18px; border: 1.5px dashed color-mix(in srgb, var(--phon) 45%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--phon) 7%, var(--card)); color: var(--muted); }
+    .soon b { display: block; font: 400 1.25rem var(--font-display); color: var(--phon); margin-bottom: 4px; }
+    .soon[hidden] { display: none !important; }
+    .artsvg { display: block; width: 100%; height: auto; border-radius: 12px; background: color-mix(in srgb, var(--phon) 9%, var(--card)); }
+    .artsvg[hidden] { display: none !important; }
     .glow { color: var(--c, var(--loom)); text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px rgba(46,93,99,.16); }
     .panel[hidden] { display: none !important; }
     /* Smaller side picture */
@@ -168,10 +179,12 @@
       --glow1: rgba(150, 115, 85, .16); --glow2: rgba(190, 160, 120, .20);
       --verbs: #6b4a35; --pron: #7a5a44; --small: #7a5a44; --practice: #8a6a4a; --ok: #8c5a5e; --ok-soft: #f2e6e2;
       --gram: #6b4a35;
-      --loom: #8c5a5e; --phr: #94606a; --pat: #5f6e4c;
+      --loom: #8c5a5e; --phon: #5f7a52; --phr: #94606a; --pat: #5f6e4c;
     }
     body[data-tab="loom"] { --glow1: rgba(196, 130, 130, .18); --glow2: rgba(120, 140, 100, .14); --line: #e8d6cf; }
     body[data-tab="loom"] .art figure { border-color: #ead3cc; }
+    body[data-tab="phonics"] { --glow1: rgba(110, 140, 95, .16); --glow2: rgba(190, 160, 100, .14); --line: #dfe0cc; }
+    body[data-tab="phonics"] .art figure { border-color: #d3dcc2; }
     .glow { text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 0 3px color-mix(in srgb, var(--c, var(--loom)) 18%, transparent); }
 </style>
 </head>
@@ -181,6 +194,7 @@
       <figure>
         <img id="art-grammar" src="images/english_grammar_shelf.jpg" width="800" height="1073" alt="A decorative letter G shelf filled with grammar books, a clock, a typewriter and a girl reading, with an English Grammar sign hanging below">
         <img id="art-loom" src="images/language_loom_reader.jpg" width="600" height="951" alt="A knitted, woolly scene of a girl with long wavy hair reading a book, surrounded by crocheted roses, butterflies, a heart and a cup of tea" hidden>
+        <svg class="artsvg" id="art-phonics" viewBox="0 0 300 380" role="img" aria-label="The letters A and a with sound waves spreading from them" hidden><rect width="300" height="380" fill="none"/><g fill="none" stroke="#5b7a54" stroke-width="5" stroke-linecap="round"><path d="M70 120 q22 -26 0 -52"/><path d="M92 132 q36 -38 0 -76"/><path d="M114 144 q50 -50 0 -100"/></g><text x="150" y="250" text-anchor="middle" font-family="Yeseva One, Georgia, serif" font-size="150" fill="#5b7a54">A</text><text x="232" y="250" text-anchor="middle" font-family="Yeseva One, Georgia, serif" font-size="96" fill="#b8963e">a</text><path d="M60 290 H240" stroke="#b8963e" stroke-width="3" stroke-linecap="round"/><text x="150" y="335" text-anchor="middle" font-family="Lora, Georgia, serif" font-style="italic" font-size="26" fill="#6e5a4c">/æ/ &#183; /eɪ/ &#183; /ɑː/</text></svg>
       </figure>
     </aside>
   <main>
@@ -194,6 +208,7 @@
     <div class="maintabs" role="tablist" aria-label="Main sections">
       <button class="mtab" type="button" role="tab" id="t-grammar" data-tab="grammar" aria-controls="p-grammar" aria-selected="true">English Grammar<small>the rules</small></button>
       <button class="mtab" type="button" role="tab" id="t-loom" data-tab="loom" aria-controls="p-loom" aria-selected="false" tabindex="-1">Language Loom<small>the speaking</small></button>
+      <button class="mtab" type="button" role="tab" id="t-phonics" data-tab="phonics" aria-controls="p-phonics" aria-selected="false" tabindex="-1">Phonics<small>the sounds</small></button>
     </div>
 
     <div class="tools">
@@ -483,6 +498,10 @@
       </section>
     </nav>
 
+    <nav class="cards panel" id="p-phonics" role="tabpanel" aria-labelledby="t-phonics" data-panel="phonics" hidden>
+      <div class="soon"><b>Phonics pages are on the way</b>Sounds, spelling patterns and reading practice will appear here as they are added.</div>
+    </nav>
+
     <div class="empty" id="empty" hidden>
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="M40 40 L56 56 M22 24 h.01 M34 24 h.01 M22 35 Q28 30 34 35"/></svg>
       <p>No pages match that search. Try another word or choose All.</p>
@@ -503,9 +522,11 @@
     var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
     var TEXT = {
       grammar: { eyebrow: 'Study pages', title: 'English Grammar', lead: 'Pick a page to start studying, or search for a topic. Every page opens from here.', ph: 'Search a topic, e.g. passive' },
+      phonics: { eyebrow: 'Sounds, letters and reading', title: 'Phonics', lead: 'How English sounds map to letters, with sound charts, spelling patterns and reading practice.', ph: 'Search a sound, e.g. long a' },
       loom: { eyebrow: 'Weaving words into speech', title: 'Language Loom', lead: 'Phrases, phrasal verbs and sentence patterns to practise out loud, one thread at a time.', ph: 'Search a phrase or pattern, e.g. give up' }
     };
-    var tab = location.hash === '#loom' ? 'loom' : 'grammar';
+    function fromHash() { var h = location.hash.slice(1); return (h === 'loom' || h === 'phonics') ? h : 'grammar'; }
+    var tab = fromHash();
     var cat = 'all';
     var cards = [];
     function setTab(t, focus) {
@@ -520,6 +541,7 @@
       panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
       document.getElementById('art-grammar').hidden = t !== 'grammar';
       document.getElementById('art-loom').hidden = t !== 'loom';
+      document.getElementById('art-phonics').toggleAttribute('hidden', t !== 'phonics');
       chips.forEach(function (c) { var p = c.getAttribute('data-panel'); c.hidden = !!p && p !== t; });
       document.getElementById('eyebrow').textContent = TEXT[t].eyebrow;
       document.getElementById('title').textContent = TEXT[t].title;
@@ -529,7 +551,7 @@
       cards = Array.prototype.slice.call(document.querySelectorAll('#p-' + t + ' .card'));
       cat = 'all';
       chips.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-cat') === 'all' ? 'true' : 'false'); });
-      try { history.replaceState(null, '', t === 'loom' ? '#loom' : location.pathname + location.search); } catch (e) {}
+      try { history.replaceState(null, '', t === 'grammar' ? location.pathname + location.search : '#' + t); } catch (e) {}
       apply();
     }
     tabs.forEach(function (b, i) {
@@ -541,6 +563,7 @@
     function apply() {
       var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       var shown = 0;
+      if (!cards.length) { count.textContent = ''; empty.hidden = true; clear.hidden = q.value === ''; return; }
       cards.forEach(function (c) {
         var hay = (c.textContent + ' ' + c.getAttribute('data-keywords')).toLowerCase();
         var okQ = words.every(function (w) { return hay.indexOf(w) !== -1; });
@@ -563,7 +586,7 @@
         apply();
       });
     });
-    window.addEventListener('hashchange', function () { setTab(location.hash === '#loom' ? 'loom' : 'grammar'); });
+    window.addEventListener('hashchange', function () { setTab(fromHash()); });
     setTab(tab);
   })();
   </script>

@@ -30,3 +30,7 @@ All about English Grammar
 - [Line by Line](https://mishty123.github.io/English_Compass/language_loom/line_by_line.html)
 - [40 English Patterns, Set 1 (Telugu to English)](https://mishty123.github.io/English_Compass/language_loom/telugu_english_patterns_set1.html)
 - [40 Advanced English Patterns, Set 2 (Telugu to English)](https://mishty123.github.io/English_Compass/language_loom/telugu_english_patterns_40.html)
+
+### Phonics
+
+- Coming soon. The home page has a third tab, Phonics (the sounds), ready for pages.
