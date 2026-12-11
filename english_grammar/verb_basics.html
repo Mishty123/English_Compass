@@ -425,12 +425,7 @@ footer { margin-top: 48px; }
 @media (max-width: 900px) { .tabs { gap: 0 14px; } }
 @media (max-width: 520px) { .tabs { grid-template-columns: repeat(2, 1fr); gap: 4px 14px; border-bottom: 0; } .tabs button { border-bottom-width: 3px; border-bottom-color: var(--line); margin-bottom: 0; } .tabs button[aria-selected="true"] { border-bottom-color: var(--teal); } }
 
-/* ---- Verb Types theme: deep plum (#4c1130) ---- */
-body.vt-on { --teal: #4c1130; --ink: #4c1130; --muted: #7d5a6c; --line: #e2d3db; --card: #fdfafb; --bg: #f6f3f5; --bg-wash: #eee9ec; --on-teal: #fff; --slate: #6d7c88; }
-@media (prefers-color-scheme: dark) {
-  body.vt-on { --teal: #e3a9c7; --ink: #f3dfe9; --muted: #c4a4b5; --line: #4d2e3e; --card: #27161f; --bg: #1a0e15; --bg-wash: #2b1522; --on-teal: #27161f; --slate: #a9bbc7; }
-}
-body.vt-on { transition: background-color .2s; }
+
 
 /* ---- The Big Picture: one-sheet summary ---- */
 #panel-p4 .cs-tbl { min-width: 0; width: 100%; margin-top: 4px; }
@@ -608,8 +603,8 @@ body.vt-on { transition: background-color .2s; }
     </div>
     <div class="card rn" style="--c: var(--bnx)">
       <span class="lbl" style="--c: var(--bnx)">Rule 2</span>
-      <h4>The whole phrase builds aspect &amp; voice</h4>
-      <p>Role 1 alone tells only the tense. When helping verbs are added after it (<span class="n">be + V4</span>, <span class="n">have + V3</span>, <span class="n">be + V3</span>), the whole phrase together decides continuous, perfect, or passive. <a class="go" href="#go-p3-aspect">Aspect and voice &rarr;</a></p>
+      <h4>The whole phrase builds aspect and voice</h4>
+      <p>Role 1 alone gives the tense. When helping verbs follow it (<span class="n">be + V4</span>, <span class="n">have + V3</span>, <span class="n">be + V3</span>), the whole phrase together decides whether it is continuous, perfect or passive. <a class="go" href="#go-p3-aspect">Aspect and voice &rarr;</a></p>
     </div>
     <div class="card rl" style="--c: var(--bo)">
       <span class="lbl" style="--c: var(--bo)">Rule 3</span>
@@ -1716,11 +1711,11 @@ else showVB("pn");
   hero.after(lay);lay.appendChild(side);lay.appendChild(main);
   while(lay.nextSibling)main.appendChild(lay.nextSibling);
   main.insertBefore(hero,main.firstChild);
-  var groups=[];
+  var groups=[],vtN=0;
   tabs.querySelectorAll('button[data-tab]').forEach(function(tb){
     var k=tb.dataset.tab,g=document.createElement('div');g.className='vgrp';
     var row=document.createElement('button');row.type='button';row.className='vrow';
-    row.innerHTML='<span>'+tb.querySelector('b').outerHTML+'<small>'+tb.querySelector('b').nextElementSibling.textContent+'</small></span><i aria-hidden="true">+</i>';
+    vtN++;row.innerHTML='<span><b>'+vtN+' \u00b7 '+tb.querySelector('b').textContent.replace(/\s+/g,' ').trim()+'</b></span><i aria-hidden="true">+</i>';
     row.addEventListener('click',function(){tb.click();});
     var kids=document.createElement('div');kids.className='vkids';
     var pn=document.getElementById('panel-'+k);
