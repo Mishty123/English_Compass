@@ -729,7 +729,7 @@ body.vt-on { transition: background-color .2s; }
 </header>
 <nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3" aria-current="page">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; The Big Picture</a></nav>
 <nav class="toc" id="toc-p3" aria-label="Sections">
-  <a href="#finite">Finding the finite verb and Tense</a><a href="#aspect">Aspect and voice: from the whole phrase</a><a href="#lab">Sentence lab: take whole sentences apart</a>
+  <a href="#finite">Finding the finite verb and Tense</a><a href="#aspect">Aspect and voice: from the whole phrase</a><a href="#p3-quiz">Quiz time</a>
 </nav>
 
 <section id="finite">
@@ -801,15 +801,15 @@ body.vt-on { transition: background-color .2s; }
 </section>
 
 <!-- TENSE -->
-<section id="lab">
-  <div class="sh"><span class="no shine" style="--c: var(--sage)">3</span><h2>Sentence lab: take whole sentences apart</h2><p>Eleven sentences, taken apart. Try “Quiz me” to hide the labels and guess first.</p></div>
-  <div class="keyline">
-    <span><b style="border-bottom: 3px solid var(--teal)">word</b> finite</span>
-    <span><b style="border-bottom: 3px dashed var(--slate)">word</b> non-finite</span>
-    <span><b style="background: color-mix(in srgb, var(--blue) 14%, transparent)">word</b> lexical verb</span>
+<section id="p3-quiz">
+  <div class="sh"><span class="no shine" style="--c: var(--sage)">3</span><h2>Quiz time</h2><p>Take whole sentences apart. 25 questions, one at a time.</p></div>
+  <p class="sm">Tap an answer, read the reason, then go on. Use Back to review.</p>
+  <div class="qbox" id="q3">
+    <div class="qtop"><span class="qn" id="q3-n"></span><span class="qpill" id="q3-score"></span></div>
+    <div class="qprog"><i id="q3-bar"></i></div>
+    <div id="q3-body"></div>
+    <div class="qfoot"><button type="button" class="btn" id="q3-back">&larr; Back</button><button type="button" class="btn qnext" id="q3-next">Next &rarr;</button><button type="button" class="btn" id="q3-reset">Restart</button></div>
   </div>
-  <div class="tools"><button class="btn" id="quiz" type="button" aria-pressed="false">Quiz me</button></div>
-  <div class="lab" id="labgrid"></div>
 </section>
 
 <!-- TRAPS -->
@@ -1419,44 +1419,6 @@ document.addEventListener("click",function(e){var a=e.target.closest("nav.toc a"
   });
 })();
 
-var LAB = [
- { w:[{t:"She"},{t:"plays",r:"Lexical",f:"V5",fin:1,lex:1},{t:"."}], out:{t:"Present",a:"Simple",p:"None (S V)"}, n:"No helper, so the lexical verb is the finite verb." },
- { w:[{t:"The boys"},{t:"played",r:"Lexical",f:"V2",fin:1,lex:1},{t:"football."}], out:{t:"Past",a:"Simple",p:"O (S V O)"}, n:"Football answers “played what?”" },
- { w:[{t:"She"},{t:"is",r:"Lexical",f:"be",fin:1,lex:1},{t:"happy."}], out:{t:"Present",a:"Simple",p:"C (S V C)"}, n:"Be alone is a linking verb; happy describes She." },
- { w:[{t:"He"},{t:"has",r:"HV1",fin:1},{t:"been",r:"HV2",f:"V3",fin:0},{t:"waiting",r:"Lexical",f:"V4",fin:0,lex:1},{t:"."}], out:{t:"Present",a:"Perfect continuous",p:"None (S V)"}, n:"Only has is finite. Been and waiting are non-finite." },
- { w:[{t:"They"},{t:"will",r:"HV1",fin:1},{t:"learn",r:"Lexical",f:"V1",fin:0,lex:1},{t:"grammar."}], out:{t:"Future",a:"Simple",p:"O (S V O)"}, n:"Learn is a bare infinitive after will." },
- { w:[{t:"The cake"},{t:"was",r:"HV1",fin:1},{t:"eaten",r:"Lexical",f:"V3",fin:0,lex:1},{t:"."}], out:{t:"Past",a:"Simple",p:"None (passive)",v:"Passive"}, n:"Be + V3 = passive. The object became the subject, so no O is left." },
- { w:[{t:"Did",r:"HV1",fin:1},{t:"you"},{t:"see",r:"Lexical",f:"V1",fin:0,lex:1},{t:"her?"}], out:{t:"Past",a:"Simple",p:"O (S V O)"}, n:"Did is the do-support helper. It moves in front of the subject in a question." },
- { w:[{t:"The room"},{t:"could",r:"HV1",fin:1},{t:"have",r:"HV2",f:"V1",fin:0},{t:"been",r:"HV3",f:"V3",fin:0},{t:"cleaned",r:"Lexical",f:"V3",fin:0,lex:1},{t:"."}], out:{t:"Past form (modal)",a:"Perfect",p:"None (passive)",v:"Passive"}, n:"Order: modal, have, be, lexical. Only could is finite." },
- { w:[{t:"He"},{t:"gave",r:"Lexical",f:"V2",fin:1,lex:1},{t:"her a book."}], out:{t:"Past",a:"Simple",p:"O + O"}, n:"Two objects: her (who) and a book (what)." },
- { w:[{t:"They"},{t:"made",r:"Lexical",f:"V2",fin:1,lex:1},{t:"him captain."}], out:{t:"Past",a:"Simple",p:"O + C"}, n:"Captain renames the object him." },
- { w:[{t:"I"},{t:"want",r:"Lexical",f:"V1",fin:1,lex:1},{t:"to learn",r:"Non-finite",f:"to-infinitive",fin:0,nl:1},{t:"."}], out:{t:"Present",a:"Simple",p:"O (S V O)"}, n:"To learn fills the O slot but is non-finite. The clause’s finite verb is want." }
-];
-(function () {
-  var host = document.getElementById("labgrid"), h = "";
-  LAB.forEach(function (s) {
-    h += '<div class="s" tabindex="0"><div class="words">';
-    var rn = 0;
-    s.w.forEach(function (x) {
-      if (!x.r) { h += '<span class="w"><span class="tx">' + x.t + '</span></span>'; return; }
-      var c = "w vb" + (x.fin ? " fin" : "") + (x.lex ? " lex" : "");
-      h += '<span class="' + c + '"><span class="tx">' + x.t + '</span><span class="tg">' + (x.r === "Non-finite" ? "Non-finite" : "Role " + (++rn) + (x.lex ? " · Lexical" : " · Helping")) + '</span><span class="tg2">' + (x.fin ? "finite" : "non-finite") + (x.f ? " · " + x.f : "") + '</span></span>';
-    });
-    h += '</div><div class="out"><span class="t">Tense: ' + s.out.t + '</span><span class="a">Aspect: ' + s.out.a + '</span>' +
-         (s.out.v ? '<span class="a">Voice: ' + s.out.v + '</span>' : '') + '<span class="p">Pattern: ' + s.out.p + '</span></div><p class="sn">' + s.n + '</p></div>';
-  });
-  host.innerHTML = h;
-  var q = document.getElementById("quiz");
-  q.addEventListener("click", function () {
-    var on = q.getAttribute("aria-pressed") !== "true";
-    q.setAttribute("aria-pressed", String(on));
-    q.textContent = on ? "Show answers" : "Quiz me";
-    host.classList.toggle("cover", on);
-    Array.prototype.forEach.call(host.children, function (c) { c.classList.remove("open"); });
-  });
-  host.addEventListener("click", function (e) { var s = e.target.closest(".s"); if (s && host.classList.contains("cover")) s.classList.toggle("open"); });
-  host.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("s") && host.classList.contains("cover")) { e.preventDefault(); e.target.classList.toggle("open"); } });
-})();
 
 
 (function(){
@@ -1810,6 +1772,47 @@ else showVB("pn");
   var mo=new MutationObserver(sync);
   panels.forEach(function(pn){mo.observe(pn,{attributes:true,attributeFilter:['hidden']});pn.querySelectorAll('nav.toc a').forEach(function(t){mo.observe(t,{attributes:true,attributeFilter:['aria-current']});});});
   sync();
+})();
+
+(function () {
+  var QS = [{"q": "In <em>She plays.</em>, how many roles does the verb phrase have?", "o": ["1", "2", "3"], "a": 0, "w": "There is no helper, so the lexical verb is Role 1 and it is finite."}, {"q": "What is the tense of <em>The boys played football.</em>?", "o": ["Present", "Past", "Future"], "a": 1, "w": "The finite verb <em>played</em> (V2) is the past form, and the finite verb gives the tense."}, {"q": "In <em>She is happy.</em>, what kind of verb is <em>is</em>?", "o": ["A helping verb", "A linking lexical verb", "A modal"], "a": 1, "w": "<em>Be</em> with no other verb after it is the lexical verb. Here it links <em>She</em> to <em>happy</em>."}, {"q": "What is the clause pattern of <em>She is happy.</em>?", "o": ["S V O", "S V C", "S V"], "a": 1, "w": "<em>Happy</em> describes the subject, so it fills the C slot: S V C."}, {"q": "In <em>He has been waiting.</em>, which verb is finite?", "o": ["has", "been", "waiting"], "a": 0, "w": "Only Role 1 is finite. <em>Been</em> and <em>waiting</em> are non-finite."}, {"q": "In <em>He has been waiting.</em>, which form is <em>been</em>?", "o": ["V1", "V3", "V4"], "a": 1, "w": "Perfect <em>have</em> forces V3, so <em>been</em> is V3."}, {"q": "In <em>He has been waiting.</em>, which form is <em>waiting</em>?", "o": ["V3", "V4", "V1"], "a": 1, "w": "Continuous <em>be</em> forces V4 (-ing), so <em>waiting</em> is V4."}, {"q": "What is the aspect of <em>He has been waiting.</em>?", "o": ["Simple", "Perfect", "Perfect continuous"], "a": 2, "w": "<em>Has</em> + <em>been</em> gives perfect, and <em>been</em> + <em>waiting</em> gives continuous."}, {"q": "What is the tense of <em>He has been waiting.</em>?", "o": ["Past", "Present", "Future"], "a": 1, "w": "The finite verb <em>has</em> is present, so the tense is present."}, {"q": "In <em>They will learn grammar.</em>, which verb is finite?", "o": ["will", "learn", "grammar"], "a": 0, "w": "<em>Will</em> is Role 1, the finite verb. <em>Learn</em> is non-finite."}, {"q": "In <em>They will learn grammar.</em>, which form is <em>learn</em>?", "o": ["V3", "V4", "V1 (bare infinitive)"], "a": 2, "w": "After a modal the next verb is V1, the bare infinitive."}, {"q": "What is the voice of <em>The cake was eaten.</em>?", "o": ["Active", "Passive", "Neither"], "a": 1, "w": "<em>Be</em> + V3 (<em>was eaten</em>) is the passive."}, {"q": "In <em>The cake was eaten.</em>, which verb is finite?", "o": ["was", "eaten", "cake"], "a": 0, "w": "<em>Was</em> is Role 1 and carries the past tense. <em>Eaten</em> is non-finite."}, {"q": "What is the clause pattern of <em>The cake was eaten.</em>?", "o": ["O (S V O)", "None (passive)", "C (S V C)"], "a": 1, "w": "The object became the subject, so no O is left after the verb."}, {"q": "In <em>Did you see her?</em>, what is <em>did</em>?", "o": ["The lexical verb", "The do-support helper", "A modal"], "a": 1, "w": "<em>Did</em> is the do-support helper. It moves in front of the subject in a question."}, {"q": "In <em>Did you see her?</em>, which form is <em>see</em>?", "o": ["V2", "V3", "V1"], "a": 2, "w": "After <em>did</em> the next verb is V1."}, {"q": "What is the tense of <em>Did you see her?</em>?", "o": ["Past", "Present", "Future"], "a": 0, "w": "<em>Did</em> is the past form of <em>do</em>, so the tense is past."}, {"q": "How many verbs are in <em>The room could have been cleaned.</em>?", "o": ["3", "4", "5"], "a": 1, "w": "<em>Could</em>, <em>have</em>, <em>been</em> and <em>cleaned</em>: four roles."}, {"q": "In <em>The room could have been cleaned.</em>, which verb is finite?", "o": ["could", "have", "cleaned"], "a": 0, "w": "Only Role 1, <em>could</em>, is finite."}, {"q": "What is the voice of <em>The room could have been cleaned.</em>?", "o": ["Active", "Passive", "Neither"], "a": 1, "w": "<em>Been</em> + <em>cleaned</em> (be + V3) is the passive."}, {"q": "What is the order of the verbs in <em>could have been cleaned</em>?", "o": ["Modal, have, be, lexical", "Have, modal, be, lexical", "Be, modal, have, lexical"], "a": 0, "w": "The order is modal, then <em>have</em>, then <em>be</em>, then the lexical verb."}, {"q": "What is the clause pattern of <em>He gave her a book.</em>?", "o": ["O + C", "O + O (IO + DO)", "O"], "a": 1, "w": "Two objects: <em>her</em> (who) and <em>a book</em> (what)."}, {"q": "What is the clause pattern of <em>They made him captain.</em>?", "o": ["O + O", "O + C", "O + A"], "a": 1, "w": "<em>Captain</em> renames the object <em>him</em>, so it is an object complement."}, {"q": "In <em>I want to learn.</em>, which part is non-finite?", "o": ["want", "to learn", "I"], "a": 1, "w": "<em>To learn</em> is a to-infinitive, so it has no tense of its own."}, {"q": "In <em>I want to learn.</em>, which slot does <em>to learn</em> fill?", "o": ["S", "O", "A"], "a": 1, "w": "<em>To learn</em> fills the O slot, but it is still non-finite. The finite verb is <em>want</em>."}];
+  var box = document.getElementById('q3'); if (!box) return;
+  var body = document.getElementById('q3-body'), nEl = document.getElementById('q3-n'), sc = document.getElementById('q3-score'),
+      bar = document.getElementById('q3-bar'), back = document.getElementById('q3-back'), next = document.getElementById('q3-next');
+  var cur = 0, ans = []; for (var z = 0; z < QS.length; z++) ans.push(null);
+  function correct() { var c = 0; ans.forEach(function (a, i) { if (a === QS[i].a) c++; }); return c; }
+  function answered() { return ans.filter(function (a) { return a !== null; }).length; }
+  function render() {
+    sc.textContent = 'Score ' + correct() + ' / ' + QS.length;
+    bar.style.width = (cur >= QS.length ? 100 : (answered() / QS.length * 100)) + '%';
+    back.disabled = cur === 0;
+    if (cur >= QS.length) {
+      var c = correct(), msg = c === QS.length ? 'Perfect. You can take any sentence apart.' : c >= 21 ? 'Very good.' : c >= 16 ? 'Good. Check the ones you missed with Back.' : 'Keep going. Read the tense, aspect and voice pages again, then restart.';
+      nEl.textContent = 'All done';
+      body.innerHTML = '<div class="qres"><span class="big shine">' + c + ' / ' + QS.length + '</span><p>' + msg + '</p></div>';
+      next.style.display = 'none'; return;
+    }
+    next.style.display = '';
+    next.textContent = cur === QS.length - 1 ? 'See score' : 'Next \u2192';
+    nEl.textContent = 'Question ' + (cur + 1) + ' of ' + QS.length;
+    var q = QS[cur], h = '<p class="qq-q">' + q.q + '</p><div class="qq-opts">';
+    q.o.forEach(function (o, i) {
+      var cls = '', dis = '';
+      if (ans[cur] !== null) { dis = ' disabled'; if (i === q.a) cls = 'ok'; else if (i === ans[cur]) cls = 'no'; }
+      h += '<button type="button" data-i="' + i + '" class="' + cls + '"' + dis + '>' + o + '</button>';
+    });
+    h += '</div><p class="qq-fb">' + (ans[cur] === null ? '' : (ans[cur] === q.a ? 'Correct. ' : 'Not quite. ') + q.w) + '</p>';
+    body.innerHTML = h;
+    next.disabled = ans[cur] === null;
+  }
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b || ans[cur] !== null || cur >= QS.length) return;
+    ans[cur] = +b.dataset.i; render();
+  });
+  next.addEventListener('click', function () { if (cur < QS.length) { cur++; render(); } });
+  back.addEventListener('click', function () { if (cur > 0) { cur--; render(); } });
+  document.getElementById('q3-reset').addEventListener('click', function () { cur = 0; ans = ans.map(function () { return null; }); render(); });
+  render();
 })();
 </script>
 </body>
