@@ -499,6 +499,22 @@ body.vt-on { transition: background-color .2s; }
   .vtside .vkids button:hover { color: var(--ink); }
   .vtside .vkids button[aria-current="true"] { color: var(--ink); font-weight: 600; }
 }
+
+/* top tabs: folder style; page headings: tinted band */
+.vbt { display: flex !important; gap: 4px !important; max-width: none !important; margin: 14px 0 0 !important; padding: 0; border-bottom: 1.5px solid var(--teal); }
+.vbt button { flex: 0 1 auto; flex-direction: row !important; align-items: baseline; border: 1px solid var(--line) !important; border-bottom: 0 !important; border-radius: 12px 12px 0 0 !important; padding: 9px 22px 8px !important; background: color-mix(in srgb, var(--slate) 9%, var(--bg)) !important; color: var(--muted); }
+.vbt button > small { display: none !important; }
+.vbt button b { font-size: 1.08rem !important; }
+.vbt button b span { font-size: 1.4rem !important; margin-right: 6px !important; }
+.vbt button:hover { color: var(--ink); }
+.vbt button[aria-selected="true"] { background: var(--card) !important; border-color: var(--teal) !important; color: var(--ink); margin-bottom: -1.5px; padding-bottom: 9.5px !important; }
+.vbt button[aria-selected="true"] b { font-style: normal !important; }
+.vbpane header.hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; text-align: left; padding: 14px 20px !important; margin-top: 18px; border-radius: 12px; background: color-mix(in srgb, var(--slate) 9%, var(--card)); }
+.vbpane header.hero h2 { margin: 0 !important; font-size: clamp(1.3rem, 3.6vw, 1.6rem) !important; }
+.vbpane header.hero .script, .vbpane header.hero .eyebrow { display: none !important; }
+.vbpane header.hero p { flex: 1 1 260px; max-width: 360px !important; margin: 0 !important; font-size: .92rem !important; line-height: 1.45; text-align: left; }
+@media (min-width: 901px) { .vlay { margin-top: 18px !important; } .vmain > header.hero, .vmain > .panel > header.hero { margin-top: 0; } }
+@media (max-width: 520px) { .vbt { display: flex !important; } .vbt button { padding: 8px 12px 7px !important; } .vbt button b { font-size: .95rem !important; } }
 </style>
 </head>
 <body data-start="p1">
@@ -1737,6 +1753,7 @@ else showVB("pn");
   var main=document.createElement('div');main.className='vmain';
   hero.after(lay);lay.appendChild(side);lay.appendChild(main);
   while(lay.nextSibling)main.appendChild(lay.nextSibling);
+  main.insertBefore(hero,main.firstChild);
   var groups=[];
   tabs.querySelectorAll('button[data-tab]').forEach(function(tb){
     var k=tb.dataset.tab,g=document.createElement('div');g.className='vgrp';
