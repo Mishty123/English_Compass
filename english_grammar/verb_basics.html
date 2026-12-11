@@ -122,7 +122,7 @@ svg.map .chip-n { fill: var(--card); stroke: var(--bnx); stroke-width: 1.4; }
 svg.map .chip-o { fill: var(--card); stroke: var(--slate); stroke-width: 1.4; }
 svg.map .box-in { fill: var(--card); stroke: var(--bn-rim); stroke-width: 1.6; }
 svg.map .dash { stroke-dasharray: 5 4; }
-svg.map .vp-line { fill: none; stroke: var(--sage); stroke-width: 1.8; }
+svg.map .vp-line { fill: none; stroke: var(--sage); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: .55; filter: url(#vp-smudge); }
 svg.map .vp-lab { font-family: var(--h); font-size: 15px; fill: var(--sage); }
 .legend .vp { background: transparent; border: 1.8px solid var(--sage); }
 .legend .out { background: color-mix(in srgb, var(--slate) 13%, var(--card)); border: 1.4px dashed var(--slate); }
@@ -830,7 +830,7 @@ body.vt-on { transition: background-color .2s; }
 <svg class="map" viewBox="0 0 720 524" role="img" aria-labelledby="ft-t ft-d">
 <title id="ft-t">Tree of finite and non-finite verbs</title>
 <desc id="ft-d">Verbs split into finite and non-finite. Finite is Role 1 only and can be helping or lexical. Non-finite is Role 2 onward inside the verb phrase, or outside the verb phrase, where it fills an S, O, C or A slot. Helping and lexical verbs both lead to the inside box.</desc>
-<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<defs><filter id="vp-smudge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.9"/></filter><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect class="root" x="310" y="12" width="100" height="38" rx="10"/><text class="t1 on-ink" x="360" y="31" text-anchor="middle" dominant-baseline="central">Verbs</text>
 <path class="tree" d="M360 50V70H190V92" marker-end="url(#ar2)"/><path class="tree" d="M360 70H540V92" marker-end="url(#ar2)"/>
 <rect class="b-teal" x="70" y="94" width="240" height="64" rx="10"/><text class="t1" x="190" y="110" text-anchor="middle" dominant-baseline="central">Finite</text>
