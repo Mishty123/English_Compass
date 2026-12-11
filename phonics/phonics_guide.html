@@ -566,13 +566,13 @@ var RPARTS=[
 ]}
 ];
 var GPARTS=[
-{id:"g-vowels",t:"Single vowels",d:"The five vowels and y. Each one makes several sounds.",ic:"🅰️",items:[
+{id:"g-vowels",t:"Single vowels",d:"The five vowels and y. Each one makes several sounds.",ic:"🅰️",lead:"<p>Every vowel letter has a <b>short sound</b> and a <b>long sound</b> (the long sound says the letter's own name), plus a few extras.</p><p>The letters around it tell you which one to use. A vowel followed by a consonant is usually short (<i>sit</i>). A vowel at the end of a syllable is usually long (<i>me</i>, <i>go</i>).</p>",items:[
 ["a",[["/a/","cat,apple,hat"],["/ay/","acorn,paper,baby"],["/ah/","father,spa,want"]]],
 ["e",[["/e/","egg,bed,red"],["/ee/","me,he,she"]]],
-["i",[["/i/","sit,pig,if"],["/eye/","find,tiger,child"],["/ee/","radio,piano"],["/y/","onion,million","consonant sound"]]],
+["i",[["/i/","sit,pig,if"],["/eye/","find,tiger,child"],["/ee/","radio,piano"],["/y/","onion,million","consonant sound"]],"<b>i</b> says /ee/ mostly in words borrowed from other languages (<i>radio</i>, <i>piano</i>)."],
 ["o",[["/o/","hot,top,box"],["/oh/","go,open,cold"],["/oo/","to,do,who"]],"o also says /uh/ before m, n, v, th and z: some, son, love, other, dozen."],
-["u",[["/uh/","up,sun,cup"],["/yoo/","unit,music,cupid"],["short /oo/","put,pull,full"],["long /oo/","truth,flu,rule"]]],
-["y",[["/y/","yes,yellow,yard","consonant sound"],["/i/","gym,system,symbol"],["/eye/","my,fly,cry"],["/ee/","baby,happy,funny"]]]
+["u",[["/uh/","up,sun,cup"],["/yoo/","unit,music,cupid"],["short /oo/","put,pull,full"],["long /oo/","truth,flu,rule"]],"<b>/yoo/</b> is two sounds in a row, /y/ + /oo/, just like <b>x</b> is /k/ + /s/."],
+["y",[["/y/","yes,yellow,yard","consonant sound"],["/i/","gym,system,symbol"],["/eye/","my,fly,cry"],["/ee/","baby,happy,funny"]],"<b>y</b> is a consonant at the start of a word or syllable (<i>yes</i>) and a vowel everywhere else (<i>my</i>, <i>gym</i>, <i>happy</i>)."]
 ]},
 {id:"g-consonants",t:"Single consonants",d:"One letter, usually one sound. c, g, s and x make two.",ic:"🔤",lead:"<p>Most consonant letters are simple: <b>one letter, one sound</b>. <i>b</i> says /b/, <i>m</i> says /m/, and that is the end of it.</p><p>Four letters need a closer look. <b>c</b> and <b>g</b> each have a hard and a soft sound, and the letter that follows decides which one you hear. <b>s</b> sometimes buzzes into /z/. <b>x</b> is not a single sound at all.</p>",items:[
 ["b",[["/b/","bat,cab,baby"]]],
@@ -595,31 +595,31 @@ var GPARTS=[
 ["x",[["/ks/","box,fox,six"],["/gz/","exam,example"]],"<b>x</b> is not one sound but <b>two sounds in a row</b>: /k/ + /s/ in <i>box</i>, and /g/ + /z/ in <i>exam</i>. At the start of a word it is just /z/ (<i>xylophone</i>)."],
 ["z",[["/z/","zoo,buzz,zip"]]]
 ]},
-{id:"g-teams",t:"Vowel teams",d:"Two or more letters that team up to make a vowel sound.",ic:"🤝",items:[
+{id:"g-teams",t:"Vowel teams",d:"Two or more letters that team up to make a vowel sound.",ic:"🤝",lead:"<p>A vowel team is two or more letters that work together as <b>one vowel sound</b>. English has many teams for the same sound, so <b>position</b> often helps you choose. <i>ai</i> and <i>oa</i> sit in the start or middle of a word, while <i>ay</i> and <i>oy</i> sit at the end.</p><p>Some teams do double duty, like <b>ou</b> and <b>ough</b>, and you have to learn them word by word.</p>",items:[
 ["ai",[["/ay/","aim,rain,paid","start or middle of a word, never the end"]]],
 ["au",[["/aw/","auto,autumn,cause","start or middle of a word, never the end"]]],
 ["augh",[["/aw/","caught,taught"],["/af/","laugh"]]],
 ["aw",[["/aw/","saw,paw,lawn","end of a word, or before n, l or k"]]],
 ["ay",[["/ay/","day,play,stay","end of a word"]]],
-["ea",[["/ee/","eat,tea,beach"],["/e/","head,bread"],["/ay/","steak,great"]]],
+["ea",[["/ee/","eat,tea,beach"],["/e/","head,bread"],["/ay/","steak,great"]],"<b>ea</b> usually says /ee/. The /e/ and /ay/ sounds belong to a smaller group of words, so learn them as you meet them."],
 ["ee",[["/ee/","tree,feet,green"]]],
 ["ei",[["/ay/","vein,reign"],["/ee/","receive,ceiling"],["/eye/","either,neither","in some accents"]]],
 ["eigh",[["/ay/","eight,weigh"],["/eye/","height"]]],
 ["ew",[["/oo/","new,flew,chew"],["/yoo/","few,pew"]]],
 ["ey",[["/ay/","they,prey"],["/ee/","key,money"]]],
-["ie",[["/ee/","piece,brief,thief"],["/eye/","tie,pie,die","end of a word"]]],
+["ie",[["/ee/","piece,brief,thief"],["/eye/","tie,pie,die","end of a word"]],"The rhyme <b>i before e, except after c</b> helps with the spelling: <i>thief</i>, but <i>receive</i> and <i>ceiling</i>."],
 ["igh",[["/eye/","high,light,night"]]],
 ["oa",[["/oh/","boat,coat,oak","start or middle of a word, never the end"]]],
 ["oe",[["/oh/","toe,foe"],["/oo/","shoe,canoe"]]],
 ["oi",[["/oi/","oil,coin,soil","start or middle of a word"]]],
-["oo",[["/oo/","moon,food,zoo"],["short /oo/","book,foot,good"],["/uh/","blood,flood"]]],
+["oo",[["/oo/","moon,food,zoo"],["short /oo/","book,foot,good"],["/uh/","blood,flood"]],"<b>oo</b> has a long sound (<i>moon</i>) and a short sound (<i>book</i>). The /uh/ sound is rare."],
 ["ow",[["/oh/","snow,low,throw"],["/ow/","cow,how,owl"]]],
 ["ou",[["/ow/","out,house,cloud"],["/oh/","soul,shoulder"],["/oo/","soup,group"],["/uh/","country,cousin"],["short /oo/","could,would,should"]],"Before r, ou says /or/: four, court."],
-["ough",[["/oh/","though,dough"],["/oo/","through"],["/aw/","thought,bought"],["/uf/","tough,rough"],["/of/","cough,trough"],["/ow/","bough,plough"]]],
+["ough",[["/oh/","though,dough"],["/oo/","through"],["/aw/","thought,bought"],["/uf/","tough,rough"],["/of/","cough,trough"],["/ow/","bough,plough"]],"<b>ough</b> has six different sounds, so there is no rule. Learn it word by word."],
 ["oy",[["/oi/","toy,boy,enjoy","end of a word"]]],
 ["ui",[["/oo/","fruit,suit,juice"]]]
 ]},
-{id:"g-rcontrolled",t:"R-controlled vowels",d:"The r changes the vowel sound before it. Telugu sounds are approximate.",ic:"🔄",items:[
+{id:"g-rcontrolled",t:"R-controlled vowels",d:"The r changes the vowel sound before it. Telugu sounds are approximate.",ic:"🔄",lead:"<p>When a vowel is followed by <b>r</b>, the r takes over. The vowel is no longer short or long, but a new sound of its own.</p><p><b>er</b>, <b>ir</b> and <b>ur</b> all say /er/, so you have to learn which spelling each word uses (<i>her</i>, <i>bird</i>, <i>turn</i>).</p>",items:[
 ["ar",[["/ar/","car,park,farm","Telugu: <span lang='te'>ఆర్</span> (aar)"]]],
 ["ear",[["/er/","earn,learn,earth","Telugu: <span lang='te'>అర్</span> (ar, a long relaxed vowel)"]],"ear also says /eer/ in hear, /air/ in bear and /ar/ in heart."],
 ["er",[["/er/","her,better,teacher","Telugu: <span lang='te'>అర్</span> (ar, a long relaxed vowel)"]]],
@@ -628,21 +628,21 @@ var GPARTS=[
 ["ur",[["/er/","hurt,burn,turn","Telugu: <span lang='te'>అర్</span> (ar, a long relaxed vowel)"]]],
 ["wor",[["/wer/","word,work,world","Telugu: <span lang='te'>వర్</span> (war)"]]]
 ]},
-{id:"g-cgroups",t:"Consonant groups",d:"Letters that team up to make a consonant sound.",ic:"🧩",items:[
+{id:"g-cgroups",t:"Consonant groups",d:"Letters that team up to make a consonant sound.",ic:"🧩",lead:"<p>A consonant group is two or three letters that spell <b>one consonant sound</b>, like <i>sh</i> or <i>tch</i>.</p><p>Some have a <b>silent partner</b> (<i>kn</i>, <i>wr</i>, <i>gn</i>). Some change with the word's origin (<i>ch</i>) or with its ending (<i>ed</i>, <i>es</i>).</p>",items:[
 ["bu",[["/b/","build,buy"]]],
 ["cei",[["/see/","receive,ceiling,receipt"]]],
-["ch",[["/ch/","chip,lunch,much"],["/k/","school,chorus","Greek words"],["/sh/","chef,machine","French words"]]],
-["ci",[["/sh/","special,social"]]],
+["ch",[["/ch/","chip,lunch,much"],["/k/","school,chorus","Greek words"],["/sh/","chef,machine","French words"]],"<b>ch</b> depends on where the word came from: /ch/ in English words, /k/ in Greek words, /sh/ in French words."],
+["ci",[["/sh/","special,social"]],"<b>ci</b>, <b>si</b> and <b>ti</b> say /sh/ (or /zh/) before a vowel in the middle of a word."],
 ["ck",[["/k/","back,pocket,duck","right after a short vowel"]]],
 ["dge",[["/j/","badge,bridge,judge","right after a short vowel"]]],
-["es",[["/ez/","boxes,benches,wishes"],["/z/","tomatoes,heroes"]]],
-["ed",[["/ed/","wanted,needed"],["/d/","played,called"],["/t/","jumped,asked"]]],
+["es",[["/ez/","boxes,benches,wishes"],["/z/","tomatoes,heroes"]],"<b>es</b> adds a whole syllable, /ez/, after the sounds s, x, z, ch and sh. After a vowel it just adds /z/."],
+["ed",[["/ed/","wanted,needed"],["/d/","played,called"],["/t/","jumped,asked"]],"<b>ed</b> depends on the sound before it: /ed/ after t or d, /t/ after unvoiced sounds like p and k, and /d/ after the rest."],
 ["gn",[["/n/","gnat,sign,gnome"]]],
 ["gu",[["/g/","guess,guide"],["/gw/","language,penguin"]]],
-["kn",[["/n/","knee,knife,know"]]],
+["kn",[["/n/","knee,knife,know"]],"The first letter is <b>silent</b>. Only the n is heard. <b>wr</b> and <b>gn</b> work the same way."],
 ["ng",[["/ng/","ring,long,song"]]],
 ["ph",[["/f/","phone,graph,elephant"]]],
-["qu",[["/kw/","queen,quick,quiet"]]],
+["qu",[["/kw/","queen,quick,quiet"]],"<b>qu</b> is two sounds in a row, /k/ + /w/, like <b>x</b> is /k/ + /s/."],
 ["sh",[["/sh/","ship,fish,shell"]]],
 ["si",[["/zh/","vision,television"],["/sh/","mission,mansion"]]],
 ["tch",[["/ch/","match,catch,kitchen","right after a short vowel"]]],
