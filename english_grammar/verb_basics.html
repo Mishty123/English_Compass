@@ -511,6 +511,17 @@ footer { margin-top: 48px; }
 .vbpane header.hero p { flex: none; max-width: 66ch !important; margin: 0 !important; font-size: .92rem !important; line-height: 1.45; text-align: left; }
 @media (min-width: 901px) { .vlay { margin-top: 18px !important; } .vmain > header.hero, .vmain > .panel > header.hero { margin-top: 0; } }
 @media (max-width: 520px) { .vbt { display: flex !important; } .vbt button { padding: 8px 12px 7px !important; } .vbt button b { font-size: .95rem !important; } }
+
+/* ---- Page palette taken from the Be Verb page (deep teal, olive, ochre on warm cream) ---- */
+:root { --bg: #faf6f1; --bg-wash: #f3ebe0; --card: #ffffff; --ink: #1d3338; --muted: #5a6667; --line: #e0d6cb;
+  --teal: #2c4c53; --blue: #3f6a75; --sage: #5f6a22; --ochre: #7d600d; --slate: #5a6667; }
+@media (prefers-color-scheme: dark) { :root { --bg: #172023; --bg-wash: #1e2a2d; --card: #202c30; --ink: #f3ece4; --muted: #b7b2a8; --line: #3a4a4e;
+  --teal: #8fc3d1; --blue: #a9cbd2; --sage: #c3cf79; --ochre: #e8cc78; --slate: #b7b2a8; --on-teal: #172023; } }
+/* The map diagram and the three cards under it keep their original colours */
+.fig, .three { --bg: #f4f6f6; --bg-wash: #eaeeee; --card: #fbfcfb; --ink: #22333a; --muted: #5d6e75; --line: #d4ddda;
+  --teal: #2c7a7b; --blue: #3d6c98; --sage: #5b8a52; --ochre: #a4752a; --slate: #5a7280; color: var(--ink); }
+@media (prefers-color-scheme: dark) { .fig, .three { --bg: #12191c; --bg-wash: #17262a; --card: #1a2428; --ink: #e4ecee; --muted: #9fb0b6; --line: #2f3d43;
+  --teal: #5fc0c0; --blue: #7fa9d6; --sage: #92c48a; --ochre: #deb06a; --slate: #9fb4c0; } }
 </style>
 </head>
 <body data-start="p1">
