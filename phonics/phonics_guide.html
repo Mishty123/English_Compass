@@ -60,6 +60,7 @@ ul.snds li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .sp{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);background:var(--cs);padding:3px 12px;border-radius:999px;white-space:nowrap}
 #index-pg .partlinks{display:none!important}
 .hint{flex-basis:100%;color:var(--muted);font-size:.88rem;margin-top:-2px}
+.lead{margin:0 0 20px;max-width:70ch}.lead p{margin:0 0 .6em}.lead b{font-style:italic;color:var(--ct)}
 .pnote{background:var(--chip);border-radius:12px;padding:8px 12px;font-size:.95rem}
 nav.index .pl{display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:6px}
 nav.index .pl a.r{display:inline-flex;padding:1px 8px;margin:0;border-radius:8px;background:var(--chip);color:var(--ink);font-family:var(--display);font-weight:500}
@@ -569,12 +570,12 @@ var GPARTS=[
 ["u",[["/uh/","up,sun,cup"],["/yoo/","unit,music,cupid"],["short /oo/","put,pull,full"],["long /oo/","truth,flu,rule"]]],
 ["y",[["/y/","yes,yellow,yard","consonant sound"],["/i/","gym,system,symbol"],["/eye/","my,fly,cry"],["/ee/","baby,happy,funny"]]]
 ]},
-{id:"g-consonants",t:"Single consonants",d:"One letter, usually one sound. c, g, s and x make two.",ic:"🔤",items:[
+{id:"g-consonants",t:"Single consonants",d:"One letter, usually one sound. c, g, s and x make two.",ic:"🔤",lead:"<p>Most consonant letters are simple: <b>one letter, one sound</b>. <i>b</i> says /b/, <i>m</i> says /m/, and that is the end of it.</p><p>Four letters need a closer look. <b>c</b> and <b>g</b> each have a hard and a soft sound, and the letter that follows decides which one you hear. <b>s</b> sometimes buzzes into /z/. <b>x</b> is not a single sound at all.</p>",items:[
 ["b",[["/b/","bat,cab,baby"]]],
-["c",[["/k/","cat,cup,clip","before a, o, u or a consonant"],["/s/","city,cent,cycle","before e, i or y"]]],
+["c",[["/k/","cat,cup,clip"],["/s/","city,cent,cycle"]],"<b>Hard c</b> is /k/ before a, o, u or a consonant. <b>Soft c</b> is /s/ before e, i or y."],
 ["d",[["/d/","dog,bed,duck"]]],
 ["f",[["/f/","fish,leaf,fan"]]],
-["g",[["/g/","go,gum,glass","before a, o, u or a consonant"],["/j/","gem,giant,gym","before e, i or y (not always)"]]],
+["g",[["/g/","go,gum,glass"],["/j/","gem,giant,gym"]],"<b>Hard g</b> is /g/ before a, o, u or a consonant. <b>Soft g</b> is /j/ before e, i or y, though not always (<i>get</i>, <i>give</i>)."],
 ["h",[["/h/","hat,hop,help"]]],
 ["j",[["/j/","jump,jam,jet"]]],
 ["k",[["/k/","kit,key,kind"]]],
@@ -583,11 +584,11 @@ var GPARTS=[
 ["n",[["/n/","net,sun,nest"]]],
 ["p",[["/p/","pig,cap,pen"]]],
 ["r",[["/r/","red,run,rain"]]],
-["s",[["/s/","sun,bus,sit"],["/z/","is,has,rose"]]],
+["s",[["/s/","sun,bus,sit"],["/z/","is,has,rose"]],"<b>s</b> buzzes into /z/ between vowels and at the end of many words (<i>rose</i>, <i>is</i>, <i>dogs</i>)."],
 ["t",[["/t/","top,cat,ten"]]],
 ["v",[["/v/","van,love,five"]]],
 ["w",[["/w/","web,win,wet"]]],
-["x",[["/ks/","box,fox,six"],["/gz/","exam,example"]]],
+["x",[["/ks/","box,fox,six"],["/gz/","exam,example"]],"<b>x</b> is not one sound but <b>two sounds in a row</b>: /k/ + /s/ in <i>box</i>, and /g/ + /z/ in <i>exam</i>. At the start of a word it is just /z/ (<i>xylophone</i>)."],
 ["z",[["/z/","zoo,buzz,zip"]]]
 ]},
 {id:"g-teams",t:"Vowel teams",d:"Two or more letters that team up to make a vowel sound.",ic:"🤝",items:[
@@ -674,7 +675,7 @@ document.getElementById('index-rules').innerHTML='<div class="partlinks">'+RPART
   return '<h2><a href="#'+p.id+'" style="color:inherit;text-decoration:none">'+p.t+'</a></h2>'+p.rules.map(function(r){return '<a class="r" href="#r'+(r.n==="+"?"bonus":r.n.replace(/\u2013/,"-"))+'"><b>'+r.n+'</b><span>'+r.t+'</span></a>'}).join('');
 }).join('');
 mainG.innerHTML=GPARTS.map(function(p,i){
-  return '<section id="'+p.id+'" class="part p'+i+'"><div class="part-head"><span class="ic" aria-hidden="true">'+p.ic+'</span><div><h2>'+p.t+' <span style="font-weight:500;font-size:1rem;color:var(--muted)">('+p.items.length+')</span></h2><p>'+p.d+'</p></div></div><div class="cards">'+p.items.map(pcard).join('')+'</div></section>';
+  return '<section id="'+p.id+'" class="part p'+i+'"><div class="part-head"><span class="ic" aria-hidden="true">'+p.ic+'</span><div><h2>'+p.t+' <span style="font-weight:500;font-size:1rem;color:var(--muted)">('+p.items.length+')</span></h2><p>'+p.d+'</p></div></div>'+(p.lead?'<div class="lead">'+p.lead+'</div>':'')+'<div class="cards">'+p.items.map(pcard).join('')+'</div></section>';
 }).join('')+'<p class="empty" id="none-pg" hidden>No phonogram matches that search.</p>';
 document.getElementById('index-pg').innerHTML='<div class="partlinks">'+GPARTS.map(function(p){return '<a href="#'+p.id+'">'+p.t+'</a>'}).join('')+'</div>'+GPARTS.map(function(p){
   return '<h2><a href="#'+p.id+'" style="color:inherit;text-decoration:none">'+p.t+'</a></h2><div class="pl">'+p.items.map(function(x){return '<a class="r" href="#pg-'+x[0]+'">'+x[0]+'</a>'}).join('')+'</div>';
