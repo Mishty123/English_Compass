@@ -478,6 +478,27 @@ body.vt-on { transition: background-color .2s; }
 #ow input[type="text"]:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--teal); }
 #ow input.ok { border-color: var(--sage); background: color-mix(in srgb, var(--sage) 22%, var(--card)); font-weight: 600; }
 #ow input.no { border-color: var(--ochre); background: color-mix(in srgb, var(--ochre) 20%, var(--card)); }
+
+/* Verb Types: accordion navigation on the left (wide screens) */
+.vtside { display: none; }
+@media (min-width: 901px) {
+  #vb-vt .vlay { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 30px; align-items: start; margin-top: 16px; }
+  #vb-vt .vtside { display: block; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  #vb-vt .vmain > .tabs, #vb-vt nav.sub { display: none !important; }
+  #vb-vt .vmain .vtp > p.sm:first-child { margin-top: 0 !important; text-align: left !important; }
+  .vtside .vrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; cursor: pointer; }
+  .vtside .vrow:hover { background: color-mix(in srgb, var(--slate) 8%, transparent); }
+  .vtside .vrow b { display: block; font-family: var(--h); font-weight: 400; font-size: .98rem; line-height: 1.3; }
+  .vtside .vrow b small { font-family: var(--b); font-size: .8rem; font-style: italic; color: var(--muted); }
+  .vtside .vrow > span > small { display: block; font-size: .8rem; font-style: italic; color: var(--muted); margin-top: 2px; }
+  .vtside .vrow i { font-style: normal; color: var(--muted); font-size: 1.1rem; line-height: 1.2; flex: none; }
+  .vtside .vgrp.on > .vrow { background: color-mix(in srgb, var(--teal) 12%, var(--card)); border-radius: 8px 8px 0 0; border-bottom-color: transparent; }
+  .vtside .vkids { display: none; background: color-mix(in srgb, var(--teal) 7%, var(--card)); border-radius: 0 0 8px 8px; padding: 2px 0 8px; border-bottom: 1px solid var(--line); }
+  .vtside .vgrp.on > .vkids { display: block; }
+  .vtside .vkids button { display: block; width: 100%; text-align: left; font: inherit; font-size: .86rem; line-height: 1.35; color: var(--muted); background: none; border: 0; padding: 5px 12px 5px 26px; cursor: pointer; }
+  .vtside .vkids button:hover { color: var(--ink); }
+  .vtside .vkids button[aria-current="true"] { color: var(--ink); font-weight: 600; }
+}
 </style>
 </head>
 <body data-start="p1">
@@ -1705,6 +1726,39 @@ else showVB("pn");
     });
     setTimeout(function () { window.scrollTo(0, st.y || 0); document.documentElement.style.scrollBehavior = ''; }, 80);
   } catch (e) {}
+})();
+
+/* Verb Types: build the left accordion from the existing tabs and section buttons */
+(function(){
+  var pane=document.getElementById('vb-vt');if(!pane)return;
+  var hero=pane.querySelector(':scope > header.hero'),tabs=pane.querySelector(':scope > .tabs');if(!hero||!tabs)return;
+  var lay=document.createElement('div');lay.className='vlay';
+  var side=document.createElement('aside');side.className='vtside';side.setAttribute('aria-label','Verb types');
+  var main=document.createElement('div');main.className='vmain';
+  hero.after(lay);lay.appendChild(side);lay.appendChild(main);
+  while(lay.nextSibling)main.appendChild(lay.nextSibling);
+  var groups=[];
+  tabs.querySelectorAll('button[data-tab]').forEach(function(tb){
+    var k=tb.dataset.tab,g=document.createElement('div');g.className='vgrp';
+    var row=document.createElement('button');row.type='button';row.className='vrow';
+    row.innerHTML='<span>'+tb.querySelector('b').outerHTML+'<small>'+tb.querySelector('b').nextElementSibling.textContent+'</small></span><i aria-hidden="true">+</i>';
+    row.addEventListener('click',function(){tb.click();});
+    var kids=document.createElement('div');kids.className='vkids';
+    var pn=document.getElementById('panel-'+k);
+    pn.querySelectorAll('nav.sub button').forEach(function(sb){
+      var b=document.createElement('button');b.type='button';b.textContent=sb.textContent;b._src=sb;
+      b.addEventListener('click',function(){tb.click();sb.click();});kids.appendChild(b);
+    });
+    g.appendChild(row);g.appendChild(kids);side.appendChild(g);groups.push({g:g,tb:tb,kids:kids,row:row});
+  });
+  function sync(){groups.forEach(function(o){
+    var on=o.tb.getAttribute('aria-selected')==='true';
+    o.g.classList.toggle('on',on);o.row.setAttribute('aria-expanded',on?'true':'false');o.row.lastChild.textContent=on?'\u2212':'+';
+    o.kids.querySelectorAll('button').forEach(function(b){if(b._src.getAttribute('aria-current')==='true')b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  });}
+  var mo=new MutationObserver(sync);
+  pane.querySelectorAll('.tabs button, nav.sub button').forEach(function(b){mo.observe(b,{attributes:true,attributeFilter:['aria-selected','aria-current']});});
+  sync();
 })();
 </script>
 </body>
