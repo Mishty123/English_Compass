@@ -509,10 +509,10 @@ body.vt-on { transition: background-color .2s; }
 .vbt button:hover { color: var(--ink); }
 .vbt button[aria-selected="true"] { background: var(--card) !important; border-color: var(--teal) !important; color: var(--ink); margin-bottom: -1.5px; padding-bottom: 9.5px !important; }
 .vbt button[aria-selected="true"] b { font-style: normal !important; }
-.vbpane header.hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; text-align: left; padding: 14px 20px !important; margin-top: 18px; border-radius: 12px; background: color-mix(in srgb, var(--slate) 9%, var(--card)); }
+.vbpane header.hero { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; text-align: left; padding: 16px 20px !important; margin-top: 18px; border-radius: 12px; background: color-mix(in srgb, var(--slate) 9%, var(--card)); }
 .vbpane header.hero h2 { margin: 0 !important; font-size: clamp(1.3rem, 3.6vw, 1.6rem) !important; }
 .vbpane header.hero .script, .vbpane header.hero .eyebrow { display: none !important; }
-.vbpane header.hero p { flex: 1 1 260px; max-width: 360px !important; margin: 0 !important; font-size: .92rem !important; line-height: 1.45; text-align: left; }
+.vbpane header.hero p { flex: none; max-width: 66ch !important; margin: 0 !important; font-size: .92rem !important; line-height: 1.45; text-align: left; }
 @media (min-width: 901px) { .vlay { margin-top: 18px !important; } .vmain > header.hero, .vmain > .panel > header.hero { margin-top: 0; } }
 @media (max-width: 520px) { .vbt { display: flex !important; } .vbt button { padding: 8px 12px 7px !important; } .vbt button b { font-size: .95rem !important; } }
 </style>
@@ -537,7 +537,7 @@ body.vt-on { transition: background-color .2s; }
 
 <header class="hero">
   <span class="eyebrow">Grammar notes &middot; Verbs</span>
-  <h2>Roles in a verb phrase</h2>
+  <h2>The map of roles</h2>
   <span class="script shine">Finite &amp; Friends</span>
   <p>One map that shows which role carries tense, which roles build aspect and voice, and which role decides the clause pattern.</p>
 </header>
@@ -644,7 +644,7 @@ body.vt-on { transition: background-color .2s; }
 
 <header class="hero">
   <span class="eyebrow">Grammar notes &middot; Verbs</span>
-  <h2>Role-to-Role: who decides what follows</h2>
+  <h2>Helpers and heads</h2>
   <span class="script shine">Helpers &amp; Heads</span>
   <p>Helping verbs set the form of the next verb. The lexical verb, always last, decides what the clause needs.</p>
 </header>
@@ -723,7 +723,7 @@ body.vt-on { transition: background-color .2s; }
 
 <header class="hero">
   <span class="eyebrow">Grammar notes &middot; Verbs</span>
-  <h2>Tense, aspect and voice from the roles</h2>
+  <h2>Time and form</h2>
   <span class="script shine">Time &amp; Form</span>
   <p>Find the finite verb, then see how tense, aspect and voice are built from the whole verb phrase.</p>
 </header>
@@ -819,7 +819,7 @@ body.vt-on { transition: background-color .2s; }
 
 <header class="hero">
   <span class="eyebrow">Grammar notes &middot; Verbs</span>
-  <h2>The big picture: the verb phrase at a glance</h2>
+  <h2>The verb phrase at a glance</h2>
   <span class="script shine">At a Glance</span>
   <p>The roles and their fillers, the finite and non-finite tree, and a one-word quiz.</p>
 </header>
@@ -927,7 +927,7 @@ body.vt-on { transition: background-color .2s; }
 
 <header class="hero">
   <span class="eyebrow">Grammar notes &middot; Verbs</span>
-  <h2>Verb types</h2>
+  <h2>Who does what</h2>
   <span class="script shine">Who does what</span>
   <p>Four tabs: the lexical verb, the helping verbs, and the finite and non-finite forms.</p>
 </header>
