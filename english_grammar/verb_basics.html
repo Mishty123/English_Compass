@@ -668,6 +668,22 @@ footer { margin-top: 48px; }
 #l-dual .gls + .gls { margin-top: 6px; }
 #l-dual .gl.gn { --c: transparent; } #l-dual .gl.gn .gw { border-bottom-color: transparent; color: var(--muted); }
 #l-dual .xn { margin: 6px 0 0; font-size: .88rem; font-style: italic; color: var(--muted); }
+#l-intro .lenses { margin-top: 8px; }
+#l-intro .ln { padding: 26px 0 8px; border-top: 1.5px solid var(--line); }
+#l-intro .lh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#l-intro .lh .bd { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--h); color: #fff; background: var(--tc); }
+#l-intro .lh b { font-family: var(--h); font-weight: 400; font-size: 1.3rem; color: var(--ink); }
+#l-intro .lh .tp { font-size: .82rem; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--tc) 55%, var(--line)); border-radius: 999px; color: var(--tc); font-weight: 700; }
+#l-intro .le { margin: 10px 0 14px; color: var(--muted); max-width: 80ch; }
+#l-intro .le b { color: var(--ink); }
+#l-intro .lc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 44px; border-top: 2px solid color-mix(in srgb, var(--tc) 40%, transparent); padding-top: 12px; }
+#l-intro .xlab { margin: 0 0 6px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+#l-intro ul { list-style: none; margin: 0; padding: 0; }
+#l-intro ul ul { margin: 2px 0 6px; padding-left: 18px; border-left: 2px solid var(--line); }
+#l-intro li { padding: 3px 0; line-height: 1.45; }
+#l-intro .ex li { font-style: italic; }
+#l-intro .ex li b { font-style: normal; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--tc); margin-right: 6px; }
+#l-intro small { font-size: .8em; color: var(--muted); font-style: normal; }
 </style>
 </head>
 <body data-start="p1">
@@ -1052,8 +1068,21 @@ footer { margin-top: 48px; }
 <div class="vtp" id="panel-lexical" role="tabpanel">
 <p class="intro">The lexical verb carries the meaning. It is the last role in the verb phrase.</p>
 
+<section id="l-intro">
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">1</span><h2>Seven lenses on one lexical verb</h2><p>The last role of a verb phrase is the lexical verb. Here is every way to sort it.</p></div>
+<p class="lead2">A single lexical verb can be classified across <b>seven distinct lenses</b>. Each lens asks a different question about the same verb, so one verb can sit in a different category under each.</p>
+<div class="lenses">
+<div class="ln" style="--tc: var(--blue)"><div class="lh"><i class="bd">1</i><b>By clause pattern</b><span class="tp">Complementation</span></div><p class="le"><b>What it examines:</b> What elements must follow the verb to complete the clause.</p><div class="lc"><div><p class="xlab">Categories</p><ul class="ct"><li><b>Intransitive</b> <small>(SV / SVA)</small><ul><li>Impersonal / weather <small>(it + V)</small></li></ul></li><li><b>Transitive</b> <small>(takes an object)</small><ul><li>Monotransitive <small>(SVO)</small></li><li>Ditransitive <small>(SVOO)</small></li><li>Complex transitive <small>(SVOC / SVOA)</small></li><li>Pseudo-transitive / middle <small>(SVO, no passive)</small></li></ul></li><li><b>Ambitransitive / ergative</b> <small>(SV &harr; SVO)</small></li><li><b>Copular / linking</b> <small>(SVC / SVA)</small><ul><li>Ascriptive <small>(describes the subject)</small></li><li>Equative / identifying <small>(renames the subject)</small></li></ul></li></ul></div><div><p class="xlab">Examples</p><ul class="ex"><li><b>Intransitive</b> She <span class="l">slept</span>. <small>(SV)</small> / He <span class="l">lives</span> in Rome. <small>(SVA)</small></li><li><b>Impersonal</b> It <span class="l">rained</span> all night.</li><li><b>Monotransitive</b> She <span class="l">read</span> a book.</li><li><b>Ditransitive</b> She <span class="l">gave</span> him a key.</li><li><b>Complex trans.</b> They <span class="l">named</span> her captain. <small>(SVOC)</small> / She <span class="l">put</span> it there. <small>(SVOA)</small></li><li><b>Pseudo-transitive</b> The coat <span class="l">fits</span> you. / It <span class="l">costs</span> $10. <small>(no passive)</small></li><li><b>Ergative</b> She <span class="l">broke</span> the glass. &harr; The glass <span class="l">broke</span>.</li><li><b>Copular</b> She <span class="l">looks</span> calm. <small>(SVC, ascriptive)</small> / He <span class="l">is</span> the leader. <small>(SVC, equative)</small></li></ul></div></div></div>
+<div class="ln" style="--tc: var(--sage)"><div class="lh"><i class="bd">2</i><b>By special object or verb behaviour</b><span class="tp">Functional subtypes</span></div><p class="le"><b>What it examines:</b> Special ways a verb interacts with its subject, its object or the next clause.</p><div class="lc"><div><p class="xlab">Categories</p><ul class="ct"><li><b>Reflexive</b> <small>(subject = object)</small></li><li><b>Reciprocal</b> <small>(mutual action)</small></li><li><b>Catenative</b> <small>(chains directly with another non-finite verb)</small></li><li><b>Reporting</b> <small>(introduces speech or thought)</small></li><li><b>Causative</b> <small>(makes someone or something act)</small></li><li><b>Cognate-object</b> <small>(a noun echoes the verb)</small></li><li><b>Delexical / light</b> <small>(verb + noun carries the meaning)</small></li></ul></div><div><p class="xlab">Examples</p><ul class="ex"><li><b>Reflexive</b> He <span class="l">prided himself</span> on speed.</li><li><b>Reciprocal</b> They <span class="l">met</span> / <span class="l">embraced</span>.</li><li><b>Catenative</b> She <span class="l">wants to go</span>. / He <span class="l">avoids driving</span>.</li><li><b>Reporting</b> She <span class="l">said</span> / <span class="l">claimed</span> that&hellip;</li><li><b>Causative</b> She <span class="l">made</span> him stay. / We <span class="l">had</span> it fixed.</li><li><b>Cognate</b> She <span class="l">dreamed</span> a strange dream.</li><li><b>Light / delexical</b> <span class="l">take</span> a walk, <span class="l">make</span> a decision, <span class="l">have</span> a look</li></ul></div></div></div>
+<div class="ln" style="--tc: var(--ochre)"><div class="lh"><i class="bd">3</i><b>By meaning</b><span class="tp">Semantic and aspectual</span></div><p class="le"><b>What it examines:</b> Whether the verb denotes a state, an action, a thought or speech.</p><div class="lc"><div><p class="xlab">Categories</p><ul class="ct"><li><b>Dynamic</b> <small>(takes -ing)</small> vs. <b>stative</b> <small>(resists -ing)</small></li><li><b>Five semantic domains</b><ul><li>Material / action <small>(physical doing)</small></li><li>Mental / cognitive <small>(thinking, feeling, sensing)</small></li><li>Relational <small>(being, having, belonging)</small></li><li>Verbal <small>(saying, asking, warning)</small></li><li>Existential <small>(existing, happening)</small></li></ul></li></ul></div><div><p class="xlab">Examples</p><ul class="ex"><li><b>Dynamic</b> run, build, melt <small>(is building)</small></li><li><b>Stative</b> know, own, belong, resemble <small>(knows)</small></li><li><b>Material</b> kick, write, paint</li><li><b>Mental</b> believe, hear, fear</li><li><b>Relational</b> seem, own, contain</li><li><b>Verbal</b> argue, whisper, announce</li><li><b>Existential</b> exist, occur, remain</li></ul></div></div></div>
+<div class="ln" style="--tc: var(--teal)"><div class="lh"><i class="bd">4</i><b>By multi-word structure</b><span class="tp">Phrasal makeup</span></div><p class="le"><b>What it examines:</b> Whether the verb is a single word or a fixed multi-word unit.</p><div class="lc"><div><p class="xlab">Categories</p><ul class="ct"><li><b>Single-word</b> lexical verb</li><li><b>Phrasal verb</b> <small>(verb + adverb particle)</small></li><li><b>Prepositional verb</b> <small>(verb + preposition)</small></li><li><b>Phrasal-prepositional verb</b> <small>(verb + particle + preposition)</small></li><li><b>Fixed verbal idiom</b></li></ul></div><div><p class="xlab">Examples</p><ul class="ex"><li><b>Single-word</b> cancel, investigate</li><li><b>Phrasal</b> turn off, look up <small>(separable with objects)</small></li><li><b>Prepositional</b> look after, depend on <small>(inseparable)</small></li><li><b>Phrasal-prep</b> put up with, look forward to</li><li><b>Idiom</b> kick the bucket, break the ice</li></ul></div></div></div>
+<div class="ln" style="--tc: var(--slate)"><div class="lh"><i class="bd">5</i><b>By word formation</b><span class="tp">Morphological build</span></div><p class="le"><b>What it examines:</b> How the verb stem itself is formed.</p><div class="lc"><div><p class="xlab">Categories</p><ul class="ct"><li><b>Root / simple</b> <small>(base stem)</small></li><li><b>Derived</b> <small>(affixed: -ize, -ify, -ate, -en, en-, re-)</small></li><li><b>Compound</b> <small>(two roots joined)</small></li><li><b>Conversion / zero-derived</b> <small>(a noun or adjective used as a verb)</small></li></ul></div><div><p class="xlab">Examples</p><ul class="ex"><li><b>Root</b> eat, run, sing</li><li><b>Derived</b> simplify, widen, enable, rewrite</li><li><b>Compound</b> babysit, proofread, brainstorm</li><li><b>Conversion</b> to <b>email</b>, to <b>bottle</b>, to <b>clean</b></li></ul></div></div></div>
+<div class="ln" style="--tc: var(--blue)"><div class="lh"><i class="bd">6</i><b>By inflectional form</b><span class="tp">Paradigm shape</span></div><p class="le"><b>What it examines:</b> How V2 (past) and V3 (past participle) are built.</p><div class="lc"><div><p class="xlab">Categories</p><ul class="ct"><li><b>Regular</b> <small>(-ed for both V2 and V3)</small></li><li><b>Irregular</b> <small>(vowel shift, -en, invariant or suppletive)</small></li></ul></div><div><p class="xlab">Examples</p><ul class="ex"><li><b>Regular</b> talk &ndash; talked &ndash; talked</li><li><b>Irregular</b> sing &ndash; sang &ndash; sung / put &ndash; put &ndash; put / go &ndash; went &ndash; gone</li></ul></div></div></div>
+<div class="ln" style="--tc: var(--sage)"><div class="lh"><i class="bd">7</i><b>By role, finiteness and auxiliary overlap</b><span class="tp">Syntactic slot</span></div><p class="le"><b>What it examines:</b> The syntactic slot, and whether the verb can also serve as a helper.</p><div class="lc"><div><p class="xlab">Categories</p><ul class="ct"><li><b>Pure lexical verb</b> <small>(lexical only)</small></li><li><b>Dual-role primary verb</b> <small>(be, have, do: lexical when alone, helper when followed by another verb)</small></li><li><b>Finite Role 1</b> <small>(V1, V5, V2)</small> vs. <b>non-finite last role</b> <small>(V1, V3, V4)</small></li></ul></div><div><p class="xlab">Examples</p><ul class="ex"><li><b>Pure lexical</b> write, eat, think</li><li><b>Dual-role as lexical</b> She <span class="l">has</span> a car. / He <span class="l">did</span> his work. / They <span class="l">are</span> ready.</li><li><b>Dual-role as helper</b> She <span class="l">has</span> eaten. / He <span class="l">did</span> not go. / They <span class="l">are</span> working.</li></ul></div></div></div>
+</div>
+</section>
 <section id="l-needs">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">1</span><h2>Categorizing lexical verbs by clause pattern</h2><p>The patterns are explained on the <a class="go" href="#go-p2-pattern">Role-to-Role page</a>. Here each family is shown with its types and examples.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">2</span><h2>Categorizing lexical verbs by clause pattern</h2><p>The patterns are explained on the <a class="go" href="#go-p2-pattern">Role-to-Role page</a>. Here each family is shown with its types and examples.</p></div>
 
 <p class="lead2">Every lexical verb falls into one of four families, based on how it completes the clause.</p>
 <div class="scroll"><table class="grid-fit fam fam0">
@@ -1067,7 +1096,7 @@ footer { margin-top: 48px; }
 </table></div>
 </section>
 <section id="l-intr">
-  <div class="sh"><span class="no shine" style="--c: var(--sage)">2</span><h2>Intransitive verbs</h2><p>The action or event stays with the subject. No object receives it.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--sage)">3</span><h2>Intransitive verbs</h2><p>The action or event stays with the subject. No object receives it.</p></div>
 <div class="types2">
 <p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="ga">Required adverbial (A)</span><span class="go">Optional adverbial (A)</span></p>
 <div class="ty2"><div class="th2"><i class="bd">A</i><b>Pure intransitive</b><span class="tp">S + V</span><p>Complete on its own. Any extra words are optional modifiers (A) that can be dropped without breaking the sentence.</p></div>
@@ -1094,7 +1123,7 @@ footer { margin-top: 48px; }
 </div>
 </section>
 <section id="l-trans">
-  <div class="sh"><span class="no shine" style="--c: var(--ochre)">3</span><h2>Transitive verbs</h2><p>The verb requires one or more objects (O) to complete its meaning. An action or relationship passes from the subject onto a target or receiver.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--ochre)">4</span><h2>Transitive verbs</h2><p>The verb requires one or more objects (O) to complete its meaning. An action or relationship passes from the subject onto a target or receiver.</p></div>
 <div class="types2">
 <p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="gx">Object (O, Oi, Od)</span><span class="gc">Object complement (C)</span><span class="ga">Required adverbial (A)</span></p>
 <div class="ty2"><div class="th2"><i class="bd">A</i><b>Monotransitive</b><span class="tp">S + V + O</span><p>Takes one direct object (O) that answers <em>what?</em> or <em>whom?</em> after the verb.</p></div>
@@ -1136,7 +1165,7 @@ footer { margin-top: 48px; }
 </div>
 </section>
 <section id="l-ambi">
-  <div class="sh"><span class="no shine" style="--c: var(--teal)">4</span><h2>Ambitransitive / Ergative verbs</h2><p>These verbs work in both transitive and intransitive patterns without changing form. The two subtypes differ in which noun stays in the subject slot.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--teal)">5</span><h2>Ambitransitive / Ergative verbs</h2><p>These verbs work in both transitive and intransitive patterns without changing form. The two subtypes differ in which noun stays in the subject slot.</p></div>
 <div class="types2">
 <p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="gx">Object (O)</span><span class="go">Optional adverbial (A)</span></p>
 <div class="ty2"><div class="th2"><i class="bd">A</i><b>Ergative verbs</b><span class="tp">O becomes S</span><p>Cause vs. spontaneous change. In the transitive version a causer (S) acts on an object (O). In the intransitive version that same object moves into the subject slot (S) to show the change happening on its own, without the passive (<em>was broken</em>).</p></div>
@@ -1160,7 +1189,7 @@ footer { margin-top: 48px; }
 </div>
 </section>
 <section id="l-cop">
-  <div class="sh"><span class="no shine" style="--c: var(--slate)">5</span><h2>Copular / Linking verbs</h2><p>Instead of passing an action to an object (O), a copular verb works like an equals sign. It links the subject (S) to a subject complement (C), an adjective or noun phrase that describes or renames the subject, or to an adverbial (A) that places the subject in space or time.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--slate)">6</span><h2>Copular / Linking verbs</h2><p>Instead of passing an action to an object (O), a copular verb works like an equals sign. It links the subject (S) to a subject complement (C), an adjective or noun phrase that describes or renames the subject, or to an adverbial (A) that places the subject in space or time.</p></div>
 <div class="types2">
 <p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="gc">Subject complement (C)</span><span class="ga">Required adverbial (A)</span></p>
 <div class="ty2"><div class="th2"><i class="bd">A</i><b>Ascriptive copular</b><span class="tp">S + V + C</span><p>Describes a quality, state or change. It links the subject (S) to an adjective or a non-identifying noun phrase (C) that gives the subject a trait, a sensory quality or a resulting state.</p></div>
@@ -1189,7 +1218,7 @@ footer { margin-top: 48px; }
 </div>
 <div class="cols2" style="margin-top:14px"><div class="card" style="--c: var(--blue)"><span class="lbl" style="--c: var(--blue)">Linking verbs</span><p>A linking verb connects the subject to a description. The commonest are <em>be, seem, become, look, feel, sound, taste, smell, appear, remain, get</em> and <em>turn</em>.</p><p class="eg">She <span class="l">seems</span> tired. The cake <span class="l">smells</span> good.</p></div></div><p class="nt key nt-lg"><span class="nt-l">Key point</span><b>Complement and object are not the same thing.</b> A complement describes or renames the subject (after a linking verb). An object receives the action (after a transitive verb).</p></section>
 <section id="l-dual">
-  <div class="sh"><span class="no shine" style="--c: var(--ochre)">6</span><h2>Dual-family verbs</h2><p>Many verbs belong to more than one family, depending on how the sentence uses them. Each verb is shown with its main use first and its other uses after it.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--ochre)">7</span><h2>Dual-family verbs</h2><p>Many verbs belong to more than one family, depending on how the sentence uses them. Each verb is shown with its main use first and its other uses after it.</p></div>
 <p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="gx">Object (O)</span><span class="gc">Complement (C)</span><span class="ga">Required adverbial (A)</span><span class="go">Optional adverbial (A)</span></p>
 <div class="types2">
 <div class="ty2"><div class="th2"><i class="bd">1</i><b>Intransitive first</b><span class="tp">3 verbs</span><p>Verbs whose main use is intransitive. Their second pattern is shown under each one.</p></div>
@@ -1225,7 +1254,7 @@ footer { margin-top: 48px; }
 </div>
 </section>
 <section id="l-diag">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">7</span><h2>Quick diagnostic</h2><p>Ask these questions about the verb in the clause to find its family.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">8</span><h2>Quick diagnostic</h2><p>Ask these questions about the verb in the clause to find its family.</p></div>
 <div class="scroll"><table class="grid-fit fam fam0">
   <thead><tr><th>Ask yourself</th><th>It is</th><th>Example</th></tr></thead>
   <tbody>
@@ -1242,7 +1271,7 @@ footer { margin-top: 48px; }
 
 
 <section id="l-meaning">
-  <div class="sh"><span class="no shine" style="--c: var(--sage)">8</span><h2>By meaning: action or state</h2><p>Ask whether you can act it out. If you can, it is an action verb.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--sage)">9</span><h2>By meaning: action or state</h2><p>Ask whether you can act it out. If you can, it is an action verb.</p></div>
 <div class="scroll"><table class="grid-fit">
   <thead><tr><th>Type</th><th>What it shows</th><th>Continuous form?</th><th>Examples</th></tr></thead>
   <tbody>
@@ -1261,7 +1290,7 @@ footer { margin-top: 48px; }
 </section>
 
 <section id="l-struct">
-  <div class="sh"><span class="no shine" style="--c: var(--ochre)">9</span><h2>By structure: phrasal and causative</h2><p>Some lexical verbs are built from more than one word, or make someone else act.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--ochre)">10</span><h2>By structure: phrasal and causative</h2><p>Some lexical verbs are built from more than one word, or make someone else act.</p></div>
 <h3>Phrasal verbs <small>(verb + particle)</small></h3><p>A phrasal verb is a verb with a small word such as <em>up, down, off, out, after</em>. Together they have one meaning, often different from the verb alone.</p><div class="scroll"><table class="grid-fit">
   <thead><tr><th>Kind</th><th>What it does</th><th>Example</th></tr></thead>
   <tbody>
@@ -1281,7 +1310,7 @@ footer { margin-top: 48px; }
 </section>
 
 <section id="l-form">
-  <div class="sh"><span class="no shine" style="--c: var(--teal)">10</span><h2>By form: regular or irregular</h2><p>The five forms of a verb are V1 to V5. A regular verb adds -ed. An irregular verb changes in its own way.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--teal)">11</span><h2>By form: regular or irregular</h2><p>The five forms of a verb are V1 to V5. A regular verb adds -ed. An irregular verb changes in its own way.</p></div>
 <div class="scroll"><table class="grid-fit">
   <thead><tr><th>Form</th><th>Name</th><th>Regular: walk</th><th>Irregular: write</th></tr></thead>
   <tbody>
@@ -1295,7 +1324,7 @@ footer { margin-top: 48px; }
 </section>
 
 <section id="l-overlap">
-  <div class="sh"><span class="no shine" style="--c: var(--slate)">11</span><h2>How the types overlap</h2><p>One verb belongs to every group at once. Read each row across.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--slate)">12</span><h2>How the types overlap</h2><p>One verb belongs to every group at once. Read each row across.</p></div>
 <div class="scroll"><table class="big">
   <thead><tr><th>Verb</th><th>By what follows them</th><th>By meaning: action or state</th><th>By structure: phrasal and causative</th><th>By form: regular or irregular</th></tr></thead>
   <tbody>
@@ -1313,7 +1342,7 @@ footer { margin-top: 48px; }
 </section>
 
 <section id="l-quiz">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">12</span><h2>Quiz: what does this verb need?</h2><p>Tap the verb to change its label. Then press Check.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">13</span><h2>Quiz: what does this verb need?</h2><p>Tap the verb to change its label. Then press Check.</p></div>
 <div class="qlist" id="lq"><div class="qrow"><span>The baby</span><button type="button" class="qb" data-s="0" data-a="1">slept<small>?</small></button><span>.</span></div><div class="qrow"><span>She</span><button type="button" class="qb" data-s="0" data-a="2">kicked<small>?</small></button><span>the ball.</span></div><div class="qrow"><span>He</span><button type="button" class="qb" data-s="0" data-a="3">gave<small>?</small></button><span>her a book.</span></div><div class="qrow"><span>The soup</span><button type="button" class="qb" data-s="0" data-a="4">is<small>?</small></button><span>hot.</span></div><div class="qrow"><span>They</span><button type="button" class="qb" data-s="0" data-a="5">made<small>?</small></button><span>him captain.</span></div><div class="qrow"><span>The sun</span><button type="button" class="qb" data-s="0" data-a="1">rose<small>?</small></button><span>early.</span></div><div class="qrow"><span>She</span><button type="button" class="qb" data-s="0" data-a="4">looks<small>?</small></button><span>happy.</span></div><div class="qrow"><span>I</span><button type="button" class="qb" data-s="0" data-a="3">sent<small>?</small></button><span>Ben a message.</span></div></div><div class="qbar"><button type="button" class="btn" id="lq-check">Check</button><button type="button" class="btn" id="lq-reset">Start again</button><span class="qscore" id="lq-score"></span></div>
 </section>
 </div>
@@ -1758,7 +1787,7 @@ else showVB("pn");
 <script>
 /* Left menu: builds the accordion and switches pages and sections itself */
 (function () {
-  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "Role fillers"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-needs", "label": "By clause pattern"}, {"id": "l-intr", "label": "Intransitive verbs", "sub": 1}, {"id": "l-trans", "label": "Transitive verbs", "sub": 1}, {"id": "l-ambi", "label": "Ambitransitive / Ergative verbs", "sub": 1}, {"id": "l-cop", "label": "Copular / Linking verbs", "sub": 1}, {"id": "l-dual", "label": "Dual-family verbs", "sub": 1}, {"id": "l-diag", "label": "Quick diagnostic", "sub": 1}, {"id": "l-meaning", "label": "By meaning: action or state"}, {"id": "l-struct", "label": "By structure: phrasal and causative"}, {"id": "l-form", "label": "By form: regular or irregular"}, {"id": "l-overlap", "label": "How the types overlap"}, {"id": "l-quiz", "label": "Quiz: what does this verb need?"}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
+  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "Role fillers"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-intro", "label": "Intro"}, {"id": "l-needs", "label": "By clause pattern"}, {"id": "l-intr", "label": "Intransitive verbs", "sub": 1}, {"id": "l-trans", "label": "Transitive verbs", "sub": 1}, {"id": "l-ambi", "label": "Ambitransitive / Ergative verbs", "sub": 1}, {"id": "l-cop", "label": "Copular / Linking verbs", "sub": 1}, {"id": "l-dual", "label": "Dual-family verbs", "sub": 1}, {"id": "l-diag", "label": "Quick diagnostic", "sub": 1}, {"id": "l-meaning", "label": "By meaning: action or state"}, {"id": "l-struct", "label": "By structure: phrasal and causative"}, {"id": "l-form", "label": "By form: regular or irregular"}, {"id": "l-overlap", "label": "How the types overlap"}, {"id": "l-quiz", "label": "Quiz: what does this verb need?"}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
   var cur = { pn: 'p1', vt: 'lexical' }, closed = { pn: false, vt: false }, secOf = {}, groups = { pn: [], vt: [] };
   var KEYS = { pn: 'p1 p2 p3 p4'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
   var $ = function (id) { return document.getElementById(id); };
