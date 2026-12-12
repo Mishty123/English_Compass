@@ -221,7 +221,7 @@ button:focus-visible, a:focus-visible, .s:focus-visible { outline: 3px solid var
 .asp { min-width: 720px; }
 .asp td { line-height: 1.7; }
 .bef { min-width: 640px; }
-.hlp { min-width: 700px; table-layout: fixed; }
+.hlp { min-width: 0; max-width: 640px; table-layout: fixed; }
 .hlp tbody th small.blk, .hlp td small.blk { display: block; margin-top: 3px; line-height: 1.35; }
 .hlp tbody th { white-space: normal; }
 .hlp thead th { white-space: normal; }
@@ -666,15 +666,15 @@ footer { margin-top: 48px; }
 <section id="helpers">
   <div class="sh"><span class="no shine" style="--c: var(--ochre)">1</span><h2>A helper decides the form of the next verb</h2></div>
   <div class="scroll"><table class="hlp">
-    <colgroup><col style="width:35%"><col style="width:16%"><col style="width:23%"><col style="width:26%"></colgroup>
-    <thead><tr><th>Helper</th><th class="ctr">Forces the next verb into</th><th>Builds</th><th>Example</th></tr></thead>
+    <colgroup><col style="width:60%"><col style="width:40%"></colgroup>
+    <thead><tr><th>Helper</th><th class="ctr">Forces the next verb into</th></tr></thead>
     <tbody>
-      <tr><th>Modal<small class="blk">can, could, may, might, will, would, shall, should, must</small></th><td class="ctr"><span class="n">V1</span><small class="blk">bare infinitive</small></td><td>ability, possibility, duty, future (<em>will</em>)</td><td><span class="eg">She <span class="f">can</span> <span class="n">swim</span>.<br>He <span class="f">will</span> <span class="n">go</span>.</span></td></tr>
-      <tr><th>have / has / had<small class="blk">perfect <em>have</em></small></th><td class="ctr"><span class="n">V3</span></td><td>perfect aspect</td><td><span class="eg">She <span class="f">has</span> <span class="n">finished</span>.</span></td></tr>
-      <tr><th>be<small class="blk">continuous <em>be</em> &middot; am, is, are, was, were</small></th><td class="ctr"><span class="n">V4</span></td><td>continuous aspect</td><td><span class="eg">She <span class="f">is</span> <span class="n">eating</span>.</span></td></tr>
-      <tr><th>be<small class="blk">passive <em>be</em> &middot; am, is, are, was, were</small></th><td class="ctr"><span class="n">V3</span></td><td>passive voice</td><td><span class="eg">The cake <span class="f">was</span> <span class="n">eaten</span>.</span></td></tr>
-      <tr><th>be + be<small class="blk">both in one phrase: continuous <em>be</em>, then passive <em>be</em></small></th><td class="ctr"><span class="n">V4</span>, then <span class="n">V3</span></td><td>continuous passive</td><td><span class="eg">The room <span class="f">is</span> <span class="n">being</span> <span class="l">cleaned</span>.<small class="blk">is = continuous (+ V4 <em>being</em>)<br>being = passive (+ V3 <em>cleaned</em>)</small></span></td></tr>
-      <tr><th>do / does / did<small class="blk">support helper</small></th><td class="ctr"><span class="n">V1</span></td><td>questions, negatives, emphasis</td><td><span class="eg"><span class="f">Does</span> she <span class="n">play</span>?<br>She <span class="f">did</span> not <span class="n">go</span>.</span></td></tr>
+      <tr><th>Modal<small class="blk">can, could, may, might, will, would, shall, should, must</small></th><td class="ctr"><span class="n">V1</span><small class="blk">bare infinitive</small></td></tr>
+      <tr><th>have / has / had<small class="blk">perfect <em>have</em></small></th><td class="ctr"><span class="n">V3</span></td></tr>
+      <tr><th>be<small class="blk">continuous <em>be</em> &middot; am, is, are, was, were</small></th><td class="ctr"><span class="n">V4</span></td></tr>
+      <tr><th>be<small class="blk">passive <em>be</em> &middot; am, is, are, was, were</small></th><td class="ctr"><span class="n">V3</span></td></tr>
+      <tr><th>be + be<small class="blk">both in one phrase: continuous <em>be</em>, then passive <em>be</em></small></th><td class="ctr"><span class="n">V4</span>, then <span class="n">V3</span></td></tr>
+      <tr><th>do / does / did<small class="blk">support helper</small></th><td class="ctr"><span class="n">V1</span></td></tr>
     </tbody>
   </table></div>
 
