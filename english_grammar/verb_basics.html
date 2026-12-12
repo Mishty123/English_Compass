@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verb Basics · Verb Phrase Anatomy and Verb Types</title>
+<title>Verb Basics · Big Picture and Verb Types</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600;1,700&family=Yeseva+One&display=swap">
@@ -1287,6 +1287,13 @@ footer { margin-top: 48px; }
 @media (max-width: 560px) { #l-rverb .dgm .nd.vb .al, #l-rverb .vcm { margin-left: 0; } }
 #panel-lexical { --blue: #936467; --ochre: #72533f; --sage: #485f43; }
 @media (prefers-color-scheme: dark) { #panel-lexical { --blue: #dba9ac; --ochre: #d4ab8a; --sage: #a9c9a1; } }
+#panel-p4 .cs-mh, #panel-p4 .cs-mr { grid-template-columns: minmax(0, 1fr) 31em; }
+#panel-p4 .cs-bx { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 640px) { #panel-p4 .cs-mh, #panel-p4 .cs-mr { grid-template-columns: minmax(0, 1fr); } #panel-p4 .cs-bx span:only-child { grid-column: span 2; } #panel-p4 .cs-bx { gap: 4px; } #panel-p4 .cs-bx span { font-size: .8rem; padding: 6px 1px; } }
+.vbpane header.hero .stk { margin: 2px 0 0; padding-left: 1.2rem; font-size: .92rem; line-height: 1.5; text-align: left; max-width: 80ch; }
+.vbpane header.hero .stk li { margin: 2px 0; }
+.vbpane header.hero .stk { box-sizing: border-box; width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.vbpane header.hero .stkh { margin: 8px 0 0 !important; }
 </style>
 </head>
 <body data-start="p1">
@@ -1302,7 +1309,7 @@ footer { margin-top: 48px; }
   <p>Two parts in one page: how a verb phrase is built, and the kinds of verbs that fill it.</p>
 </header>
 </div>
-<div class="vbt" role="tablist" aria-label="Verb Basics"><button type="button" role="tab" id="vbt-pn" data-vb="pn" aria-selected="true"><b><span>1</span>Verb Phrase Anatomy</b><small>roles, what follows, tense, aspect and voice</small></button><button type="button" role="tab" id="vbt-vt" data-vb="vt" aria-selected="false"><b><span>2</span>Verb Types</b><small>lexical, helping, finite and non-finite</small></button></div>
+<div class="vbt" role="tablist" aria-label="Verb Basics"><button type="button" role="tab" id="vbt-pn" data-vb="pn" aria-selected="true"><b><span>1</span>Big Picture</b><small>roles, what follows, tense, aspect and voice</small></button><button type="button" role="tab" id="vbt-vt" data-vb="vt" aria-selected="false"><b><span>2</span>Verb Types</b><small>lexical, helping, finite and non-finite</small></button></div>
 </div>
 
 <div class="vbpane" id="vb-pn" role="tabpanel">
@@ -1565,9 +1572,19 @@ footer { margin-top: 48px; }
 
 <header class="hero">
   <span class="eyebrow">Grammar notes &middot; Verbs</span>
-  <h2>The verb phrase at a glance</h2>
-  <span class="script shine">At a Glance</span>
-  <p>The roles and their fillers, the finite and non-finite tree, and a one-word quiz.</p>
+  <h2>Complete 5-Role Stacking Chart</h2>
+  <ul class="stk">
+    <li><b>Fixed left-to-right order:</b> <b><em>Modal</em></b> → <b><em>Perfect have</em></b> → <b><em>Continuous be</em></b> → <b><em>Passive be</em></b> → <b><em>Main lexical verb</em></b></li>
+    <li><b>Finiteness rule:</b> Role 1 is always finite (<b><em>V1</em></b>, <b><em>V5</em></b> or <b><em>V2</em></b>). Roles 2 to 5 are always non-finite (<b><em>V1</em></b>, <b><em>V3</em></b> or <b><em>V4</em></b>).</li>
+  </ul>
+  <p class="stkh"><b>17 combinations in total</b></p>
+  <ul class="stk">
+    <li><b>1-role:</b> 1 pattern (lexical verb alone)</li>
+    <li><b>2-role:</b> 5 patterns (<b><em>do</em></b>, <b><em>Modal</em></b>, <b><em>Perfect</em></b>, <b><em>Continuous</em></b>, <b><em>Passive</em></b>)</li>
+    <li><b>3-role:</b> 6 patterns (every pair from Modal, Perfect, Continuous and Passive, in left-to-right order)</li>
+    <li><b>4-role:</b> 4 patterns (every triple from those 4 helpers, in order)</li>
+    <li><b>5-role:</b> 1 pattern (all 4 helpers + lexical verb)</li>
+  </ul>
 </header>
 
 <section id="p4-keys">
@@ -1576,7 +1593,7 @@ footer { margin-top: 48px; }
   <div class="cs-card cs-wide" style="--c: var(--blue)">
     <h3>Roles and their fillers</h3>
     <div class="cs-map">
-      <div class="cs-mh"><span></span><div class="cs-bx"><b>Role 1</b><b>Role 2</b><b>Role 3</b><b>Role 4</b></div></div>
+      <div class="cs-mh"><span></span><div class="cs-bx"><b>Role 1</b><b>Role 2</b><b>Role 3</b><b>Role 4</b><b>Role 5</b></div></div>
       <div class="cs-mg">One role</div>
       <div class="cs-mr"><div class="cs-ml"><b>Lexical verb alone</b> <small>simple present and past</small><i>She eats. She ate.</i></div><div class="cs-bx"><span>V1 / V5 / V2</span></div></div>
       <div class="cs-mg">Two roles</div>
@@ -1596,6 +1613,9 @@ footer { margin-top: 48px; }
       <div class="cs-mr"><div class="cs-ml"><b>Perfect continuous passive</b> <small>rare</small><i>It has been being cleaned.</i></div><div class="cs-bx"><span>have</span><span>been</span><span>being</span><span>V3</span></div></div>
       <div class="cs-mr"><div class="cs-ml"><b>Modal perfect continuous</b> <small>a guess about an ongoing past action</small><i>She may have been eating.</i></div><div class="cs-bx"><span>modal</span><span>have</span><span>been</span><span>V4</span></div></div>
       <div class="cs-mr"><div class="cs-ml"><b>Modal perfect passive</b> <small>a guess, subject receives</small><i>It may have been eaten.</i></div><div class="cs-bx"><span>modal</span><span>have</span><span>been</span><span>V3</span></div></div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal continuous passive</b> <small>possibility in progress, subject receives</small><i>It may be being cleaned.</i></div><div class="cs-bx"><span>modal</span><span>be</span><span>being</span><span>V3</span></div></div>
+      <div class="cs-mg">Five roles</div>
+      <div class="cs-mr"><div class="cs-ml"><b>Modal perfect continuous passive</b> <small>all four helpers, rare</small><i>It may have been being cleaned.</i></div><div class="cs-bx"><span>modal</span><span>have</span><span>been</span><span>being</span><span>V3</span></div></div>
     </div>
     <p class="cs-tip">The last box is always the lexical verb. A passive always ends in <span class="n">V3</span>.</p>
   </div>
@@ -2282,7 +2302,7 @@ else showVB("pn");
 <script>
 /* Left menu: builds the accordion and switches pages and sections itself */
 (function () {
-  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "Role fillers"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-intro", "label": "Intro"}, {"id": "l-needs", "label": "By clause pattern"}, {"id": "l-iverb", "label": "Verbs by clause pattern", "sub": 1}, {"id": "l-func", "label": "By functional subtypes"}, {"id": "l-fverb", "label": "Verbs by subtype", "sub": 1}, {"id": "l-mean", "label": "By meaning"}, {"id": "l-mverb", "label": "Verbs by meaning", "sub": 1}, {"id": "l-multi", "label": "By multi-word structure"}, {"id": "l-wverb", "label": "Verbs by structure", "sub": 1}, {"id": "l-word", "label": "By word formation"}, {"id": "l-xverb", "label": "Verbs by formation", "sub": 1}, {"id": "l-infl", "label": "By inflectional form"}, {"id": "l-yverb", "label": "Verbs by form", "sub": 1}, {"id": "l-role", "label": "By role and finiteness"}, {"id": "l-rverb", "label": "Verbs by role", "sub": 1}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
+  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "5-Role Stacking Chart"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-intro", "label": "Intro"}, {"id": "l-needs", "label": "By clause pattern"}, {"id": "l-iverb", "label": "Verbs by clause pattern", "sub": 1}, {"id": "l-func", "label": "By functional subtypes"}, {"id": "l-fverb", "label": "Verbs by subtype", "sub": 1}, {"id": "l-mean", "label": "By meaning"}, {"id": "l-mverb", "label": "Verbs by meaning", "sub": 1}, {"id": "l-multi", "label": "By multi-word structure"}, {"id": "l-wverb", "label": "Verbs by structure", "sub": 1}, {"id": "l-word", "label": "By word formation"}, {"id": "l-xverb", "label": "Verbs by formation", "sub": 1}, {"id": "l-infl", "label": "By inflectional form"}, {"id": "l-yverb", "label": "Verbs by form", "sub": 1}, {"id": "l-role", "label": "By role and finiteness"}, {"id": "l-rverb", "label": "Verbs by role", "sub": 1}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
   var cur = { pn: 'p1', vt: 'lexical' }, closed = { pn: false, vt: false }, secOf = {}, groups = { pn: [], vt: [] };
   var KEYS = { pn: 'p1 p2 p3 p4'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
   var $ = function (id) { return document.getElementById(id); };
@@ -2344,7 +2364,7 @@ else showVB("pn");
       groups[kind].push({ k: o.k, g: g, row: row, sign: sign, kids: kb });
     });
   }
-  build('pn', 'vb-pn', 'Verb Phrase Anatomy');
+  build('pn', 'vb-pn', 'Big Picture');
   build('vt', 'vb-vt', 'Verb types');
   ['pn', 'vt'].forEach(function (kind) { KEYS[kind].forEach(function (k) { var pn = $('panel-' + k), f = pn.querySelector('section'); if (f) setSec(pn, f.id); }); });
 
