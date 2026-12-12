@@ -572,6 +572,26 @@ footer { margin-top: 48px; }
 #l-needs .ty , #l-intr .ty , #l-trans .ty , #l-ambi .ty , #l-cop .ty , #l-diag .ty  { grid-template-rows: auto 1fr; align-items: start; }
 #l-needs .ty > p , #l-intr .ty > p , #l-trans .ty > p , #l-ambi .ty > p , #l-cop .ty > p , #l-diag .ty > p  { margin-top: 0; }
 #l-needs .ty .th , #l-intr .ty .th , #l-trans .ty .th , #l-ambi .ty .th , #l-cop .ty .th , #l-diag .ty .th  { margin-bottom: 6px; }
+#l-intr .types2 { margin: 6px 0 0; }
+#l-intr .ty2 { border-top: 1px solid var(--line); padding: 18px 0 8px; }
+#l-intr .th2 b { font-family: var(--h); font-weight: 400; font-size: 1.15rem; color: var(--teal); margin-right: 10px; }
+#l-intr .th2 .tp { font-style: italic; color: var(--muted); font-size: .9rem; }
+#l-intr .th2 p { margin: 4px 0 8px; max-width: 80ch; }
+#l-intr .xr { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); gap: 4px 28px; padding: 9px 0; border-top: 1px solid var(--line); align-items: start; }
+#l-intr .xs { margin: 0; font-style: italic; font-size: 1.04rem; }
+#l-intr .xb { min-width: 0; }
+#l-intr .xt { display: flex; flex-wrap: wrap; gap: 6px; }
+#l-intr .xw { margin: 5px 0 0; font-size: .92rem; color: var(--muted); }
+#l-intr .rt { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 999px; padding: 1px 11px 2px; font-size: .88rem; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
+#l-intr .rt i { font-style: italic; color: var(--ink); }
+#l-intr .rt b { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+#l-intr .rt u { text-decoration: none; text-transform: none; letter-spacing: 0; font-weight: 400; }
+#l-intr .rt small { font-size: .75em; color: var(--muted); }
+#l-intr .rt.tgs { --c: var(--blue); } #l-intr .rt.tgv { --c: var(--teal); } #l-intr .rt.tga { --c: var(--sage); }
+#l-intr .rt.tgo { --c: var(--muted); background: transparent; }
+@media (max-width: 760px) { #l-intr .xr { grid-template-columns: 1fr; } }
+#l-intr .rt { white-space: nowrap; display: inline-flex !important; flex-direction: row; align-items: baseline; line-height: 1.5; }
+#l-intr .rt b { display: inline !important; margin: 0; }
 </style>
 </head>
 <body data-start="p1">
@@ -972,11 +992,30 @@ footer { margin-top: 48px; }
 </section>
 <section id="l-intr">
   <div class="sh"><span class="no shine" style="--c: var(--sage)">2</span><h2>Intransitive verbs</h2><p>The action or event stays with the subject. No object receives it.</p></div>
-<div class="types">
-  <div class="ty"><div class="th"><b>Pure intransitive</b><span class="tp">S + V</span></div><p>Complete on its own. Extra words are optional: time, manner or place.</p><ul><li>She <span class="l">slept</span>.</li><li>The baby <span class="l">laughed</span> (loudly).</li><li>Everyone <span class="l">arrived</span> (early).</li><li>The flowers <span class="l">bloomed</span> (in spring).</li><li>Old habits <span class="l">die</span> hard.</li></ul></div>
-  <div class="ty"><div class="th"><b>Intransitive + required adverbial</b><span class="tp">S + V + A</span></div><p>Needs a place, direction or duration to feel complete.</p><ul><li>He <span class="l">lives</span> in Rome. <small>(not complete: &ldquo;He lives.&rdquo;)</small></li><li>The meeting <span class="l">lasted</span> two hours.</li><li>The train <span class="l">headed</span> north.</li><li>She <span class="l">leaned</span> against the wall.</li><li>The path <span class="l">leads</span> to the river.</li></ul></div>
-  <div class="ty"><div class="th"><b>Impersonal / weather</b><span class="tp">it + V</span></div><p>Takes a dummy <em>it</em> as the subject, with no real arguments.</p><ul><li>It <span class="l">rained</span> all night.</li><li>It <span class="l">snowed</span> yesterday.</li><li>It <span class="l">thundered</span> in the distance.</li><li>It <span class="l">hailed</span> for ten minutes.</li><li>It <span class="l">drizzled</span> all morning.</li></ul></div>
-</div></section>
+<div class="types2">
+<div class="ty2"><div class="th2"><b>A. Pure intransitive</b><span class="tp">S + V</span><p>Complete on its own. Any extra words are optional modifiers (A) that can be dropped without breaking the sentence.</p></div>
+<div class="xr"><p class="xs">She <span class="l">slept</span>.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>She</i><b>S</b></span><span class="rt tgv"><i>slept</i><b>V</b></span></div><p class="xw">Sleeping happens inside the subject. You cannot &ldquo;sleep something.&rdquo;</p></div></div>
+<div class="xr"><p class="xs">The baby <span class="l">laughed</span> (loudly).</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The baby</i><b>S</b></span><span class="rt tgv"><i>laughed</i><b>V</b></span><span class="rt tgo"><i>loudly</i><b>A <u>optional</u></b></span></div><p class="xw">&ldquo;The baby laughed&rdquo; is already complete. <em>loudly</em> only adds manner.</p></div></div>
+<div class="xr"><p class="xs">Everyone <span class="l">arrived</span> (early).</p><div class="xb"><div class="xt"><span class="rt tgs"><i>Everyone</i><b>S</b></span><span class="rt tgv"><i>arrived</i><b>V</b></span><span class="rt tgo"><i>early</i><b>A <u>optional</u></b></span></div><p class="xw">Arriving needs no object. &ldquo;Everyone arrived&rdquo; stands alone.</p></div></div>
+<div class="xr"><p class="xs">The flowers <span class="l">bloomed</span> (in spring).</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The flowers</i><b>S</b></span><span class="rt tgv"><i>bloomed</i><b>V</b></span><span class="rt tgo"><i>in spring</i><b>A <u>optional</u></b></span></div><p class="xw">Blooming is a self-contained event in the subject.</p></div></div>
+<div class="xr"><p class="xs">Old habits <span class="l">die</span> hard.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>Old habits</i><b>S</b></span><span class="rt tgv"><i>die</i><b>V</b></span><span class="rt tgo"><i>hard</i><b>A <u>optional</u></b></span></div><p class="xw">Dying needs no receiver. &ldquo;Old habits die&rdquo; is a complete core clause.</p></div></div>
+</div>
+<div class="ty2"><div class="th2"><b>B. Intransitive + required adverbial</b><span class="tp">S + V + A</span><p>No object (O), but it needs a place, direction or duration phrase (A) to make sense.</p></div>
+<div class="xr"><p class="xs">He <span class="l">lives</span> in Rome.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>He</i><b>S</b></span><span class="rt tgv"><i>lives</i><b>V</b></span><span class="rt tga"><i>in Rome</i><b>A <u>required</u></b></span></div><p class="xw">Drop <em>in Rome</em> and &ldquo;He lives&rdquo; means &ldquo;he is alive,&rdquo; not &ldquo;he resides.&rdquo;</p></div></div>
+<div class="xr"><p class="xs">The meeting <span class="l">lasted</span> two hours.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The meeting</i><b>S</b></span><span class="rt tgv"><i>lasted</i><b>V</b></span><span class="rt tga"><i>two hours</i><b>A <u>required</u></b></span></div><p class="xw"><em>two hours</em> measures duration. It is not an object: you cannot passivize it into &ldquo;Two hours were lasted.&rdquo;</p></div></div>
+<div class="xr"><p class="xs">The train <span class="l">headed</span> north.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The train</i><b>S</b></span><span class="rt tgv"><i>headed</i><b>V</b></span><span class="rt tga"><i>north</i><b>A <u>required</u></b></span></div><p class="xw"><em>headed</em> needs a direction. &ldquo;The train headed&rdquo; feels unfinished.</p></div></div>
+<div class="xr"><p class="xs">She <span class="l">leaned</span> against the wall.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>She</i><b>S</b></span><span class="rt tgv"><i>leaned</i><b>V</b></span><span class="rt tga"><i>against the wall</i><b>A <u>required</u></b></span></div><p class="xw">Leaning needs a supporting surface (A), not a direct object.</p></div></div>
+<div class="xr"><p class="xs">The path <span class="l">leads</span> to the river.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The path</i><b>S</b></span><span class="rt tgv"><i>leads</i><b>V</b></span><span class="rt tga"><i>to the river</i><b>A <u>required</u></b></span></div><p class="xw">In this sense, <em>leads</em> needs a destination to complete the clause.</p></div></div>
+</div>
+<div class="ty2"><div class="th2"><b>C. Impersonal / weather verbs</b><span class="tp">it + V</span><p>Takes a dummy <em>it</em> in the subject slot, with no object. <em>It</em> refers to no real thing, and weather events have no doer and no receiver. The verb alone carries the event.</p></div>
+<div class="xr"><p class="xs">It <span class="l">rained</span> all night.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>rained</i><b>V</b></span><span class="rt tgo"><i>all night</i><b>A <u>optional</u></b></span></div><p class="xw">Complete with just &ldquo;It rained.&rdquo;</p></div></div>
+<div class="xr"><p class="xs">It <span class="l">snowed</span> yesterday.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>snowed</i><b>V</b></span><span class="rt tgo"><i>yesterday</i><b>A <u>optional</u></b></span></div><p class="xw">Time adverb only.</p></div></div>
+<div class="xr"><p class="xs">It <span class="l">thundered</span> in the distance.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>thundered</i><b>V</b></span><span class="rt tgo"><i>in the distance</i><b>A <u>optional</u></b></span></div><p class="xw">Place phrase only.</p></div></div>
+<div class="xr"><p class="xs">It <span class="l">hailed</span> for ten minutes.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>hailed</i><b>V</b></span><span class="rt tgo"><i>for ten minutes</i><b>A <u>optional</u></b></span></div><p class="xw">Duration only.</p></div></div>
+<div class="xr"><p class="xs">It <span class="l">drizzled</span> all morning.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>drizzled</i><b>V</b></span><span class="rt tgo"><i>all morning</i><b>A <u>optional</u></b></span></div><p class="xw">Time phrase only.</p></div></div>
+</div>
+</div>
+</section>
 <section id="l-trans">
   <div class="sh"><span class="no shine" style="--c: var(--ochre)">3</span><h2>Transitive verbs</h2><p>The verb needs one or more objects to complete its meaning.</p></div>
 <div class="types">
