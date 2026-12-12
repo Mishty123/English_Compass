@@ -1477,7 +1477,7 @@ else showVB("pn");
 /* Left menu: builds the accordion and switches pages and sections itself */
 (function () {
   var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "Role fillers"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-needs", "label": "Categorizing lexical verbs by what follows them"}, {"id": "l-meaning", "label": "By meaning: action or state"}, {"id": "l-struct", "label": "By structure: phrasal and causative"}, {"id": "l-form", "label": "By form: regular or irregular"}, {"id": "l-overlap", "label": "How the types overlap"}, {"id": "l-quiz", "label": "Quiz: what does this verb need?"}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
-  var cur = { pn: 'p1', vt: 'lexical' }, secOf = {}, groups = { pn: [], vt: [] };
+  var cur = { pn: 'p1', vt: 'lexical' }, closed = { pn: false, vt: false }, secOf = {}, groups = { pn: [], vt: [] };
   var KEYS = { pn: 'p1 p2 p3 p4'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
   var $ = function (id) { return document.getElementById(id); };
   function setSec(panel, id) {
@@ -1490,9 +1490,9 @@ else showVB("pn");
   function sync() {
     ['pn', 'vt'].forEach(function (kind) {
       groups[kind].forEach(function (o) {
-        var on = cur[kind] === o.k, sid = secOf['panel-' + o.k];
+        var on = cur[kind] === o.k && !closed[kind], sid = secOf['panel-' + o.k];
         o.g.classList.toggle('on', on); o.row.setAttribute('aria-expanded', on ? 'true' : 'false'); o.sign.textContent = on ? '−' : '+';
-        o.kids.forEach(function (b) { if (on && b.dataset.sec === sid) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        o.kids.forEach(function (b) { if (cur[kind] === o.k && b.dataset.sec === sid) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       });
     });
   }
@@ -1501,7 +1501,7 @@ else showVB("pn");
     var vbt = document.querySelector('.vbt button[data-vb="' + kind + '"]');
     if (!noPane && vbt && vbt.getAttribute('aria-selected') !== 'true') vbt.click();
     KEYS[kind].forEach(function (n) { $('panel-' + n).hidden = (n !== k); });
-    cur[kind] = k;
+    cur[kind] = k; closed[kind] = false;
     var panel = $('panel-' + k), want = id || secOf[panel.id];
     var ok = want && setSec(panel, want);
     if (!ok) { var first = panel.querySelector('section'); if (first) setSec(panel, first.id); }
@@ -1525,7 +1525,10 @@ else showVB("pn");
       var b = document.createElement('b'); b.textContent = o.label; var sp = document.createElement('span'); sp.appendChild(b);
       var sign = document.createElement('i'); sign.setAttribute('aria-hidden', 'true'); sign.textContent = '+';
       row.appendChild(sp); row.appendChild(sign);
-      row.addEventListener('click', function () { show(kind, o.k); });
+      row.addEventListener('click', function () {
+        if (cur[kind] === o.k && !closed[kind]) { closed[kind] = true; sync(); }
+        else show(kind, o.k, o.secs[0].id);
+      });
       var kids = document.createElement('div'); kids.className = 'vkids'; var kb = [];
       o.secs.forEach(function (sc) {
         var x = document.createElement('button'); x.type = 'button'; x.textContent = sc.label; x.dataset.sec = sc.id;
