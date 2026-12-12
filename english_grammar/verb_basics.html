@@ -525,11 +525,33 @@ footer { margin-top: 48px; }
   --teal: #5fc0c0; --blue: #7fa9d6; --sage: #92c48a; --ochre: #deb06a; --slate: #9fb4c0; } }
 #panel-p1 > section:first-of-type { margin-top: 0; padding-top: 0; }
 #panel-p1 > section:first-of-type > .sh { margin-top: 0; padding-top: 0; }
+
+/* ---- Top area: deep teal band with folder tabs growing out of it ---- */
+:root { --band: #2c4c53; --band-ink: #faf6f1; --band-gold: #e8cc78; }
+@media (prefers-color-scheme: dark) { :root { --band: #22434c; } }
+.vbband { background: var(--band); color: var(--band-ink); border-radius: 16px 16px 0 0; padding: 16px 22px 0; margin-top: 14px; }
+.vbband .vbtop { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 0 !important; }
+.vbband .vbtop .gh-home { background: transparent; color: var(--band-ink); border: 1px solid rgba(250,246,241,.5); box-shadow: none; padding: 3px 14px; align-self: center; }
+.vbband .vbtop .hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; grid-column: auto; text-align: left; white-space: normal; }
+.vbband .vbtop .hero h1 { color: var(--band-ink); margin: 0; font-size: clamp(1.7rem, 4.6vw, 2.3rem); }
+.vbband .vbtop .hero .script { display: inline !important; color: var(--band-gold); font-size: clamp(1.5rem, 4vw, 2rem); padding: 0; text-shadow: none; }
+.vbband .vbt { margin: 14px 0 0 !important; border-bottom: 0 !important; gap: 4px !important; }
+.vbband .vbt button { background: rgba(250,246,241,.1) !important; color: #d6e4e7 !important; border: 0 !important; border-radius: 10px 10px 0 0 !important; }
+.vbband .vbt button b span { color: var(--band-gold) !important; }
+.vbband .vbt button:hover { background: rgba(250,246,241,.18) !important; color: #fff !important; }
+.vbband .vbt button[aria-selected="true"] { background: var(--bg) !important; color: var(--ink) !important; margin-bottom: 0; padding-bottom: 9px !important; }
+.vbband .vbt button[aria-selected="true"] b span { color: var(--teal) !important; }
+@media (min-width: 901px) { .vlay { margin-top: 22px !important; } }
+/* section numbers become round badges */
+.sh .no, .vbpane .sh .no { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0 !important; border-radius: 50%; background: var(--c); color: var(--card); font-family: var(--b); font-size: 1rem !important; font-style: normal; line-height: 1; text-shadow: none; filter: none; align-self: center; }
+.vbband .vbtop .hero .script { background: none !important; -webkit-text-fill-color: var(--band-gold) !important; filter: none !important; }
+.sh .no, .vbpane .sh .no { background: var(--c) !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: var(--card) !important; }
 </style>
 </head>
 <body data-start="p1">
 <div class="wrap">
 
+<div class="vbband">
 <div class="vbtop">
 <a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
 <header class="hero">
@@ -540,6 +562,7 @@ footer { margin-top: 48px; }
 </header>
 </div>
 <div class="vbt" role="tablist" aria-label="Verb Basics"><button type="button" role="tab" id="vbt-pn" data-vb="pn" aria-selected="true"><b><span>1</span>Verb Phrase Anatomy</b><small>roles, what follows, tense, aspect and voice</small></button><button type="button" role="tab" id="vbt-vt" data-vb="vt" aria-selected="false"><b><span>2</span>Verb Types</b><small>lexical, helping, finite and non-finite</small></button></div>
+</div>
 
 <div class="vbpane" id="vb-pn" role="tabpanel">
 
