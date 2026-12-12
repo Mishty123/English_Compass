@@ -573,83 +573,88 @@ footer { margin-top: 48px; }
 #l-needs .ty , #l-intr .ty , #l-trans .ty , #l-ambi .ty , #l-cop .ty , #l-diag .ty  { grid-template-rows: auto 1fr; align-items: start; }
 #l-needs .ty > p , #l-intr .ty > p , #l-trans .ty > p , #l-ambi .ty > p , #l-cop .ty > p , #l-diag .ty > p  { margin-top: 0; }
 #l-needs .ty .th , #l-intr .ty .th , #l-trans .ty .th , #l-ambi .ty .th , #l-cop .ty .th , #l-diag .ty .th  { margin-bottom: 6px; }
-#l-intr .types2 , #l-trans .types2 , #l-ambi .types2 { margin: 6px 0 0; }
-#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 { border-top: 1px solid var(--line); padding: 18px 0 8px; }
-#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { font-family: var(--h); font-weight: 400; font-size: 1.15rem; color: var(--teal); margin-right: 10px; }
-#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp { font-style: italic; color: var(--muted); font-size: .9rem; }
-#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p { margin: 4px 0 8px; max-width: 80ch; }
-#l-intr .xr , #l-trans .xr , #l-ambi .xr { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); gap: 4px 28px; padding: 9px 0; border-top: 1px solid var(--line); align-items: start; }
-#l-intr .xs , #l-trans .xs , #l-ambi .xs { margin: 0; font-style: italic; font-size: 1.04rem; }
-#l-intr .xb , #l-trans .xb , #l-ambi .xb { min-width: 0; }
-#l-intr .xt , #l-trans .xt , #l-ambi .xt { display: flex; flex-wrap: wrap; gap: 6px; }
-#l-intr .xw , #l-trans .xw , #l-ambi .xw { margin: 5px 0 0; font-size: .92rem; color: var(--muted); }
-#l-intr .rt , #l-trans .rt , #l-ambi .rt { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 999px; padding: 1px 11px 2px; font-size: .88rem; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
-#l-intr .rt i , #l-trans .rt i , #l-ambi .rt i { font-style: italic; color: var(--ink); }
-#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
-#l-intr .rt u , #l-trans .rt u , #l-ambi .rt u { text-decoration: none; text-transform: none; letter-spacing: 0; font-weight: 400; }
-#l-intr .rt small , #l-trans .rt small , #l-ambi .rt small { font-size: .75em; color: var(--muted); }
-#l-intr .rt.tgs , #l-trans .rt.tgs , #l-ambi .rt.tgs { --c: var(--blue); } #l-intr .rt.tgv , #l-trans .rt.tgv , #l-ambi .rt.tgv { --c: var(--teal); } #l-intr .rt.tga , #l-trans .rt.tga , #l-ambi .rt.tga { --c: var(--sage); }
-#l-intr .rt.tgo , #l-trans .rt.tgo , #l-ambi .rt.tgo { --c: var(--muted); background: transparent; }
-@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr { grid-template-columns: 1fr; } }
-#l-intr .rt , #l-trans .rt , #l-ambi .rt { white-space: nowrap; display: inline-flex !important; flex-direction: row; align-items: baseline; line-height: 1.5; }
-#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { display: inline !important; margin: 0; }
-#l-intr .types2 , #l-trans .types2 , #l-ambi .types2 { margin: 10px 0 0; }
-#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 { border-top: 0; padding: 26px 0 6px; }
-#l-intr .ty2 + .ty2 , #l-trans .ty2 + .ty2 , #l-ambi .ty2 + .ty2 { margin-top: 14px; border-top: 1.5px solid var(--line); }
-#l-intr .th2 , #l-trans .th2 , #l-ambi .th2 { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; margin-bottom: 12px; }
-#l-intr .th2 .bd , #l-trans .th2 .bd , #l-ambi .th2 .bd { grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--h); font-size: 1.1rem; color: #fff; background: var(--blue); }
-#l-intr .ty2:nth-of-type(2) .bd , #l-trans .ty2:nth-of-type(2) .bd , #l-ambi .ty2:nth-of-type(2) .bd { background: var(--sage); }
-#l-intr .ty2:nth-of-type(3) .bd , #l-trans .ty2:nth-of-type(3) .bd , #l-ambi .ty2:nth-of-type(3) .bd { background: var(--ochre); }
-#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { font-size: 1.3rem; line-height: 1.2; margin: 0; }
-#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp { grid-column: 2; justify-self: start; margin-top: 3px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-style: normal; font-size: .82rem; letter-spacing: .03em; background: var(--card); }
-#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p { grid-column: 1 / -1; margin: 12px 0 0; max-width: 78ch; color: var(--muted); font-size: .98rem; }
-#l-intr .xr , #l-trans .xr , #l-ambi .xr { grid-template-columns: minmax(230px, 36%) minmax(0, 1fr); padding: 12px 4px; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
-#l-intr .xr:first-of-type , #l-trans .xr:first-of-type , #l-ambi .xr:first-of-type { border-top: 0; }
-#l-intr .xs , #l-trans .xs , #l-ambi .xs { font-size: 1.12rem; line-height: 1.45; }
-#l-intr .xt , #l-trans .xt , #l-ambi .xt { gap: 7px; }
-#l-intr .rt , #l-trans .rt , #l-ambi .rt { font-size: .84rem; padding: 0 10px 1px; }
-#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { font-size: .62rem; }
-#l-intr .xw , #l-trans .xw , #l-ambi .xw { margin: 6px 0 0; font-size: .9rem; line-height: 1.45; }
-@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr { padding: 12px 0; } #l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { font-size: 1.15rem; } }
-#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { font-size: .68rem; }
-@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; } #l-intr .rt , #l-trans .rt , #l-ambi .rt { white-space: normal; } #l-intr .th2 .bd , #l-trans .th2 .bd , #l-ambi .th2 .bd { width: 32px; height: 32px; } }
-#l-intr .xr , #l-trans .xr , #l-ambi .xr { display: block; padding: 12px 4px 14px; }
-#l-intr .gls , #l-trans .gls , #l-ambi .gls { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 16px; row-gap: 8px; }
-#l-intr .gl , #l-trans .gl , #l-ambi .gl { display: inline-flex; flex-direction: column; align-items: flex-start; font-style: italic; font-size: 1.15rem; line-height: 1.35; --c: var(--ink); color: var(--ink); }
-#l-intr .gl .gw , #l-trans .gl .gw , #l-ambi .gl .gw { border-bottom: 2.5px solid var(--c); padding: 0 1px 1px; }
-#l-intr .gl i , #l-trans .gl i , #l-ambi .gl i { font-family: var(--b); font-style: normal; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--c); margin-top: 3px; }
-#l-intr .gl.gs , #l-trans .gl.gs , #l-ambi .gl.gs { --c: var(--blue); } #l-intr .gl.gv , #l-trans .gl.gv , #l-ambi .gl.gv { --c: var(--teal); } #l-intr .gl.ga , #l-trans .gl.ga , #l-ambi .gl.ga { --c: var(--sage); } #l-intr .gl.go , #l-trans .gl.go , #l-ambi .gl.go { --c: var(--muted); }
-#l-intr .gl.gv .gw , #l-trans .gl.gv .gw , #l-ambi .gl.gv .gw { font-weight: 700; }
-#l-intr .gl.go .gw , #l-trans .gl.go .gw , #l-ambi .gl.go .gw { color: var(--muted); }
-#l-intr .gp , #l-trans .gp , #l-ambi .gp { align-self: flex-start; margin-left: -14px; font-style: italic; font-size: 1.15rem; line-height: 1.35; }
-#l-intr .xr .xw , #l-trans .xr .xw , #l-ambi .xr .xw { margin: 8px 0 0; font-size: .93rem; max-width: 80ch; }
-#l-intr .gkey , #l-trans .gkey , #l-ambi .gkey { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 6px; font-size: .86rem; font-weight: 700; }
-#l-intr .gkey .gs , #l-trans .gkey .gs , #l-ambi .gkey .gs { color: var(--blue); } #l-intr .gkey .gv , #l-trans .gkey .gv , #l-ambi .gkey .gv { color: var(--teal); } #l-intr .gkey .ga , #l-trans .gkey .ga , #l-ambi .gkey .ga { color: var(--sage); } #l-intr .gkey .go , #l-trans .gkey .go , #l-ambi .gkey .go { color: var(--muted); }
-#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 { --tc: var(--blue); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 44px; row-gap: 4px; padding: 30px 0 14px; }
-#l-intr .ty2:nth-of-type(2) , #l-trans .ty2:nth-of-type(2) , #l-ambi .ty2:nth-of-type(2) { --tc: var(--sage); } #l-intr .ty2:nth-of-type(3) , #l-trans .ty2:nth-of-type(3) , #l-ambi .ty2:nth-of-type(3) { --tc: var(--ochre); }
-#l-intr .ty2 + .ty2 , #l-trans .ty2 + .ty2 , #l-ambi .ty2 + .ty2 { border-top: 0; margin-top: 10px; }
-#l-intr .ty2 .th2 , #l-trans .ty2 .th2 , #l-ambi .ty2 .th2 { grid-column: 1 / -1; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 2px solid color-mix(in srgb, var(--tc) 40%, transparent); }
-#l-intr .th2 .bd, #l-trans .th2 .bd, #l-ambi .th2 .bd, #l-intr .ty2:nth-of-type(2) .bd, #l-trans .ty2:nth-of-type(2) .bd, #l-ambi .ty2:nth-of-type(2) .bd, #l-intr .ty2:nth-of-type(3) .bd , #l-trans .ty2:nth-of-type(3) .bd , #l-ambi .ty2:nth-of-type(3) .bd { background: var(--tc); }
-#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { color: var(--ink); font-size: 1.4rem; }
-#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp { border-color: color-mix(in srgb, var(--tc) 55%, var(--line)); color: var(--tc); font-weight: 700; background: transparent; }
-#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p { color: var(--muted); font-size: 1rem; }
-#l-intr .xr , #l-trans .xr , #l-ambi .xr { border-top: 0 !important; padding: 16px 0 12px; }
-#l-intr .gl , #l-trans .gl , #l-ambi .gl { font-size: 1.22rem; }
-#l-intr .gl i , #l-trans .gl i , #l-ambi .gl i { font-size: .72rem; margin-top: 4px; }
-#l-intr .gl .gw , #l-trans .gl .gw , #l-ambi .gl .gw { border-bottom-width: 3px; }
-#l-intr .xr .xw , #l-trans .xr .xw , #l-ambi .xr .xw { margin-top: 10px; font-size: .93rem; line-height: 1.5; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--tc) 30%, transparent); }
-#l-intr .gkey , #l-trans .gkey , #l-ambi .gkey { gap: 6px 22px; margin: 6px 0 2px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .84rem; letter-spacing: .02em; }
-#l-intr .gkey span::before , #l-trans .gkey span::before , #l-ambi .gkey span::before { content: ""; display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; margin-right: 8px; vertical-align: middle; }
+#l-intr .types2 , #l-trans .types2 , #l-ambi .types2 , #l-cop .types2 { margin: 6px 0 0; }
+#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 , #l-cop .ty2 { border-top: 1px solid var(--line); padding: 18px 0 8px; }
+#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b , #l-cop .th2 b { font-family: var(--h); font-weight: 400; font-size: 1.15rem; color: var(--teal); margin-right: 10px; }
+#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp , #l-cop .th2 .tp { font-style: italic; color: var(--muted); font-size: .9rem; }
+#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p , #l-cop .th2 p { margin: 4px 0 8px; max-width: 80ch; }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr , #l-cop .xr { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); gap: 4px 28px; padding: 9px 0; border-top: 1px solid var(--line); align-items: start; }
+#l-intr .xs , #l-trans .xs , #l-ambi .xs , #l-cop .xs { margin: 0; font-style: italic; font-size: 1.04rem; }
+#l-intr .xb , #l-trans .xb , #l-ambi .xb , #l-cop .xb { min-width: 0; }
+#l-intr .xt , #l-trans .xt , #l-ambi .xt , #l-cop .xt { display: flex; flex-wrap: wrap; gap: 6px; }
+#l-intr .xw , #l-trans .xw , #l-ambi .xw , #l-cop .xw { margin: 5px 0 0; font-size: .92rem; color: var(--muted); }
+#l-intr .rt , #l-trans .rt , #l-ambi .rt , #l-cop .rt { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 999px; padding: 1px 11px 2px; font-size: .88rem; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
+#l-intr .rt i , #l-trans .rt i , #l-ambi .rt i , #l-cop .rt i { font-style: italic; color: var(--ink); }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b , #l-cop .rt b { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+#l-intr .rt u , #l-trans .rt u , #l-ambi .rt u , #l-cop .rt u { text-decoration: none; text-transform: none; letter-spacing: 0; font-weight: 400; }
+#l-intr .rt small , #l-trans .rt small , #l-ambi .rt small , #l-cop .rt small { font-size: .75em; color: var(--muted); }
+#l-intr .rt.tgs , #l-trans .rt.tgs , #l-ambi .rt.tgs , #l-cop .rt.tgs { --c: var(--blue); } #l-intr .rt.tgv , #l-trans .rt.tgv , #l-ambi .rt.tgv , #l-cop .rt.tgv { --c: var(--teal); } #l-intr .rt.tga , #l-trans .rt.tga , #l-ambi .rt.tga , #l-cop .rt.tga { --c: var(--sage); }
+#l-intr .rt.tgo , #l-trans .rt.tgo , #l-ambi .rt.tgo , #l-cop .rt.tgo { --c: var(--muted); background: transparent; }
+@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr , #l-cop .xr { grid-template-columns: 1fr; } }
+#l-intr .rt , #l-trans .rt , #l-ambi .rt , #l-cop .rt { white-space: nowrap; display: inline-flex !important; flex-direction: row; align-items: baseline; line-height: 1.5; }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b , #l-cop .rt b { display: inline !important; margin: 0; }
+#l-intr .types2 , #l-trans .types2 , #l-ambi .types2 , #l-cop .types2 { margin: 10px 0 0; }
+#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 , #l-cop .ty2 { border-top: 0; padding: 26px 0 6px; }
+#l-intr .ty2 + .ty2 , #l-trans .ty2 + .ty2 , #l-ambi .ty2 + .ty2 , #l-cop .ty2 + .ty2 { margin-top: 14px; border-top: 1.5px solid var(--line); }
+#l-intr .th2 , #l-trans .th2 , #l-ambi .th2 , #l-cop .th2 { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; margin-bottom: 12px; }
+#l-intr .th2 .bd , #l-trans .th2 .bd , #l-ambi .th2 .bd , #l-cop .th2 .bd { grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--h); font-size: 1.1rem; color: #fff; background: var(--blue); }
+#l-intr .ty2:nth-of-type(2) .bd , #l-trans .ty2:nth-of-type(2) .bd , #l-ambi .ty2:nth-of-type(2) .bd , #l-cop .ty2:nth-of-type(2) .bd { background: var(--sage); }
+#l-intr .ty2:nth-of-type(3) .bd , #l-trans .ty2:nth-of-type(3) .bd , #l-ambi .ty2:nth-of-type(3) .bd , #l-cop .ty2:nth-of-type(3) .bd { background: var(--ochre); }
+#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b , #l-cop .th2 b { font-size: 1.3rem; line-height: 1.2; margin: 0; }
+#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp , #l-cop .th2 .tp { grid-column: 2; justify-self: start; margin-top: 3px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-style: normal; font-size: .82rem; letter-spacing: .03em; background: var(--card); }
+#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p , #l-cop .th2 p { grid-column: 1 / -1; margin: 12px 0 0; max-width: 78ch; color: var(--muted); font-size: .98rem; }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr , #l-cop .xr { grid-template-columns: minmax(230px, 36%) minmax(0, 1fr); padding: 12px 4px; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
+#l-intr .xr:first-of-type , #l-trans .xr:first-of-type , #l-ambi .xr:first-of-type , #l-cop .xr:first-of-type { border-top: 0; }
+#l-intr .xs , #l-trans .xs , #l-ambi .xs , #l-cop .xs { font-size: 1.12rem; line-height: 1.45; }
+#l-intr .xt , #l-trans .xt , #l-ambi .xt , #l-cop .xt { gap: 7px; }
+#l-intr .rt , #l-trans .rt , #l-ambi .rt , #l-cop .rt { font-size: .84rem; padding: 0 10px 1px; }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b , #l-cop .rt b { font-size: .62rem; }
+#l-intr .xw , #l-trans .xw , #l-ambi .xw , #l-cop .xw { margin: 6px 0 0; font-size: .9rem; line-height: 1.45; }
+@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr , #l-cop .xr { padding: 12px 0; } #l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b , #l-cop .th2 b { font-size: 1.15rem; } }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b , #l-cop .rt b { font-size: .68rem; }
+@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr , #l-cop .xr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; } #l-intr .rt , #l-trans .rt , #l-ambi .rt , #l-cop .rt { white-space: normal; } #l-intr .th2 .bd , #l-trans .th2 .bd , #l-ambi .th2 .bd , #l-cop .th2 .bd { width: 32px; height: 32px; } }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr , #l-cop .xr { display: block; padding: 12px 4px 14px; }
+#l-intr .gls , #l-trans .gls , #l-ambi .gls , #l-cop .gls { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 16px; row-gap: 8px; }
+#l-intr .gl , #l-trans .gl , #l-ambi .gl , #l-cop .gl { display: inline-flex; flex-direction: column; align-items: flex-start; font-style: italic; font-size: 1.15rem; line-height: 1.35; --c: var(--ink); color: var(--ink); }
+#l-intr .gl .gw , #l-trans .gl .gw , #l-ambi .gl .gw , #l-cop .gl .gw { border-bottom: 2.5px solid var(--c); padding: 0 1px 1px; }
+#l-intr .gl i , #l-trans .gl i , #l-ambi .gl i , #l-cop .gl i { font-family: var(--b); font-style: normal; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--c); margin-top: 3px; }
+#l-intr .gl.gs , #l-trans .gl.gs , #l-ambi .gl.gs , #l-cop .gl.gs { --c: var(--blue); } #l-intr .gl.gv , #l-trans .gl.gv , #l-ambi .gl.gv , #l-cop .gl.gv { --c: var(--teal); } #l-intr .gl.ga , #l-trans .gl.ga , #l-ambi .gl.ga , #l-cop .gl.ga { --c: var(--sage); } #l-intr .gl.go , #l-trans .gl.go , #l-ambi .gl.go , #l-cop .gl.go { --c: var(--muted); }
+#l-intr .gl.gv .gw , #l-trans .gl.gv .gw , #l-ambi .gl.gv .gw , #l-cop .gl.gv .gw { font-weight: 700; }
+#l-intr .gl.go .gw , #l-trans .gl.go .gw , #l-ambi .gl.go .gw , #l-cop .gl.go .gw { color: var(--muted); }
+#l-intr .gp , #l-trans .gp , #l-ambi .gp , #l-cop .gp { align-self: flex-start; margin-left: -14px; font-style: italic; font-size: 1.15rem; line-height: 1.35; }
+#l-intr .xr .xw , #l-trans .xr .xw , #l-ambi .xr .xw , #l-cop .xr .xw { margin: 8px 0 0; font-size: .93rem; max-width: 80ch; }
+#l-intr .gkey , #l-trans .gkey , #l-ambi .gkey , #l-cop .gkey { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 6px; font-size: .86rem; font-weight: 700; }
+#l-intr .gkey .gs , #l-trans .gkey .gs , #l-ambi .gkey .gs , #l-cop .gkey .gs { color: var(--blue); } #l-intr .gkey .gv , #l-trans .gkey .gv , #l-ambi .gkey .gv , #l-cop .gkey .gv { color: var(--teal); } #l-intr .gkey .ga , #l-trans .gkey .ga , #l-ambi .gkey .ga , #l-cop .gkey .ga { color: var(--sage); } #l-intr .gkey .go , #l-trans .gkey .go , #l-ambi .gkey .go , #l-cop .gkey .go { color: var(--muted); }
+#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 , #l-cop .ty2 { --tc: var(--blue); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 44px; row-gap: 4px; padding: 30px 0 14px; }
+#l-intr .ty2:nth-of-type(2) , #l-trans .ty2:nth-of-type(2) , #l-ambi .ty2:nth-of-type(2) , #l-cop .ty2:nth-of-type(2) { --tc: var(--sage); } #l-intr .ty2:nth-of-type(3) , #l-trans .ty2:nth-of-type(3) , #l-ambi .ty2:nth-of-type(3) , #l-cop .ty2:nth-of-type(3) { --tc: var(--ochre); }
+#l-intr .ty2 + .ty2 , #l-trans .ty2 + .ty2 , #l-ambi .ty2 + .ty2 , #l-cop .ty2 + .ty2 { border-top: 0; margin-top: 10px; }
+#l-intr .ty2 .th2 , #l-trans .ty2 .th2 , #l-ambi .ty2 .th2 , #l-cop .ty2 .th2 { grid-column: 1 / -1; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 2px solid color-mix(in srgb, var(--tc) 40%, transparent); }
+#l-intr .th2 .bd, #l-trans .th2 .bd, #l-ambi .th2 .bd, #l-cop .th2 .bd, #l-intr .ty2:nth-of-type(2) .bd, #l-trans .ty2:nth-of-type(2) .bd, #l-ambi .ty2:nth-of-type(2) .bd, #l-cop .ty2:nth-of-type(2) .bd, #l-intr .ty2:nth-of-type(3) .bd , #l-trans .ty2:nth-of-type(3) .bd , #l-ambi .ty2:nth-of-type(3) .bd , #l-cop .ty2:nth-of-type(3) .bd { background: var(--tc); }
+#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b , #l-cop .th2 b { color: var(--ink); font-size: 1.4rem; }
+#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp , #l-cop .th2 .tp { border-color: color-mix(in srgb, var(--tc) 55%, var(--line)); color: var(--tc); font-weight: 700; background: transparent; }
+#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p , #l-cop .th2 p { color: var(--muted); font-size: 1rem; }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr , #l-cop .xr { border-top: 0 !important; padding: 16px 0 12px; }
+#l-intr .gl , #l-trans .gl , #l-ambi .gl , #l-cop .gl { font-size: 1.22rem; }
+#l-intr .gl i , #l-trans .gl i , #l-ambi .gl i , #l-cop .gl i { font-size: .72rem; margin-top: 4px; }
+#l-intr .gl .gw , #l-trans .gl .gw , #l-ambi .gl .gw , #l-cop .gl .gw { border-bottom-width: 3px; }
+#l-intr .xr .xw , #l-trans .xr .xw , #l-ambi .xr .xw , #l-cop .xr .xw { margin-top: 10px; font-size: .93rem; line-height: 1.5; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--tc) 30%, transparent); }
+#l-intr .gkey , #l-trans .gkey , #l-ambi .gkey , #l-cop .gkey { gap: 6px 22px; margin: 6px 0 2px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .84rem; letter-spacing: .02em; }
+#l-intr .gkey span::before , #l-trans .gkey span::before , #l-ambi .gkey span::before , #l-cop .gkey span::before { content: ""; display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; margin-right: 8px; vertical-align: middle; }
 
-#l-intr .gl.gx, #l-trans .gl.gx, #l-ambi .gl.gx { --c: var(--ochre); } #l-trans .gl.gc { --c: var(--bc); }
-#l-trans .gkey .gx, #l-ambi .gkey .gx { color: var(--ochre); } #l-trans .gkey .gc { color: var(--bc); }
+#l-intr .gl.gx, #l-trans .gl.gx, #l-ambi .gl.gx , #l-cop .gl.gx { --c: var(--ochre); } #l-trans .gl.gc { --c: var(--bc); }
+#l-trans .gkey .gx, #l-ambi .gkey .gx , #l-cop .gkey .gx { color: var(--ochre); } #l-trans .gkey .gc { color: var(--bc); }
 :root { --bc: #7a4e2d; } @media (prefers-color-scheme: dark) { :root { --bc: #d3a47a; } }
-#l-trans .xlab, #l-ambi .xlab { margin: 0 0 2px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
-#l-trans .xlab + .gls, #l-ambi .xlab + .gls { margin-bottom: 8px; }
-#l-trans .sbh, #l-ambi .sbh { grid-column: 1 / -1; margin: 18px 0 0; font-family: var(--h); font-weight: 400; font-size: 1.05rem; color: var(--ink); }
-#l-trans .sbh span, #l-ambi .sbh span { font-family: var(--b); font-size: .88rem; color: var(--muted); margin-left: 10px; font-style: italic; }
+#l-trans .xlab, #l-ambi .xlab , #l-cop .xlab { margin: 0 0 2px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+#l-trans .xlab + .gls, #l-ambi .xlab + .gls , #l-cop .xlab + .gls { margin-bottom: 8px; }
+#l-trans .sbh, #l-ambi .sbh , #l-cop .sbh { grid-column: 1 / -1; margin: 18px 0 0; font-family: var(--h); font-weight: 400; font-size: 1.05rem; color: var(--ink); }
+#l-trans .sbh span, #l-ambi .sbh span , #l-cop .sbh span { font-family: var(--b); font-size: .88rem; color: var(--muted); margin-left: 10px; font-style: italic; }
 #l-trans .ty2:nth-of-type(4) { --tc: var(--slate); }
-#l-ambi .sbs { --tc: var(--teal); }
+#l-ambi .sbs , #l-cop .sbs { --tc: var(--teal); }
+#l-cop .gl.gc { --c: var(--bc); } #l-cop .gkey .gc { color: var(--bc); }
+#l-cop .ty2:nth-of-type(4) { --tc: var(--slate); }
+#l-cop .pq { font-style: italic; font-size: 1.12rem; padding: 0 2px 1px; border-bottom: 3px solid; display: inline-block; }
+#l-cop .pq.ok { border-color: var(--sage); } #l-cop .pq.no { border-color: var(--muted); color: var(--muted); }
+#l-cop .pt { font-size: .86rem; font-weight: 700; color: var(--muted); margin-left: 10px; }
 </style>
 </head>
 <body data-start="p1">
@@ -1142,12 +1147,34 @@ footer { margin-top: 48px; }
 </div>
 </section>
 <section id="l-cop">
-  <div class="sh"><span class="no shine" style="--c: var(--slate)">5</span><h2>Copular / Linking verbs</h2><p>Instead of an action, the verb links the subject to a subject complement (C: an adjective or noun phrase) or to an adverbial (A).</p></div>
-<div class="types">
-  <div class="ty"><div class="th"><b>Ascriptive</b><span class="tp">S + V + C</span></div><p>Describes a quality, a state or a result.</p><ul><li>She <span class="l">looks</span> calm. <small>(calm describes <em>She</em>)</small></li><li>The soup <span class="l">tastes</span> delicious.</li><li>He <span class="l">became</span> a doctor.</li><li>The sky <span class="l">grew</span> dark.</li><li>Your idea <span class="l">sounds</span> practical.</li><li>The milk <span class="l">turned</span> sour.</li></ul></div>
-  <div class="ty"><div class="th"><b>Equative / identifying</b><span class="tp">S + V + C</span></div><p>Equates two names for the same thing. It can be reversed.</p><ul><li>He <span class="l">is</span> the team leader. &harr; The team leader <span class="l">is</span> he.</li><li>Paris <span class="l">is</span> the capital of France. &harr; The capital of France <span class="l">is</span> Paris.</li><li>Her brother <span class="l">remains</span> the sole owner.</li></ul></div>
-  <div class="ty"><div class="th"><b>Locative / temporal</b><span class="tp">S + V + A</span></div><p>Links the subject to a place or a time.</p><ul><li>The keys <span class="l">are</span> on the desk.</li><li>The concert <span class="l">is</span> tonight.</li><li>The exit <span class="l">lies</span> straight ahead.</li><li>Our office <span class="l">remains</span> downtown.</li></ul></div>
-</div><div class="cols2" style="margin-top:14px"><div class="card" style="--c: var(--blue)"><span class="lbl" style="--c: var(--blue)">Linking verbs</span><p>A linking verb connects the subject to a description. The commonest are <em>be, seem, become, look, feel, sound, taste, smell, appear, remain, get</em> and <em>turn</em>.</p><p class="eg">She <span class="l">seems</span> tired. The cake <span class="l">smells</span> good.</p></div></div><p class="nt key nt-lg"><span class="nt-l">Key point</span><b>Complement and object are not the same thing.</b> A complement describes or renames the subject (after a linking verb). An object receives the action (after a transitive verb).</p></section>
+  <div class="sh"><span class="no shine" style="--c: var(--slate)">5</span><h2>Copular / Linking verbs</h2><p>Instead of passing an action to an object (O), a copular verb works like an equals sign. It links the subject (S) to a subject complement (C), an adjective or noun phrase that describes or renames the subject, or to an adverbial (A) that places the subject in space or time.</p></div>
+<div class="types2">
+<p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="gc">Subject complement (C)</span><span class="ga">Required adverbial (A)</span></p>
+<div class="ty2"><div class="th2"><i class="bd">A</i><b>Ascriptive copular</b><span class="tp">S + V + C</span><p>Describes a quality, state or change. It links the subject (S) to an adjective or a non-identifying noun phrase (C) that gives the subject a trait, a sensory quality or a resulting state.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">looks</span><i>V</i></span><span class="gl gc"><span class="gw">calm.</span><i>C adjective</i></span></div><p class="xw"><em>calm</em> describes <em>She</em> (She = calm). You cannot passivize it into &ldquo;Calm is looked by her.&rdquo;</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The soup</span><i>S</i></span><span class="gl gv"><span class="gw">tastes</span><i>V</i></span><span class="gl gc"><span class="gw">delicious.</span><i>C adjective</i></span></div><p class="xw"><em>Tastes</em> here is not an action (the soup isn't tasting anything). It links <em>The soup</em> to its flavour.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">became</span><i>V</i></span><span class="gl gc"><span class="gw">a doctor.</span><i>C noun phrase</i></span></div><p class="xw"><em>Became</em> shows a change into a new role (He = a doctor), so <em>a doctor</em> is a subject complement (C), not an object (O).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The sky</span><i>S</i></span><span class="gl gv"><span class="gw">grew</span><i>V</i></span><span class="gl gc"><span class="gw">dark.</span><i>C adjective</i></span></div><p class="xw"><em>Grew</em> is a change-of-state linking verb (The sky &rarr; dark), unlike transitive &ldquo;She grew tomatoes.&rdquo;</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">Your idea</span><i>S</i></span><span class="gl gv"><span class="gw">sounds</span><i>V</i></span><span class="gl gc"><span class="gw">practical.</span><i>C adjective</i></span></div><p class="xw">Connects the subject (<em>Your idea</em>) to the speaker's impression (<em>practical</em>).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The milk</span><i>S</i></span><span class="gl gv"><span class="gw">turned</span><i>V</i></span><span class="gl gc"><span class="gw">sour.</span><i>C adjective</i></span></div><p class="xw"><em>sour</em> describes the changed condition of <em>The milk</em> (The milk = sour).</p></div>
+</div>
+<div class="ty2"><div class="th2"><i class="bd">B</i><b>Equative / identifying copular</b><span class="tp">S + V + C</span><p>Renames or equates the subject. Two noun phrases refer to the exact same person or thing (S = C), so the clause can be reversed (C + V + S).</p></div>
+<div class="xr"><p class="xlab">Original</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">is</span><i>V</i></span><span class="gl gc"><span class="gw">the team leader.</span><i>C identifying</i></span></div><p class="xlab">Reversed</p><div class="gls"><span class="gl gs"><span class="gw">The team leader</span><i>C &rarr; S</i></span><span class="gl gv"><span class="gw">is</span><i>V</i></span><span class="gl gc"><span class="gw">he.</span><i>S &rarr; C</i></span></div><p class="xw"><em>He</em> and <em>the team leader</em> are the same person. Flipping them keeps the same meaning.</p></div>
+<div class="xr"><p class="xlab">Original</p><div class="gls"><span class="gl gs"><span class="gw">Paris</span><i>S</i></span><span class="gl gv"><span class="gw">is</span><i>V</i></span><span class="gl gc"><span class="gw">the capital of France.</span><i>C</i></span></div><p class="xlab">Reversed</p><div class="gls"><span class="gl gs"><span class="gw">The capital of France</span><i>C &rarr; S</i></span><span class="gl gv"><span class="gw">is</span><i>V</i></span><span class="gl gc"><span class="gw">Paris.</span><i>S &rarr; C</i></span></div><p class="xw">Identifies what <em>Paris</em> equals (Paris = the capital of France).</p></div>
+<div class="xr"><p class="xlab">Original</p><div class="gls"><span class="gl gs"><span class="gw">Her brother</span><i>S</i></span><span class="gl gv"><span class="gw">remains</span><i>V</i></span><span class="gl gc"><span class="gw">the sole owner.</span><i>C</i></span></div><p class="xlab">Reversed</p><div class="gls"><span class="gl gs"><span class="gw">The sole owner</span><i>C &rarr; S</i></span><span class="gl gv"><span class="gw">remains</span><i>V</i></span><span class="gl gc"><span class="gw">her brother.</span><i>S &rarr; C</i></span></div><p class="xw"><em>Remains</em> links the subject to a continuing identity (Her brother = the sole owner).</p></div>
+</div>
+<div class="ty2"><div class="th2"><i class="bd">C</i><b>Locative / temporal copular</b><span class="tp">S + V + A</span><p>Links the subject to a place or a time. It connects the subject (S) to an obligatory prepositional phrase or adverb (A) that says where or when the subject is.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The keys</span><i>S</i></span><span class="gl gv"><span class="gw">are</span><i>V</i></span><span class="gl ga"><span class="gw">on the desk.</span><i>A place</i></span></div><p class="xw">Without <em>on the desk</em>, &ldquo;The keys are&rdquo; is incomplete. <em>are</em> links the subject to its location.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The concert</span><i>S</i></span><span class="gl gv"><span class="gw">is</span><i>V</i></span><span class="gl ga"><span class="gw">tonight.</span><i>A time</i></span></div><p class="xw">Links the event (<em>The concert</em>) to its scheduled time (<em>tonight</em>).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The exit</span><i>S</i></span><span class="gl gv"><span class="gw">lies</span><i>V</i></span><span class="gl ga"><span class="gw">straight ahead.</span><i>A place</i></span></div><p class="xw"><em>Lies</em> positions <em>The exit</em> in space. Dropping <em>straight ahead</em> leaves the clause unfinished.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">Our office</span><i>S</i></span><span class="gl gv"><span class="gw">remains</span><i>V</i></span><span class="gl ga"><span class="gw">downtown.</span><i>A place</i></span></div><p class="xw">Links <em>Our office</em> to its ongoing location (<em>downtown</em>).</p></div>
+</div>
+<div class="ty2 sbs"><div class="th2"><i class="bd">?</i><b>Object or complement? A quick test</b><span class="tp">two checks</span><p>If you aren't sure whether a noun phrase after the verb is an object (O) or a subject complement (C), run these two checks.</p></div>
+<div class="xr"><p class="xlab">1. The = sign check: copular, He = a doctor</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">became</span><i>V</i></span><span class="gl gc"><span class="gw">a doctor.</span><i>C</i></span></div><p class="xlab">Transitive, He &ne; a doctor</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">met</span><i>V</i></span><span class="gl gx"><span class="gw">a doctor.</span><i>O</i></span></div><p class="xw">Does Subject = noun phrase? If yes, it is a complement (C). If no, it is an object (O).</p></div>
+<div class="xr"><p class="xlab">2. The passive check</p><div class="gls"><span class="pq ok">&ldquo;A doctor was met by him.&rdquo;</span> <span class="pt">Works, so transitive O</span></div><div class="gls" style="margin-top:6px"><span class="pq no">&ldquo;A doctor was become by him.&rdquo;</span> <span class="pt">Fails, so copular C</span></div><p class="xw">Can the noun phrase become the subject of a passive sentence?</p></div>
+</div>
+</div>
+<div class="cols2" style="margin-top:14px"><div class="card" style="--c: var(--blue)"><span class="lbl" style="--c: var(--blue)">Linking verbs</span><p>A linking verb connects the subject to a description. The commonest are <em>be, seem, become, look, feel, sound, taste, smell, appear, remain, get</em> and <em>turn</em>.</p><p class="eg">She <span class="l">seems</span> tired. The cake <span class="l">smells</span> good.</p></div></div><p class="nt key nt-lg"><span class="nt-l">Key point</span><b>Complement and object are not the same thing.</b> A complement describes or renames the subject (after a linking verb). An object receives the action (after a transitive verb).</p></section>
 <section id="l-diag">
   <div class="sh"><span class="no shine" style="--c: var(--blue)">6</span><h2>Quick diagnostic</h2><p>Ask these questions about the verb in the clause to find its family.</p></div>
 <div class="scroll"><table class="grid-fit fam fam0">
