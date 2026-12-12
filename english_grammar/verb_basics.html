@@ -288,7 +288,7 @@ table.slots tbody th { white-space: nowrap; }
 .chip { display: inline-block; font-family: var(--h); font-size: .85rem; border-radius: 7px; padding: 0 .5em; line-height: 1.55; margin: 0 1px; font-style: normal; background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--c); }
 .chip.s { --c: var(--teal); } .chip.v { --c: var(--blue); } .chip.o { --c: var(--sage); } .chip.a { --c: var(--ochre); } .chip.c { --c: var(--sage); }
 sub.sl { font-family: var(--b, inherit); font-style: normal; font-weight: 700; font-size: .72rem; color: var(--blue); margin: 0 5px 0 1px; vertical-align: -3px; }
-table.needs { min-width: 760px; }
+table.needs { min-width: 0; }
 table.subj { min-width: 0; table-layout: fixed; width: 100%; }
 table.subj th, table.subj td { white-space: normal; overflow-wrap: anywhere; }
 table.subj th:nth-child(1), table.subj td:nth-child(1) { width: 30%; }
@@ -547,6 +547,8 @@ footer { margin-top: 48px; }
 .sh .no, .vbpane .sh .no { background: var(--c) !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: var(--card) !important; }
 .intro { font-size: 1.12rem; line-height: 1.6; color: var(--ink); margin: 0 0 6px !important; padding: 2px 0 2px 16px; border-left: 3px solid var(--ochre); text-align: left !important; max-width: 62ch; }
 #vb-vt .vmain .vtp > p.intro:first-child { margin-top: 0 !important; }
+.needs { min-width: 0; width: 100%; table-layout: fixed; }
+.needs th:nth-child(1) { width: 24%; } .needs th:nth-child(2) { width: 42%; }
 </style>
 </head>
 <body data-start="p1">
@@ -932,18 +934,18 @@ footer { margin-top: 48px; }
 <p class="intro">The lexical verb carries the meaning. It is the last role in the verb phrase.</p>
 
 <section id="l-needs">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">1</span><h2>Categorizing lexical verbs by what follows them</h2><p>This is the sorting that sets the clause pattern. The lexical verb is the last role in the verb phrase.</p></div>
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">1</span><h2>Categorizing lexical verbs by what follows them</h2><p>Eight types of lexical verb, sorted by what comes after the verb. The clause patterns themselves are on the <a class="go" href="#go-p2-pattern">Role-to-Role page</a>.</p></div>
 <div class="scroll"><table class="grid-fit needs">
-  <thead><tr><th>Type</th><th>What follows the verb</th><th>Pattern</th><th>Example</th></tr></thead>
+  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
   <tbody>
-    <tr><th>Intransitive</th><td>nothing</td><td>None (S V)</td><td>The baby <span class="l">slept</span>.</td></tr>
-    <tr><th>Transitive</th><td>an object</td><td>O (S V O)</td><td>She <span class="l">kicked</span> the ball.</td></tr>
-    <tr><th>Ambitransitive</th><td>an object, or nothing: the verb works both ways</td><td>O or none</td><td>He <span class="l">ate</span>. <small>(no object)</small><br>He <span class="l">ate</span> an apple. <small>(object)</small></td></tr>
-    <tr><th>Ditransitive</th><td>two objects: who gets it, then what</td><td>O + O</td><td>He <span class="l">gave</span> her a book.</td></tr>
-    <tr><th>Linking <small>(copular)</small></th><td>a complement that describes or renames the subject</td><td>C (S V C)</td><td>The soup <span class="l">is</span> hot.</td></tr>
-    <tr><th>Complex transitive</th><td>an object, then a complement for it</td><td>O + C</td><td>They <span class="l">made</span> him captain.</td></tr>
-    <tr><th>Needs an adverbial</th><td>a required adverbial</td><td>A (S V A)</td><td>She <span class="l">lives</span> in Boston.</td></tr>
-    <tr><th>Transitive + adverbial</th><td>an object and a required adverbial</td><td>O + A</td><td>She <span class="l">put</span> the book on the table.</td></tr>
+    <tr><th>Intransitive</th><td>The action stays with the subject. Nothing receives it.</td><td>The baby <span class="l">slept</span>.<br>The train <span class="l">arrived</span>.</td></tr>
+    <tr><th>Transitive</th><td>The subject does something to a person or thing. That person or thing is the object.</td><td>She <span class="l">kicked</span> the ball.<br>He <span class="l">reads</span> a book.</td></tr>
+    <tr><th>Ambitransitive</th><td>The same verb works with or without an object.</td><td>He <span class="l">ate</span>. <small>(no object)</small><br>He <span class="l">ate</span> an apple. <small>(object)</small></td></tr>
+    <tr><th>Ditransitive</th><td>The subject passes something to someone: two objects, who gets it and what.</td><td>He <span class="l">gave</span> her a book.<br>She <span class="l">sent</span> me a letter.</td></tr>
+    <tr><th>Linking <small>(copular)</small></th><td>It joins the subject to a description or a new name, instead of showing an action.</td><td>The soup <span class="l">is</span> hot.<br>She <span class="l">became</span> a doctor.</td></tr>
+    <tr><th>Complex transitive</th><td>The object needs a complement to finish the meaning: it says what the object becomes or is called.</td><td>They <span class="l">made</span> him captain.<br>We <span class="l">found</span> the film boring.</td></tr>
+    <tr><th>Needs an adverbial</th><td>The meaning is not complete without a place, time or manner.</td><td>She <span class="l">lives</span> in Boston.<br>The meeting <span class="l">lasted</span> two hours.</td></tr>
+    <tr><th>Transitive + adverbial</th><td>It takes an object and also needs a place, time or manner.</td><td>She <span class="l">put</span> the book on the table.<br>He <span class="l">kept</span> the car in the garage.</td></tr>
   </tbody>
 </table></div><div class="cols2" style="margin-top:14px"><div class="card" style="--c: var(--teal)"><span class="lbl" style="--c: var(--teal)">Test for an object</span><p>After the verb ask <em>what?</em> or <em>whom?</em> If there is an answer, the verb is <b>transitive</b>.</p><p class="eg">She kicked <span class="k">the ball</span>. <small>(kicked what?)</small></p></div><div class="card" style="--c: var(--blue)"><span class="lbl" style="--c: var(--blue)">Linking verbs</span><p>A linking verb connects the subject to a description. The commonest are <em>be, seem, become, look, feel, sound, taste, smell, appear, remain, get</em> and <em>turn</em>.</p><p class="eg">She <span class="l">seems</span> tired. The cake <span class="l">smells</span> good.</p></div></div><p class="nt key nt-lg"><span class="nt-l">Key point</span><b>Complement and object are not the same thing.</b> A complement describes or renames the subject (after a linking verb). An object receives the action (after a transitive verb).</p><p class="nt mind nt-lg"><span class="nt-l">Keep in mind</span> The same verb can change type with its meaning. <span class="eg">She <span class="l">looks</span> tired. (linking) She <span class="l">felt</span> the sound. (transitive)</span> Look at what follows the verb, not at the verb alone.</p>
 </section>
