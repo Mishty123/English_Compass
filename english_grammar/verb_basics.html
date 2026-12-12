@@ -573,73 +573,83 @@ footer { margin-top: 48px; }
 #l-needs .ty , #l-intr .ty , #l-trans .ty , #l-ambi .ty , #l-cop .ty , #l-diag .ty  { grid-template-rows: auto 1fr; align-items: start; }
 #l-needs .ty > p , #l-intr .ty > p , #l-trans .ty > p , #l-ambi .ty > p , #l-cop .ty > p , #l-diag .ty > p  { margin-top: 0; }
 #l-needs .ty .th , #l-intr .ty .th , #l-trans .ty .th , #l-ambi .ty .th , #l-cop .ty .th , #l-diag .ty .th  { margin-bottom: 6px; }
-#l-intr .types2 { margin: 6px 0 0; }
-#l-intr .ty2 { border-top: 1px solid var(--line); padding: 18px 0 8px; }
-#l-intr .th2 b { font-family: var(--h); font-weight: 400; font-size: 1.15rem; color: var(--teal); margin-right: 10px; }
-#l-intr .th2 .tp { font-style: italic; color: var(--muted); font-size: .9rem; }
-#l-intr .th2 p { margin: 4px 0 8px; max-width: 80ch; }
-#l-intr .xr { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); gap: 4px 28px; padding: 9px 0; border-top: 1px solid var(--line); align-items: start; }
-#l-intr .xs { margin: 0; font-style: italic; font-size: 1.04rem; }
-#l-intr .xb { min-width: 0; }
-#l-intr .xt { display: flex; flex-wrap: wrap; gap: 6px; }
-#l-intr .xw { margin: 5px 0 0; font-size: .92rem; color: var(--muted); }
-#l-intr .rt { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 999px; padding: 1px 11px 2px; font-size: .88rem; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
-#l-intr .rt i { font-style: italic; color: var(--ink); }
-#l-intr .rt b { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
-#l-intr .rt u { text-decoration: none; text-transform: none; letter-spacing: 0; font-weight: 400; }
-#l-intr .rt small { font-size: .75em; color: var(--muted); }
-#l-intr .rt.tgs { --c: var(--blue); } #l-intr .rt.tgv { --c: var(--teal); } #l-intr .rt.tga { --c: var(--sage); }
-#l-intr .rt.tgo { --c: var(--muted); background: transparent; }
-@media (max-width: 760px) { #l-intr .xr { grid-template-columns: 1fr; } }
-#l-intr .rt { white-space: nowrap; display: inline-flex !important; flex-direction: row; align-items: baseline; line-height: 1.5; }
-#l-intr .rt b { display: inline !important; margin: 0; }
-#l-intr .types2 { margin: 10px 0 0; }
-#l-intr .ty2 { border-top: 0; padding: 26px 0 6px; }
-#l-intr .ty2 + .ty2 { margin-top: 14px; border-top: 1.5px solid var(--line); }
-#l-intr .th2 { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; margin-bottom: 12px; }
-#l-intr .th2 .bd { grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--h); font-size: 1.1rem; color: #fff; background: var(--blue); }
-#l-intr .ty2:nth-of-type(2) .bd { background: var(--sage); }
-#l-intr .ty2:nth-of-type(3) .bd { background: var(--ochre); }
-#l-intr .th2 b { font-size: 1.3rem; line-height: 1.2; margin: 0; }
-#l-intr .th2 .tp { grid-column: 2; justify-self: start; margin-top: 3px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-style: normal; font-size: .82rem; letter-spacing: .03em; background: var(--card); }
-#l-intr .th2 p { grid-column: 1 / -1; margin: 12px 0 0; max-width: 78ch; color: var(--muted); font-size: .98rem; }
-#l-intr .xr { grid-template-columns: minmax(230px, 36%) minmax(0, 1fr); padding: 12px 4px; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
-#l-intr .xr:first-of-type { border-top: 0; }
-#l-intr .xs { font-size: 1.12rem; line-height: 1.45; }
-#l-intr .xt { gap: 7px; }
-#l-intr .rt { font-size: .84rem; padding: 0 10px 1px; }
-#l-intr .rt b { font-size: .62rem; }
-#l-intr .xw { margin: 6px 0 0; font-size: .9rem; line-height: 1.45; }
-@media (max-width: 760px) { #l-intr .xr { padding: 12px 0; } #l-intr .th2 b { font-size: 1.15rem; } }
-#l-intr .rt b { font-size: .68rem; }
-@media (max-width: 760px) { #l-intr .xr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; } #l-intr .rt { white-space: normal; } #l-intr .th2 .bd { width: 32px; height: 32px; } }
-#l-intr .xr { display: block; padding: 12px 4px 14px; }
-#l-intr .gls { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 16px; row-gap: 8px; }
-#l-intr .gl { display: inline-flex; flex-direction: column; align-items: flex-start; font-style: italic; font-size: 1.15rem; line-height: 1.35; --c: var(--ink); color: var(--ink); }
-#l-intr .gl .gw { border-bottom: 2.5px solid var(--c); padding: 0 1px 1px; }
-#l-intr .gl i { font-family: var(--b); font-style: normal; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--c); margin-top: 3px; }
-#l-intr .gl.gs { --c: var(--blue); } #l-intr .gl.gv { --c: var(--teal); } #l-intr .gl.ga { --c: var(--sage); } #l-intr .gl.go { --c: var(--muted); }
-#l-intr .gl.gv .gw { font-weight: 700; }
-#l-intr .gl.go .gw { color: var(--muted); }
-#l-intr .gp { align-self: flex-start; margin-left: -14px; font-style: italic; font-size: 1.15rem; line-height: 1.35; }
-#l-intr .xr .xw { margin: 8px 0 0; font-size: .93rem; max-width: 80ch; }
-#l-intr .gkey { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 6px; font-size: .86rem; font-weight: 700; }
-#l-intr .gkey .gs { color: var(--blue); } #l-intr .gkey .gv { color: var(--teal); } #l-intr .gkey .ga { color: var(--sage); } #l-intr .gkey .go { color: var(--muted); }
-#l-intr .ty2 { --tc: var(--blue); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 44px; row-gap: 4px; padding: 30px 0 14px; }
-#l-intr .ty2:nth-of-type(2) { --tc: var(--sage); } #l-intr .ty2:nth-of-type(3) { --tc: var(--ochre); }
-#l-intr .ty2 + .ty2 { border-top: 0; margin-top: 10px; }
-#l-intr .ty2 .th2 { grid-column: 1 / -1; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 2px solid color-mix(in srgb, var(--tc) 40%, transparent); }
-#l-intr .th2 .bd, #l-intr .ty2:nth-of-type(2) .bd, #l-intr .ty2:nth-of-type(3) .bd { background: var(--tc); }
-#l-intr .th2 b { color: var(--ink); font-size: 1.4rem; }
-#l-intr .th2 .tp { border-color: color-mix(in srgb, var(--tc) 55%, var(--line)); color: var(--tc); font-weight: 700; background: transparent; }
-#l-intr .th2 p { color: var(--muted); font-size: 1rem; }
-#l-intr .xr { border-top: 0 !important; padding: 16px 0 12px; }
-#l-intr .gl { font-size: 1.22rem; }
-#l-intr .gl i { font-size: .72rem; margin-top: 4px; }
-#l-intr .gl .gw { border-bottom-width: 3px; }
-#l-intr .xr .xw { margin-top: 10px; font-size: .93rem; line-height: 1.5; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--tc) 30%, transparent); }
-#l-intr .gkey { gap: 6px 22px; margin: 6px 0 2px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .84rem; letter-spacing: .02em; }
-#l-intr .gkey span::before { content: ""; display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; margin-right: 8px; vertical-align: middle; }
+#l-intr .types2 , #l-trans .types2 , #l-ambi .types2 { margin: 6px 0 0; }
+#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 { border-top: 1px solid var(--line); padding: 18px 0 8px; }
+#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { font-family: var(--h); font-weight: 400; font-size: 1.15rem; color: var(--teal); margin-right: 10px; }
+#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp { font-style: italic; color: var(--muted); font-size: .9rem; }
+#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p { margin: 4px 0 8px; max-width: 80ch; }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); gap: 4px 28px; padding: 9px 0; border-top: 1px solid var(--line); align-items: start; }
+#l-intr .xs , #l-trans .xs , #l-ambi .xs { margin: 0; font-style: italic; font-size: 1.04rem; }
+#l-intr .xb , #l-trans .xb , #l-ambi .xb { min-width: 0; }
+#l-intr .xt , #l-trans .xt , #l-ambi .xt { display: flex; flex-wrap: wrap; gap: 6px; }
+#l-intr .xw , #l-trans .xw , #l-ambi .xw { margin: 5px 0 0; font-size: .92rem; color: var(--muted); }
+#l-intr .rt , #l-trans .rt , #l-ambi .rt { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 999px; padding: 1px 11px 2px; font-size: .88rem; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
+#l-intr .rt i , #l-trans .rt i , #l-ambi .rt i { font-style: italic; color: var(--ink); }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+#l-intr .rt u , #l-trans .rt u , #l-ambi .rt u { text-decoration: none; text-transform: none; letter-spacing: 0; font-weight: 400; }
+#l-intr .rt small , #l-trans .rt small , #l-ambi .rt small { font-size: .75em; color: var(--muted); }
+#l-intr .rt.tgs , #l-trans .rt.tgs , #l-ambi .rt.tgs { --c: var(--blue); } #l-intr .rt.tgv , #l-trans .rt.tgv , #l-ambi .rt.tgv { --c: var(--teal); } #l-intr .rt.tga , #l-trans .rt.tga , #l-ambi .rt.tga { --c: var(--sage); }
+#l-intr .rt.tgo , #l-trans .rt.tgo , #l-ambi .rt.tgo { --c: var(--muted); background: transparent; }
+@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr { grid-template-columns: 1fr; } }
+#l-intr .rt , #l-trans .rt , #l-ambi .rt { white-space: nowrap; display: inline-flex !important; flex-direction: row; align-items: baseline; line-height: 1.5; }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { display: inline !important; margin: 0; }
+#l-intr .types2 , #l-trans .types2 , #l-ambi .types2 { margin: 10px 0 0; }
+#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 { border-top: 0; padding: 26px 0 6px; }
+#l-intr .ty2 + .ty2 , #l-trans .ty2 + .ty2 , #l-ambi .ty2 + .ty2 { margin-top: 14px; border-top: 1.5px solid var(--line); }
+#l-intr .th2 , #l-trans .th2 , #l-ambi .th2 { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; margin-bottom: 12px; }
+#l-intr .th2 .bd , #l-trans .th2 .bd , #l-ambi .th2 .bd { grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--h); font-size: 1.1rem; color: #fff; background: var(--blue); }
+#l-intr .ty2:nth-of-type(2) .bd , #l-trans .ty2:nth-of-type(2) .bd , #l-ambi .ty2:nth-of-type(2) .bd { background: var(--sage); }
+#l-intr .ty2:nth-of-type(3) .bd , #l-trans .ty2:nth-of-type(3) .bd , #l-ambi .ty2:nth-of-type(3) .bd { background: var(--ochre); }
+#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { font-size: 1.3rem; line-height: 1.2; margin: 0; }
+#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp { grid-column: 2; justify-self: start; margin-top: 3px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-style: normal; font-size: .82rem; letter-spacing: .03em; background: var(--card); }
+#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p { grid-column: 1 / -1; margin: 12px 0 0; max-width: 78ch; color: var(--muted); font-size: .98rem; }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr { grid-template-columns: minmax(230px, 36%) minmax(0, 1fr); padding: 12px 4px; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
+#l-intr .xr:first-of-type , #l-trans .xr:first-of-type , #l-ambi .xr:first-of-type { border-top: 0; }
+#l-intr .xs , #l-trans .xs , #l-ambi .xs { font-size: 1.12rem; line-height: 1.45; }
+#l-intr .xt , #l-trans .xt , #l-ambi .xt { gap: 7px; }
+#l-intr .rt , #l-trans .rt , #l-ambi .rt { font-size: .84rem; padding: 0 10px 1px; }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { font-size: .62rem; }
+#l-intr .xw , #l-trans .xw , #l-ambi .xw { margin: 6px 0 0; font-size: .9rem; line-height: 1.45; }
+@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr { padding: 12px 0; } #l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { font-size: 1.15rem; } }
+#l-intr .rt b , #l-trans .rt b , #l-ambi .rt b { font-size: .68rem; }
+@media (max-width: 760px) { #l-intr .xr , #l-trans .xr , #l-ambi .xr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; } #l-intr .rt , #l-trans .rt , #l-ambi .rt { white-space: normal; } #l-intr .th2 .bd , #l-trans .th2 .bd , #l-ambi .th2 .bd { width: 32px; height: 32px; } }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr { display: block; padding: 12px 4px 14px; }
+#l-intr .gls , #l-trans .gls , #l-ambi .gls { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 16px; row-gap: 8px; }
+#l-intr .gl , #l-trans .gl , #l-ambi .gl { display: inline-flex; flex-direction: column; align-items: flex-start; font-style: italic; font-size: 1.15rem; line-height: 1.35; --c: var(--ink); color: var(--ink); }
+#l-intr .gl .gw , #l-trans .gl .gw , #l-ambi .gl .gw { border-bottom: 2.5px solid var(--c); padding: 0 1px 1px; }
+#l-intr .gl i , #l-trans .gl i , #l-ambi .gl i { font-family: var(--b); font-style: normal; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; color: var(--c); margin-top: 3px; }
+#l-intr .gl.gs , #l-trans .gl.gs , #l-ambi .gl.gs { --c: var(--blue); } #l-intr .gl.gv , #l-trans .gl.gv , #l-ambi .gl.gv { --c: var(--teal); } #l-intr .gl.ga , #l-trans .gl.ga , #l-ambi .gl.ga { --c: var(--sage); } #l-intr .gl.go , #l-trans .gl.go , #l-ambi .gl.go { --c: var(--muted); }
+#l-intr .gl.gv .gw , #l-trans .gl.gv .gw , #l-ambi .gl.gv .gw { font-weight: 700; }
+#l-intr .gl.go .gw , #l-trans .gl.go .gw , #l-ambi .gl.go .gw { color: var(--muted); }
+#l-intr .gp , #l-trans .gp , #l-ambi .gp { align-self: flex-start; margin-left: -14px; font-style: italic; font-size: 1.15rem; line-height: 1.35; }
+#l-intr .xr .xw , #l-trans .xr .xw , #l-ambi .xr .xw { margin: 8px 0 0; font-size: .93rem; max-width: 80ch; }
+#l-intr .gkey , #l-trans .gkey , #l-ambi .gkey { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 6px; font-size: .86rem; font-weight: 700; }
+#l-intr .gkey .gs , #l-trans .gkey .gs , #l-ambi .gkey .gs { color: var(--blue); } #l-intr .gkey .gv , #l-trans .gkey .gv , #l-ambi .gkey .gv { color: var(--teal); } #l-intr .gkey .ga , #l-trans .gkey .ga , #l-ambi .gkey .ga { color: var(--sage); } #l-intr .gkey .go , #l-trans .gkey .go , #l-ambi .gkey .go { color: var(--muted); }
+#l-intr .ty2 , #l-trans .ty2 , #l-ambi .ty2 { --tc: var(--blue); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 44px; row-gap: 4px; padding: 30px 0 14px; }
+#l-intr .ty2:nth-of-type(2) , #l-trans .ty2:nth-of-type(2) , #l-ambi .ty2:nth-of-type(2) { --tc: var(--sage); } #l-intr .ty2:nth-of-type(3) , #l-trans .ty2:nth-of-type(3) , #l-ambi .ty2:nth-of-type(3) { --tc: var(--ochre); }
+#l-intr .ty2 + .ty2 , #l-trans .ty2 + .ty2 , #l-ambi .ty2 + .ty2 { border-top: 0; margin-top: 10px; }
+#l-intr .ty2 .th2 , #l-trans .ty2 .th2 , #l-ambi .ty2 .th2 { grid-column: 1 / -1; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 2px solid color-mix(in srgb, var(--tc) 40%, transparent); }
+#l-intr .th2 .bd, #l-trans .th2 .bd, #l-ambi .th2 .bd, #l-intr .ty2:nth-of-type(2) .bd, #l-trans .ty2:nth-of-type(2) .bd, #l-ambi .ty2:nth-of-type(2) .bd, #l-intr .ty2:nth-of-type(3) .bd , #l-trans .ty2:nth-of-type(3) .bd , #l-ambi .ty2:nth-of-type(3) .bd { background: var(--tc); }
+#l-intr .th2 b , #l-trans .th2 b , #l-ambi .th2 b { color: var(--ink); font-size: 1.4rem; }
+#l-intr .th2 .tp , #l-trans .th2 .tp , #l-ambi .th2 .tp { border-color: color-mix(in srgb, var(--tc) 55%, var(--line)); color: var(--tc); font-weight: 700; background: transparent; }
+#l-intr .th2 p , #l-trans .th2 p , #l-ambi .th2 p { color: var(--muted); font-size: 1rem; }
+#l-intr .xr , #l-trans .xr , #l-ambi .xr { border-top: 0 !important; padding: 16px 0 12px; }
+#l-intr .gl , #l-trans .gl , #l-ambi .gl { font-size: 1.22rem; }
+#l-intr .gl i , #l-trans .gl i , #l-ambi .gl i { font-size: .72rem; margin-top: 4px; }
+#l-intr .gl .gw , #l-trans .gl .gw , #l-ambi .gl .gw { border-bottom-width: 3px; }
+#l-intr .xr .xw , #l-trans .xr .xw , #l-ambi .xr .xw { margin-top: 10px; font-size: .93rem; line-height: 1.5; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--tc) 30%, transparent); }
+#l-intr .gkey , #l-trans .gkey , #l-ambi .gkey { gap: 6px 22px; margin: 6px 0 2px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .84rem; letter-spacing: .02em; }
+#l-intr .gkey span::before , #l-trans .gkey span::before , #l-ambi .gkey span::before { content: ""; display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; margin-right: 8px; vertical-align: middle; }
+
+#l-intr .gl.gx, #l-trans .gl.gx, #l-ambi .gl.gx { --c: var(--ochre); } #l-trans .gl.gc { --c: var(--bc); }
+#l-trans .gkey .gx, #l-ambi .gkey .gx { color: var(--ochre); } #l-trans .gkey .gc { color: var(--bc); }
+:root { --bc: #7a4e2d; } @media (prefers-color-scheme: dark) { :root { --bc: #d3a47a; } }
+#l-trans .xlab, #l-ambi .xlab { margin: 0 0 2px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+#l-trans .xlab + .gls, #l-ambi .xlab + .gls { margin-bottom: 8px; }
+#l-trans .sbh, #l-ambi .sbh { grid-column: 1 / -1; margin: 18px 0 0; font-family: var(--h); font-weight: 400; font-size: 1.05rem; color: var(--ink); }
+#l-trans .sbh span, #l-ambi .sbh span { font-family: var(--b); font-size: .88rem; color: var(--muted); margin-left: 10px; font-style: italic; }
+#l-trans .ty2:nth-of-type(4) { --tc: var(--slate); }
+#l-ambi .sbs { --tc: var(--teal); }
 </style>
 </head>
 <body data-start="p1">
@@ -1066,20 +1076,71 @@ footer { margin-top: 48px; }
 </div>
 </section>
 <section id="l-trans">
-  <div class="sh"><span class="no shine" style="--c: var(--ochre)">3</span><h2>Transitive verbs</h2><p>The verb needs one or more objects to complete its meaning.</p></div>
-<div class="types">
-  <div class="ty"><div class="th"><b>Monotransitive</b><span class="tp">S + V + O</span></div><p>Takes one direct object (O).</p><ul><li>She <span class="l">read</span> a book.</li><li>They <span class="l">built</span> a bridge.</li><li>He <span class="l">fixed</span> the broken lock.</li><li>We <span class="l">watched</span> the documentary.</li><li>The chef <span class="l">prepared</span> dinner.</li></ul></div>
-  <div class="ty"><div class="th"><b>Ditransitive</b><span class="tp">S + V + Oi + Od</span></div><p>Takes two objects: an indirect object (the receiver) and a direct object (the thing passed on). Most can also use a phrase: <em>gave a key to him</em>.</p><ul><li>She <span class="l">gave</span> him a key.</li><li>He <span class="l">sent</span> his team an update.</li><li>They <span class="l">offered</span> her the position.</li><li>I <span class="l">baked</span> my neighbor a cake.</li><li>She <span class="l">taught</span> the students grammar.</li></ul></div>
-  <div class="ty"><div class="th"><b>Complex transitive + object complement</b><span class="tp">S + V + O + C</span></div><p>Takes an object plus a complement that renames or describes it.</p><ul><li>They <span class="l">named</span> her captain.</li><li>The news <span class="l">made</span> him happy.</li><li>We <span class="l">painted</span> the walls white.</li><li>I <span class="l">consider</span> the plan a success.</li><li>She <span class="l">kept</span> the room tidy.</li></ul></div>
-  <div class="ty"><div class="th"><b>Complex transitive + object adverbial</b><span class="tp">S + V + O + A</span></div><p>Takes an object plus an adverbial that places or directs it. Without the adverbial the clause is incomplete.</p><ul><li>She <span class="l">put</span> the keys on the table. <small>(not complete: &ldquo;She put the keys.&rdquo;)</small></li><li>He <span class="l">treated</span> the guests with respect.</li><li>They <span class="l">placed</span> the trophy in the cabinet.</li><li>She <span class="l">slipped</span> the note under the door.</li><li>He <span class="l">parked</span> the car near the gate.</li></ul></div>
-  <div class="ty"><div class="th"><b>Pseudo-transitive (middle)</b><span class="tp">S + V + O, no passive</span></div><p>Looks like S + V + O, but it cannot become passive. The verb shows a state, fit, possession or measurement, not an action done to the object.</p><ul><li>The coat <span class="l">fits</span> you. <small>(not: &ldquo;You are fitted by the coat.&rdquo;)</small></li><li>The bag <span class="l">weighs</span> five kilos.</li><li>She <span class="l">has</span> two brothers.</li><li>He <span class="l">resembles</span> his father.</li><li>The ticket <span class="l">costs</span> twenty dollars.</li><li>This hall <span class="l">holds</span> three hundred people.</li></ul></div>
-</div></section>
+  <div class="sh"><span class="no shine" style="--c: var(--ochre)">3</span><h2>Transitive verbs</h2><p>The verb requires one or more objects (O) to complete its meaning. An action or relationship passes from the subject onto a target or receiver.</p></div>
+<div class="types2">
+<p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="gx">Object (O, Oi, Od)</span><span class="gc">Object complement (C)</span><span class="ga">Required adverbial (A)</span></p>
+<div class="ty2"><div class="th2"><i class="bd">A</i><b>Monotransitive</b><span class="tp">S + V + O</span><p>Takes one direct object (O) that answers <em>what?</em> or <em>whom?</em> after the verb.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">read</span><i>V</i></span><span class="gl gx"><span class="gw">a book.</span><i>O</i></span></div><p class="xw">A book receives the action and can become the subject in the passive (&ldquo;A book was read by her&rdquo;).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">They</span><i>S</i></span><span class="gl gv"><span class="gw">built</span><i>V</i></span><span class="gl gx"><span class="gw">a bridge.</span><i>O</i></span></div><p class="xw"><em>Built</em> is incomplete without saying what was constructed.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">fixed</span><i>V</i></span><span class="gl gx"><span class="gw">the broken lock.</span><i>O</i></span></div><p class="xw">The whole noun phrase <em>the broken lock</em> fills the single direct object slot.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">We</span><i>S</i></span><span class="gl gv"><span class="gw">watched</span><i>V</i></span><span class="gl gx"><span class="gw">the documentary.</span><i>O</i></span></div><p class="xw">Answers <em>watched what?</em> No second object is needed.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The chef</span><i>S</i></span><span class="gl gv"><span class="gw">prepared</span><i>V</i></span><span class="gl gx"><span class="gw">dinner.</span><i>O</i></span></div><p class="xw">One clear target (<em>dinner</em>) completes the action.</p></div>
+</div>
+<div class="ty2"><div class="th2"><i class="bd">B</i><b>Ditransitive</b><span class="tp">S + V + Oi + Od</span><p>Takes two objects: an indirect object (Oi), the recipient or beneficiary, and a direct object (Od), the thing transferred. Most can also shift into a <em>to</em> or <em>for</em> phrase (<em>gave a key to him</em>).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">gave</span><i>V</i></span><span class="gl gx"><span class="gw">him</span><i>Oi</i></span><span class="gl gx"><span class="gw">a key.</span><i>Od</i></span></div><p class="xw"><em>him</em> receives <em>a key</em>. Both objects are needed to show who got what.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">sent</span><i>V</i></span><span class="gl gx"><span class="gw">his team</span><i>Oi</i></span><span class="gl gx"><span class="gw">an update.</span><i>Od</i></span></div><p class="xw">Answers <em>to whom?</em> (his team) and <em>what?</em> (an update).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">They</span><i>S</i></span><span class="gl gv"><span class="gw">offered</span><i>V</i></span><span class="gl gx"><span class="gw">her</span><i>Oi</i></span><span class="gl gx"><span class="gw">the position.</span><i>Od</i></span></div><p class="xw">Two distinct object slots. Either can become the passive subject (&ldquo;She was offered the position&rdquo; / &ldquo;The position was offered to her&rdquo;).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">I</span><i>S</i></span><span class="gl gv"><span class="gw">baked</span><i>V</i></span><span class="gl gx"><span class="gw">my neighbor</span><i>Oi</i></span><span class="gl gx"><span class="gw">a cake.</span><i>Od</i></span></div><p class="xw"><em>my neighbor</em> is the beneficiary (<em>for</em> my neighbor), and <em>a cake</em> is the thing baked.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">taught</span><i>V</i></span><span class="gl gx"><span class="gw">the students</span><i>Oi</i></span><span class="gl gx"><span class="gw">grammar.</span><i>Od</i></span></div><p class="xw"><em>Teach</em> takes both the learners (Oi) and the subject taught (Od).</p></div>
+</div>
+<div class="ty2"><div class="th2"><i class="bd">C</i><b>Complex transitive</b><span class="tp">S + V + O + C or A</span><p>Takes a direct object (O) <b>plus</b> a second required element that describes, renames or locates that object (not the subject).</p></div>
+<h4 class="sbh">S + V + O + C<span>Object + object complement</span></h4>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">They</span><i>S</i></span><span class="gl gv"><span class="gw">named</span><i>V</i></span><span class="gl gx"><span class="gw">her</span><i>O</i></span><span class="gl gc"><span class="gw">captain.</span><i>C</i></span></div><p class="xw"><em>captain</em> renames <em>her</em> (her = captain), not <em>They</em>.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The news</span><i>S</i></span><span class="gl gv"><span class="gw">made</span><i>V</i></span><span class="gl gx"><span class="gw">him</span><i>O</i></span><span class="gl gc"><span class="gw">happy.</span><i>C</i></span></div><p class="xw"><em>happy</em> describes the resulting state of <em>him</em> (him = happy).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">We</span><i>S</i></span><span class="gl gv"><span class="gw">painted</span><i>V</i></span><span class="gl gx"><span class="gw">the walls</span><i>O</i></span><span class="gl gc"><span class="gw">white.</span><i>C</i></span></div><p class="xw"><em>white</em> describes the condition of the walls after the action.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">I</span><i>S</i></span><span class="gl gv"><span class="gw">consider</span><i>V</i></span><span class="gl gx"><span class="gw">the plan</span><i>O</i></span><span class="gl gc"><span class="gw">a success.</span><i>C</i></span></div><p class="xw">Drop <em>a success</em> and &ldquo;I consider the plan&rdquo; leaves the thought unfinished.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">kept</span><i>V</i></span><span class="gl gx"><span class="gw">the room</span><i>O</i></span><span class="gl gc"><span class="gw">tidy.</span><i>C</i></span></div><p class="xw"><em>tidy</em> describes the room (the room = tidy).</p></div>
+<h4 class="sbh">S + V + O + A<span>Object + required object adverbial</span></h4>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">put</span><i>V</i></span><span class="gl gx"><span class="gw">the keys</span><i>O</i></span><span class="gl ga"><span class="gw">on the table.</span><i>A required</i></span></div><p class="xw"><em>Put</em> needs both what (the keys) and where (on the table). &ldquo;She put the keys&rdquo; is ungrammatical.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">treated</span><i>V</i></span><span class="gl gx"><span class="gw">the guests</span><i>O</i></span><span class="gl ga"><span class="gw">with respect.</span><i>A required</i></span></div><p class="xw"><em>Treat</em> (in the sense of behaviour) requires a manner phrase (<em>with respect</em>).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">They</span><i>S</i></span><span class="gl gv"><span class="gw">placed</span><i>V</i></span><span class="gl gx"><span class="gw">the trophy</span><i>O</i></span><span class="gl ga"><span class="gw">in the cabinet.</span><i>A required</i></span></div><p class="xw"><em>in the cabinet</em> gives the required destination of the trophy.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">slipped</span><i>V</i></span><span class="gl gx"><span class="gw">the note</span><i>O</i></span><span class="gl ga"><span class="gw">under the door.</span><i>A required</i></span></div><p class="xw">Requires a directional path (<em>under the door</em>) for the object.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">parked</span><i>V</i></span><span class="gl gx"><span class="gw">the car</span><i>O</i></span><span class="gl ga"><span class="gw">near the gate.</span><i>A required</i></span></div><p class="xw">Locates the car (O) in a specific spot (A).</p></div>
+</div>
+<div class="ty2"><div class="th2"><i class="bd">D</i><b>Pseudo-transitive / middle verbs</b><span class="tp">S + V + O, no passive</span><p>Looks like S + V + O, with a noun phrase in the object slot, but it cannot become passive. The verb states a relationship, measurement or fit, not an action done to the object.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The coat</span><i>S</i></span><span class="gl gv"><span class="gw">fits</span><i>V</i></span><span class="gl gx"><span class="gw">you.</span><i>O non-passive</i></span></div><p class="xw"><em>you</em> fills the object slot, yet &ldquo;You are fitted by the coat&rdquo; is ungrammatical.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The bag</span><i>S</i></span><span class="gl gv"><span class="gw">weighs</span><i>V</i></span><span class="gl gx"><span class="gw">five kilos.</span><i>O measurement</i></span></div><p class="xw">States a measurement, not an action (&ldquo;Five kilos are weighed by the bag&rdquo; fails).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">has</span><i>V</i></span><span class="gl gx"><span class="gw">two brothers.</span><i>O possession</i></span></div><p class="xw">Possession takes an object syntactically but blocks the passive (&ldquo;Two brothers are had by her&rdquo; fails).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">resembles</span><i>V</i></span><span class="gl gx"><span class="gw">his father.</span><i>O likeness</i></span></div><p class="xw">Expresses similarity, not an action (&ldquo;His father is resembled by him&rdquo; fails).</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">The ticket</span><i>S</i></span><span class="gl gv"><span class="gw">costs</span><i>V</i></span><span class="gl gx"><span class="gw">twenty dollars.</span><i>O value</i></span></div><p class="xw">States a price. It cannot turn into the passive.</p></div>
+<div class="xr"><div class="gls"><span class="gl gs"><span class="gw">This hall</span><i>S</i></span><span class="gl gv"><span class="gw">holds</span><i>V</i></span><span class="gl gx"><span class="gw">three hundred people.</span><i>O capacity</i></span></div><p class="xw">Expresses capacity, not physically grasping people (&ldquo;Three hundred people are held by this hall&rdquo; fails).</p></div>
+</div>
+</div>
+</section>
 <section id="l-ambi">
-  <div class="sh"><span class="no shine" style="--c: var(--teal)">4</span><h2>Ambitransitive / Ergative verbs</h2><p>These verbs work both transitively and intransitively, without changing form.</p></div>
-<div class="types">
-  <div class="ty"><div class="th"><b>Ergative</b><span class="tp">cause vs. spontaneous change</span></div><p>The object of the transitive sentence becomes the subject of the intransitive one. The change happens on its own, with no passive voice.</p><ul><li>She <span class="l">broke</span> the glass. &harr; The glass <span class="l">broke</span>.</li><li>The sun <span class="l">melted</span> the ice. &harr; The ice <span class="l">melted</span>.</li><li>He <span class="l">opened</span> the door. &harr; The door <span class="l">opened</span>.</li><li>They <span class="l">started</span> the engine. &harr; The engine <span class="l">started</span>.</li><li>She <span class="l">boiled</span> the water. &harr; The water <span class="l">boiled</span>.</li></ul></div>
-  <div class="ty"><div class="th"><b>Unspecified-object</b><span class="tp">same subject</span></div><p>The subject stays the same. The object is left out when it is general or obvious.</p><ul><li>She <span class="l">reads</span> novels. &harr; She <span class="l">reads</span> every evening.</li><li>He <span class="l">eats</span> breakfast at 8. &harr; He <span class="l">eats</span> quickly.</li><li>They <span class="l">won</span> the match. &harr; They <span class="l">won</span> easily.</li><li>She <span class="l">paints</span> landscapes. &harr; She <span class="l">paints</span> in her free time.</li><li>He <span class="l">drives</span> a truck. &harr; He <span class="l">drives</span> carefully.</li></ul></div>
-</div></section>
+  <div class="sh"><span class="no shine" style="--c: var(--teal)">4</span><h2>Ambitransitive / Ergative verbs</h2><p>These verbs work in both transitive and intransitive patterns without changing form. The two subtypes differ in which noun stays in the subject slot.</p></div>
+<div class="types2">
+<p class="gkey"><span class="gs">Subject (S)</span><span class="gv">Verb (V)</span><span class="gx">Object (O)</span><span class="go">Optional adverbial (A)</span></p>
+<div class="ty2"><div class="th2"><i class="bd">A</i><b>Ergative verbs</b><span class="tp">O becomes S</span><p>Cause vs. spontaneous change. In the transitive version a causer (S) acts on an object (O). In the intransitive version that same object moves into the subject slot (S) to show the change happening on its own, without the passive (<em>was broken</em>).</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S causer</i></span><span class="gl gv"><span class="gw">broke</span><i>V</i></span><span class="gl gx"><span class="gw">the glass.</span><i>O affected</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">The glass</span><i>S affected</i></span><span class="gl gv"><span class="gw">broke.</span><i>V</i></span></div><p class="xw">Notice the shift: <em>the glass</em> moves from O to S, presenting the event as spontaneous instead of passive (&ldquo;The glass was broken&rdquo;).</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">The sun</span><i>S</i></span><span class="gl gv"><span class="gw">melted</span><i>V</i></span><span class="gl gx"><span class="gw">the ice.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">The ice</span><i>S</i></span><span class="gl gv"><span class="gw">melted.</span><i>V</i></span></div><p class="xw"><em>the ice</em> undergoes the same change in both sentences, moving from O to S when the causer is left out.</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">opened</span><i>V</i></span><span class="gl gx"><span class="gw">the door.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">The door</span><i>S</i></span><span class="gl gv"><span class="gw">opened.</span><i>V</i></span></div><p class="xw">Works whether someone pushes it (SVO) or it swings open on its own (SV).</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">They</span><i>S</i></span><span class="gl gv"><span class="gw">started</span><i>V</i></span><span class="gl gx"><span class="gw">the engine.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">The engine</span><i>S</i></span><span class="gl gv"><span class="gw">started.</span><i>V</i></span></div><p class="xw"><em>the engine</em> moves from O to S to focus on the machine roaring to life.</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">boiled</span><i>V</i></span><span class="gl gx"><span class="gw">the water.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">The water</span><i>S</i></span><span class="gl gv"><span class="gw">boiled.</span><i>V</i></span></div><p class="xw"><em>the water</em> changes state in both. Dropping the cook puts <em>the water</em> directly into S.</p></div>
+</div>
+<div class="ty2"><div class="th2"><i class="bd">B</i><b>Unspecified-object ambitransitive verbs</b><span class="tp">S stays S</span><p>The subject (S) is the same doer in both versions. The object (O) is simply left out in the intransitive version because it is obvious, general or unimportant.</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">reads</span><i>V</i></span><span class="gl gx"><span class="gw">novels.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">reads</span><i>V</i></span><span class="gl go"><span class="gw">(every evening).</span><i>A optional</i></span></div><p class="xw">Unlike ergative verbs, <em>novels</em> does not become the subject (&ldquo;Novels read&rdquo; is wrong). <em>She</em> stays S and the object is left unstated.</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">eats</span><i>V</i></span><span class="gl gx"><span class="gw">breakfast</span><i>O</i></span><span class="gl go"><span class="gw">at 8.</span><i>A optional</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">eats</span><i>V</i></span><span class="gl go"><span class="gw">(quickly).</span><i>A optional</i></span></div><p class="xw"><em>He</em> is still the one eating. The food (O) is implied.</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">They</span><i>S</i></span><span class="gl gv"><span class="gw">won</span><i>V</i></span><span class="gl gx"><span class="gw">the match.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">They</span><i>S</i></span><span class="gl gv"><span class="gw">won</span><i>V</i></span><span class="gl go"><span class="gw">(easily).</span><i>A optional</i></span></div><p class="xw"><em>They</em> stays in S. Naming the competition (<em>the match</em>) is optional.</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">paints</span><i>V</i></span><span class="gl gx"><span class="gw">landscapes.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">paints</span><i>V</i></span><span class="gl go"><span class="gw">(in her free time).</span><i>A optional</i></span></div><p class="xw">Focuses on the activity itself, not on what is painted (O).</p></div>
+<div class="xr"><p class="xlab">Transitive</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">drives</span><i>V</i></span><span class="gl gx"><span class="gw">a truck.</span><i>O</i></span></div><p class="xlab">Intransitive</p><div class="gls"><span class="gl gs"><span class="gw">He</span><i>S</i></span><span class="gl gv"><span class="gw">drives</span><i>V</i></span><span class="gl go"><span class="gw">(carefully).</span><i>A optional</i></span></div><p class="xw"><em>He</em> remains the driver (S). The vehicle (O) is understood from context.</p></div>
+</div>
+<div class="ty2 sbs"><div class="th2"><i class="bd">&#8596;</i><b>Quick side-by-side test</b><span class="tp">Ergative vs. unspecified-object</span></div>
+<div class="xr"><p class="xlab">Ergative: O &rarr; S</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">broke</span><i>V</i></span><span class="gl gx"><span class="gw">the glass.</span><i>O</i></span></div><div class="gls"><span class="gl gs"><span class="gw">The glass</span><i>S</i></span><span class="gl gv"><span class="gw">broke.</span><i>V</i></span></div><p class="xw">The object moves into subject position.</p></div>
+<div class="xr"><p class="xlab">Unspecified-object: S = S</p><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">reads</span><i>V</i></span><span class="gl gx"><span class="gw">novels.</span><i>O</i></span></div><div class="gls"><span class="gl gs"><span class="gw">She</span><i>S</i></span><span class="gl gv"><span class="gw">reads.</span><i>V</i></span></div><p class="xw">The subject stays put. The object vanishes.</p></div>
+</div>
+</div>
+</section>
 <section id="l-cop">
   <div class="sh"><span class="no shine" style="--c: var(--slate)">5</span><h2>Copular / Linking verbs</h2><p>Instead of an action, the verb links the subject to a subject complement (C: an adjective or noun phrase) or to an adverbial (A).</p></div>
 <div class="types">
