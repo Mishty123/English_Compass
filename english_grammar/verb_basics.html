@@ -1294,6 +1294,34 @@ footer { margin-top: 48px; }
 .vbpane header.hero .stk li { margin: 2px 0; }
 .vbpane header.hero .stk { box-sizing: border-box; width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .vbpane header.hero .stkh { margin: 8px 0 0 !important; }
+/* Finite / non-finite boxes: stronger fills (teal = finite, brown = non-finite) */
+svg.map .b-teal { fill: #c9dde0; stroke: #2c4c53; }
+svg.map .b-nf { fill: #e3d3c2; stroke: #72533f; }
+svg.map .b-lexf { fill: #c9dde0; stroke: #72533f; stroke-width: 2.2; }
+svg.map .b-lexnf { fill: #e3d3c2; stroke: #72533f; stroke-width: 2.5; }
+svg.map .rim-lex { stroke: #72533f; }
+svg.map .chip-f { stroke: #2c4c53; } svg.map .chip-n { stroke: #72533f; }
+svg.map .t1 { fill: #14363c; }
+svg.map .b-nf + text, svg.map .b-nf ~ .t3 { fill: #4a3426; }
+svg.map .t2 { fill: #3d4f52; }
+svg.map .t1.on-ink { fill: #fbf6ee; }
+.legend .f1 { background: #c9dde0; border-color: #2c4c53; }
+.legend .d { background: #e3d3c2; border-color: #72533f; }
+.legend .e { background: #e3d3c2; border-color: #72533f; border-width: 2.4px; }
+.legend .g { background: #c9dde0; border: 2px solid #72533f; box-shadow: inset 0 0 0 1.5px var(--card), inset 0 0 0 3px #2c4c53; }
+@media (prefers-color-scheme: dark) {
+svg.map .b-teal { fill: #24454b; stroke: #8fc3d1; }
+svg.map .b-nf { fill: #4a3a30; stroke: #d4ab8a; }
+svg.map .b-lexf { fill: #24454b; stroke: #d4ab8a; }
+svg.map .b-lexnf { fill: #4a3a30; stroke: #d4ab8a; }
+svg.map .rim-lex { stroke: #d4ab8a; }
+svg.map .chip-f { stroke: #8fc3d1; } svg.map .chip-n { stroke: #d4ab8a; }
+svg.map .t1 { fill: #f3ece4; } svg.map .t1.on-ink { fill: #fbf6ee; } svg.map .b-nf + text, svg.map .b-nf ~ .t3 { fill: #f3ece4; } svg.map .t2 { fill: #c9d3d5; }
+.legend .f1 { background: #24454b; border-color: #8fc3d1; }
+.legend .d { background: #4a3a30; border-color: #d4ab8a; }
+.legend .e { background: #4a3a30; border-color: #d4ab8a; }
+.legend .g { background: #24454b; border-color: #d4ab8a; box-shadow: inset 0 0 0 1.5px var(--card), inset 0 0 0 3px #8fc3d1; }
+}
 </style>
 </head>
 <body data-start="p1">
@@ -1366,8 +1394,8 @@ footer { margin-top: 48px; }
     <div class="legend legend2">
       <span><i class="f1"></i>Finite verb</span>
       <span><i class="d"></i>Non-finite verb</span>
-      <span><i class="e"></i>Lexical verb, non-finite (ochre rim)</span>
-      <span><i class="g"></i>Lexical verb, finite (ochre outside, teal inside)</span>
+      <span><i class="e"></i>Lexical verb, non-finite (brown rim)</span>
+      <span><i class="g"></i>Lexical verb, finite (brown outside, teal inside)</span>
     </div>
   </div>
 
@@ -1662,8 +1690,8 @@ footer { margin-top: 48px; }
     <div class="legend legend2">
       <span><i class="f1"></i>Finite verb</span>
       <span><i class="d"></i>Non-finite verb</span>
-      <span><i class="e"></i>Lexical verb, non-finite (ochre rim)</span>
-      <span><i class="g"></i>Lexical verb, finite (ochre outside, teal inside)</span>
+      <span><i class="e"></i>Lexical verb, non-finite (brown rim)</span>
+      <span><i class="g"></i>Lexical verb, finite (brown outside, teal inside)</span>
       <span><i class="vp"></i>Verb phrase (green border)</span>
       <span><i class="out"></i>Outside the verb phrase (slate, dashed rim)</span>
     </div>
