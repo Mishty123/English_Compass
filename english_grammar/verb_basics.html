@@ -1294,6 +1294,12 @@ footer { margin-top: 48px; }
 .vbpane header.hero .stk li { margin: 2px 0; }
 .vbpane header.hero .stk { box-sizing: border-box; width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .vbpane header.hero .stkh { margin: 8px 0 0 !important; }
+/* Role boxes use the Verb phrase map colours: finite = teal, non-finite helper = beige, lexical = ochre rim */
+#panel-p4 .cs-bx span { background: var(--bn); border: 1.5px solid var(--bn-rim); color: var(--bo); }
+#panel-p4 .cs-bx span:first-child { background: var(--bp-soft); border-color: var(--bp); color: var(--bp); }
+#panel-p4 .cs-bx span:last-child:not(:first-child) { background: var(--bn); border: 2.5px solid var(--bo); color: var(--ink); }
+#panel-p4 .cs-bx span:only-child { background: var(--bp-soft); border: 2.2px solid var(--bo); box-shadow: inset 0 0 0 1.5px var(--card), inset 0 0 0 3px var(--bp); color: var(--bp); }
+#panel-p4 .cs-bx span:only-child { grid-column: span 2; }
 </style>
 </head>
 <body data-start="p1">
