@@ -131,7 +131,8 @@ svg.map .vp-lab { font-family: var(--h); font-size: 15px; fill: var(--sage); }
 .three .card.rn .n { --c: var(--bnx); }
 .three .card.rn { grid-column: 1 / -1; }
 .three .card.rl { border: 2px solid var(--bo); border-top-width: 4px; box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--bp); }
-.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+.three { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+@media (max-width: 640px) { .three { grid-template-columns: 1fr; } }
 .three .card { border-top: 4px solid var(--c); }
 .three h4 { font-family: var(--h); font-weight: 400; font-size: 1.1rem; margin: 6px 0 4px; }
 .three p { margin: 4px 0; font-size: .96rem; }
@@ -592,6 +593,26 @@ footer { margin-top: 48px; }
 @media (max-width: 760px) { #l-intr .xr { grid-template-columns: 1fr; } }
 #l-intr .rt { white-space: nowrap; display: inline-flex !important; flex-direction: row; align-items: baseline; line-height: 1.5; }
 #l-intr .rt b { display: inline !important; margin: 0; }
+#l-intr .types2 { margin: 10px 0 0; }
+#l-intr .ty2 { border-top: 0; padding: 26px 0 6px; }
+#l-intr .ty2 + .ty2 { margin-top: 14px; border-top: 1.5px solid var(--line); }
+#l-intr .th2 { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; margin-bottom: 12px; }
+#l-intr .th2 .bd { grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--h); font-size: 1.1rem; color: #fff; background: var(--blue); }
+#l-intr .ty2:nth-of-type(2) .bd { background: var(--sage); }
+#l-intr .ty2:nth-of-type(3) .bd { background: var(--ochre); }
+#l-intr .th2 b { font-size: 1.3rem; line-height: 1.2; margin: 0; }
+#l-intr .th2 .tp { grid-column: 2; justify-self: start; margin-top: 3px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-style: normal; font-size: .82rem; letter-spacing: .03em; background: var(--card); }
+#l-intr .th2 p { grid-column: 1 / -1; margin: 12px 0 0; max-width: 78ch; color: var(--muted); font-size: .98rem; }
+#l-intr .xr { grid-template-columns: minmax(230px, 36%) minmax(0, 1fr); padding: 12px 4px; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
+#l-intr .xr:first-of-type { border-top: 0; }
+#l-intr .xs { font-size: 1.12rem; line-height: 1.45; }
+#l-intr .xt { gap: 7px; }
+#l-intr .rt { font-size: .84rem; padding: 0 10px 1px; }
+#l-intr .rt b { font-size: .62rem; }
+#l-intr .xw { margin: 6px 0 0; font-size: .9rem; line-height: 1.45; }
+@media (max-width: 760px) { #l-intr .xr { padding: 12px 0; } #l-intr .th2 b { font-size: 1.15rem; } }
+#l-intr .rt b { font-size: .68rem; }
+@media (max-width: 760px) { #l-intr .xr { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; } #l-intr .rt { white-space: normal; } #l-intr .th2 .bd { width: 32px; height: 32px; } }
 </style>
 </head>
 <body data-start="p1">
@@ -993,21 +1014,21 @@ footer { margin-top: 48px; }
 <section id="l-intr">
   <div class="sh"><span class="no shine" style="--c: var(--sage)">2</span><h2>Intransitive verbs</h2><p>The action or event stays with the subject. No object receives it.</p></div>
 <div class="types2">
-<div class="ty2"><div class="th2"><b>A. Pure intransitive</b><span class="tp">S + V</span><p>Complete on its own. Any extra words are optional modifiers (A) that can be dropped without breaking the sentence.</p></div>
+<div class="ty2"><div class="th2"><i class="bd">A</i><b>Pure intransitive</b><span class="tp">S + V</span><p>Complete on its own. Any extra words are optional modifiers (A) that can be dropped without breaking the sentence.</p></div>
 <div class="xr"><p class="xs">She <span class="l">slept</span>.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>She</i><b>S</b></span><span class="rt tgv"><i>slept</i><b>V</b></span></div><p class="xw">Sleeping happens inside the subject. You cannot &ldquo;sleep something.&rdquo;</p></div></div>
 <div class="xr"><p class="xs">The baby <span class="l">laughed</span> (loudly).</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The baby</i><b>S</b></span><span class="rt tgv"><i>laughed</i><b>V</b></span><span class="rt tgo"><i>loudly</i><b>A <u>optional</u></b></span></div><p class="xw">&ldquo;The baby laughed&rdquo; is already complete. <em>loudly</em> only adds manner.</p></div></div>
 <div class="xr"><p class="xs">Everyone <span class="l">arrived</span> (early).</p><div class="xb"><div class="xt"><span class="rt tgs"><i>Everyone</i><b>S</b></span><span class="rt tgv"><i>arrived</i><b>V</b></span><span class="rt tgo"><i>early</i><b>A <u>optional</u></b></span></div><p class="xw">Arriving needs no object. &ldquo;Everyone arrived&rdquo; stands alone.</p></div></div>
 <div class="xr"><p class="xs">The flowers <span class="l">bloomed</span> (in spring).</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The flowers</i><b>S</b></span><span class="rt tgv"><i>bloomed</i><b>V</b></span><span class="rt tgo"><i>in spring</i><b>A <u>optional</u></b></span></div><p class="xw">Blooming is a self-contained event in the subject.</p></div></div>
 <div class="xr"><p class="xs">Old habits <span class="l">die</span> hard.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>Old habits</i><b>S</b></span><span class="rt tgv"><i>die</i><b>V</b></span><span class="rt tgo"><i>hard</i><b>A <u>optional</u></b></span></div><p class="xw">Dying needs no receiver. &ldquo;Old habits die&rdquo; is a complete core clause.</p></div></div>
 </div>
-<div class="ty2"><div class="th2"><b>B. Intransitive + required adverbial</b><span class="tp">S + V + A</span><p>No object (O), but it needs a place, direction or duration phrase (A) to make sense.</p></div>
+<div class="ty2"><div class="th2"><i class="bd">B</i><b>Intransitive + required adverbial</b><span class="tp">S + V + A</span><p>No object (O), but it needs a place, direction or duration phrase (A) to make sense.</p></div>
 <div class="xr"><p class="xs">He <span class="l">lives</span> in Rome.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>He</i><b>S</b></span><span class="rt tgv"><i>lives</i><b>V</b></span><span class="rt tga"><i>in Rome</i><b>A <u>required</u></b></span></div><p class="xw">Drop <em>in Rome</em> and &ldquo;He lives&rdquo; means &ldquo;he is alive,&rdquo; not &ldquo;he resides.&rdquo;</p></div></div>
 <div class="xr"><p class="xs">The meeting <span class="l">lasted</span> two hours.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The meeting</i><b>S</b></span><span class="rt tgv"><i>lasted</i><b>V</b></span><span class="rt tga"><i>two hours</i><b>A <u>required</u></b></span></div><p class="xw"><em>two hours</em> measures duration. It is not an object: you cannot passivize it into &ldquo;Two hours were lasted.&rdquo;</p></div></div>
 <div class="xr"><p class="xs">The train <span class="l">headed</span> north.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The train</i><b>S</b></span><span class="rt tgv"><i>headed</i><b>V</b></span><span class="rt tga"><i>north</i><b>A <u>required</u></b></span></div><p class="xw"><em>headed</em> needs a direction. &ldquo;The train headed&rdquo; feels unfinished.</p></div></div>
 <div class="xr"><p class="xs">She <span class="l">leaned</span> against the wall.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>She</i><b>S</b></span><span class="rt tgv"><i>leaned</i><b>V</b></span><span class="rt tga"><i>against the wall</i><b>A <u>required</u></b></span></div><p class="xw">Leaning needs a supporting surface (A), not a direct object.</p></div></div>
 <div class="xr"><p class="xs">The path <span class="l">leads</span> to the river.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>The path</i><b>S</b></span><span class="rt tgv"><i>leads</i><b>V</b></span><span class="rt tga"><i>to the river</i><b>A <u>required</u></b></span></div><p class="xw">In this sense, <em>leads</em> needs a destination to complete the clause.</p></div></div>
 </div>
-<div class="ty2"><div class="th2"><b>C. Impersonal / weather verbs</b><span class="tp">it + V</span><p>Takes a dummy <em>it</em> in the subject slot, with no object. <em>It</em> refers to no real thing, and weather events have no doer and no receiver. The verb alone carries the event.</p></div>
+<div class="ty2"><div class="th2"><i class="bd">C</i><b>Impersonal / weather verbs</b><span class="tp">it + V</span><p>Takes a dummy <em>it</em> in the subject slot, with no object. <em>It</em> refers to no real thing, and weather events have no doer and no receiver. The verb alone carries the event.</p></div>
 <div class="xr"><p class="xs">It <span class="l">rained</span> all night.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>rained</i><b>V</b></span><span class="rt tgo"><i>all night</i><b>A <u>optional</u></b></span></div><p class="xw">Complete with just &ldquo;It rained.&rdquo;</p></div></div>
 <div class="xr"><p class="xs">It <span class="l">snowed</span> yesterday.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>snowed</i><b>V</b></span><span class="rt tgo"><i>yesterday</i><b>A <u>optional</u></b></span></div><p class="xw">Time adverb only.</p></div></div>
 <div class="xr"><p class="xs">It <span class="l">thundered</span> in the distance.</p><div class="xb"><div class="xt"><span class="rt tgs"><i>It <small>dummy</small></i><b>S</b></span><span class="rt tgv"><i>thundered</i><b>V</b></span><span class="rt tgo"><i>in the distance</i><b>A <u>optional</u></b></span></div><p class="xw">Place phrase only.</p></div></div>
