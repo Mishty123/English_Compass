@@ -558,6 +558,20 @@ footer { margin-top: 48px; }
 #l-needs h3 { margin-top: 28px; }
 .wrap { max-width: 1600px; padding-left: clamp(18px, 4vw, 56px); padding-right: clamp(18px, 4vw, 56px); }
 @media (min-width: 901px) { .vlay { grid-template-columns: 270px minmax(0, 1fr); gap: 0 40px; } }
+#l-needs .types { margin: 6px 0 4px; }
+#l-needs .ty { padding: 14px 0 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(200px, 30%) minmax(0, 1fr); gap: 4px 28px; }
+#l-needs .ty .th { grid-column: 1; }
+#l-needs .ty .th b { display: block; font-family: var(--h, 'Yeseva One', serif); font-weight: 400; font-size: 1.05rem; color: var(--teal); line-height: 1.3; }
+#l-needs .ty .tp { display: block; margin-top: 2px; font-size: .86rem; color: var(--muted); font-style: italic; }
+#l-needs .ty > p { grid-column: 1; margin: 6px 0 0; font-size: .95rem; color: var(--ink); }
+#l-needs .ty > ul { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; list-style: none; font-style: italic; }
+#l-needs .ty > ul li { padding: 2px 0; }
+#l-needs .ty small { font-size: .8em; font-style: normal; color: var(--muted); }
+@media (max-width: 760px) { #l-needs .ty { grid-template-columns: 1fr; } #l-needs .ty > ul { grid-column: 1; grid-row: auto; margin-top: 8px; padding-left: 12px; border-left: 3px solid var(--line); } }
+#l-needs h3 { font-family: var(--h); font-weight: 400; font-size: 1.3rem; color: var(--ink); }
+#l-needs .ty { grid-template-rows: auto 1fr; align-items: start; }
+#l-needs .ty > p { margin-top: 0; }
+#l-needs .ty .th { margin-bottom: 6px; }
 </style>
 </head>
 <body data-start="p1">
@@ -956,45 +970,33 @@ footer { margin-top: 48px; }
 </table></div>
 <h3>1. Intransitive verbs (no object)</h3>
 <p>The action or event stays with the subject. No object receives it.</p>
-<div class="scroll"><table class="grid-fit fam">
-  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
-  <tbody>
-    <tr><th>Pure intransitive <small>(S + V)</small></th><td>Complete on its own. Extra words are optional: time, manner or place.</td><td>She <span class="l">slept</span>.<br>The baby <span class="l">laughed</span> (loudly).<br>Everyone <span class="l">arrived</span> (early).<br>The flowers <span class="l">bloomed</span> (in spring).<br>Old habits <span class="l">die</span> hard.</td></tr>
-    <tr><th>Intransitive + required adverbial <small>(S + V + A)</small></th><td>Needs a place, direction or duration to feel complete.</td><td>He <span class="l">lives</span> in Rome. <small>(not complete: &ldquo;He lives.&rdquo;)</small><br>The meeting <span class="l">lasted</span> two hours.<br>The train <span class="l">headed</span> north.<br>She <span class="l">leaned</span> against the wall.<br>The path <span class="l">leads</span> to the river.</td></tr>
-    <tr><th>Impersonal / weather <small>(it + V)</small></th><td>Takes a dummy <em>it</em> as the subject, with no real arguments.</td><td>It <span class="l">rained</span> all night.<br>It <span class="l">snowed</span> yesterday.<br>It <span class="l">thundered</span> in the distance.<br>It <span class="l">hailed</span> for ten minutes.<br>It <span class="l">drizzled</span> all morning.</td></tr>
-  </tbody>
-</table></div>
+<div class="types">
+  <div class="ty"><div class="th"><b>Pure intransitive</b><span class="tp">S + V</span></div><p>Complete on its own. Extra words are optional: time, manner or place.</p><ul><li>She <span class="l">slept</span>.</li><li>The baby <span class="l">laughed</span> (loudly).</li><li>Everyone <span class="l">arrived</span> (early).</li><li>The flowers <span class="l">bloomed</span> (in spring).</li><li>Old habits <span class="l">die</span> hard.</li></ul></div>
+  <div class="ty"><div class="th"><b>Intransitive + required adverbial</b><span class="tp">S + V + A</span></div><p>Needs a place, direction or duration to feel complete.</p><ul><li>He <span class="l">lives</span> in Rome. <small>(not complete: &ldquo;He lives.&rdquo;)</small></li><li>The meeting <span class="l">lasted</span> two hours.</li><li>The train <span class="l">headed</span> north.</li><li>She <span class="l">leaned</span> against the wall.</li><li>The path <span class="l">leads</span> to the river.</li></ul></div>
+  <div class="ty"><div class="th"><b>Impersonal / weather</b><span class="tp">it + V</span></div><p>Takes a dummy <em>it</em> as the subject, with no real arguments.</p><ul><li>It <span class="l">rained</span> all night.</li><li>It <span class="l">snowed</span> yesterday.</li><li>It <span class="l">thundered</span> in the distance.</li><li>It <span class="l">hailed</span> for ten minutes.</li><li>It <span class="l">drizzled</span> all morning.</li></ul></div>
+</div>
 <h3>2. Transitive verbs (at least one object)</h3>
 <p>The verb needs one or more objects to complete its meaning.</p>
-<div class="scroll"><table class="grid-fit fam">
-  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
-  <tbody>
-    <tr><th>Monotransitive <small>(S + V + O)</small></th><td>Takes one direct object (O).</td><td>She <span class="l">read</span> a book.<br>They <span class="l">built</span> a bridge.<br>He <span class="l">fixed</span> the broken lock.<br>We <span class="l">watched</span> the documentary.<br>The chef <span class="l">prepared</span> dinner.</td></tr>
-    <tr><th>Ditransitive <small>(S + V + Oi + Od)</small></th><td>Takes two objects: an indirect object (the receiver) and a direct object (the thing passed on). Most can also use a phrase: <em>gave a key to him</em>.</td><td>She <span class="l">gave</span> him a key.<br>He <span class="l">sent</span> his team an update.<br>They <span class="l">offered</span> her the position.<br>I <span class="l">baked</span> my neighbor a cake.<br>She <span class="l">taught</span> the students grammar.</td></tr>
-    <tr><th>Complex transitive + object complement <small>(S + V + O + C)</small></th><td>Takes an object plus a complement that renames or describes it.</td><td>They <span class="l">named</span> her captain.<br>The news <span class="l">made</span> him happy.<br>We <span class="l">painted</span> the walls white.<br>I <span class="l">consider</span> the plan a success.<br>She <span class="l">kept</span> the room tidy.</td></tr>
-    <tr><th>Complex transitive + object adverbial <small>(S + V + O + A)</small></th><td>Takes an object plus an adverbial that places or directs it. Without the adverbial the clause is incomplete.</td><td>She <span class="l">put</span> the keys on the table. <small>(not complete: &ldquo;She put the keys.&rdquo;)</small><br>He <span class="l">treated</span> the guests with respect.<br>They <span class="l">placed</span> the trophy in the cabinet.<br>She <span class="l">slipped</span> the note under the door.<br>He <span class="l">parked</span> the car near the gate.</td></tr>
-    <tr><th>Pseudo-transitive (middle) <small>(S + V + O, no passive)</small></th><td>Looks like S + V + O, but it cannot become passive. The verb shows a state, fit, possession or measurement, not an action done to the object.</td><td>The coat <span class="l">fits</span> you. <small>(not: &ldquo;You are fitted by the coat.&rdquo;)</small><br>The bag <span class="l">weighs</span> five kilos.<br>She <span class="l">has</span> two brothers.<br>He <span class="l">resembles</span> his father.<br>The ticket <span class="l">costs</span> twenty dollars.<br>This hall <span class="l">holds</span> three hundred people.</td></tr>
-  </tbody>
-</table></div>
+<div class="types">
+  <div class="ty"><div class="th"><b>Monotransitive</b><span class="tp">S + V + O</span></div><p>Takes one direct object (O).</p><ul><li>She <span class="l">read</span> a book.</li><li>They <span class="l">built</span> a bridge.</li><li>He <span class="l">fixed</span> the broken lock.</li><li>We <span class="l">watched</span> the documentary.</li><li>The chef <span class="l">prepared</span> dinner.</li></ul></div>
+  <div class="ty"><div class="th"><b>Ditransitive</b><span class="tp">S + V + Oi + Od</span></div><p>Takes two objects: an indirect object (the receiver) and a direct object (the thing passed on). Most can also use a phrase: <em>gave a key to him</em>.</p><ul><li>She <span class="l">gave</span> him a key.</li><li>He <span class="l">sent</span> his team an update.</li><li>They <span class="l">offered</span> her the position.</li><li>I <span class="l">baked</span> my neighbor a cake.</li><li>She <span class="l">taught</span> the students grammar.</li></ul></div>
+  <div class="ty"><div class="th"><b>Complex transitive + object complement</b><span class="tp">S + V + O + C</span></div><p>Takes an object plus a complement that renames or describes it.</p><ul><li>They <span class="l">named</span> her captain.</li><li>The news <span class="l">made</span> him happy.</li><li>We <span class="l">painted</span> the walls white.</li><li>I <span class="l">consider</span> the plan a success.</li><li>She <span class="l">kept</span> the room tidy.</li></ul></div>
+  <div class="ty"><div class="th"><b>Complex transitive + object adverbial</b><span class="tp">S + V + O + A</span></div><p>Takes an object plus an adverbial that places or directs it. Without the adverbial the clause is incomplete.</p><ul><li>She <span class="l">put</span> the keys on the table. <small>(not complete: &ldquo;She put the keys.&rdquo;)</small></li><li>He <span class="l">treated</span> the guests with respect.</li><li>They <span class="l">placed</span> the trophy in the cabinet.</li><li>She <span class="l">slipped</span> the note under the door.</li><li>He <span class="l">parked</span> the car near the gate.</li></ul></div>
+  <div class="ty"><div class="th"><b>Pseudo-transitive (middle)</b><span class="tp">S + V + O, no passive</span></div><p>Looks like S + V + O, but it cannot become passive. The verb shows a state, fit, possession or measurement, not an action done to the object.</p><ul><li>The coat <span class="l">fits</span> you. <small>(not: &ldquo;You are fitted by the coat.&rdquo;)</small></li><li>The bag <span class="l">weighs</span> five kilos.</li><li>She <span class="l">has</span> two brothers.</li><li>He <span class="l">resembles</span> his father.</li><li>The ticket <span class="l">costs</span> twenty dollars.</li><li>This hall <span class="l">holds</span> three hundred people.</li></ul></div>
+</div>
 <h3>3. Ambitransitive / ergative verbs (S + V &harr; S + V + O)</h3>
 <p>These verbs work both transitively and intransitively, without changing form.</p>
-<div class="scroll"><table class="grid-fit fam">
-  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
-  <tbody>
-    <tr><th>Ergative <small>(cause vs. spontaneous change)</small></th><td>The object of the transitive sentence becomes the subject of the intransitive one. The change happens on its own, with no passive voice.</td><td>She <span class="l">broke</span> the glass. &harr; The glass <span class="l">broke</span>.<br>The sun <span class="l">melted</span> the ice. &harr; The ice <span class="l">melted</span>.<br>He <span class="l">opened</span> the door. &harr; The door <span class="l">opened</span>.<br>They <span class="l">started</span> the engine. &harr; The engine <span class="l">started</span>.<br>She <span class="l">boiled</span> the water. &harr; The water <span class="l">boiled</span>.</td></tr>
-    <tr><th>Unspecified-object <small>(same subject)</small></th><td>The subject stays the same. The object is left out when it is general or obvious.</td><td>She <span class="l">reads</span> novels. &harr; She <span class="l">reads</span> every evening.<br>He <span class="l">eats</span> breakfast at 8. &harr; He <span class="l">eats</span> quickly.<br>They <span class="l">won</span> the match. &harr; They <span class="l">won</span> easily.<br>She <span class="l">paints</span> landscapes. &harr; She <span class="l">paints</span> in her free time.<br>He <span class="l">drives</span> a truck. &harr; He <span class="l">drives</span> carefully.</td></tr>
-  </tbody>
-</table></div>
+<div class="types">
+  <div class="ty"><div class="th"><b>Ergative</b><span class="tp">cause vs. spontaneous change</span></div><p>The object of the transitive sentence becomes the subject of the intransitive one. The change happens on its own, with no passive voice.</p><ul><li>She <span class="l">broke</span> the glass. &harr; The glass <span class="l">broke</span>.</li><li>The sun <span class="l">melted</span> the ice. &harr; The ice <span class="l">melted</span>.</li><li>He <span class="l">opened</span> the door. &harr; The door <span class="l">opened</span>.</li><li>They <span class="l">started</span> the engine. &harr; The engine <span class="l">started</span>.</li><li>She <span class="l">boiled</span> the water. &harr; The water <span class="l">boiled</span>.</li></ul></div>
+  <div class="ty"><div class="th"><b>Unspecified-object</b><span class="tp">same subject</span></div><p>The subject stays the same. The object is left out when it is general or obvious.</p><ul><li>She <span class="l">reads</span> novels. &harr; She <span class="l">reads</span> every evening.</li><li>He <span class="l">eats</span> breakfast at 8. &harr; He <span class="l">eats</span> quickly.</li><li>They <span class="l">won</span> the match. &harr; They <span class="l">won</span> easily.</li><li>She <span class="l">paints</span> landscapes. &harr; She <span class="l">paints</span> in her free time.</li><li>He <span class="l">drives</span> a truck. &harr; He <span class="l">drives</span> carefully.</li></ul></div>
+</div>
 <h3>4. Copular / linking verbs (S + V + C or S + V + A)</h3>
 <p>Instead of an action, the verb links the subject to a subject complement (C: an adjective or noun phrase) or to an adverbial (A).</p>
-<div class="scroll"><table class="grid-fit fam">
-  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
-  <tbody>
-    <tr><th>Ascriptive <small>(S + V + C)</small></th><td>Describes a quality, a state or a result.</td><td>She <span class="l">looks</span> calm. <small>(calm describes <em>She</em>)</small><br>The soup <span class="l">tastes</span> delicious.<br>He <span class="l">became</span> a doctor.<br>The sky <span class="l">grew</span> dark.<br>Your idea <span class="l">sounds</span> practical.<br>The milk <span class="l">turned</span> sour.</td></tr>
-    <tr><th>Equative / identifying <small>(S + V + C)</small></th><td>Equates two names for the same thing. It can be reversed.</td><td>He <span class="l">is</span> the team leader. &harr; The team leader <span class="l">is</span> he.<br>Paris <span class="l">is</span> the capital of France. &harr; The capital of France <span class="l">is</span> Paris.<br>Her brother <span class="l">remains</span> the sole owner.</td></tr>
-    <tr><th>Locative / temporal <small>(S + V + A)</small></th><td>Links the subject to a place or a time.</td><td>The keys <span class="l">are</span> on the desk.<br>The concert <span class="l">is</span> tonight.<br>The exit <span class="l">lies</span> straight ahead.<br>Our office <span class="l">remains</span> downtown.</td></tr>
-  </tbody>
-</table></div>
+<div class="types">
+  <div class="ty"><div class="th"><b>Ascriptive</b><span class="tp">S + V + C</span></div><p>Describes a quality, a state or a result.</p><ul><li>She <span class="l">looks</span> calm. <small>(calm describes <em>She</em>)</small></li><li>The soup <span class="l">tastes</span> delicious.</li><li>He <span class="l">became</span> a doctor.</li><li>The sky <span class="l">grew</span> dark.</li><li>Your idea <span class="l">sounds</span> practical.</li><li>The milk <span class="l">turned</span> sour.</li></ul></div>
+  <div class="ty"><div class="th"><b>Equative / identifying</b><span class="tp">S + V + C</span></div><p>Equates two names for the same thing. It can be reversed.</p><ul><li>He <span class="l">is</span> the team leader. &harr; The team leader <span class="l">is</span> he.</li><li>Paris <span class="l">is</span> the capital of France. &harr; The capital of France <span class="l">is</span> Paris.</li><li>Her brother <span class="l">remains</span> the sole owner.</li></ul></div>
+  <div class="ty"><div class="th"><b>Locative / temporal</b><span class="tp">S + V + A</span></div><p>Links the subject to a place or a time.</p><ul><li>The keys <span class="l">are</span> on the desk.</li><li>The concert <span class="l">is</span> tonight.</li><li>The exit <span class="l">lies</span> straight ahead.</li><li>Our office <span class="l">remains</span> downtown.</li></ul></div>
+</div>
 <h3>Quick diagnostic</h3>
 <div class="scroll"><table class="grid-fit fam fam0">
   <thead><tr><th>Ask yourself</th><th>It is</th><th>Example</th></tr></thead>
