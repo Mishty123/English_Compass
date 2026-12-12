@@ -476,25 +476,24 @@ footer { margin-top: 48px; }
 #ow input.ok { border-color: var(--sage); background: color-mix(in srgb, var(--sage) 22%, var(--card)); font-weight: 600; }
 #ow input.no { border-color: var(--ochre); background: color-mix(in srgb, var(--ochre) 20%, var(--card)); }
 
-/* Verb Types: accordion navigation on the left (wide screens) */
-.vtside { display: none; }
+/* Left menu: accordion (stacked above the page on narrow screens, on the left on wide ones) */
+.vtside { display: block; margin: 14px 0 6px; }
+#vb-vt .vmain .vtp > p.sm:first-child { margin-top: 0 !important; text-align: left !important; }
+.vtside .vrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; cursor: pointer; }
+.vtside .vrow:hover { background: color-mix(in srgb, var(--slate) 8%, transparent); }
+.vtside .vrow b { display: block; font-family: var(--h); font-weight: 400; font-size: .98rem; line-height: 1.3; }
+.vtside .vrow b small { font-family: var(--b); font-size: .8rem; font-style: italic; color: var(--muted); }
+.vtside .vrow > span > small { display: block; font-size: .8rem; font-style: italic; color: var(--muted); margin-top: 2px; }
+.vtside .vrow i { font-style: normal; color: var(--muted); font-size: 1.1rem; line-height: 1.2; flex: none; }
+.vtside .vgrp.on > .vrow { background: color-mix(in srgb, var(--teal) 12%, var(--card)); border-radius: 8px 8px 0 0; border-bottom-color: transparent; }
+.vtside .vkids { display: none; background: color-mix(in srgb, var(--teal) 7%, var(--card)); border-radius: 0 0 8px 8px; padding: 2px 0 8px; border-bottom: 1px solid var(--line); }
+.vtside .vgrp.on > .vkids { display: block; }
+.vtside .vkids button { display: block; width: 100%; text-align: left; font: inherit; font-size: .86rem; line-height: 1.35; color: var(--muted); background: none; border: 0; padding: 5px 12px 5px 26px; cursor: pointer; }
+.vtside .vkids button:hover { color: var(--ink); }
+.vtside .vkids button[aria-current="true"] { color: var(--ink); font-weight: 600; }
 @media (min-width: 901px) {
   .vlay { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 30px; align-items: start; margin-top: 16px; }
-  .vtside { display: block; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
-  #vb-vt .vmain > .tabs, #vb-vt nav.sub, #vb-pn nav.pages, #vb-pn nav.toc { display: none !important; }
-  #vb-vt .vmain .vtp > p.sm:first-child { margin-top: 0 !important; text-align: left !important; }
-  .vtside .vrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; cursor: pointer; }
-  .vtside .vrow:hover { background: color-mix(in srgb, var(--slate) 8%, transparent); }
-  .vtside .vrow b { display: block; font-family: var(--h); font-weight: 400; font-size: .98rem; line-height: 1.3; }
-  .vtside .vrow b small { font-family: var(--b); font-size: .8rem; font-style: italic; color: var(--muted); }
-  .vtside .vrow > span > small { display: block; font-size: .8rem; font-style: italic; color: var(--muted); margin-top: 2px; }
-  .vtside .vrow i { font-style: normal; color: var(--muted); font-size: 1.1rem; line-height: 1.2; flex: none; }
-  .vtside .vgrp.on > .vrow { background: color-mix(in srgb, var(--teal) 12%, var(--card)); border-radius: 8px 8px 0 0; border-bottom-color: transparent; }
-  .vtside .vkids { display: none; background: color-mix(in srgb, var(--teal) 7%, var(--card)); border-radius: 0 0 8px 8px; padding: 2px 0 8px; border-bottom: 1px solid var(--line); }
-  .vtside .vgrp.on > .vkids { display: block; }
-  .vtside .vkids button { display: block; width: 100%; text-align: left; font: inherit; font-size: .86rem; line-height: 1.35; color: var(--muted); background: none; border: 0; padding: 5px 12px 5px 26px; cursor: pointer; }
-  .vtside .vkids button:hover { color: var(--ink); }
-  .vtside .vkids button[aria-current="true"] { color: var(--ink); font-weight: 600; }
+  .vtside { display: block; margin: 0; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
 
 /* top tabs: folder style; page headings: tinted band */
@@ -568,10 +567,6 @@ footer { margin-top: 48px; }
 
 <div class="panel" id="panel-p1">
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1" aria-current="page">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; The Big Picture</a></nav>
-<nav class="toc" id="toc-p1" aria-label="Sections">
-  <a href="#map">The map: Verb Phrase - Roles 1 to 4</a><a href="#who">Quiz time</a>
-</nav>
 
 <section id="map">
   <div class="sh"><span class="no shine" style="--c: var(--teal)">1</span><h2>The map: Verb Phrase - Roles 1 to 4</h2><p>A verb phrase has 1, 2, 3 or 4 roles, counted from the left. Role 1 is finite, and the last role is always the lexical verb.</p></div>
@@ -672,10 +667,6 @@ footer { margin-top: 48px; }
   <span class="script shine">Helpers &amp; Heads</span>
   <p>Helping verbs set the form of the next verb. The lexical verb, always last, decides what the clause needs.</p>
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2" aria-current="page">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; The Big Picture</a></nav>
-<nav class="toc" id="toc-p2" aria-label="Sections">
-  <a href="#helpers">A helper decides the form of the next verb</a><a href="#pattern">A lexical verb decides the clause pattern</a><a href="#p2-quiz">Quiz time</a>
-</nav>
 
 <section id="helpers">
   <div class="sh"><span class="no shine" style="--c: var(--ochre)">1</span><h2>A helper decides the form of the next verb</h2><p>Each helping role decides the form of the next role.</p></div>
@@ -751,10 +742,6 @@ footer { margin-top: 48px; }
   <span class="script shine">Time &amp; Form</span>
   <p>Find the finite verb, then see how tense, aspect and voice are built from the whole verb phrase.</p>
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3" aria-current="page">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4">4 &middot; The Big Picture</a></nav>
-<nav class="toc" id="toc-p3" aria-label="Sections">
-  <a href="#finite">Finding the finite verb and Tense</a><a href="#aspect">Aspect and voice: from the whole phrase</a><a href="#p3-quiz">Quiz time</a>
-</nav>
 
 <section id="finite">
   <div class="sh"><span class="no shine" style="--c: var(--teal)">1</span><h2>Finding the finite verb and Tense</h2><p>Role 1 is the finite verb. Here is how to spot it, and how it alone gives the tense.</p></div>
@@ -847,10 +834,6 @@ footer { margin-top: 48px; }
   <span class="script shine">At a Glance</span>
   <p>The roles and their fillers, the finite and non-finite tree, and a one-word quiz.</p>
 </header>
-<nav class="pages" aria-label="Pages in this set"><a href="#go-p1">1 &middot; Roles in a Verb Phrase</a><a href="#go-p2">2 &middot; Role-to-Role: Who Decides What Follows</a><a href="#go-p3">3 &middot; Tense, Aspect and Voice from the Roles</a><a href="#go-p4" aria-current="page">4 &middot; The Big Picture</a></nav>
-<nav class="toc" id="toc-p4" aria-label="Sections">
-  <a href="#p4-keys">Role fillers</a><a href="#p4-tree">Finite and non-finite</a><a href="#p4-oneword">One-word answers</a>
-</nav>
 
 <section id="p4-keys">
 <div class="cs">
@@ -955,11 +938,9 @@ footer { margin-top: 48px; }
   <span class="script shine">Who does what</span>
   <p>Four tabs: the lexical verb, the helping verbs, and the finite and non-finite forms.</p>
 </header>
-<div class="tabs" role="tablist" aria-label="Verb types"><button type="button" role="tab" data-tab="lexical" aria-selected="true"><b>Lexical <small>verbs</small></b><small>what the verb needs after it</small></button><button type="button" role="tab" data-tab="helping" aria-selected="false"><b>Helping <small>(auxiliary)</small></b><small>be, have, do and the modals</small></button><button type="button" role="tab" data-tab="finite" aria-selected="false"><b>Finite <small>(tensed)</small></b><small>what makes a verb finite</small></button><button type="button" role="tab" data-tab="nonfinite" aria-selected="false"><b>Non-finite <small>(verbals)</small></b><small>no tense, no agreement</small></button></div>
 
 <div class="vtp" id="panel-lexical" role="tabpanel">
 <p class="sm" style="text-align:center;margin:18px 0 0">The lexical verb carries the meaning. It is the last role in the verb phrase.</p>
-<nav class="sub" aria-label="Sections"><button type="button" data-sec="l-needs">Categorizing lexical verbs by what follows them</button><button type="button" data-sec="l-meaning">By meaning: action or state</button><button type="button" data-sec="l-struct">By structure: phrasal and causative</button><button type="button" data-sec="l-form">By form: regular or irregular</button><button type="button" data-sec="l-overlap">How the types overlap</button><button type="button" data-sec="l-quiz">Quiz: what does this verb need?</button></nav>
 
 <section id="l-needs">
   <div class="sh"><span class="no shine" style="--c: var(--blue)">1</span><h2>Categorizing lexical verbs by what follows them</h2><p>This is the sorting that sets the clause pattern. The lexical verb is the last role in the verb phrase.</p></div>
@@ -1057,7 +1038,6 @@ footer { margin-top: 48px; }
 
 <div class="vtp" id="panel-helping" role="tabpanel" hidden>
 <p class="sm" style="text-align:center;margin:18px 0 0">Helping (auxiliary) verbs come before the lexical verb and set its form.</p>
-<nav class="sub" aria-label="Sections"><button type="button" data-sec="h-kinds">Three kinds of helping verbs</button><button type="button" data-sec="h-pm">Be, have, do and the modals</button><button type="button" data-sec="h-quiz">Quiz: helper or lexical verb?</button></nav>
 
 <section id="h-kinds">
   <div class="sh"><span class="no shine" style="--c: var(--teal)">1</span><h2>Three kinds of helping verbs</h2><p>A helping verb stands before the lexical verb. It adds little meaning of its own. It sets the tense, the aspect or the voice, or it makes a question or a negative.</p></div>
@@ -1111,7 +1091,6 @@ footer { margin-top: 48px; }
 
 <div class="vtp" id="panel-finite" role="tabpanel" hidden>
 <p class="sm" style="text-align:center;margin:18px 0 0">A finite verb has a tense and agrees with its subject. It is always the first verb in the verb phrase.</p>
-<nav class="sub" aria-label="Sections"><button type="button" data-sec="f-what">What makes a verb finite</button><button type="button" data-sec="f-mood">Finite verbs by mood</button><button type="button" data-sec="f-quiz">Quiz: finite or non-finite?</button></nav>
 
 <section id="f-what">
   <div class="sh"><span class="no shine" style="--c: var(--teal)">1</span><h2>What makes a verb finite</h2><p>A <span class="k">finite verb</span> has a tense, agrees with its subject and can be the only verb of a sentence. Each clause has one, and it is the first verb of the verb phrase (Role 1). A non-finite verb cannot do this.</p></div>
@@ -1179,7 +1158,6 @@ footer { margin-top: 48px; }
 
 <div class="vtp" id="panel-nonfinite" role="tabpanel" hidden>
 <p class="sm" style="text-align:center;margin:18px 0 0">Non-finite verbs (verbals) have no tense or agreement of their own. They fill the later roles and the O, C and A slots.</p>
-<nav class="sub" aria-label="Sections"><button type="button" data-sec="n-over">Non-finite verbs: the three types</button><button type="button" data-sec="n-inf">Infinitives</button><button type="button" data-sec="n-gp">Gerunds and participles</button><button type="button" data-sec="n-follow">Which form follows a lexical verb</button><button type="button" data-sec="n-clauses">Non-finite clauses</button><button type="button" data-sec="n-practice">Mistakes and practice</button></nav>
 
 <section id="n-over">
   <div class="sh"><span class="no shine" style="--c: var(--slate)">1</span><h2>Non-finite verbs: the three types</h2><p>Non-finite verbs are verb forms with no tense, person or number of their own.</p></div>
@@ -1384,17 +1362,6 @@ footer { margin-top: 48px; }
 </div>
 
 <script>
-(function(){
-function setSub(c,id){var secs=c.querySelectorAll("section");var ok=false;secs.forEach(function(s){if(s.id===id)ok=true;});if(!ok)return false;
- secs.forEach(function(s){s.hidden=(s.id!==id);});
- c.querySelectorAll("nav.toc a").forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});return true;}
-window.__setSub=setSub;
-var scopes=document.querySelectorAll(".panel");if(!scopes.length)scopes=[document.body];
-Array.prototype.forEach.call(scopes,function(c){var f=c.querySelector("nav.toc a");if(f)setSub(c,f.getAttribute("href").slice(1));});
-var h=location.hash.slice(1);if(h&&h.indexOf("go-")!==0){var el=document.getElementById(h);if(el&&el.tagName==="SECTION")setSub(el.closest(".panel")||document.body,h);}
-document.addEventListener("click",function(e){var a=e.target.closest("nav.toc a");if(!a)return;var hr=a.getAttribute("href")||"";if(hr.charAt(0)!=="#")return;e.preventDefault();
- var id=hr.slice(1),c=a.closest(".panel")||document.body;if(setSub(c,id)){var t=document.getElementById(id);t.scrollIntoView({block:"start"});}});
-})();
 
 (function () {
   var L = ["?", "Helping · finite", "Helping · non-finite", "Lexical · finite", "Lexical · non-finite"];
@@ -1445,44 +1412,9 @@ document.addEventListener("click",function(e){var a=e.target.closest("nav.toc a"
 
 
 
-(function(){
-var names=["p1","p2","p3","p4"];
-function show(k,sec){names.forEach(function(n){document.getElementById("panel-"+n).hidden=(n!==k);});
- var id=sec?(sec==="traps"?k+"-traps":sec):null;
- if(id&&window.__setSub(document.getElementById("panel-"+k),id)){document.getElementById(id).scrollIntoView({block:"start"});}else window.scrollTo(0,0);}
-document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
- var m=h.match(/^#go-(p\d)(?:-(\w+))?$/);
- if(m){e.preventDefault();show(m[1],m[2]);return;}
-});
-var st=(location.hash.match(/^#go-(p\d)/)||[])[1]||document.body.getAttribute("data-start")||"p1";
-var m0=location.hash.match(/^#go-(p\d)-(\w+)$/);
-show(st,m0&&m0[2]);
-})();
 </script>
 <script>
 (function () {
-  var tabs = document.querySelectorAll('.tabs button'), panels = document.querySelectorAll('.vtp');
-  function setSub(panel, id) {
-    var secs = panel.querySelectorAll('section'), ok = false;
-    secs.forEach(function (s) { if (s.id === id) ok = true; });
-    if (!ok) return false;
-    secs.forEach(function (s) { s.hidden = (s.id !== id); });
-    panel.querySelectorAll('nav.sub button').forEach(function (b) { if (b.dataset.sec === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    return true;
-  }
-  function showTab(id) {
-    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === id)); });
-    panels.forEach(function (p) { p.hidden = (p.id !== 'panel-' + id); });
-  }
-  panels.forEach(function (p) { var f = p.querySelector('nav.sub button'); if (f) setSub(p, f.dataset.sec); });
-  tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.tab); window.scrollTo(0, 0); history.replaceState && 0; }); });
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('nav.sub button'); if (!b) return;
-    var p = b.closest('.vtp'); if (setSub(p, b.dataset.sec)) document.getElementById(b.dataset.sec).scrollIntoView({ block: 'start' });
-  });
-  var start = (location.hash || '').replace('#', '');
-  var map = { lexical: 'lexical', helping: 'helping', finite: 'finite', nonfinite: 'nonfinite' };
-  showTab(map[start] || 'lexical');
 
   /* label quizzes */
   function labelQuiz(root, labels, checkId, resetId, scoreId) {
@@ -1542,6 +1474,108 @@ else showVB("pn");
 })();
 </script>
 <script>
+/* Left menu: builds the accordion and switches pages and sections itself */
+(function () {
+  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "Role fillers"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-needs", "label": "Categorizing lexical verbs by what follows them"}, {"id": "l-meaning", "label": "By meaning: action or state"}, {"id": "l-struct", "label": "By structure: phrasal and causative"}, {"id": "l-form", "label": "By form: regular or irregular"}, {"id": "l-overlap", "label": "How the types overlap"}, {"id": "l-quiz", "label": "Quiz: what does this verb need?"}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
+  var cur = { pn: 'p1', vt: 'lexical' }, secOf = {}, groups = { pn: [], vt: [] };
+  var KEYS = { pn: 'p1 p2 p3 p4'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
+  var $ = function (id) { return document.getElementById(id); };
+  function setSec(panel, id) {
+    var secs = panel.querySelectorAll('section'), ok = false;
+    secs.forEach(function (s) { if (s.id === id) ok = true; });
+    if (!ok) return false;
+    secs.forEach(function (s) { s.hidden = (s.id !== id); });
+    secOf[panel.id] = id; return true;
+  }
+  function sync() {
+    ['pn', 'vt'].forEach(function (kind) {
+      groups[kind].forEach(function (o) {
+        var on = cur[kind] === o.k, sid = secOf['panel-' + o.k];
+        o.g.classList.toggle('on', on); o.row.setAttribute('aria-expanded', on ? 'true' : 'false'); o.sign.textContent = on ? '−' : '+';
+        o.kids.forEach(function (b) { if (on && b.dataset.sec === sid) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      });
+    });
+  }
+  function show(kind, k, id, quiet, noPane) {
+    if (KEYS[kind].indexOf(k) < 0) return;
+    var vbt = document.querySelector('.vbt button[data-vb="' + kind + '"]');
+    if (!noPane && vbt && vbt.getAttribute('aria-selected') !== 'true') vbt.click();
+    KEYS[kind].forEach(function (n) { $('panel-' + n).hidden = (n !== k); });
+    cur[kind] = k;
+    var panel = $('panel-' + k), want = id || secOf[panel.id];
+    var ok = want && setSec(panel, want);
+    if (!ok) { var first = panel.querySelector('section'); if (first) setSec(panel, first.id); }
+    sync();
+    if (quiet) return;
+    if (id && ok) $(id).scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+  }
+  function build(kind, paneId, label) {
+    var pane = $(paneId); if (!pane) return;
+    var lay = document.createElement('div'); lay.className = 'vlay';
+    var side = document.createElement('aside'); side.className = 'vtside'; side.setAttribute('aria-label', label);
+    var main = document.createElement('div'); main.className = 'vmain';
+    var hero = kind === 'vt' ? pane.querySelector(':scope > header.hero') : null;
+    if (hero) hero.after(lay); else pane.insertBefore(lay, pane.firstChild);
+    lay.appendChild(side); lay.appendChild(main);
+    while (lay.nextSibling) main.appendChild(lay.nextSibling);
+    if (hero) main.insertBefore(hero, main.firstChild);
+    NAV[kind].forEach(function (o) {
+      var g = document.createElement('div'); g.className = 'vgrp';
+      var row = document.createElement('button'); row.type = 'button'; row.className = 'vrow';
+      var b = document.createElement('b'); b.textContent = o.label; var sp = document.createElement('span'); sp.appendChild(b);
+      var sign = document.createElement('i'); sign.setAttribute('aria-hidden', 'true'); sign.textContent = '+';
+      row.appendChild(sp); row.appendChild(sign);
+      row.addEventListener('click', function () { show(kind, o.k); });
+      var kids = document.createElement('div'); kids.className = 'vkids'; var kb = [];
+      o.secs.forEach(function (sc) {
+        var x = document.createElement('button'); x.type = 'button'; x.textContent = sc.label; x.dataset.sec = sc.id;
+        x.addEventListener('click', function () { show(kind, o.k, sc.id); }); kids.appendChild(x); kb.push(x);
+      });
+      g.appendChild(row); g.appendChild(kids); side.appendChild(g);
+      groups[kind].push({ k: o.k, g: g, row: row, sign: sign, kids: kb });
+    });
+  }
+  build('pn', 'vb-pn', 'Verb Phrase Anatomy');
+  build('vt', 'vb-vt', 'Verb types');
+  ['pn', 'vt'].forEach(function (kind) { KEYS[kind].forEach(function (k) { var pn = $('panel-' + k), f = pn.querySelector('section'); if (f) setSec(pn, f.id); }); });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    var m = (a.getAttribute('href') || '').match(/^#go-(p\d)(?:-(\w+))?$/);
+    if (!m) return;
+    e.preventDefault(); show('pn', m[1], m[2] === 'traps' ? m[1] + '-traps' : m[2]);
+  });
+
+  var h = location.hash.slice(1), m0 = h.match(/^go-(p\d)(?:-(\w+))?$/);
+  if (m0) { show('pn', m0[1], m0[2], true); show('vt', 'lexical', null, true, true); }
+  else if (KEYS.vt.indexOf(h) >= 0) { show('vt', h, null, true); show('pn', 'p1', null, true, true); }
+  else if (h && $(h) && $(h).tagName === 'SECTION') {
+    var host = $(h).closest('.panel, .vtp');
+    if (host) show(host.id.indexOf('panel-p') === 0 ? 'pn' : 'vt', host.id.replace('panel-', ''), h, true);
+  } else {
+    show('pn', document.body.getAttribute('data-start') || 'p1', null, true, true); show('vt', 'lexical', null, true, true);
+  }
+  if (h && !/^go-p/.test(h) && KEYS.vt.indexOf(h) < 0 && h !== 'types') { var el = $(h); if (el && el.tagName === 'SECTION') el.scrollIntoView({ block: 'start' }); }
+  sync();
+
+  /* Remember the open page, section and scroll position across refreshes (this browser tab only). */
+  var K = 'vbstate2:' + location.pathname;
+  function save() { try { sessionStorage.setItem(K, JSON.stringify({ cur: cur, secOf: secOf, y: Math.round(window.pageYOffset) })); } catch (e) {} }
+  document.addEventListener('click', function () { setTimeout(save, 60); }, true);
+  var tm; window.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(save, 150); }, { passive: true });
+  window.addEventListener('pagehide', save);
+  if (!location.hash) { try {
+    var st = JSON.parse(sessionStorage.getItem(K) || 'null');
+    if (st) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      ['pn', 'vt'].forEach(function (kind) { var k = st.cur && st.cur[kind]; if (k) show(kind, k, st.secOf && st.secOf['panel-' + k], true, true); });
+      Object.keys(st.secOf || {}).forEach(function (pid) { var pn = $(pid); if (pn) setSec(pn, st.secOf[pid]); });
+      sync();
+      setTimeout(function () { window.scrollTo(0, st.y || 0); document.documentElement.style.scrollBehavior = ''; }, 80);
+    }
+  } catch (e) {} }
+})();
+
 (function () {
   var QS = [{"q": "In <span class=\"l\">She has been waiting</span>, which role is the finite verb?", "o": ["Role 1", "Role 2", "Role 3"], "a": 0, "w": "The finite verb is always Role 1, so it is <em>has</em>."}, {"q": "How many roles are in <span class=\"l\">She will have been waiting</span>?", "o": ["2", "3", "4"], "a": 2, "w": "<em>will</em> + <em>have</em> + <em>been</em> + <em>waiting</em> = 4 roles."}, {"q": "In <span class=\"l\">The cake was eaten</span>, which verb is the lexical verb?", "o": ["was", "eaten"], "a": 1, "w": "The lexical verb is always the last role: <em>eaten</em>."}, {"q": "In <span class=\"l\">He wants to learn</span>, which verb is the finite one?", "o": ["wants", "to learn"], "a": 0, "w": "<em>wants</em> carries the tense. <em>to learn</em> is non-finite."}, {"q": "How many roles are in <span class=\"l\">She plays</span>?", "o": ["1", "2", "3"], "a": 0, "w": "One verb, so 1 role. It is the lexical verb, and it is finite."}, {"q": "In <span class=\"l\">The room could have been cleaned</span>, which is the first non-finite verb?", "o": ["could", "have", "been"], "a": 1, "w": "<em>could</em> is finite (Role 1). <em>have</em> is Role 2, the first non-finite verb."}, {"q": "In <span class=\"l\">They are playing</span>, which verb shows the tense?", "o": ["are", "playing"], "a": 0, "w": "Only Role 1 shows the tense, so it is <em>are</em> (present). <em>playing</em> is non-finite."}, {"q": "In <span class=\"l\">She might have left</span>, which verb is the lexical verb?", "o": ["might", "have", "left"], "a": 2, "w": "The lexical verb is the last role: <em>left</em>. <em>might</em> and <em>have</em> are helping verbs."}, {"q": "Which verb form must follow <em>have</em> in a perfect phrase, as in <span class=\"l\">She has gone</span>?", "o": ["V1", "V3", "V4"], "a": 1, "w": "<em>have</em> + V3 makes the perfect: <em>has gone</em>."}, {"q": "Which statement is true?", "o": ["The finite verb is always Role 1", "The lexical verb is always Role 1", "Every verb phrase has a helping verb"], "a": 0, "w": "Role 1 is always finite. A verb phrase can be just one lexical verb, like <em>plays</em>."}];
   var box = document.getElementById('qq'); if (!box) return;
@@ -1700,103 +1734,6 @@ else showVB("pn");
 })();
 </script>
 <script>
-/* Remember the open page, sub-tab and scroll position across refreshes (this browser tab only). */
-(function () {
-  var K = 'vbstate:' + location.pathname;
-  function vis(sel) { var r = null; document.querySelectorAll(sel).forEach(function (e) { if (!e.hidden && !r) r = e; }); return r; }
-  function save() {
-    try {
-      var st = { subs: {}, y: Math.round(window.pageYOffset) };
-      var p = vis('.panel'); if (p) st.p = p.id.replace('panel-', '');
-      document.querySelectorAll('.panel, .vtp').forEach(function (pn) { var s = vis('#' + pn.id + ' section'); if (s) st.subs[pn.id] = s.id; });
-      sessionStorage.setItem(K, JSON.stringify(st));
-    } catch (e) {}
-  }
-  document.addEventListener('click', function () { setTimeout(save, 60); }, true);
-  var t; window.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(save, 150); }, { passive: true });
-  window.addEventListener('pagehide', save);
-  document.addEventListener('visibilitychange', save);
-  try {
-    if (location.hash) return;
-    var st = JSON.parse(sessionStorage.getItem(K) || 'null'); if (!st) return;
-    document.documentElement.style.scrollBehavior = 'auto';
-    if (st.p && st.p !== 'p1') { var a = document.querySelector('a[href="#go-' + st.p + '"]'); if (a) a.click(); }
-    Object.keys(st.subs || {}).forEach(function (pid) {
-      var id = st.subs[pid], pn = document.getElementById(pid); if (!pn || pn.hidden && pid.indexOf('panel-p') === 0 && 'panel-' + st.p !== pid) { if (pn && window.__setSub && pid.indexOf('panel-p') === 0) window.__setSub(pn, id); return; }
-      var b = pn.querySelector('nav.sub button[data-sec="' + id + '"]') || pn.querySelector('nav.toc a[href="#' + id + '"]');
-      if (b) b.click();
-    });
-    setTimeout(function () { window.scrollTo(0, st.y || 0); document.documentElement.style.scrollBehavior = ''; }, 80);
-  } catch (e) {}
-})();
-
-/* Verb Types: build the left accordion from the existing tabs and section buttons */
-(function(){
-  var pane=document.getElementById('vb-vt');if(!pane)return;
-  var hero=pane.querySelector(':scope > header.hero'),tabs=pane.querySelector(':scope > .tabs');if(!hero||!tabs)return;
-  var lay=document.createElement('div');lay.className='vlay';
-  var side=document.createElement('aside');side.className='vtside';side.setAttribute('aria-label','Verb types');
-  var main=document.createElement('div');main.className='vmain';
-  hero.after(lay);lay.appendChild(side);lay.appendChild(main);
-  while(lay.nextSibling)main.appendChild(lay.nextSibling);
-  main.insertBefore(hero,main.firstChild);
-  var groups=[],vtN=0;
-  tabs.querySelectorAll('button[data-tab]').forEach(function(tb){
-    var k=tb.dataset.tab,g=document.createElement('div');g.className='vgrp';
-    var row=document.createElement('button');row.type='button';row.className='vrow';
-    vtN++;row.innerHTML='<span><b>'+vtN+' \u00b7 '+tb.querySelector('b').textContent.replace(/\s+/g,' ').trim()+'</b></span><i aria-hidden="true">+</i>';
-    row.addEventListener('click',function(){tb.click();});
-    var kids=document.createElement('div');kids.className='vkids';
-    var pn=document.getElementById('panel-'+k);
-    pn.querySelectorAll('nav.sub button').forEach(function(sb){
-      var b=document.createElement('button');b.type='button';b.textContent=sb.textContent;b._src=sb;
-      b.addEventListener('click',function(){tb.click();sb.click();});kids.appendChild(b);
-    });
-    g.appendChild(row);g.appendChild(kids);side.appendChild(g);groups.push({g:g,tb:tb,kids:kids,row:row});
-  });
-  function sync(){groups.forEach(function(o){
-    var on=o.tb.getAttribute('aria-selected')==='true';
-    o.g.classList.toggle('on',on);o.row.setAttribute('aria-expanded',on?'true':'false');o.row.lastChild.textContent=on?'\u2212':'+';
-    o.kids.querySelectorAll('button').forEach(function(b){if(b._src.getAttribute('aria-current')==='true')b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-  });}
-  var mo=new MutationObserver(sync);
-  pane.querySelectorAll('.tabs button, nav.sub button').forEach(function(b){mo.observe(b,{attributes:true,attributeFilter:['aria-selected','aria-current']});});
-  sync();
-})();
-
-/* Verb Phrase Anatomy: same accordion, built from the page links and section links */
-(function(){
-  var pane=document.getElementById('vb-pn');if(!pane)return;
-  var panels=[].slice.call(pane.querySelectorAll(':scope > .panel'));if(!panels.length)return;
-  var lay=document.createElement('div');lay.className='vlay';
-  var side=document.createElement('aside');side.className='vtside';side.setAttribute('aria-label','Verb Phrase Anatomy');
-  var main=document.createElement('div');main.className='vmain';
-  panels[0].before(lay);lay.appendChild(side);lay.appendChild(main);
-  panels.forEach(function(pn){main.appendChild(pn);});
-  var links=panels[0].querySelectorAll('nav.pages a'),groups=[];
-  links.forEach(function(a){
-    var m=(a.getAttribute('href')||'').match(/^#go-(p\d)$/);if(!m)return;
-    var k=m[1],pn=document.getElementById('panel-'+k);if(!pn)return;
-    var g=document.createElement('div');g.className='vgrp';
-    var row=document.createElement('button');row.type='button';row.className='vrow';
-    row.innerHTML='<span><b>'+a.textContent+'</b></span><i aria-hidden="true">+</i>';
-    row.addEventListener('click',function(){a.click();});
-    var kids=document.createElement('div');kids.className='vkids';
-    pn.querySelectorAll('nav.toc a').forEach(function(ta){
-      var b=document.createElement('button');b.type='button';b.textContent=ta.textContent;b._src=ta;
-      b.addEventListener('click',function(){a.click();ta.click();});kids.appendChild(b);
-    });
-    g.appendChild(row);g.appendChild(kids);side.appendChild(g);groups.push({g:g,pn:pn,kids:kids,row:row});
-  });
-  function sync(){groups.forEach(function(o){
-    var on=!o.pn.hidden;
-    o.g.classList.toggle('on',on);o.row.setAttribute('aria-expanded',on?'true':'false');o.row.lastChild.textContent=on?'\u2212':'+';
-    o.kids.querySelectorAll('button').forEach(function(b){if(b._src.getAttribute('aria-current')==='true')b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-  });}
-  var mo=new MutationObserver(sync);
-  panels.forEach(function(pn){mo.observe(pn,{attributes:true,attributeFilter:['hidden']});pn.querySelectorAll('nav.toc a').forEach(function(t){mo.observe(t,{attributes:true,attributeFilter:['aria-current']});});});
-  sync();
-})();
 
 (function () {
   var QS = [{"q": "In <em>She plays.</em>, how many roles does the verb phrase have?", "o": ["1", "2", "3"], "a": 0, "w": "There is no helper, so the lexical verb is Role 1 and it is finite."}, {"q": "What is the tense of <em>The boys played football.</em>?", "o": ["Present", "Past", "Future"], "a": 1, "w": "The finite verb <em>played</em> (V2) is the past form, and the finite verb gives the tense."}, {"q": "In <em>She is happy.</em>, what kind of verb is <em>is</em>?", "o": ["A helping verb", "A linking lexical verb", "A modal"], "a": 1, "w": "<em>Be</em> with no other verb after it is the lexical verb. Here it links <em>She</em> to <em>happy</em>."}, {"q": "What is the clause pattern of <em>She is happy.</em>?", "o": ["S V O", "S V C", "S V"], "a": 1, "w": "<em>Happy</em> describes the subject, so it fills the C slot: S V C."}, {"q": "In <em>He has been waiting.</em>, which verb is finite?", "o": ["has", "been", "waiting"], "a": 0, "w": "Only Role 1 is finite. <em>Been</em> and <em>waiting</em> are non-finite."}, {"q": "In <em>He has been waiting.</em>, which form is <em>been</em>?", "o": ["V1", "V3", "V4"], "a": 1, "w": "Perfect <em>have</em> forces V3, so <em>been</em> is V3."}, {"q": "In <em>He has been waiting.</em>, which form is <em>waiting</em>?", "o": ["V3", "V4", "V1"], "a": 1, "w": "Continuous <em>be</em> forces V4 (-ing), so <em>waiting</em> is V4."}, {"q": "What is the aspect of <em>He has been waiting.</em>?", "o": ["Simple", "Perfect", "Perfect continuous"], "a": 2, "w": "<em>Has</em> + <em>been</em> gives perfect, and <em>been</em> + <em>waiting</em> gives continuous."}, {"q": "What is the tense of <em>He has been waiting.</em>?", "o": ["Past", "Present", "Future"], "a": 1, "w": "The finite verb <em>has</em> is present, so the tense is present."}, {"q": "In <em>They will learn grammar.</em>, which verb is finite?", "o": ["will", "learn", "grammar"], "a": 0, "w": "<em>Will</em> is Role 1, the finite verb. <em>Learn</em> is non-finite."}, {"q": "In <em>They will learn grammar.</em>, which form is <em>learn</em>?", "o": ["V3", "V4", "V1 (bare infinitive)"], "a": 2, "w": "After a modal the next verb is V1, the bare infinitive."}, {"q": "What is the voice of <em>The cake was eaten.</em>?", "o": ["Active", "Passive", "Neither"], "a": 1, "w": "<em>Be</em> + V3 (<em>was eaten</em>) is the passive."}, {"q": "In <em>The cake was eaten.</em>, which verb is finite?", "o": ["was", "eaten", "cake"], "a": 0, "w": "<em>Was</em> is Role 1 and carries the past tense. <em>Eaten</em> is non-finite."}, {"q": "What is the clause pattern of <em>The cake was eaten.</em>?", "o": ["O (S V O)", "None (passive)", "C (S V C)"], "a": 1, "w": "The object became the subject, so no O is left after the verb."}, {"q": "In <em>Did you see her?</em>, what is <em>did</em>?", "o": ["The lexical verb", "The do-support helper", "A modal"], "a": 1, "w": "<em>Did</em> is the do-support helper. It moves in front of the subject in a question."}, {"q": "In <em>Did you see her?</em>, which form is <em>see</em>?", "o": ["V2", "V3", "V1"], "a": 2, "w": "After <em>did</em> the next verb is V1."}, {"q": "What is the tense of <em>Did you see her?</em>?", "o": ["Past", "Present", "Future"], "a": 0, "w": "<em>Did</em> is the past form of <em>do</em>, so the tense is past."}, {"q": "How many verbs are in <em>The room could have been cleaned.</em>?", "o": ["3", "4", "5"], "a": 1, "w": "<em>Could</em>, <em>have</em>, <em>been</em> and <em>cleaned</em>: four roles."}, {"q": "In <em>The room could have been cleaned.</em>, which verb is finite?", "o": ["could", "have", "cleaned"], "a": 0, "w": "Only Role 1, <em>could</em>, is finite."}, {"q": "What is the voice of <em>The room could have been cleaned.</em>?", "o": ["Active", "Passive", "Neither"], "a": 1, "w": "<em>Been</em> + <em>cleaned</em> (be + V3) is the passive."}, {"q": "What is the order of the verbs in <em>could have been cleaned</em>?", "o": ["Modal, have, be, lexical", "Have, modal, be, lexical", "Be, modal, have, lexical"], "a": 0, "w": "The order is modal, then <em>have</em>, then <em>be</em>, then the lexical verb."}, {"q": "What is the clause pattern of <em>He gave her a book.</em>?", "o": ["O + C", "O + O (IO + DO)", "O"], "a": 1, "w": "Two objects: <em>her</em> (who) and <em>a book</em> (what)."}, {"q": "What is the clause pattern of <em>They made him captain.</em>?", "o": ["O + O", "O + C", "O + A"], "a": 1, "w": "<em>Captain</em> renames the object <em>him</em>, so it is an object complement."}, {"q": "In <em>I want to learn.</em>, which part is non-finite?", "o": ["want", "to learn", "I"], "a": 1, "w": "<em>To learn</em> is a to-infinitive, so it has no tense of its own."}, {"q": "In <em>I want to learn.</em>, which slot does <em>to learn</em> fill?", "o": ["S", "O", "A"], "a": 1, "w": "<em>To learn</em> fills the O slot, but it is still non-finite. The finite verb is <em>want</em>."}];
