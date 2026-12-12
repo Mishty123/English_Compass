@@ -1313,6 +1313,7 @@ table.slots.sm2 tbody th { white-space: normal; font-size: .92rem; } table.slots
 table.slots.sm2 .sl { display: none; }
 .rr-q { margin-top: 22px; } .rr-q h3 { margin: 0 0 4px; font-size: 1.15rem; }
 @media (max-width: 900px) { .rr { grid-template-columns: minmax(0, 1fr); } table.slots.sm2 { min-width: 520px !important; } }
+.vgrp.solo .vkids { display: none !important; } .vgrp.solo .vrow i { display: none; }
 </style>
 </head>
 <body data-start="p1">
@@ -2350,13 +2351,13 @@ else showVB("pn");
     while (lay.nextSibling) main.appendChild(lay.nextSibling);
     if (hero) main.insertBefore(hero, main.firstChild);
     NAV[kind].forEach(function (o) {
-      var g = document.createElement('div'); g.className = 'vgrp';
+      var g = document.createElement('div'); g.className = 'vgrp' + (o.secs.length === 1 ? ' solo' : '');
       var row = document.createElement('button'); row.type = 'button'; row.className = 'vrow';
       var b = document.createElement('b'); b.textContent = o.label; var sp = document.createElement('span'); sp.appendChild(b);
       var sign = document.createElement('i'); sign.setAttribute('aria-hidden', 'true'); sign.textContent = '+';
       row.appendChild(sp); row.appendChild(sign);
       row.addEventListener('click', function () {
-        if (cur[kind] === o.k && !closed[kind]) { closed[kind] = true; sync(); }
+        if (o.secs.length > 1 && cur[kind] === o.k && !closed[kind]) { closed[kind] = true; sync(); }
         else show(kind, o.k, o.secs[0].id);
       });
       var kids = document.createElement('div'); kids.className = 'vkids'; var kb = [];
