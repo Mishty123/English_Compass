@@ -1320,6 +1320,8 @@ table.slots.sm2 .sl { display: none; }
 .rr-q > h3:first-child { display: flex; align-items: center; gap: 16px; margin: 0 0 6px; font-family: var(--script); font-weight: 400; font-size: clamp(2.1rem, 6vw, 2.8rem); line-height: 1.1; color: var(--qr); }
 .rr-q > h3:first-child::before, .rr-q > h3:first-child::after { content: ""; flex: 1; height: 13px; background: linear-gradient(var(--qr), var(--qr)) 0 0 / 100% 1.5px no-repeat, linear-gradient(var(--qr), var(--qr)) 0 4.5px / 100% 4px no-repeat, linear-gradient(var(--qr), var(--qr)) 0 11.5px / 100% 1.5px no-repeat; }
 .rr-q > h3:first-child + .sm { text-align: center; }
+.asp2 .lx, .asp2 .f.lx, .asp2 .n.lx { --c: #72533f; }
+@media (prefers-color-scheme: dark) { .asp2 .lx, .asp2 .f.lx, .asp2 .n.lx { --c: #d4ab8a; } }
 </style>
 </head>
 <body data-start="p1">
@@ -1539,23 +1541,23 @@ table.slots.sm2 .sl { display: none; }
     </div>
   </div>
   <h3>Aspect and voice: from the whole phrase</h3>
-  <p>The helper and the form after it build the aspect and the voice. Finite verbs are <span class="f">teal</span>, non-finite forms <span class="n">slate</span>.</p>
+  <p>The helper and the form after it build the aspect and the voice. Finite verbs are <span class="f">teal</span>, non-finite forms <span class="n">slate</span>, and the lexical verb <span class="n lx">brown</span>.</p>
   <div class="scroll"><table class="asp2">
     <thead><tr><th rowspan="2">Aspect</th><th colspan="2" class="ctr">Active</th><th colspan="2" class="ctr">Passive</th></tr>
     <tr class="sub2"><th>Forms</th><th>Key signal</th><th>Forms</th><th>Key signal</th></tr></thead>
     <tbody>
       <tr class="r-simple"><th>Simple</th>
-        <td><span class="f">V1, V5, V2</span> alone<br><span class="f">will</span> + <span class="n">V1</span></td><td>no <em>be</em> or <em>have</em> helper</td>
-        <td><span class="f">am / is / are / was / were</span> + <span class="n">V3</span><br><span class="f">will</span> + <span class="n">be</span> + <span class="n">V3</span></td><td><span class="f">be</span> + <span class="n">V3</span></td></tr>
+        <td><span class="f lx">V1, V5, V2</span> alone<br><span class="f">will</span> + <span class="n lx">V1</span></td><td>no <em>be</em> or <em>have</em> helper</td>
+        <td><span class="f">am / is / are / was / were</span> + <span class="n lx">V3</span><br><span class="f">will</span> + <span class="n">be</span> + <span class="n lx">V3</span></td><td><span class="f">be</span> + <span class="n lx">V3</span></td></tr>
       <tr class="r-cont"><th title="Continuous">Cont.</th>
-        <td><span class="f">am / is / are / was / were</span> + <span class="n">V4</span><br><span class="f">will</span> + <span class="n">be</span> + <span class="n">V4</span></td><td><span class="f">be</span> + <span class="n">V4</span></td>
-        <td><span class="f">am / is / are / was / were</span> + <span class="n">being</span> + <span class="n">V3</span><br><span class="f">will</span> + <span class="n">be</span> + <span class="n">being</span> + <span class="n">V3</span> <small>(rare)</small></td><td><span class="f">be</span> + <span class="n">being</span> + <span class="n">V3</span></td></tr>
+        <td><span class="f">am / is / are / was / were</span> + <span class="n lx">V4</span><br><span class="f">will</span> + <span class="n">be</span> + <span class="n lx">V4</span></td><td><span class="f">be</span> + <span class="n lx">V4</span></td>
+        <td><span class="f">am / is / are / was / were</span> + <span class="n">being</span> + <span class="n lx">V3</span><br><span class="f">will</span> + <span class="n">be</span> + <span class="n">being</span> + <span class="n lx">V3</span> <small>(rare)</small></td><td><span class="f">be</span> + <span class="n">being</span> + <span class="n lx">V3</span></td></tr>
       <tr class="r-perf"><th title="Perfect">Perf.</th>
-        <td><span class="f">has / have / had</span> + <span class="n">V3</span><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">V3</span></td><td><span class="f">have</span> + <span class="n">V3</span></td>
-        <td><span class="f">has / have / had</span> + <span class="n">been</span> + <span class="n">V3</span><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">been</span> + <span class="n">V3</span></td><td><span class="f">have</span> + <span class="n">been</span> + <span class="n">V3</span></td></tr>
+        <td><span class="f">has / have / had</span> + <span class="n lx">V3</span><br><span class="f">will</span> + <span class="n">have</span> + <span class="n lx">V3</span></td><td><span class="f">have</span> + <span class="n lx">V3</span></td>
+        <td><span class="f">has / have / had</span> + <span class="n">been</span> + <span class="n lx">V3</span><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">been</span> + <span class="n lx">V3</span></td><td><span class="f">have</span> + <span class="n">been</span> + <span class="n lx">V3</span></td></tr>
       <tr class="r-pc"><th title="Perfect continuous">Perf. cont.</th>
-        <td><span class="f">has / have / had</span> + <span class="n">been</span> + <span class="n">V4</span><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">been</span> + <span class="n">V4</span></td><td><span class="f">have</span> + <span class="n">been</span> + <span class="n">V4</span></td>
-        <td><span class="f">has / have / had</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n">V3</span> <small>(rare)</small><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n">V3</span> <small>(rare)</small></td><td><span class="f">have</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n">V3</span></td></tr>
+        <td><span class="f">has / have / had</span> + <span class="n">been</span> + <span class="n lx">V4</span><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">been</span> + <span class="n lx">V4</span></td><td><span class="f">have</span> + <span class="n">been</span> + <span class="n lx">V4</span></td>
+        <td><span class="f">has / have / had</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n lx">V3</span> <small>(rare)</small><br><span class="f">will</span> + <span class="n">have</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n lx">V3</span> <small>(rare)</small></td><td><span class="f">have</span> + <span class="n">been</span> + <span class="n">being</span> + <span class="n lx">V3</span></td></tr>
     </tbody>
   </table></div>
   <h3>Trap: the finite verb in two clauses</h3>
