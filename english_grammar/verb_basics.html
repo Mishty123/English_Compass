@@ -294,7 +294,6 @@ table.subj th, table.subj td { white-space: normal; overflow-wrap: anywhere; }
 table.subj th:nth-child(1), table.subj td:nth-child(1) { width: 30%; }
 table.subj th:nth-child(2), table.subj td:nth-child(2) { width: 18%; }
 table.subj th:nth-child(3), table.subj td:nth-child(3) { width: 52%; min-width: 0; }
-table.needs th:nth-child(3), table.needs td:nth-child(3) { min-width: 170px; white-space: nowrap; }
 .qrow { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; font-size: 1.12rem; font-style: italic; font-weight: 500; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .qrow:last-child { border-bottom: 0; }
 .qlist { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 12px 0; }
@@ -549,6 +548,7 @@ footer { margin-top: 48px; }
 #vb-vt .vmain .vtp > p.intro:first-child { margin-top: 0 !important; }
 .needs { min-width: 0; width: 100%; table-layout: fixed; }
 .needs th:nth-child(1) { width: 24%; } .needs th:nth-child(2) { width: 42%; }
+.needs tbody th, .needs td { white-space: normal; overflow-wrap: anywhere; }
 </style>
 </head>
 <body data-start="p1">
