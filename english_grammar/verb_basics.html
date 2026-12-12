@@ -549,6 +549,13 @@ footer { margin-top: 48px; }
 .needs { min-width: 0; width: 100%; table-layout: fixed; }
 .needs th:nth-child(1) { width: 24%; } .needs th:nth-child(2) { width: 42%; }
 .needs tbody th, .needs td { white-space: normal; overflow-wrap: anywhere; }
+.fam { min-width: 0; width: 100%; table-layout: fixed; }
+.fam th:nth-child(1) { width: 27%; } .fam th:nth-child(2) { width: 33%; }
+.fam.fam0 th:nth-child(1) { width: 26%; } .fam.fam0 th:nth-child(2) { width: 26%; }
+.fam tbody th, .fam td { white-space: normal; overflow-wrap: anywhere; }
+.fam small { font-size: .8em; font-weight: 400; color: var(--muted); }
+.lead2 { font-size: 1.08rem; margin: 0 0 12px; }
+#l-needs h3 { margin-top: 28px; }
 </style>
 </head>
 <body data-start="p1">
@@ -934,18 +941,70 @@ footer { margin-top: 48px; }
 <p class="intro">The lexical verb carries the meaning. It is the last role in the verb phrase.</p>
 
 <section id="l-needs">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">1</span><h2>Categorizing lexical verbs by what follows them</h2><p>Eight types of lexical verb, sorted by what comes after the verb. The clause patterns themselves are on the <a class="go" href="#go-p2-pattern">Role-to-Role page</a>.</p></div>
-<div class="scroll"><table class="grid-fit needs">
+  <div class="sh"><span class="no shine" style="--c: var(--blue)">1</span><h2>Categorizing lexical verbs by clause pattern</h2><p>The patterns are explained on the <a class="go" href="#go-p2-pattern">Role-to-Role page</a>. Here each family is shown with its types and examples.</p></div>
+<p class="lead2">Every lexical verb falls into one of four families, based on how it completes the clause.</p>
+<div class="scroll"><table class="grid-fit fam fam0">
+  <thead><tr><th>Family</th><th>Core question</th><th>Structural logic</th></tr></thead>
+  <tbody>
+    <tr><th>1. Intransitive</th><td>No object (O) and no linking</td><td>The action or event stays with the subject. Nothing receives it.</td></tr>
+    <tr><th>2. Transitive</th><td>Needs at least one object (O)</td><td>The action needs a receiver: one object, two objects, an object plus a complement or place, or an object that cannot become passive.</td></tr>
+    <tr><th>3. Ambitransitive / Ergative</th><td>Flexible: bridges 1 and 2</td><td>The verb switches between intransitive (S V) and transitive (S V O) without changing form: it drops the object (<em>She reads</em>) or turns the object into the subject (<em>The glass broke</em>).</td></tr>
+    <tr><th>4. Copular / linking</th><td>No action: links the subject to C or A</td><td>The verb works like an equals sign. It connects the subject to a trait, an identity or a place.</td></tr>
+  </tbody>
+</table></div>
+<h3>1. Intransitive verbs (no object)</h3>
+<p>The action or event stays with the subject. No object receives it.</p>
+<div class="scroll"><table class="grid-fit fam">
   <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
   <tbody>
-    <tr><th>Intransitive</th><td>The action stays with the subject. Nothing receives it.</td><td>The baby <span class="l">slept</span>.<br>The train <span class="l">arrived</span>.</td></tr>
-    <tr><th>Transitive</th><td>The subject does something to a person or thing. That person or thing is the object.</td><td>She <span class="l">kicked</span> the ball.<br>He <span class="l">reads</span> a book.</td></tr>
-    <tr><th>Ambitransitive</th><td>The same verb works with or without an object.</td><td>He <span class="l">ate</span>. <small>(no object)</small><br>He <span class="l">ate</span> an apple. <small>(object)</small></td></tr>
-    <tr><th>Ditransitive</th><td>The subject passes something to someone: two objects, who gets it and what.</td><td>He <span class="l">gave</span> her a book.<br>She <span class="l">sent</span> me a letter.</td></tr>
-    <tr><th>Linking <small>(copular)</small></th><td>It joins the subject to a description or a new name, instead of showing an action.</td><td>The soup <span class="l">is</span> hot.<br>She <span class="l">became</span> a doctor.</td></tr>
-    <tr><th>Complex transitive</th><td>The object needs a complement to finish the meaning: it says what the object becomes or is called.</td><td>They <span class="l">made</span> him captain.<br>We <span class="l">found</span> the film boring.</td></tr>
-    <tr><th>Needs an adverbial</th><td>The meaning is not complete without a place, time or manner.</td><td>She <span class="l">lives</span> in Boston.<br>The meeting <span class="l">lasted</span> two hours.</td></tr>
-    <tr><th>Transitive + adverbial</th><td>It takes an object and also needs a place, time or manner.</td><td>She <span class="l">put</span> the book on the table.<br>He <span class="l">kept</span> the car in the garage.</td></tr>
+    <tr><th>Pure intransitive <small>(S + V)</small></th><td>Complete on its own. Extra words are optional: time, manner or place.</td><td>She <span class="l">slept</span>.<br>The baby <span class="l">laughed</span> (loudly).<br>Everyone <span class="l">arrived</span> (early).<br>The flowers <span class="l">bloomed</span> (in spring).<br>Old habits <span class="l">die</span> hard.</td></tr>
+    <tr><th>Intransitive + required adverbial <small>(S + V + A)</small></th><td>Needs a place, direction or duration to feel complete.</td><td>He <span class="l">lives</span> in Rome. <small>(not complete: &ldquo;He lives.&rdquo;)</small><br>The meeting <span class="l">lasted</span> two hours.<br>The train <span class="l">headed</span> north.<br>She <span class="l">leaned</span> against the wall.<br>The path <span class="l">leads</span> to the river.</td></tr>
+    <tr><th>Impersonal / weather <small>(it + V)</small></th><td>Takes a dummy <em>it</em> as the subject, with no real arguments.</td><td>It <span class="l">rained</span> all night.<br>It <span class="l">snowed</span> yesterday.<br>It <span class="l">thundered</span> in the distance.<br>It <span class="l">hailed</span> for ten minutes.<br>It <span class="l">drizzled</span> all morning.</td></tr>
+  </tbody>
+</table></div>
+<h3>2. Transitive verbs (at least one object)</h3>
+<p>The verb needs one or more objects to complete its meaning.</p>
+<div class="scroll"><table class="grid-fit fam">
+  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
+  <tbody>
+    <tr><th>Monotransitive <small>(S + V + O)</small></th><td>Takes one direct object (O).</td><td>She <span class="l">read</span> a book.<br>They <span class="l">built</span> a bridge.<br>He <span class="l">fixed</span> the broken lock.<br>We <span class="l">watched</span> the documentary.<br>The chef <span class="l">prepared</span> dinner.</td></tr>
+    <tr><th>Ditransitive <small>(S + V + Oi + Od)</small></th><td>Takes two objects: an indirect object (the receiver) and a direct object (the thing passed on). Most can also use a phrase: <em>gave a key to him</em>.</td><td>She <span class="l">gave</span> him a key.<br>He <span class="l">sent</span> his team an update.<br>They <span class="l">offered</span> her the position.<br>I <span class="l">baked</span> my neighbor a cake.<br>She <span class="l">taught</span> the students grammar.</td></tr>
+    <tr><th>Complex transitive + object complement <small>(S + V + O + C)</small></th><td>Takes an object plus a complement that renames or describes it.</td><td>They <span class="l">named</span> her captain.<br>The news <span class="l">made</span> him happy.<br>We <span class="l">painted</span> the walls white.<br>I <span class="l">consider</span> the plan a success.<br>She <span class="l">kept</span> the room tidy.</td></tr>
+    <tr><th>Complex transitive + object adverbial <small>(S + V + O + A)</small></th><td>Takes an object plus an adverbial that places or directs it. Without the adverbial the clause is incomplete.</td><td>She <span class="l">put</span> the keys on the table. <small>(not complete: &ldquo;She put the keys.&rdquo;)</small><br>He <span class="l">treated</span> the guests with respect.<br>They <span class="l">placed</span> the trophy in the cabinet.<br>She <span class="l">slipped</span> the note under the door.<br>He <span class="l">parked</span> the car near the gate.</td></tr>
+    <tr><th>Pseudo-transitive (middle) <small>(S + V + O, no passive)</small></th><td>Looks like S + V + O, but it cannot become passive. The verb shows a state, fit, possession or measurement, not an action done to the object.</td><td>The coat <span class="l">fits</span> you. <small>(not: &ldquo;You are fitted by the coat.&rdquo;)</small><br>The bag <span class="l">weighs</span> five kilos.<br>She <span class="l">has</span> two brothers.<br>He <span class="l">resembles</span> his father.<br>The ticket <span class="l">costs</span> twenty dollars.<br>This hall <span class="l">holds</span> three hundred people.</td></tr>
+  </tbody>
+</table></div>
+<h3>3. Ambitransitive / ergative verbs (S + V &harr; S + V + O)</h3>
+<p>These verbs work both transitively and intransitively, without changing form.</p>
+<div class="scroll"><table class="grid-fit fam">
+  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
+  <tbody>
+    <tr><th>Ergative <small>(cause vs. spontaneous change)</small></th><td>The object of the transitive sentence becomes the subject of the intransitive one. The change happens on its own, with no passive voice.</td><td>She <span class="l">broke</span> the glass. &harr; The glass <span class="l">broke</span>.<br>The sun <span class="l">melted</span> the ice. &harr; The ice <span class="l">melted</span>.<br>He <span class="l">opened</span> the door. &harr; The door <span class="l">opened</span>.<br>They <span class="l">started</span> the engine. &harr; The engine <span class="l">started</span>.<br>She <span class="l">boiled</span> the water. &harr; The water <span class="l">boiled</span>.</td></tr>
+    <tr><th>Unspecified-object <small>(same subject)</small></th><td>The subject stays the same. The object is left out when it is general or obvious.</td><td>She <span class="l">reads</span> novels. &harr; She <span class="l">reads</span> every evening.<br>He <span class="l">eats</span> breakfast at 8. &harr; He <span class="l">eats</span> quickly.<br>They <span class="l">won</span> the match. &harr; They <span class="l">won</span> easily.<br>She <span class="l">paints</span> landscapes. &harr; She <span class="l">paints</span> in her free time.<br>He <span class="l">drives</span> a truck. &harr; He <span class="l">drives</span> carefully.</td></tr>
+  </tbody>
+</table></div>
+<h3>4. Copular / linking verbs (S + V + C or S + V + A)</h3>
+<p>Instead of an action, the verb links the subject to a subject complement (C: an adjective or noun phrase) or to an adverbial (A).</p>
+<div class="scroll"><table class="grid-fit fam">
+  <thead><tr><th>Type</th><th>What it means</th><th>Examples</th></tr></thead>
+  <tbody>
+    <tr><th>Ascriptive <small>(S + V + C)</small></th><td>Describes a quality, a state or a result.</td><td>She <span class="l">looks</span> calm. <small>(calm describes <em>She</em>)</small><br>The soup <span class="l">tastes</span> delicious.<br>He <span class="l">became</span> a doctor.<br>The sky <span class="l">grew</span> dark.<br>Your idea <span class="l">sounds</span> practical.<br>The milk <span class="l">turned</span> sour.</td></tr>
+    <tr><th>Equative / identifying <small>(S + V + C)</small></th><td>Equates two names for the same thing. It can be reversed.</td><td>He <span class="l">is</span> the team leader. &harr; The team leader <span class="l">is</span> he.<br>Paris <span class="l">is</span> the capital of France. &harr; The capital of France <span class="l">is</span> Paris.<br>Her brother <span class="l">remains</span> the sole owner.</td></tr>
+    <tr><th>Locative / temporal <small>(S + V + A)</small></th><td>Links the subject to a place or a time.</td><td>The keys <span class="l">are</span> on the desk.<br>The concert <span class="l">is</span> tonight.<br>The exit <span class="l">lies</span> straight ahead.<br>Our office <span class="l">remains</span> downtown.</td></tr>
+  </tbody>
+</table></div>
+<h3>Quick diagnostic</h3>
+<div class="scroll"><table class="grid-fit fam fam0">
+  <thead><tr><th>Ask yourself</th><th>It is</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><th>Is nothing required after the verb?</th><td>Intransitive</td><td>She <span class="l">slept</span>.</td></tr>
+    <tr><th>Does it answer <em>what?</em> or <em>whom?</em></th><td>Transitive</td><td>She <span class="l">read</span> a book.</td></tr>
+    <tr><th>Are there two objects (whom + what)?</th><td>Ditransitive</td><td>She <span class="l">gave</span> him a key.</td></tr>
+    <tr><th>Is there an object plus a label or place for it?</th><td>Complex transitive</td><td>They <span class="l">named</span> her captain. / <span class="l">Put</span> it there.</td></tr>
+    <tr><th>Is it an object in form, but the passive fails?</th><td>Pseudo-transitive</td><td>It <span class="l">costs</span> $20.</td></tr>
+    <tr><th>Does the object become the subject, with no passive?</th><td>Ergative</td><td>She <span class="l">broke</span> the glass. &rarr; The glass <span class="l">broke</span>.</td></tr>
+    <tr><th>Is the subject the same, with an optional object?</th><td>Unspecified-object ambitransitive</td><td>She <span class="l">reads</span> books. &rarr; She <span class="l">reads</span>.</td></tr>
+    <tr><th>Does it describe, rename or locate the subject?</th><td>Copular</td><td>She <span class="l">seems</span> tired. / The keys <span class="l">are</span> on the desk.</td></tr>
   </tbody>
 </table></div><div class="cols2" style="margin-top:14px"><div class="card" style="--c: var(--teal)"><span class="lbl" style="--c: var(--teal)">Test for an object</span><p>After the verb ask <em>what?</em> or <em>whom?</em> If there is an answer, the verb is <b>transitive</b>.</p><p class="eg">She kicked <span class="k">the ball</span>. <small>(kicked what?)</small></p></div><div class="card" style="--c: var(--blue)"><span class="lbl" style="--c: var(--blue)">Linking verbs</span><p>A linking verb connects the subject to a description. The commonest are <em>be, seem, become, look, feel, sound, taste, smell, appear, remain, get</em> and <em>turn</em>.</p><p class="eg">She <span class="l">seems</span> tired. The cake <span class="l">smells</span> good.</p></div></div><p class="nt key nt-lg"><span class="nt-l">Key point</span><b>Complement and object are not the same thing.</b> A complement describes or renames the subject (after a linking verb). An object receives the action (after a transitive verb).</p><p class="nt mind nt-lg"><span class="nt-l">Keep in mind</span> The same verb can change type with its meaning. <span class="eg">She <span class="l">looks</span> tired. (linking) She <span class="l">felt</span> the sound. (transitive)</span> Look at what follows the verb, not at the verb alone.</p>
 </section>
@@ -1467,7 +1526,7 @@ else showVB("pn");
 <script>
 /* Left menu: builds the accordion and switches pages and sections itself */
 (function () {
-  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "Role fillers"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-needs", "label": "Categorizing lexical verbs by what follows them"}, {"id": "l-meaning", "label": "By meaning: action or state"}, {"id": "l-struct", "label": "By structure: phrasal and causative"}, {"id": "l-form", "label": "By form: regular or irregular"}, {"id": "l-overlap", "label": "How the types overlap"}, {"id": "l-quiz", "label": "Quiz: what does this verb need?"}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
+  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}, {"id": "who", "label": "Quiz time"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "A helper decides the form of the next verb"}, {"id": "pattern", "label": "A lexical verb decides the clause pattern"}, {"id": "p2-quiz", "label": "Quiz time"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Finding the finite verb and Tense"}, {"id": "aspect", "label": "Aspect and voice: from the whole phrase"}, {"id": "p3-quiz", "label": "Quiz time"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "Role fillers"}, {"id": "p4-tree", "label": "Finite and non-finite"}, {"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-needs", "label": "Categorizing lexical verbs by clause pattern"}, {"id": "l-meaning", "label": "By meaning: action or state"}, {"id": "l-struct", "label": "By structure: phrasal and causative"}, {"id": "l-form", "label": "By form: regular or irregular"}, {"id": "l-overlap", "label": "How the types overlap"}, {"id": "l-quiz", "label": "Quiz: what does this verb need?"}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-pm", "label": "Be, have, do and the modals"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
   var cur = { pn: 'p1', vt: 'lexical' }, closed = { pn: false, vt: false }, secOf = {}, groups = { pn: [], vt: [] };
   var KEYS = { pn: 'p1 p2 p3 p4'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
   var $ = function (id) { return document.getElementById(id); };
