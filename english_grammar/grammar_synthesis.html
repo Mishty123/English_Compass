@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Synthesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap">
+<style>
+:root {
+  --bg: #f7f1e8; --surface: #fffdf9; --ink: #1d3338; --muted: #5a6b6e; --line: #e2d6c8;
+  --teal: #2c4c53; --slate: #5b6f75; --rose: #936467; --brown: #72533f; --green: #485f43; --tab: #efe5d8;
+  --head: 'Yeseva One', Georgia, serif; --body: 'Lora', Georgia, serif; --script: 'Great Vibes', cursive;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #13222a; --surface: #1b2f38; --ink: #eaf1f2; --muted: #a9bcc0; --line: #2f4752; --tab: #1f353f;
+    --teal: #8fc3cf; --slate: #a9bcc0; --rose: #dba9ac; --brown: #d4ab8a; --green: #a9c9a1; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding: 28px max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 26px; }
+.back { font-size: .95rem; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--teal); }
+header.top { text-align: center; }
+.script { font-family: var(--script); font-size: clamp(2rem, 7vw, 3rem); color: var(--rose); line-height: 1; }
+h1 { font-family: var(--head); font-weight: 400; font-size: clamp(2.1rem, 6vw, 3.1rem); margin: 4px 0 8px; color: var(--teal); line-height: 1.1; }
+.lead { margin: 0 auto; max-width: 620px; color: var(--muted); font-style: italic; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tab { font: inherit; font-family: var(--head); font-size: 1.05rem; color: var(--teal); background: var(--tab); border: 1px solid var(--line);
+  border-radius: 12px; padding: 8px 20px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--teal); color: var(--bg); border-color: var(--teal); }
+.tab:focus-visible, summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.qa { display: grid; gap: 10px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+summary { cursor: pointer; list-style: none; padding: 14px 18px; font-family: var(--head); font-size: 1.08rem; color: var(--teal);
+  display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--body); color: var(--muted); font-size: 1.3rem; line-height: 1; }
+details[open] > summary::after { content: "\2212"; }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+details .a { padding: 12px 18px 16px; }
+details .a p { margin: 0 0 8px; } details .a p:last-child { margin: 0; }
+.a em, .a .eg { font-style: italic; }
+.k { font-weight: 600; font-style: italic; color: var(--c, var(--teal)); text-shadow: 0 0 9px color-mix(in srgb, var(--c, var(--teal)) 38%, transparent); }
+.f { --c: var(--teal); } .n { --c: var(--slate); } .l { --c: var(--brown); }
+.f, .n, .l { font-weight: 600; font-style: italic; color: var(--c); text-shadow: 0 0 8px color-mix(in srgb, var(--c) 30%, transparent); }
+.empty { text-align: center; color: var(--muted); font-style: italic; padding: 34px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.tip { color: var(--muted); font-size: .95rem; text-align: center; margin: 0; font-style: italic; }
+@media (max-width: 760px) { body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; All study pages</a>
+  <header class="top">
+    <div class="script">My questions</div>
+    <h1>Grammar Synthesis</h1>
+    <p class="lead">Questions and their answers, five to a page. Tap a question to open its answer.</p>
+  </header>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Question pages"></div>
+  <main class="qa" id="qa" role="tabpanel" aria-live="polite"></main>
+  <p class="tip" id="tip"></p>
+</div>
+<script>
+/* Each page holds up to 5 questions. Add { q: "Question", a: "<p>Answer html</p>" } to a page.
+   Add another [] when a page is full, and a new tab appears. */
+var PAGES = [
+  [],
+  []
+];
+(function () {
+  var tabs = document.getElementById('tabs'), qa = document.getElementById('qa'), tip = document.getElementById('tip');
+  var current = 0;
+  function render() {
+    qa.innerHTML = '';
+    var items = PAGES[current];
+    if (!items.length) {
+      var e = document.createElement('p'); e.className = 'empty';
+      e.textContent = 'No questions on this page yet.';
+      qa.appendChild(e); tip.textContent = '';
+    } else {
+      items.forEach(function (it) {
+        var d = document.createElement('details'), s = document.createElement('summary'), a = document.createElement('div');
+        s.textContent = it.q; a.className = 'a'; a.innerHTML = it.a;
+        d.appendChild(s); d.appendChild(a); qa.appendChild(d);
+      });
+      tip.textContent = 'Tap a question to open the answer.';
+    }
+    Array.prototype.forEach.call(tabs.children, function (b, i) { b.setAttribute('aria-selected', i === current ? 'true' : 'false'); });
+  }
+  PAGES.forEach(function (_, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab');
+    b.textContent = 'Page ' + (i + 1);
+    b.addEventListener('click', function () { current = i; history.replaceState(null, '', '#page-' + (i + 1)); render(); });
+    tabs.appendChild(b);
+  });
+  var m = /^#page-(\d+)$/.exec(location.hash);
+  if (m && PAGES[+m[1] - 1]) current = +m[1] - 1;
+  render();
+})();
+</script>
+</body>
+</html>

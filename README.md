@@ -20,6 +20,7 @@ All about English Grammar
 - [When & While (My Practice)](https://mishty123.github.io/English_Compass/english_grammar/when_and_while.html)
 - [Lexical Verb Patterns (My Practice)](https://mishty123.github.io/English_Compass/english_grammar/lexical_verb_patterns.html)
 - [Most vs Most of (My Practice)](https://mishty123.github.io/English_Compass/english_grammar/most_vs_most_of.html)
+- [Grammar Synthesis (My Practice)](https://mishty123.github.io/English_Compass/english_grammar/grammar_synthesis.html)
 
 ### Language Loom (speaking practice)
 
