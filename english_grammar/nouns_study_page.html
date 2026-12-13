@@ -331,6 +331,37 @@ a.lnk[aria-selected="true"]::after { background: var(--hero); }
 .hero h1 { margin-top: -14px; }
 .jump a { padding: 5px 12px; font-size: .92rem; }
 a.imp { padding-top: 3px !important; padding-bottom: 3px !important; }
+
+/* noun type tree (same style as Verb Basics > Verb types) */
+#noun-tree { margin: 14px 0 6px; padding: 0 0 8px; }
+#noun-tree .xlab { margin: 0 0 6px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+#noun-tree .fhh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+#noun-tree .fhb button { font: inherit; font-size: .8rem; font-weight: 700; color: var(--n); background: none; border: 0; padding: 2px 6px; cursor: pointer; border-radius: 6px; }
+#noun-tree .fhb button:hover { background: color-mix(in srgb, var(--n) 10%, transparent); }
+#noun-tree .root { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; background: var(--band); color: var(--band-fg); border-radius: 12px; padding: 10px 20px; }
+#noun-tree .root b { font-family: var(--head); font-weight: 400; font-size: 1.25rem; }
+#noun-tree .root span { font-size: .85rem; opacity: .85; }
+#noun-tree ul.tr { list-style: none; margin: 0 0 0 24px; padding: 0; }
+#noun-tree ul.tr > li { position: relative; padding: 5px 0 5px 28px; }
+#noun-tree ul.tr > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line); }
+#noun-tree ul.tr > li:last-child::before { bottom: auto; height: 21px; }
+#noun-tree ul.tr > li::after { content: ""; position: absolute; left: 0; top: 20px; width: 22px; height: 2px; background: var(--line); }
+#noun-tree ul.tr ul.tr { margin: 4px 0 6px 30px; }
+#noun-tree .nd { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font: inherit; text-align: left; background: none; border: 0; padding: 2px 6px; margin: 0 0 0 -6px; border-radius: 8px; color: var(--fg); }
+#noun-tree button.nd { cursor: pointer; width: 100%; font-family: var(--body); }
+#noun-tree button.nd:hover { background: color-mix(in srgb, var(--tc) 10%, transparent); }
+#noun-tree .nd .bd { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--head); font-size: .9rem; color: var(--bg); background: var(--tc); flex: none; }
+#noun-tree .nd b { font-family: var(--head); font-weight: 400; font-size: 1.08rem; text-transform: none; letter-spacing: normal; }
+#noun-tree li.lens > .nd b { font-size: 1.12rem; }
+#noun-tree .nd span { font-size: .88rem; color: var(--muted); font-style: italic; text-transform: none; letter-spacing: normal; }
+#noun-tree .nd.sm { align-items: baseline; }
+#noun-tree .nd.sm .bd { width: 22px; height: 22px; font-size: .75rem; align-self: center; }
+#noun-tree .nd.sm b { font-family: var(--body); font-weight: 700; font-size: .98rem; }
+#noun-tree .nd.sm .eg { flex: 1 1 100%; margin-left: 34px; font-family: var(--body); font-style: italic; font-weight: 600; font-size: .98rem; color: var(--fg); }
+#noun-tree .chev { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; flex: none; margin-right: 2px; }
+#noun-tree li.open > .nd.tg .chev { transform: rotate(45deg); }
+#noun-tree li.has:not(.open) > ul.tr { display: none; }
+@media (max-width: 560px) { #noun-tree ul.tr { margin-left: 14px; } #noun-tree ul.tr > li { padding-left: 20px; } #noun-tree ul.tr > li::after { width: 14px; } #noun-tree ul.tr ul.tr { margin-left: 18px; } #noun-tree .nd.sm .eg { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -358,15 +389,21 @@ a.imp { padding-top: 3px !important; padding-bottom: 3px !important; }
 
 <section>
   <header>
-    <h2>What a noun shows</h2>
-    <p>Five things can change or be checked about any noun. Each one is covered in the steps that follow.</p>
+    <h2>Seven ways to classify a noun</h2>
+    <p>Each lens asks a different question about the same noun, so one noun can sit in a different group under each. Tap a lens to open it.</p>
   </header>
-  <div class="four">
-    <div><h3>Kind</h3><p>Common, proper, abstract, collective, material or compound. The kind decides capital letters and the verb.</p></div>
-    <div><h3>Countable or not</h3><p>Can you count it? This decides <i>a / an</i>, <i>many / much</i> and <i>fewer / less</i>.</p></div>
-    <div><h3>Number</h3><p>One (singular) or more than one (plural). The spelling of the plural has rules.</p></div>
-    <div><h3>Gender</h3><p>Masculine, feminine, common or neuter. English only shows it in the word itself and the pronoun.</p></div>
-    <div><h3>Case</h3><p>The job of the noun. Only the possessive case changes the form (<i>boy&rsquo;s</i>).</p></div>
+  <div class="dgm fh" id="noun-tree" role="group" aria-label="Full hierarchy of noun types">
+    <div class="fhh"><p class="xlab">Full hierarchy</p><span class="fhb"><button type="button" data-fh="open">Expand all</button><button type="button" data-fh="close">Collapse all</button></span></div>
+    <div class="root"><b>Noun types</b><span>7 classification lenses</span></div>
+    <ul class="tr">
+<li class="has lens open" style="--tc: var(--n)"><button type="button" class="nd tg" aria-expanded="true"><i class="chev" aria-hidden="true"></i><i class="bd">1</i><b>By naming scope</b><span>General vs. specific &rarr; 2 naming types</span></button><ul class="tr"><li><span class="nd sm"><i class="bd">1</i><b>Proper noun</b><span>Names a specific person, place, or thing; always capitalized</span><em class="eg">Ravi, India, Delhi, Google, Monday</em></span></li><li><span class="nd sm"><i class="bd">2</i><b>Common noun</b><span>Names a general category; uncapitalized unless starting a sentence</span><em class="eg">boy, city, book, river, day</em></span></li></ul></li>
+<li class="has lens" style="--tc: var(--v)"><button type="button" class="nd tg" aria-expanded="false"><i class="chev" aria-hidden="true"></i><i class="bd">2</i><b>By physical sense</b><span>Tangible vs. conceptual &rarr; 2 sense types</span></button><ul class="tr"><li><span class="nd sm"><i class="bd">1</i><b>Concrete noun</b><span>Can be experienced through the five senses</span><em class="eg">chair, dog, milk, apple, music</em></span></li><li><span class="nd sm"><i class="bd">2</i><b>Abstract noun</b><span>Names an idea, feeling, quality, or state</span><em class="eg">love, honesty, courage, freedom, knowledge</em></span></li></ul></li>
+<li class="has lens" style="--tc: var(--k)"><button type="button" class="nd tg" aria-expanded="false"><i class="chev" aria-hidden="true"></i><i class="bd">3</i><b>By counting</b><span>Singular/plural behavior &rarr; 2 counting types</span></button><ul class="tr"><li><span class="nd sm"><i class="bd">1</i><b>Countable noun</b><span>Can be counted; takes a/an and plural forms</span><em class="eg">book → books, child → children, idea → ideas</em></span></li><li><span class="nd sm"><i class="bd">2</i><b>Uncountable (mass) noun</b><span>Cannot be counted individually; no plural form</span><em class="eg">water, milk, rice, money, information</em></span></li></ul></li>
+<li class="has lens" style="--tc: var(--m)"><button type="button" class="nd tg" aria-expanded="false"><i class="chev" aria-hidden="true"></i><i class="bd">4</i><b>By unit or substance</b><span>Single item, group, or matter &rarr; 3 composition types</span></button><ul class="tr"><li><span class="nd sm"><i class="bd">1</i><b>Individual noun</b><span>One distinct item or being</span><em class="eg">soldier, player, bird, student</em></span></li><li><span class="nd sm"><i class="bd">2</i><b>Collective noun</b><span>A group treated as a single unit</span><em class="eg">team, army, flock, family, committee</em></span></li><li><span class="nd sm"><i class="bd">3</i><b>Material noun</b><span>A raw substance or natural matter</span><em class="eg">gold, iron, wood, cotton, flour</em></span></li></ul></li>
+<li class="has lens" style="--tc: var(--n)"><button type="button" class="nd tg" aria-expanded="false"><i class="chev" aria-hidden="true"></i><i class="bd">5</i><b>By word build</b><span>How the noun is formed &rarr; 4 build types</span></button><ul class="tr"><li><span class="nd sm"><i class="bd">1</i><b>Simple noun</b><span>Single root word with no affixes</span><em class="eg">cat, tree, sun, house</em></span></li><li><span class="nd sm"><i class="bd">2</i><b>Compound noun</b><span>Two or more words joined as one unit</span><em class="eg">toothpaste, bus stop, mother-in-law</em></span></li><li><span class="nd sm"><i class="bd">3</i><b>Derived noun</b><span>Built from a root plus prefixes/suffixes</span><em class="eg">kindness, teacher, happiness, childhood</em></span></li><li><span class="nd sm"><i class="bd">4</i><b>Verbal noun (gerund)</b><span>An -ing verb form acting as a noun</span><em class="eg">reading, swimming, writing, learning</em></span></li></ul></li>
+<li class="has lens" style="--tc: var(--v)"><button type="button" class="nd tg" aria-expanded="false"><i class="chev" aria-hidden="true"></i><i class="bd">6</i><b>By word changes</b><span>How the noun inflects &rarr; 3 change axes</span></button><ul class="tr"><li><span class="nd sm"><i class="bd">1</i><b>Number</b><span>Singular vs. plural</span><em class="eg">car / cars, mouse / mice</em></span></li><li><span class="nd sm"><i class="bd">2</i><b>Case</b><span>Common vs. possessive</span><em class="eg">student’s, Ravi’s, children’s</em></span></li><li><span class="nd sm"><i class="bd">3</i><b>Gender</b><span>Masculine, feminine, common, or neuter</span><em class="eg">actor / actress, doctor, table</em></span></li></ul></li>
+<li class="has lens" style="--tc: var(--k)"><button type="button" class="nd tg" aria-expanded="false"><i class="chev" aria-hidden="true"></i><i class="bd">7</i><b>By sentence job</b><span>Role inside the clause &rarr; 5 functional slots</span></button><ul class="tr"><li><span class="nd sm"><i class="bd">1</i><b>Subject</b><span>Performs the action or carries the state</span><em class="eg"><span class="n">The dog</span> barked</em></span></li><li><span class="nd sm"><i class="bd">2</i><b>Direct / indirect object</b><span>Receives the action or benefit</span><em class="eg">read <span class="n">a book</span>, gave <span class="n">him</span> a gift</em></span></li><li><span class="nd sm"><i class="bd">3</i><b>Subject / object complement</b><span>Renames or describes</span><em class="eg">is <span class="n">a teacher</span>, elected <span class="n">president</span></em></span></li><li><span class="nd sm"><i class="bd">4</i><b>Object of a preposition</b><span>Completes a prepositional phrase</span><em class="eg">into <span class="n">the room</span>, with <span class="n">care</span></em></span></li><li><span class="nd sm"><i class="bd">5</i><b>Noun modifier (adjunct)</b><span>Describes another noun</span><em class="eg"><span class="n">bus</span> stop, <span class="n">history</span> teacher</em></span></li></ul></li>
+    </ul>
   </div>
 </section>
 
@@ -382,27 +419,6 @@ a.imp { padding-top: 3px !important; padding-bottom: 3px !important; }
     </div>
   </div>
   <p class="sumnote">Some nouns bend this rule (news, police, a team, a pair of scissors). They are all in the Agreement tab.</p>
-</section>
-
-<section>
-  <header>
-    <h2>The kinds of noun at a glance</h2>
-    <p>Tap the Kinds tab for the rules and examples of each one.</p>
-  </header>
-  <div class="scroll">
-    <table style="min-width: 640px">
-      <thead><tr><th><span class="hs">Kind</span></th><th><span class="hs">It names</span></th><th><span class="hs">Examples</span></th></tr></thead>
-      <tbody>
-        <tr><td class="first">Common</td><td>Any one of a class of people, places or things</td><td>girl, city, river, book</td></tr>
-        <tr><td class="first">Proper</td><td>A particular person, place or thing (capital letter)</td><td>Anna, Delhi, the Nile, Monday</td></tr>
-        <tr><td class="first">Concrete</td><td>Something you can see, hear, touch, taste or smell</td><td>table, music, perfume</td></tr>
-        <tr><td class="first">Abstract</td><td>A quality, state, action or idea</td><td>honesty, childhood, freedom</td></tr>
-        <tr><td class="first">Collective</td><td>A group seen as one</td><td>team, family, flock</td></tr>
-        <tr><td class="first">Material</td><td>The stuff something is made of</td><td>gold, wood, milk, cotton</td></tr>
-        <tr><td class="first">Compound</td><td>Two or more words forming one noun</td><td>toothbrush, post office, mother-in-law</td></tr>
-      </tbody>
-    </table>
-  </div>
 </section>
 </div>
 
@@ -2529,6 +2545,17 @@ a.imp { padding-top: 3px !important; padding-bottom: 3px !important; }
       if (t && t.getAttribute('aria-selected') !== 'true') t.click();
     });
   } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('#noun-tree .nd.tg');
+    if (t) { var li = t.parentNode, o = li.classList.toggle('open'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }
+    var a = e.target.closest && e.target.closest('#noun-tree [data-fh]'); if (!a) return;
+    var open = a.getAttribute('data-fh') === 'open';
+    document.querySelectorAll('#noun-tree li.has').forEach(function(li){ li.classList.toggle('open', open); var b = li.firstChild; if (b && b.setAttribute) b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  });
 })();
 </script>
 </body>
