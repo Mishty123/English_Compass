@@ -1656,7 +1656,6 @@ table.slots.sm2 .sl { display: none; }
 <div class="panel" id="panel-p5" hidden>
 
 <section id="p4-oneword">
-  <div class="sh"><span class="no shine" style="--c: var(--blue)">5</span><h2>Practice</h2></div>
   <div class="mp" id="p4-points">
     <h3>Main points to remember</h3>
     <div class="mp-cols">
@@ -2329,7 +2328,12 @@ else showVB("pn");
     if (!ok) { var first = panel.querySelector('section'); if (first) setSec(panel, first.id); }
     sync();
     if (quiet) return;
-    if (id && ok) $(id).scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+    var tgt = (id && ok) ? $(id) : panel.querySelector('section');
+    if (tgt) {
+      var lay = panel.closest('.vbpane').querySelector('.vlay'), isFirst = tgt === panel.querySelector('section');
+      var y = (isFirst ? lay : tgt).getBoundingClientRect().top + window.pageYOffset - (isFirst ? 18 : 64);
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+    } else window.scrollTo(0, 0);
   }
   function build(kind, paneId, label) {
     var pane = $(paneId); if (!pane) return;
