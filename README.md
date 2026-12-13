@@ -9,6 +9,7 @@ All about English Grammar
 - [Present Tenses](https://mishty123.github.io/English_Compass/english_grammar/present_tenses_study_page.html)
 - [Be Verb](https://mishty123.github.io/English_Compass/english_grammar/be_verb.html)
 - [Verb Basics](https://mishty123.github.io/English_Compass/english_grammar/verb_basics.html) (Verb Phrase Anatomy and Verb Types)
+- [Grammar Synthesis](https://mishty123.github.io/English_Compass/english_grammar/grammar_synthesis.html) (cheat sheet, questions and answers, summary)
 - [Determiners](https://mishty123.github.io/English_Compass/english_grammar/determiners_study_page.html)
 - [Some and Any](https://mishty123.github.io/English_Compass/english_grammar/some_any_study_page.html)
 - [Indefinite Pronouns](https://mishty123.github.io/English_Compass/english_grammar/indefinite_pronouns_study_page.html)

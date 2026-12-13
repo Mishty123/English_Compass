@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Synthesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap">
+<style>
+:root {
+  --bg: #f7f1e8; --surface: #fffdf9; --ink: #1d3338; --muted: #5a6b6e; --line: #e2d6c8;
+  --teal: #2c4c53; --slate: #5b6f75; --rose: #936467; --brown: #72533f; --green: #485f43;
+  --head: 'Yeseva One', Georgia, serif; --body: 'Lora', Georgia, serif; --script: 'Great Vibes', cursive;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #13222a; --surface: #1b2f38; --ink: #eaf1f2; --muted: #a9bcc0; --line: #2f4752;
+    --teal: #8fc3cf; --slate: #a9bcc0; --rose: #dba9ac; --brown: #d4ab8a; --green: #a9c9a1; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding: 28px max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); }
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 34px; }
+.back { font-size: .95rem; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--teal); }
+header.top { text-align: center; padding: 8px 0 0; }
+.script { font-family: var(--script); font-size: clamp(2rem, 7vw, 3rem); color: var(--rose); line-height: 1; }
+h1 { font-family: var(--head); font-weight: 400; font-size: clamp(2.1rem, 6vw, 3.1rem); margin: 4px 0 8px; color: var(--teal); line-height: 1.1; }
+.lead { margin: 0 auto; max-width: 620px; color: var(--muted); font-style: italic; }
+h2.sec { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; font-family: var(--script); font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 2.8rem); line-height: 1.1; color: var(--rose); }
+h2.sec::before, h2.sec::after { content: ""; flex: 1; height: 13px;
+  background: linear-gradient(var(--rose), var(--rose)) 0 0 / 100% 1.5px no-repeat, linear-gradient(var(--rose), var(--rose)) 0 4.5px / 100% 4px no-repeat, linear-gradient(var(--rose), var(--rose)) 0 11.5px / 100% 1.5px no-repeat; }
+h3 { font-family: var(--head); font-weight: 400; font-size: 1.2rem; margin: 0 0 8px; color: var(--teal); }
+em, .eg { font-style: italic; }
+.k { font-weight: 600; font-style: italic; color: var(--c, var(--teal)); text-shadow: 0 0 9px color-mix(in srgb, var(--c, var(--teal)) 38%, transparent); }
+.f { --c: var(--teal); } .n { --c: var(--slate); } .l { --c: var(--brown); }
+.f, .n, .l { font-weight: 600; font-style: italic; color: var(--c); text-shadow: 0 0 8px color-mix(in srgb, var(--c) 30%, transparent); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 36px; align-items: start; }
+ol.pts { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+ol.pts li { padding-left: 4px; line-height: 1.5; }
+ol.pts li::marker { font-family: var(--head); color: var(--teal); }
+ol.pts b { font-family: var(--head); font-weight: 400; }
+.qa { display: grid; gap: 10px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0; }
+summary { cursor: pointer; list-style: none; padding: 14px 18px; font-family: var(--head); font-size: 1.08rem; color: var(--teal);
+  display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--body); color: var(--muted); font-size: 1.3rem; line-height: 1; }
+details[open] > summary::after { content: "\2212"; }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+details .a { padding: 12px 18px 16px; }
+details .a p { margin: 0 0 8px; } details .a p:last-child { margin: 0; }
+.sum { display: grid; gap: 22px; }
+.sum p { margin: 0; }
+.tip { color: var(--muted); font-size: .95rem; text-align: center; margin: -4px 0 0; font-style: italic; }
+footer { text-align: center; color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; All study pages</a>
+
+  <header class="top">
+    <div class="script">Verbs</div>
+    <h1>Grammar Synthesis</h1>
+    <p class="lead">Quick revision in one place: a cheat sheet, short questions and answers, and a summary. More topics will be added here.</p>
+  </header>
+
+  <section id="cheat">
+    <h2 class="sec">Cheat sheet</h2>
+    <div class="cols">
+      <div>
+        <h3>The basics</h3>
+        <ol class="pts">
+          <li><b>Types</b> &ndash; Helping (<span class="f">HV</span>) &amp; Lexical (<span class="l">L</span>)</li>
+          <li><b>Finiteness (by position)</b> &ndash; 1st verb = <span class="f">finite</span>; the rest = <span class="n">non-finite</span></li>
+          <li><b>HV order</b> &ndash; Modal &rarr; have &rarr; be &rarr; passive be</li>
+          <li><b>Verb forms</b> &ndash; <em>V1</em> base, <em>V2</em> past, <em>V3</em> past participle, <em>V4</em> -ing, <em>V5</em> -s/-es</li>
+        </ol>
+      </div>
+      <div>
+        <h3>The rules</h3>
+        <ol class="pts">
+          <li><b>Form after each HV</b> &ndash; Modal + <em>V1</em> | have + <em>V3</em> | be (progressive) + <em>V4</em> | be (passive) + <em>V3</em></li>
+          <li><b>Finite verb</b> &ndash; shows tense and agrees with the subject (<em>V1</em>/<em>V5</em> in the present, <em>V2</em> in the past)</li>
+          <li><b>Non-finite verbs</b> &ndash; no tense and no agreement (<em>V1</em>, <em>V3</em>, <em>V4</em>)</li>
+          <li><b>Last verb</b> &ndash; the lexical verb always comes last and carries the main meaning</li>
+          <li><b>Tense change</b> &ndash; only the first verb changes for tense (<em>has eaten</em> &rarr; <em>had eaten</em>)</li>
+          <li><b>do / does / did</b> &ndash; helping verbs that take <em>V1</em> (<em>Does she eat?</em>). Use them for questions and negatives when there is no other HV.</li>
+          <li><b>Lexical alone</b> &ndash; with no HV, the lexical verb is the 1st verb, so it is finite (<em>She eats</em>)</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="qa">
+    <h2 class="sec">Questions &amp; answers</h2>
+    <div class="qa">
+      <details><summary>Which verb in a verb phrase is finite?</summary><div class="a">
+        <p>The <span class="k">first</span> one (Role 1). Every verb after it is non-finite.</p>
+        <p class="eg">She <span class="f">has</span> <span class="n">been</span> <span class="n">singing</span>.</p></div></details>
+
+      <details><summary>How many verbs can a verb phrase have?</summary><div class="a">
+        <p>At most <span class="k">5 roles</span>: up to 4 helpers followed by the lexical verb. That gives 17 possible patterns.</p>
+        <p class="eg">It <span class="f">may</span> <span class="n">have</span> <span class="n">been</span> <span class="n">being</span> <span class="l">cleaned</span>.</p></div></details>
+
+      <details><summary>What form does each helper put the next verb in?</summary><div class="a">
+        <p>Modal + <em>V1</em> &middot; <em>have</em> + <em>V3</em> &middot; <em>be</em> (continuous) + <em>V4</em> &middot; <em>be</em> (passive) + <em>V3</em> &middot; <em>do</em> + <em>V1</em>.</p>
+        <p class="eg">She <span class="f">can</span> swim. She <span class="f">has</span> eaten. She <span class="f">is</span> eating. It <span class="f">was</span> eaten.</p></div></details>
+
+      <details><summary>How do I tell a helping verb from a lexical verb?</summary><div class="a">
+        <p><em>be, have</em> and <em>do</em> can be either, so look at what follows. A modal is <b>always</b> a helper.</p>
+        <p class="eg">She <span class="f">is</span> eating. (helper) &middot; She <span class="l">is</span> tired. (lexical)</p></div></details>
+
+      <details><summary>What is the NICE test?</summary><div class="a">
+        <p>Four things a true helper can do: <span class="k">N</span>egation (<em>is not</em>), <span class="k">I</span>nversion (<em>Is she&hellip;?</em>), <span class="k">C</span>ode, a short answer (<em>Yes, she is</em>), and <span class="k">E</span>mphasis (<em>She did finish!</em>). A lexical verb cannot do these on its own.</p></div></details>
+
+      <details><summary>Why do modals never take -s?</summary><div class="a">
+        <p>A modal has only one form and is always Role 1. So it is <em>she can</em>, never <s>she cans</s>. The next verb is a bare <em>V1</em>: <em>She can swim</em>, not <s>She can to swim</s>.</p></div></details>
+
+      <details><summary>When do I use do, does and did?</summary><div class="a">
+        <p>For questions, negatives and emphasis, <b>only when there is no other helper</b>. <em>Does she eat?</em> but <em>Has she eaten?</em></p></div></details>
+
+      <details><summary>Which verb changes when the tense changes?</summary><div class="a">
+        <p>Only the finite (first) verb. <em>She has eaten</em> becomes <em>She had eaten</em>; <em>eaten</em> stays the same.</p></div></details>
+
+      <details><summary>What is the difference between a gerund and a participle?</summary><div class="a">
+        <p>A <span class="k">gerund</span> is an <em>-ing</em> form used as a noun: <em>Swimming is fun.</em> A <span class="k">participle</span> works as a verbal adjective: <em>a crying baby, a broken window.</em></p></div></details>
+
+      <details><summary>Why do we need semi-modals?</summary><div class="a">
+        <p>Modals have no infinitive, <em>-ing</em> or past forms, so semi-modals fill the gaps: <em>will <b>have to</b> wait</em>, <em>has been <b>able to</b> swim</em>, <em>we <b>had to</b> leave</em>.</p></div></details>
+    </div>
+    <p class="tip">Tap a question to open the answer.</p>
+  </section>
+
+  <section id="summary">
+    <h2 class="sec">Summary</h2>
+    <div class="sum">
+      <div><h3>The verb phrase</h3>
+        <p>A verb phrase has up to five roles in a fixed order: helpers first, the <span class="l">lexical verb</span> last. Each helper decides the form of the verb that follows it.</p></div>
+      <div><h3>Finite and non-finite</h3>
+        <p>The first verb is the only <span class="f">finite</span> verb. It shows tense and agrees with the subject. Everything after it is <span class="n">non-finite</span>: no tense, no agreement.</p></div>
+      <div><h3>Helping verbs</h3>
+        <p>Primary (<em>be, have, do</em>), modal and semi-modal. They set the tense, aspect and voice, and build questions and negatives.</p></div>
+      <div><h3>Lexical verbs</h3>
+        <p>They carry the meaning and decide the clause pattern. With no helper, the lexical verb is itself the finite verb: <em>She eats.</em></p></div>
+    </div>
+  </section>
+
+  <footer>Built from the Verb Basics pages.</footer>
+</div>
+</body>
+</html>
