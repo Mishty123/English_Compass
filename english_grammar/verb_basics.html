@@ -522,8 +522,8 @@ footer { margin-top: 48px; }
   --teal: #2c7a7b; --blue: #3d6c98; --sage: #5b8a52; --ochre: #a4752a; --slate: #5a7280; color: var(--ink); }
 @media (prefers-color-scheme: dark) { .fig, .three { --bg: #12191c; --bg-wash: #17262a; --card: #1a2428; --ink: #e4ecee; --muted: #9fb0b6; --line: #2f3d43;
   --teal: #5fc0c0; --blue: #7fa9d6; --sage: #92c48a; --ochre: #deb06a; --slate: #9fb4c0; } }
-#panel-p0 > section:first-of-type, #panel-p1 > section:first-of-type { margin-top: 0; padding-top: 0; }
-#panel-p0 > section:first-of-type > .sh, #panel-p1 > section:first-of-type > .sh { margin-top: 0; padding-top: 0; }
+#panel-p1 > section:first-of-type { margin-top: 0; padding-top: 0; }
+#panel-p1 > section:first-of-type > .sh { margin-top: 0; padding-top: 0; }
 
 /* ---- Top area: deep teal band with folder tabs growing out of it ---- */
 :root { --band: #2c4c53; --band-ink: #faf6f1; --band-gold: #e8cc78; }
@@ -1342,9 +1342,11 @@ ol.why li::marker { font-weight: 700; color: var(--teal); }
 .why-note { margin: -4px 0 4px; font-style: italic; color: var(--muted); font-size: .92rem; }
 table.why-t tbody th { font-weight: 700; }
 table.why-t td:nth-child(3) { min-width: 15em; }
+.vbi { max-width: 880px; margin: 22px auto 0; padding: 0 4px; }
+.vbi .sh { margin-top: 0; }
 </style>
 </head>
-<body data-start="p0">
+<body data-start="p1">
 <div class="wrap">
 
 <div class="vbband">
@@ -1357,14 +1359,12 @@ table.why-t td:nth-child(3) { min-width: 15em; }
   <p>Two parts in one page: how a verb phrase is built, and the kinds of verbs that fill it.</p>
 </header>
 </div>
-<div class="vbt" role="tablist" aria-label="Verb Basics"><button type="button" role="tab" id="vbt-pn" data-vb="pn" aria-selected="true"><b><span>1</span>Verb Phrase Anatomy</b><small>roles, what follows, tense, aspect and voice</small></button><button type="button" role="tab" id="vbt-vt" data-vb="vt" aria-selected="false"><b><span>2</span>Verb Types</b><small>lexical, helping, finite and non-finite</small></button></div>
+<div class="vbt" role="tablist" aria-label="Verb Basics"><button type="button" role="tab" id="vbt-in" data-vb="in" aria-selected="true"><b>Intro</b><small>why verbs are the biggest topic</small></button><button type="button" role="tab" id="vbt-pn" data-vb="pn" aria-selected="false"><b><span>1</span>Verb Phrase Anatomy</b><small>roles, what follows, tense, aspect and voice</small></button><button type="button" role="tab" id="vbt-vt" data-vb="vt" aria-selected="false"><b><span>2</span>Verb Types</b><small>lexical, helping, finite and non-finite</small></button></div>
 </div>
 
-<div class="vbpane" id="vb-pn" role="tabpanel">
-
-<div class="panel" id="panel-p0">
-
-<section id="intro">
+<div class="vbpane" id="vb-in" role="tabpanel">
+<div class="vbi">
+<section id="intro" class="vbintro">
   <div class="sh"><h2>Why verbs are the biggest topic in English grammar</h2></div>
   <p class="lead2">In English grammar, verbs are the <span class="k">single largest and most complex topic</span>, the structural engine of every sentence.</p>
   <ol class="why"><li><b>Sentence architecture (valency and clause patterns).</b> The main verb dictates the blueprint of the clause: whether it takes no object (intransitive), one or two objects (transitive or ditransitive), or a subject complement (copular or linking).</li><li><b>Tense, aspect and time.</b> Verbs carry 12 standard tense-aspect combinations (simple, continuous, perfect and perfect continuous, across past, present and future), plus time-reference rules.</li><li><b>Voice and mood.</b> Verbs govern active versus passive voice, and shift across the indicative, imperative and subjunctive moods.</li><li><b>Verb phrases and auxiliary stacking.</b> Unlike nouns or adjectives, verbs stack in a strict order: modals, perfect <em>have</em>, continuous <em>be</em> and passive <em>be</em>, all before the lexical verb.</li><li><b>Finite and non-finite forms.</b> Verbs do not only act as predicates. In non-finite forms (infinitives, gerunds, participles) they work as nouns, adjectives and adverbs inside larger clauses.</li><li><b>Multi-word combinations.</b> Phrasal verbs, prepositional verbs and semi-modals add thousands of idiomatic meanings that behave differently in syntax (separable versus inseparable).</li></ol>
@@ -1374,9 +1374,13 @@ table.why-t td:nth-child(3) { min-width: 15em; }
   <p class="lead2"><b>In short:</b> verbs control both <span class="k">meaning</span> (action, state, time) and <span class="k">structure</span> (which slots follow in the sentence), so mastering verbs unlocks a large share of English sentence grammar.</p>
 </section>
 
-<footer><span class="script shine">Now the roles</span><br><a class="nextlink" href="#go-p1">Next: Roles in a Verb Phrase &rarr;</a></footer>
+<footer><span class="script shine">Now the anatomy</span><br><a class="nextlink" href="#go-p1">Next: Verb Phrase Anatomy &rarr;</a></footer>
 </div>
-<div class="panel" id="panel-p1" hidden>
+</div>
+
+<div class="vbpane" id="vb-pn" role="tabpanel" hidden>
+
+<div class="panel" id="panel-p1">
 </header>
 
 <section id="map">
@@ -2267,19 +2271,20 @@ table.why-t td:nth-child(3) { min-width: 15em; }
 (function(){
 var tabs=document.querySelectorAll(".vbt button");
 function showVB(k){tabs.forEach(function(t){t.setAttribute("aria-selected",String(t.dataset.vb===k));});
- ["pn","vt"].forEach(function(n){document.getElementById("vb-"+n).hidden=(n!==k);});document.body.classList.toggle("vt-on",k==="vt");}
+ ["in","pn","vt"].forEach(function(n){document.getElementById("vb-"+n).hidden=(n!==k);});document.body.classList.toggle("vt-on",k==="vt");}
 tabs.forEach(function(t){t.addEventListener("click",function(){showVB(t.dataset.vb);window.scrollTo(0,0);});});
 var h=location.hash.slice(1);
 if(h==="types"||/^(lexical|helping|finite|nonfinite)$/.test(h))showVB("vt");
+else if(h==="")showVB("in");
 else showVB("pn");
 })();
 </script>
 <script>
 /* Left menu: builds the accordion and switches pages and sections itself */
 (function () {
-  var NAV = {"pn": [{"k": "p0", "label": "Intro", "secs": [{"id": "intro", "label": "Why verbs are the biggest topic"}]}, {"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "Role-to-Role: Who Decides What Follows"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Tense, Aspect & Voice from Roles"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "5-Role Stacking Chart"}]}, {"k": "p5", "label": "5 · Practice", "secs": [{"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-intro", "label": "Intro"}, {"id": "l-needs", "label": "By clause pattern"}, {"id": "l-iverb", "label": "Verbs by clause pattern", "sub": 1}, {"id": "l-func", "label": "By functional subtypes"}, {"id": "l-fverb", "label": "Verbs by subtype", "sub": 1}, {"id": "l-mean", "label": "By meaning"}, {"id": "l-mverb", "label": "Verbs by meaning", "sub": 1}, {"id": "l-multi", "label": "By multi-word structure"}, {"id": "l-wverb", "label": "Verbs by structure", "sub": 1}, {"id": "l-word", "label": "By word formation"}, {"id": "l-xverb", "label": "Verbs by formation", "sub": 1}, {"id": "l-infl", "label": "By inflectional form"}, {"id": "l-yverb", "label": "Verbs by form", "sub": 1}, {"id": "l-role", "label": "By role and finiteness"}, {"id": "l-rverb", "label": "Verbs by role", "sub": 1}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "Finite (tensed)"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
-  var cur = { pn: 'p0', vt: 'lexical' }, closed = { pn: false, vt: false }, secOf = {}, groups = { pn: [], vt: [] };
-  var KEYS = { pn: 'p0 p1 p2 p3 p4 p5'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
+  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "Role-to-Role: Who Decides What Follows"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Tense, Aspect & Voice from Roles"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "5-Role Stacking Chart"}]}, {"k": "p5", "label": "5 · Practice", "secs": [{"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-intro", "label": "Intro"}, {"id": "l-needs", "label": "By clause pattern"}, {"id": "l-iverb", "label": "Verbs by clause pattern", "sub": 1}, {"id": "l-func", "label": "By functional subtypes"}, {"id": "l-fverb", "label": "Verbs by subtype", "sub": 1}, {"id": "l-mean", "label": "By meaning"}, {"id": "l-mverb", "label": "Verbs by meaning", "sub": 1}, {"id": "l-multi", "label": "By multi-word structure"}, {"id": "l-wverb", "label": "Verbs by structure", "sub": 1}, {"id": "l-word", "label": "By word formation"}, {"id": "l-xverb", "label": "Verbs by formation", "sub": 1}, {"id": "l-infl", "label": "By inflectional form"}, {"id": "l-yverb", "label": "Verbs by form", "sub": 1}, {"id": "l-role", "label": "By role and finiteness"}, {"id": "l-rverb", "label": "Verbs by role", "sub": 1}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "Finite (tensed)"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
+  var cur = { pn: 'p1', vt: 'lexical' }, closed = { pn: false, vt: false }, secOf = {}, groups = { pn: [], vt: [] };
+  var KEYS = { pn: 'p1 p2 p3 p4 p5'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
   var $ = function (id) { return document.getElementById(id); };
   function setSec(panel, id) {
     var secs = panel.querySelectorAll('section'), ok = false;
@@ -2357,12 +2362,12 @@ else showVB("pn");
 
   var h = location.hash.slice(1), m0 = h.match(/^go-(p\d)(?:-(\w+))?$/);
   if (m0) { show('pn', m0[1], m0[2], true); show('vt', 'lexical', null, true, true); }
-  else if (KEYS.vt.indexOf(h) >= 0) { show('vt', h, null, true); show('pn', 'p0', null, true, true); }
+  else if (KEYS.vt.indexOf(h) >= 0) { show('vt', h, null, true); show('pn', 'p1', null, true, true); }
   else if (h && $(h) && $(h).tagName === 'SECTION') {
     var host = $(h).closest('.panel, .vtp');
     if (host) show(host.id.indexOf('panel-p') === 0 ? 'pn' : 'vt', host.id.replace('panel-', ''), h, true);
   } else {
-    show('pn', document.body.getAttribute('data-start') || 'p0', null, true, true); show('vt', 'lexical', null, true, true);
+    show('pn', document.body.getAttribute('data-start') || 'p1', null, true, true); show('vt', 'lexical', null, true, true);
   }
   if (h && !/^go-p/.test(h) && KEYS.vt.indexOf(h) < 0 && h !== 'types') { var el = $(h); if (el && el.tagName === 'SECTION') el.scrollIntoView({ block: 'start' }); }
   sync();
