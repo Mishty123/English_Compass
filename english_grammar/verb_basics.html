@@ -1887,7 +1887,7 @@ table.slots.sm2 .sl { display: none; }
 
 <div class="vtp" id="panel-finite" role="tabpanel" hidden>
 <section id="f-what">
-  <div class="sh"><span class="no shine" style="--c: var(--teal)">1</span><h2>What makes a verb finite</h2><p>A <span class="k">finite verb</span> has a tense, agrees with its subject and can be the only verb of a sentence. Each clause has one, and it is the first verb of the verb phrase (Role 1). A non-finite verb cannot do this.</p></div>
+  <div class="sh"><h2>What makes a verb finite</h2><p>A <span class="k">finite verb</span> has a tense, agrees with its subject and can be the only verb of a sentence. Each clause has one, and it is the first verb of the verb phrase (Role 1). A non-finite verb cannot do this.</p></div>
 <div class="scroll"><table class="grid-fit">
   <thead><tr><th>Feature</th><th>Finite verb</th><th>Non-finite verb</th></tr></thead>
   <tbody>
@@ -1897,10 +1897,7 @@ table.slots.sm2 .sl { display: none; }
     <tr><th>Example</th><td>She <span class="f">wants</span> to leave.</td><td>She wants <span class="n">to leave</span>.</td></tr>
   </tbody>
 </table></div>
-</section>
-
-<section id="f-mood">
-  <div class="sh"><span class="no shine" style="--c: var(--ochre)">2</span><h2>Finite verbs by mood</h2><p>Mood shows how the speaker treats what is said: as a fact, as a command, or as a wish or something unreal. All three moods use finite verbs.</p></div>
+<h3>Finite verbs by mood</h3><p>Mood shows how the speaker treats what is said: as a fact, as a command, or as a wish or something unreal. All three moods use finite verbs.</p>
 <div class="scroll"><table class="big">
   <thead><tr><th>Mood</th><th>The speaker is...</th><th>How the verb is formed</th><th>Example</th></tr></thead>
   <tbody>
@@ -1934,11 +1931,11 @@ table.slots.sm2 .sl { display: none; }
     <tr><th>Subjunctive</th><td>It is vital that you <span class="f">be</span> quiet.</td><td>expresses a demand</td></tr>
   </tbody>
 </table></div><p class="nt mind nt-s"><span class="nt-l">Keep in mind</span> In the subjunctive, <em>he leave</em> and <em>she be</em> are correct. Normal subject agreement (<em>he leaves, she is</em>) is switched off.</p>
-</section>
-
-<section id="f-quiz">
-  <div class="sh"><span class="no shine" style="--c: var(--teal)">3</span><h2>Quiz: finite or non-finite?</h2><p>Tap the verb to change its label. Then press Check.</p></div>
+<div class="rr-q" id="f-quiz">
+    <h3>Quiz: finite or non-finite?</h3>
+    <p class="sm">Tap the verb to change its label. Then press Check.</p>
 <div class="qlist" id="fq"><div class="qrow"><span>She</span><button type="button" class="qb" data-s="0" data-a="1">sings<small>?</small></button><span>.</span></div><div class="qrow"><span>She has</span><button type="button" class="qb" data-s="0" data-a="2">finished<small>?</small></button><span>.</span></div><div class="qrow"><span>She</span><button type="button" class="qb" data-s="0" data-a="1">has<small>?</small></button><span>finished.</span></div><div class="qrow"><span>He decided</span><button type="button" class="qb" data-s="0" data-a="2">to go<small>?</small></button><span>home.</span></div><div class="qrow"><span></span><button type="button" class="qb" data-s="0" data-a="2">Swimming<small>?</small></button><span>is fun.</span></div><div class="qrow"><span>Swimming</span><button type="button" class="qb" data-s="0" data-a="1">is<small>?</small></button><span>fun.</span></div><div class="qrow"><span>They were</span><button type="button" class="qb" data-s="0" data-a="2">waiting<small>?</small></button><span>.</span></div><div class="qrow"><span>They</span><button type="button" class="qb" data-s="0" data-a="1">were<small>?</small></button><span>waiting.</span></div></div><div class="qbar"><button type="button" class="btn" id="fq-check">Check</button><button type="button" class="btn" id="fq-reset">Start again</button><span class="qscore" id="fq-score"></span></div>
+  </div>
 </section>
 </div>
 
@@ -2260,7 +2257,7 @@ else showVB("pn");
 <script>
 /* Left menu: builds the accordion and switches pages and sections itself */
 (function () {
-  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "Role-to-Role: Who Decides What Follows"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Tense, Aspect & Voice from Roles"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "5-Role Stacking Chart"}]}, {"k": "p5", "label": "5 · Practice", "secs": [{"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-intro", "label": "Intro"}, {"id": "l-needs", "label": "By clause pattern"}, {"id": "l-iverb", "label": "Verbs by clause pattern", "sub": 1}, {"id": "l-func", "label": "By functional subtypes"}, {"id": "l-fverb", "label": "Verbs by subtype", "sub": 1}, {"id": "l-mean", "label": "By meaning"}, {"id": "l-mverb", "label": "Verbs by meaning", "sub": 1}, {"id": "l-multi", "label": "By multi-word structure"}, {"id": "l-wverb", "label": "Verbs by structure", "sub": 1}, {"id": "l-word", "label": "By word formation"}, {"id": "l-xverb", "label": "Verbs by formation", "sub": 1}, {"id": "l-infl", "label": "By inflectional form"}, {"id": "l-yverb", "label": "Verbs by form", "sub": 1}, {"id": "l-role", "label": "By role and finiteness"}, {"id": "l-rverb", "label": "Verbs by role", "sub": 1}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "What makes a verb finite"}, {"id": "f-mood", "label": "Finite verbs by mood"}, {"id": "f-quiz", "label": "Quiz: finite or non-finite?"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
+  var NAV = {"pn": [{"k": "p1", "label": "1 · Roles in a Verb Phrase", "secs": [{"id": "map", "label": "The map: Verb Phrase - Roles 1 to 4"}]}, {"k": "p2", "label": "2 · Role-to-Role: Who Decides What Follows", "secs": [{"id": "helpers", "label": "Role-to-Role: Who Decides What Follows"}]}, {"k": "p3", "label": "3 · Tense, Aspect and Voice from the Roles", "secs": [{"id": "finite", "label": "Tense, Aspect & Voice from Roles"}]}, {"k": "p4", "label": "4 · The Big Picture", "secs": [{"id": "p4-keys", "label": "5-Role Stacking Chart"}]}, {"k": "p5", "label": "5 · Practice", "secs": [{"id": "p4-oneword", "label": "One-word answers"}]}], "vt": [{"k": "lexical", "label": "1 · Lexical verbs", "secs": [{"id": "l-intro", "label": "Intro"}, {"id": "l-needs", "label": "By clause pattern"}, {"id": "l-iverb", "label": "Verbs by clause pattern", "sub": 1}, {"id": "l-func", "label": "By functional subtypes"}, {"id": "l-fverb", "label": "Verbs by subtype", "sub": 1}, {"id": "l-mean", "label": "By meaning"}, {"id": "l-mverb", "label": "Verbs by meaning", "sub": 1}, {"id": "l-multi", "label": "By multi-word structure"}, {"id": "l-wverb", "label": "Verbs by structure", "sub": 1}, {"id": "l-word", "label": "By word formation"}, {"id": "l-xverb", "label": "Verbs by formation", "sub": 1}, {"id": "l-infl", "label": "By inflectional form"}, {"id": "l-yverb", "label": "Verbs by form", "sub": 1}, {"id": "l-role", "label": "By role and finiteness"}, {"id": "l-rverb", "label": "Verbs by role", "sub": 1}]}, {"k": "helping", "label": "2 · Helping (auxiliary)", "secs": [{"id": "h-kinds", "label": "Three kinds of helping verbs"}, {"id": "h-quiz", "label": "Quiz: helper or lexical verb?"}]}, {"k": "finite", "label": "3 · Finite (tensed)", "secs": [{"id": "f-what", "label": "Finite (tensed)"}]}, {"k": "nonfinite", "label": "4 · Non-finite (verbals)", "secs": [{"id": "n-over", "label": "Non-finite verbs: the three types"}, {"id": "n-inf", "label": "Infinitives"}, {"id": "n-gp", "label": "Gerunds and participles"}, {"id": "n-follow", "label": "Which form follows a lexical verb"}, {"id": "n-clauses", "label": "Non-finite clauses"}, {"id": "n-practice", "label": "Mistakes and practice"}]}]};
   var cur = { pn: 'p1', vt: 'lexical' }, closed = { pn: false, vt: false }, secOf = {}, groups = { pn: [], vt: [] };
   var KEYS = { pn: 'p1 p2 p3 p4 p5'.split(' '), vt: ['lexical', 'helping', 'finite', 'nonfinite'] };
   var $ = function (id) { return document.getElementById(id); };
