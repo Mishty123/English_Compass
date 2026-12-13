@@ -33,13 +33,18 @@ h1 { font-family: var(--head); font-weight: 400; font-size: clamp(2.1rem, 6vw, 3
 .tab[aria-selected="true"] { background: var(--teal); color: var(--bg); border-color: var(--teal); }
 .tab:focus-visible, summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
 .qa { display: grid; gap: 10px; }
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-summary { cursor: pointer; list-style: none; padding: 14px 18px; font-family: var(--head); font-size: 1.08rem; color: var(--teal);
-  display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+.qa { counter-reset: q; }
+details { --acc: var(--rose); counter-increment: q; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--acc);
+  border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(44, 76, 83, .07); }
+details:nth-child(4n+2) { --acc: var(--brown); } details:nth-child(4n+3) { --acc: var(--green); } details:nth-child(4n+4) { --acc: var(--teal); }
+summary { cursor: pointer; list-style: none; padding: 14px 18px; font-family: var(--head); font-size: 1.1rem; color: var(--teal);
+  display: flex; align-items: center; gap: 14px; }
+summary::before { content: counter(q); flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--script); font-size: 1.55rem; line-height: 1; color: var(--surface); background: var(--acc); padding-bottom: 3px; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-family: var(--body); color: var(--muted); font-size: 1.3rem; line-height: 1; }
+summary::after { content: "+"; margin-left: auto; font-family: var(--body); color: var(--acc); font-size: 1.4rem; line-height: 1; }
 details[open] > summary::after { content: "\2212"; }
-details[open] > summary { border-bottom: 1px solid var(--line); }
+details[open] > summary { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--acc) 8%, var(--surface)); }
 details .a { padding: 12px 18px 16px; }
 details .a p { margin: 0 0 8px; } details .a p:last-child { margin: 0; }
 .a em, .a .eg { font-style: italic; }
@@ -47,10 +52,13 @@ details .a p { margin: 0 0 8px; } details .a p:last-child { margin: 0; }
 .a ol.cases li { padding-left: 4px; line-height: 1.5; }
 .a ol.cases li::marker { font-family: var(--head); color: var(--teal); }
 .a ol.cases b { font-family: var(--head); font-weight: 400; color: var(--teal); }
+.a ol.cases li { --h: var(--rose); } .a ol.cases li:nth-child(2) { --h: var(--brown); } .a ol.cases li:nth-child(3) { --h: var(--green); } .a ol.cases li:nth-child(4) { --h: var(--teal); } .a ol.cases li:nth-child(5) { --h: var(--slate); }
+.a ol.cases li::marker, .a ol.cases b { color: var(--h); }
 .a s { color: var(--muted); }
-.k { font-weight: 600; font-style: italic; color: var(--c, var(--teal)); text-shadow: 0 0 9px color-mix(in srgb, var(--c, var(--teal)) 38%, transparent); }
+.k { --c: var(--rose); font-weight: 600; font-style: italic; color: var(--c); text-shadow: 0 0 4px color-mix(in srgb, var(--c) 16%, transparent); }
+.k.br { --c: var(--brown); } .k.gr { --c: var(--green); } .k.tl { --c: var(--teal); }
 .f { --c: var(--teal); } .n { --c: var(--slate); } .l { --c: var(--brown); }
-.f, .n, .l { font-weight: 600; font-style: italic; color: var(--c); text-shadow: 0 0 8px color-mix(in srgb, var(--c) 30%, transparent); }
+.f, .n, .l { font-weight: 600; font-style: italic; color: var(--c); text-shadow: 0 0 4px color-mix(in srgb, var(--c) 16%, transparent); }
 .empty { text-align: center; color: var(--muted); font-style: italic; padding: 34px 16px; border: 1px solid var(--line); border-radius: 14px; }
 .tip { color: var(--muted); font-size: .95rem; text-align: center; margin: 0; font-style: italic; }
 @media (max-width: 760px) { body { font-size: 16px; } }
@@ -73,7 +81,7 @@ details .a p { margin: 0 0 8px; } details .a p:last-child { margin: 0; }
    Add another [] when a page is full, and a new tab appears. */
 var PAGES = [
   [
-    { q: "When can't a sentence be made passive?", a: "<p>You cannot form a passive when there is <span class=\"k\">no direct object</span> to become the new subject, or when the verb describes a <span class=\"k\">static state</span> rather than an action done to something.</p><ol class=\"cases\"><li><b>Intransitive verbs</b> (no object). There is nothing to move to the front.<br><em>She slept soundly. The accident happened yesterday. Birds fly south.</em><br>Common: <em>arrive, die, fall, go, laugh, rain, sit, sleep, cry, vanish.</em></li><li><b>Linking verbs</b>. They connect the subject to a description or state, not an action.<br><em>He is a doctor.</em> (not <s>A doctor is been by him</s>) <em>The soup smells delicious. They became angry.</em><br>Common: <em>be, seem, appear, become, feel, look, sound, taste.</em></li><li><b>Stative transitive verbs</b>. They have an object, but express a state, possession, measurement or relationship.<br>Possession: <em>I have a car.</em> (not <s>A car is had by me</s>)<br>Fit and suit: <em>That shirt fits you. Blue suits her.</em><br>Measurement and cost: <em>The book costs $20. The box weighs 10 pounds.</em><br>Lack and resemblance: <em>He resembles his father. The room lacks light.</em></li><li><b>Reflexive or reciprocal objects</b>. The subject and the object are the same person or group.<br><em>She hurt herself.</em> (not <s>Herself was hurt by her</s>) <em>They helped each other.</em> (not <s>Each other were helped by them</s>)</li><li><b>Perfect continuous tenses</b> (a practical limit). The passive is possible in theory, but it needs an awkward double <em>be</em> (<em>has been being</em>), so English avoids it.<br><em>They have been painting the house.</em> becomes <em>The house has been being painted</em> (avoided). Use <em>The house has been painted.</em> instead.</li></ol><p><b>Quick rule:</b> ask <em>What?</em> or <em>Whom?</em> after the verb. If there is no clear answer, or the answer is only a measurement, a price or the subject itself, you cannot make the sentence passive.</p>" }
+    { q: "When can't a sentence be made passive?", a: "<p>You cannot form a passive when there is <span class=\"k\">no direct object</span> to become the new subject, or when the verb describes a <span class=\"k br\">static state</span> rather than an action done to something.</p><ol class=\"cases\"><li><b>Intransitive verbs</b> (no object). There is nothing to move to the front.<br><em>She slept soundly. The accident happened yesterday. Birds fly south.</em><br>Common: <em>arrive, die, fall, go, laugh, rain, sit, sleep, cry, vanish.</em></li><li><b>Linking verbs</b>. They connect the subject to a description or state, not an action.<br><em>He is a doctor.</em> (not <s>A doctor is been by him</s>) <em>The soup smells delicious. They became angry.</em><br>Common: <em>be, seem, appear, become, feel, look, sound, taste.</em></li><li><b>Stative transitive verbs</b>. They have an object, but express a state, possession, measurement or relationship.<br>Possession: <em>I have a car.</em> (not <s>A car is had by me</s>)<br>Fit and suit: <em>That shirt fits you. Blue suits her.</em><br>Measurement and cost: <em>The book costs $20. The box weighs 10 pounds.</em><br>Lack and resemblance: <em>He resembles his father. The room lacks light.</em></li><li><b>Reflexive or reciprocal objects</b>. The subject and the object are the same person or group.<br><em>She hurt herself.</em> (not <s>Herself was hurt by her</s>) <em>They helped each other.</em> (not <s>Each other were helped by them</s>)</li><li><b>Perfect continuous tenses</b> (a practical limit). The passive is possible in theory, but it needs an awkward double <em>be</em> (<em>has been being</em>), so English avoids it.<br><em>They have been painting the house.</em> becomes <em>The house has been being painted</em> (avoided). Use <em>The house has been painted.</em> instead.</li></ol><p><b>Quick rule:</b> ask <em>What?</em> or <em>Whom?</em> after the verb. If there is no clear answer, or the answer is only a measurement, a price or the subject itself, you cannot make the sentence passive.</p>" }
   ],
   []
 ];
