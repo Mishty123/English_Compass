@@ -43,6 +43,11 @@ details[open] > summary { border-bottom: 1px solid var(--line); }
 details .a { padding: 12px 18px 16px; }
 details .a p { margin: 0 0 8px; } details .a p:last-child { margin: 0; }
 .a em, .a .eg { font-style: italic; }
+.a ol.cases { margin: 0 0 10px; padding-left: 1.3em; display: grid; gap: 10px; }
+.a ol.cases li { padding-left: 4px; line-height: 1.5; }
+.a ol.cases li::marker { font-family: var(--head); color: var(--teal); }
+.a ol.cases b { font-family: var(--head); font-weight: 400; color: var(--teal); }
+.a s { color: var(--muted); }
 .k { font-weight: 600; font-style: italic; color: var(--c, var(--teal)); text-shadow: 0 0 9px color-mix(in srgb, var(--c, var(--teal)) 38%, transparent); }
 .f { --c: var(--teal); } .n { --c: var(--slate); } .l { --c: var(--brown); }
 .f, .n, .l { font-weight: 600; font-style: italic; color: var(--c); text-shadow: 0 0 8px color-mix(in srgb, var(--c) 30%, transparent); }
@@ -67,7 +72,9 @@ details .a p { margin: 0 0 8px; } details .a p:last-child { margin: 0; }
 /* Each page holds up to 5 questions. Add { q: "Question", a: "<p>Answer html</p>" } to a page.
    Add another [] when a page is full, and a new tab appears. */
 var PAGES = [
-  [],
+  [
+    { q: "When can't a sentence be made passive?", a: "<p>You cannot form a passive when there is <span class=\"k\">no direct object</span> to become the new subject, or when the verb describes a <span class=\"k\">static state</span> rather than an action done to something.</p><ol class=\"cases\"><li><b>Intransitive verbs</b> (no object). There is nothing to move to the front.<br><em>She slept soundly. The accident happened yesterday. Birds fly south.</em><br>Common: <em>arrive, die, fall, go, laugh, rain, sit, sleep, cry, vanish.</em></li><li><b>Linking verbs</b>. They connect the subject to a description or state, not an action.<br><em>He is a doctor.</em> (not <s>A doctor is been by him</s>) <em>The soup smells delicious. They became angry.</em><br>Common: <em>be, seem, appear, become, feel, look, sound, taste.</em></li><li><b>Stative transitive verbs</b>. They have an object, but express a state, possession, measurement or relationship.<br>Possession: <em>I have a car.</em> (not <s>A car is had by me</s>)<br>Fit and suit: <em>That shirt fits you. Blue suits her.</em><br>Measurement and cost: <em>The book costs $20. The box weighs 10 pounds.</em><br>Lack and resemblance: <em>He resembles his father. The room lacks light.</em></li><li><b>Reflexive or reciprocal objects</b>. The subject and the object are the same person or group.<br><em>She hurt herself.</em> (not <s>Herself was hurt by her</s>) <em>They helped each other.</em> (not <s>Each other were helped by them</s>)</li><li><b>Perfect continuous tenses</b> (a practical limit). The passive is possible in theory, but it needs an awkward double <em>be</em> (<em>has been being</em>), so English avoids it.<br><em>They have been painting the house.</em> becomes <em>The house has been being painted</em> (avoided). Use <em>The house has been painted.</em> instead.</li></ol><p><b>Quick rule:</b> ask <em>What?</em> or <em>Whom?</em> after the verb. If there is no clear answer, or the answer is only a measurement, a price or the subject itself, you cannot make the sentence passive.</p>" }
+  ],
   []
 ];
 (function () {
