@@ -298,6 +298,19 @@ table.vt td:nth-child(4){font-style:italic}
 .imgcols>.col:first-child{border-right:0}
 .sfsvg{max-width:520px}
 
+/* in-page list: right side of the page heading */
+.page-head{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start;padding-bottom:20px}
+.page-head>*{grid-column:1}
+.page-head>.rule-line{display:none}
+.page-head .eyebrow{margin:0}
+.page-head h1{line-height:1.1;margin:0}
+.page-head .sub{margin:2px 0 0}
+.page-head>.toc{grid-column:2;grid-row:1 / span 3;margin:6px 0 0;padding:0;background:none;border:0;border-radius:0}
+.page-head .toc strong{display:block;font-size:.9rem}
+.page-head .toc ol{display:block;margin:6px 0 0;padding:0;border-left:1px solid var(--line)}
+.page-head .toc a{display:block;background:none;border-radius:0;border-left:2px solid transparent;margin-left:-1px;padding:4px 12px;font-size:.92rem;line-height:1.35;color:var(--muted)}
+.page-head .toc a:hover{background:none;color:var(--teal);border-left-color:var(--c1)}
+@media(max-width:860px){.page-head{display:block}.page-head>.toc{margin:14px 0 0}.page-head>.rule-line{display:block}}
 </style>
 </head>
 <body class="pg">
@@ -313,8 +326,8 @@ table.vt td:nth-child(4){font-style:italic}
 <h1>Minor Fixed Structures</h1>
 <p class="sub">Fifteen smaller systems that sit alongside the five Fundamental Dimensions. Each has its own fixed formula — a slot-and-filler pattern that doesn't bend with context.</p>
 <div class="rule-line"></div>
-</div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
+</div>
 <h2 id="g1">Comparison</h2>
 <div class="card" id="m1"><p class="kicker">1 &middot; Comparison</p><h3>Degrees of Comparison</h3><p>The three-way scale every gradable adjective/adverb follows.</p><div class="tw"><table><thead><tr><th>Form</th><th>Formula</th></tr></thead><tbody><tr><td><b>Positive</b></td><td>as + adjective/adverb + as</td></tr><tr><td><b>Comparative</b></td><td>adjective-er / more + adjective + than</td></tr><tr><td><b>Superlative</b></td><td>the + adjective-est / the most + adjective</td></tr></tbody></table></div><ul class="exs"><li><em class="ex">Mario is as brave as his friends.</em></li><li><em class="ex">The chair was more mysterious than any prize.</em></li><li><em class="ex">Guneet was the most loyal of all.</em></li></ul><div class="rule"><b class="lab">Rule to know:</b> One-syllable and most two-syllable adjectives take −er/−est; longer adjectives switch to more/most. Never combine both forms.</div></div>
 <div class="card" id="m2"><p class="kicker">2 &middot; Comparison</p><h3>Comparative Correlative</h3><p>Two comparatives locked together to show one quantity changing in step with another.</p><div class="tw"><table><thead><tr><th>Form</th><th>Formula</th></tr></thead><tbody><tr><td><b>Formula</b></td><td>The + comparative …, the + comparative …</td></tr></tbody></table></div><ul class="exs"><li><em class="ex">The longer he tried, the more his classmates laughed.</em></li></ul><div class="rule"><b class="lab">Rule to know:</b> Both halves front “the + comparative” before their own subject and verb — no “than” appears anywhere in the pattern.</div></div>

@@ -298,6 +298,19 @@ table.vt td:nth-child(4){font-style:italic}
 .imgcols>.col:first-child{border-right:0}
 .sfsvg{max-width:520px}
 
+/* in-page list: right side of the page heading */
+.page-head{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start;padding-bottom:20px}
+.page-head>*{grid-column:1}
+.page-head>.rule-line{display:none}
+.page-head .eyebrow{margin:0}
+.page-head h1{line-height:1.1;margin:0}
+.page-head .sub{margin:2px 0 0}
+.page-head>.toc{grid-column:2;grid-row:1 / span 3;margin:6px 0 0;padding:0;background:none;border:0;border-radius:0}
+.page-head .toc strong{display:block;font-size:.9rem}
+.page-head .toc ol{display:block;margin:6px 0 0;padding:0;border-left:1px solid var(--line)}
+.page-head .toc a{display:block;background:none;border-radius:0;border-left:2px solid transparent;margin-left:-1px;padding:4px 12px;font-size:.92rem;line-height:1.35;color:var(--muted)}
+.page-head .toc a:hover{background:none;color:var(--teal);border-left-color:var(--c1)}
+@media(max-width:860px){.page-head{display:block}.page-head>.toc{margin:14px 0 0}.page-head>.rule-line{display:block}}
 </style>
 </head>
 <body class="pg">
@@ -314,8 +327,8 @@ table.vt td:nth-child(4){font-style:italic}
 <h1>Clauses</h1>
 <p class="sub"></p>
 <div class="rule-line"></div>
-</div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
+</div>
 <p class="lead">A <b class="kw kw1">clause</b> is a group of words that contains a <b class="kw">subject</b> and a <b class="kw">verb</b>. It can stand alone as a sentence, or be part of a larger one.</p>
 <p class="lead"><mark class="lab">Quick check</mark>: does it have a <b class="kw">subject</b>, and does it have a <b class="kw">verb</b>? If yes to both, it's a clause.</p>
 
