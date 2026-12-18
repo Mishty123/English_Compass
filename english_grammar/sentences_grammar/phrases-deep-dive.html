@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrases Deep Dive · Sentences Grammar</title>
+<meta name="description" content="A deep dive into the ten phrase types: diagrams, what goes in each slot, where each sits, examples, a sentence lab and quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+/* Sentences Grammar — shared style
+   Headings: Yeseva One · Body: Lora · Examples: italic Lora · Script touches: Great Vibes
+   Palette: matte, light; blue / teal / olive / ochre (no purple, no red). */
+:root{
+  --bg:#faf6f1; --card:#ffffff; --fg:#1d3338; --muted:#5a6667; --line:#e0d6cb;
+  --teal:#2c4c53; --th:#e3ebec; --blue-soft:#e3edf3;
+  --olive:#5f6a22; --olive-soft:#eef0d6;
+  --ochre:#7d600d; --ochre-soft:#f7edc9;
+  --brown:#8a5a2b; --brown-soft:#f6eadc;
+  --c1:#2c6b78; --c2:#3a6a99; --c3:#667a2a; --c4:#8a6a12;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --display:'Yeseva One',Georgia,serif;
+  --script:'Great Vibes','Snell Roundhand',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;color:var(--teal);line-height:1.22;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(2rem,6vw,3rem)}
+h2{font-size:1.65rem;margin:44px 0 10px;scroll-margin-top:76px}
+h3{font-size:1.2rem;margin:26px 0 8px;scroll-margin-top:76px}
+h4{font-size:1.02rem;margin:18px 0 6px}
+p{margin:0 0 12px}
+a{color:var(--c2)}
+em,.ex{font-style:italic}
+b.ex,.ex b{font-weight:700}
+.script{font-family:var(--script);font-weight:400;letter-spacing:.01em}
+.muted{color:var(--muted)}
+
+/* ---- site header ---- */
+.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.site-in{max-width:1600px;margin:0 auto;padding:8px clamp(18px,4vw,56px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--display);color:var(--teal);text-decoration:none;font-size:1.1rem;white-space:nowrap}
+.gh-home{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#fff;color:#1d3338;border:2px solid #e0d6cb;font:600 .9rem Lora,Georgia,serif;text-decoration:none;white-space:nowrap}.gh-home:hover{border-color:#2c4c53}.gh-home:focus-visible{outline:3px solid #2c4c53;outline-offset:2px}
+.brand .script{font-size:1.5rem;color:var(--c1)}
+.site nav{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;padding:2px 0}
+.site nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.86rem;padding:5px 11px;border-radius:999px;border:1px solid transparent}
+.site nav a:hover{background:var(--th);color:var(--teal)}
+.site nav a[aria-current="page"]{background:var(--th);color:var(--teal);border-color:#c9d9dc;font-weight:600}
+
+main{max-width:1600px;margin:0 auto;padding:30px clamp(18px,4vw,56px) 70px}
+.page-head{padding:14px 0 6px}
+.eyebrow{font-family:var(--script);font-size:1.7rem;color:var(--c1);line-height:1;margin:0 0 4px}
+.sub{font-size:1.04rem;color:var(--muted);font-style:italic;margin:10px 0 0;max-width:62ch}
+.rule-line{height:1px;background:linear-gradient(90deg,var(--teal),transparent);opacity:.35;margin:18px 0 6px}
+
+/* ---- on-this-page ---- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0 8px}
+.toc strong{font-family:var(--display);font-weight:400;color:var(--teal);font-size:.95rem}
+.toc ol{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.toc a{display:inline-block;font-size:.84rem;text-decoration:none;color:var(--teal);background:var(--th);border-radius:999px;padding:3px 11px}
+.toc a:hover{background:#d4e3e6}
+
+/* ---- cards & layout ---- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.card>:last-child{margin-bottom:0}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
+.grid2 .card{margin:0}
+.lead{font-size:1.06rem;max-width:68ch}
+ul,ol{margin:6px 0 12px;padding-left:1.35em}
+li{margin:3px 0}
+li>ul{margin:3px 0}
+
+.num{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--display);font-size:.88rem;margin-right:9px;vertical-align:1px}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;background:var(--th);color:var(--teal);border-radius:999px;padding:2px 10px;font-family:var(--serif);font-weight:600;font-style:normal}
+.tag.olive{background:var(--olive-soft);color:var(--olive)}
+.tag.ochre{background:var(--ochre-soft);color:var(--ochre)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>td,tr:last-child>th{border-bottom:0}
+thead th{background:var(--th);color:var(--teal);box-shadow:inset 0 5px 0 var(--teal);padding-top:15px;font-family:var(--display);font-weight:400;font-size:.98rem;white-space:nowrap}
+tbody th{font-weight:700;background:#fbfaf7}
+td .ex,td em{display:inline}
+.tw.centre td,.tw.centre th{text-align:center}
+.n0{background:#f3f0ea;color:var(--muted)}
+
+/* ---- terms: shine + faint glow ---- */
+.t{--c:var(--c1);font-weight:700;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff) 0%,var(--c) 50%,color-mix(in srgb,var(--c) 84%,#000) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--c) 12%,transparent))}
+.t1{--c:var(--c1)} .t2{--c:var(--c2)} .t3{--c:var(--c3)} .t4{--c:var(--c4)}
+table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);filter:none;text-shadow:0 0 4px color-mix(in srgb,var(--c) 11%,transparent)}
+.t.i{font-style:italic}
+
+/* ---- slot chips (S V O C A) ---- */
+.chip{display:inline-block;font-family:var(--display);font-size:.85rem;border-radius:7px;padding:0 .5em;line-height:1.55;margin:0 1px;font-style:normal}
+.chip.s{background:#dcebee;color:#245b66}
+.chip.v{background:#dde9f4;color:#2f5b87}
+.chip.o{background:#e8edd2;color:#55641d}
+.chip.a{background:#f3e8c3;color:#765a0c}
+
+/* ---- notes, rules, mistakes ---- */
+.note{border-left:4px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.note>:last-child{margin-bottom:0}
+.rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
+.rule b.lab{font-family:var(--display);font-weight:400;color:var(--ochre)}
+.remember{background:var(--olive-soft);border:1px solid #d9dcb2;border-radius:14px;padding:16px 22px;margin:26px 0}
+.remember h3{margin:0 0 6px;font-family:var(--script);font-size:2rem;color:var(--olive);line-height:1.1}
+.remember ul{margin-bottom:0}
+.mistake{display:grid;grid-template-columns:1.6rem 1fr;gap:2px 8px;margin:6px 0 14px;align-items:start}
+.mistake .g{font-weight:700;text-align:center}
+.mistake .bad{color:var(--brown)} .mistake .ok{color:var(--olive)}
+.mistake .why{color:var(--muted);font-size:.94rem}
+.formula{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--teal);font-size:1.08rem;margin:6px 0}
+.big-formula{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;text-align:center;font-size:1.1rem;margin:14px 0}
+
+/* ---- formula lines (minor structures) ---- */
+.formulas{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
+.formulas li{background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:6px 12px;margin:0;font-style:italic}
+
+/* ---- index list ---- */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.note-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;transition:border-color .15s,transform .15s}
+.note-card:hover{border-color:var(--c1);transform:translateY(-2px)}
+.note-card .no{font-family:var(--script);font-size:1.6rem;color:var(--c1);line-height:1}
+.note-card h3{margin:2px 0 4px;font-size:1.15rem}
+.note-card p{margin:0;color:var(--muted);font-size:.93rem}
+.sect{border-top:3px solid var(--teal);background:var(--card);border-radius:0 0 14px 14px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 22px 16px;margin:22px 0}
+.sect h2{margin:12px 0 2px;font-size:1.35rem}
+.sect .intro{font-style:italic;color:var(--muted);margin-bottom:6px}
+.item{margin:12px 0 4px}
+.item h3{font-size:1.04rem;margin:0}
+.item h3 .num{width:1.6rem;height:1.6rem}
+.item h3 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--c1)}
+.item h3 a:hover{color:var(--c1)}
+.item ul{margin:4px 0 4px}
+
+/* ---- pager ---- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:54px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{text-decoration:none;color:var(--teal);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:.93rem}
+.pager a:hover{border-color:var(--c1)}
+.pager .script{font-size:1.25rem;color:var(--c1)}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+
+/* ---- skeleton diagram ---- */
+.skel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.skel .slot{border-radius:12px;padding:10px 12px;text-align:center;font-family:var(--display);font-size:1.05rem}
+.skel .slot small{display:block;font-family:var(--serif);font-style:italic;font-size:.82rem;opacity:.85;margin-top:2px}
+.skel .s{background:#dcebee;color:#245b66}.skel .v{background:#dde9f4;color:#2f5b87}.skel .o{background:#e8edd2;color:#55641d}
+.skel-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.skel-tools>div{display:flex;flex-direction:column;gap:6px}
+.skel-tools .tool{background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:.88rem;font-style:italic}
+.skel-whole{margin-top:6px;border:1.5px dashed var(--muted);border-radius:12px;padding:10px 14px;font-size:.92rem}
+.skel-whole .tool{display:inline-block;background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:3px 10px;margin:3px 4px 0 0;font-style:italic;font-size:.88rem}
+@media(max-width:620px){.skel,.skel-tools{grid-template-columns:1fr}}
+
+@media(max-width:620px){body{font-size:16px}main{padding:22px 14px 60px}.card{padding:15px 16px}h2{font-size:1.45rem}}
+@media print{.site,.toc,.pager{display:none}body{background:#fff}}
+.kicker{font-family:var(--script);font-size:1.45rem;color:var(--c1);line-height:1;margin:0 0 2px}
+.card .kicker+h3{margin-top:0}
+.exs{margin:10px 0 12px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0}
+.cols2>.col{padding:0 28px}
+.cols2>.col:first-child{padding-left:0;border-right:2px solid var(--teal)}
+.cols2>.col:last-child{padding-right:0}
+.cols2 .col>h3:first-child{margin-top:0}
+.cols2 .tw{display:inline-block;min-width:60%;max-width:100%}
+.cols2 .card{margin-top:0}
+.cols2 .tag{text-align:center;font-style:italic;color:var(--ochre);margin:0 0 4px}
+@media(max-width:900px){.cols2{grid-template-columns:1fr}.cols2>.col{padding:0}.cols2>.col:first-child{border-right:0;border-bottom:2px solid var(--teal);padding-bottom:14px;margin-bottom:14px}}
+.cols2 .col h3{margin:20px 0 4px;font-size:1.2rem}
+.cols2 .col h3+p{margin:0 0 8px;font-size:.98rem}
+.cols2 .col .tw{margin:6px 0 14px}
+.cols2 .col td,.cols2 .col th{padding:8px 14px;font-size:1.02rem;line-height:1.45}
+.cols2 .tag{margin:0 0 6px}
+.cols2 .tw{min-width:0;display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+@media(max-width:620px){.pair{grid-template-columns:1fr}}
+/* easy-reading highlights */
+.kw{font-style:italic;font-weight:700;color:var(--fg)}
+.kw1{color:var(--c4);text-shadow:0 0 4px color-mix(in srgb,var(--c4) 18%,transparent)}
+mark.lab{background:#1f5560;color:#fff;font-weight:700;padding:1px 7px;border-radius:4px}
+.st{font-size:.92rem;font-weight:500;margin-left:8px}
+.st1{color:var(--c3)} .st2{color:var(--c4)}
+h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.lead{font-size:1.1rem;max-width:none}
+.grid2.split{gap:0}
+.grid2.split .card{border:0;border-radius:0;background:transparent;padding:6px 28px}
+.grid2.split .card:first-child{padding-left:0;border-right:4px solid var(--teal)}
+.grid2.split li::marker{content:"\25A0  ";font-size:.7em;color:var(--teal)}
+@media(max-width:620px){.grid2.split .card:first-child{border-right:0;border-bottom:3px solid var(--teal)}}
+.types thead th{color:var(--c2)}
+.types td.begins{color:var(--c3);font-weight:500}
+.types td:nth-child(2){color:#44585d}
+.cols2 td:first-child{font-weight:700}
+.cols2 .tw td:nth-child(2){color:var(--c3)}
+/* sub-tabs */
+.subtabs{display:flex;flex-wrap:wrap;gap:2px 6px;margin:0 0 6px;padding:0;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:var(--hh,58px);z-index:20}
+.subtabs a{font-family:var(--display);font-size:1rem;text-decoration:none;color:var(--muted);padding:10px 16px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.subtabs a:hover{color:var(--teal)}
+.subtabs a[aria-current="page"]{color:var(--teal);background:var(--th);border-bottom-color:var(--teal);border-radius:10px 10px 0 0}
+@media(max-width:700px){.subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subtabs::-webkit-scrollbar{display:none}.subtabs a{white-space:nowrap;padding:9px 12px 8px}}
+/* tools-vs-blocks map */
+.map{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 12px;margin:14px 0}
+.map-top{background:var(--th);border-radius:10px;padding:10px 16px;text-align:center;color:var(--teal);box-shadow:inset 0 4px 0 var(--teal)}
+.map-top b{font-family:var(--display);font-size:1.15rem;margin-right:8px}
+.map-arrow{text-align:center;color:var(--teal);margin:6px 0 2px}
+.map-arrow .script{font-size:1.5rem} .map-arrow i{font-style:normal;font-size:1.6rem;vertical-align:-3px}
+.map-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mcol.a{background:#edf1f6;border-color:#bccbdc;--k:var(--c2)}
+.mc small{display:block;font-size:.78rem;color:#4a5558;line-height:1.3}
+@media(max-width:1000px){.map-cols{grid-template-columns:repeat(2,1fr)}}
+.mcol,.mwhole{border-radius:12px;padding:10px 12px 8px;border:1px solid var(--line)}
+.mcol.s{background:#e8f0f1;border-color:#b9cfd2;--k:var(--c1)} .mcol.v{background:#eef1e0;border-color:#cfd7ad;--k:var(--c3)} .mcol.o{background:#f6efd9;border-color:#e0d2a0;--k:var(--c4)}
+.mwhole{margin-top:14px;background:#f3f1ee;border-color:#d9d4cb;--k:#5b5b55}
+.mh{font-family:var(--display);color:var(--k);font-size:1.15rem;text-align:center;margin-bottom:8px;line-height:1.2}
+.mh small{display:block;font-family:var(--serif,inherit);font-size:.8rem;color:#555;font-style:italic}
+.mc{display:block;background:#fff;border:1px solid var(--k,#bbb);border-radius:8px;padding:5px 10px;margin:0 0 6px;font-size:.95rem;text-align:center;color:#26373b}
+.mc.multi{border-style:dashed;border-width:2px}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .mrow .mc{display:inline-block;margin:0}
+.mkey{font-size:.85rem;color:#555;margin:10px 0 2px;text-align:center} .mkey .mc{display:inline-block;margin:0 4px 0 0;padding:1px 8px;font-size:.8rem}
+@media(max-width:760px){.map-cols{grid-template-columns:1fr}}
+.mc.cl{background:color-mix(in srgb,var(--k,#999) 16%,#fff);font-style:italic;border-radius:999px}
+.mc.cl small{display:block;font-size:.78rem;color:#4a5558;font-style:normal;line-height:1.3}
+.map-top .plus{margin:0 8px}
+.mwhole .mc.cl{max-width:560px}
+/* concise index */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 6px}
+.jump .script{font-size:1.6rem;color:var(--c1);margin-right:6px}
+.jump a{text-decoration:none;color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.95rem}
+.jump a:hover{border-color:var(--c1);background:var(--th)}
+.sect.idx{padding:6px 0 4px;overflow:hidden}
+.sect.idx h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;padding:12px 22px;background:var(--th);border-bottom:1px solid var(--line);font-size:1.3rem}
+.sect.idx h2 .letter{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:8px;background:var(--teal);color:#fff;font-size:1rem;margin-right:2px;align-self:center}
+.sect.idx h2 small{font-family:var(--serif,inherit);font-size:.9rem;font-weight:400;font-style:italic;color:var(--muted)}
+.irow{display:grid;grid-template-columns:minmax(210px,28%) 1fr;gap:6px 22px;padding:11px 22px;border-bottom:1px solid var(--line)}
+.irow:last-child{border-bottom:0}
+.ilab{font-family:var(--display);color:var(--teal);font-size:1.05rem;line-height:1.3}
+.ilab a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--c1)}
+.ilab small{display:block;font-family:var(--serif,inherit);font-size:.85rem;color:var(--muted);font-style:italic;margin:2px 0 0 2.4rem}
+.ival p{margin:0 0 5px}
+.ival p:last-child{margin-bottom:0}
+.ival .aside{font-size:.88rem;color:var(--muted);font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:#eef3f4;border:1px solid #d5e1e3;border-radius:999px;padding:2px 11px;font-size:.92rem;line-height:1.45}
+.sub3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
+.sub3>div{background:#faf8f4;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.sub3 h4{margin:0 0 4px;font-family:var(--display);color:var(--teal);font-size:1rem}
+.sub3 h4 small{font-family:var(--serif,inherit);font-weight:400;font-style:italic;color:var(--muted);font-size:.82rem}
+.sub3 ul{margin:0;padding-left:1.1rem;font-size:.92rem;line-height:1.45}
+@media(max-width:760px){.irow{grid-template-columns:1fr}}
+.verbcols .col>*:first-child{margin-top:0}
+.verbcols .col:last-child .tw{margin:0}
+.verbcols .col:last-child td,.verbcols .col:last-child th{padding:10px 14px;font-size:1.02rem}
+.verbcols .note{margin-top:12px}
+sub.lbl{font-family:var(--serif,inherit);font-style:normal;font-weight:700;font-size:.72rem;color:var(--c2);margin:0 5px 0 1px;vertical-align:-3px}
+table.vt{table-layout:fixed;width:100%}
+table.vt th:nth-child(1){width:14%}
+table.vt th:nth-child(2){width:18%}
+table.vt th:nth-child(3){width:38%}
+table.vt th:nth-child(4){width:30%}
+table.vt td:nth-child(4){font-style:italic}
+
+
+.imgcols{align-items:center}
+.imgcols .pfig{margin:0}
+.imgcols .pfig img{display:block;width:100%;height:auto;border-radius:10px}
+
+/* sentence-structure figure */
+.sfcols>.col:last-child{padding-left:28px}
+.sfig{margin:0}
+.sfsvg{display:block;width:100%;height:auto}
+.sfsvg text{font-family:var(--serif);fill:#1d3338}
+.sfsvg .sf-h{font-family:var(--display);font-size:18px;fill:#2c4c53}
+.sfsvg .bt{font-size:16px}
+.sfsvg .sfb{font-weight:700;font-size:16px}
+.sfsvg .sfs{font-size:13px;fill:#4a585a}
+.sfsvg .sf-cap{font-size:15px;font-style:italic;fill:#4a585a}
+.sfsvg .sf-s{fill:#d6ebe2;stroke:#2f7d6b;stroke-width:1.4}
+.sfsvg .sf-v{fill:#dce8f4;stroke:#2f7d6b;stroke-width:1.4}
+.sfsvg .sf-c{fill:#e6e4dd;stroke:#8d8b80;stroke-width:1.4}
+.sfsvg .sf-o{fill:#bfe0da;stroke:#2f7d6b;stroke-width:1.6}
+.sfsvg .sf-in{fill:#e3f2ef;stroke:none}
+.sfsvg .sf-d{fill:#ebe8e1;stroke:#9a9484;stroke-width:1.3}
+.sfsvg .sf-o2{fill:#bfe0da;stroke:#2f7d6b;stroke-width:1.6}
+.sfsvg .sf-p{fill:#f3ecd6;stroke:#9a8440;stroke-width:1.4}
+.imgcols{align-items:start}
+.sfcols>.col:first-child{border-right:0}
+.sfcols{margin-bottom:6px}
+.sfcols>.col:first-child{border-right:0}
+.sfcols>.col:last-child{padding-left:36px}
+.imgcols>.col:first-child{border-right:0}
+.sfsvg{max-width:520px}
+
+/* in-page list: right side of the page heading */
+.page-head{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start;padding-bottom:20px}
+.page-head>*{grid-column:1}
+.page-head>.rule-line{display:none}
+.page-head .eyebrow{margin:0}
+.page-head h1{line-height:1.1;margin:0}
+.page-head .sub{margin:2px 0 0}
+.page-head>.toc{grid-column:2;grid-row:1 / span 3;margin:6px 0 0;padding:0;background:none;border:0;border-radius:0}
+.page-head .toc strong{display:block;font-size:.9rem}
+.page-head .toc ol{display:block;margin:6px 0 0;padding:0;border-left:1px solid var(--line)}
+.page-head .toc a{display:block;background:none;border-radius:0;border-left:2px solid transparent;margin-left:-1px;padding:4px 12px;font-size:.92rem;line-height:1.35;color:var(--muted)}
+.page-head .toc a:hover{background:none;color:var(--teal);border-left-color:var(--c1)}
+@media(max-width:860px){.page-head{display:block}.page-head>.toc{margin:14px 0 0}.page-head>.rule-line{display:block}}
+td b.hd{color:var(--c2)}
+.card .tw{margin:8px 0 0}
+.card>h3{margin:0 0 2px}
+.card>h3+p.muted{margin:0 0 4px;font-size:.95rem}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin:14px 0}
+.pcards .card{margin:0;padding:16px 20px}
+.pc h3{margin:0 0 2px;font-size:1.15rem}
+.pc .pfn{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.pc .plab{margin:0 0 6px;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pc .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.pc .ch{font-size:.9rem;padding:3px 10px;border:1px dashed var(--line);border-radius:7px;color:var(--muted)}
+.pc .ch.req{border-style:solid}
+.pc .ch.hd{border:0;background:color-mix(in srgb,var(--c2) 14%,transparent);color:var(--c2);font-weight:700}
+.pc .pun{color:var(--muted);font-weight:700}
+.pc .pex{margin:0 0 10px;font-size:.98rem}
+.pc .pexs{border-top:1px solid var(--line);padding-top:8px}
+.pc .pexs em{display:block;line-height:1.6}
+.pc .pcl{margin:6px 0 0;font-size:.95rem}
+@media(max-width:420px){.pcards{grid-template-columns:1fr}}
+.pc .ch small{font-size:.8em;color:var(--muted)}
+.pc .pwh{margin:0 0 10px;font-size:.95rem}
+.pc .pwh b{color:var(--c2)}
+#phrase-vs-clause,#types{border-bottom:0;padding-bottom:0}
+.pcv{border-top:6px solid var(--teal);padding-top:14px;transition:transform .15s,box-shadow .15s}
+.pcv2{border-top-color:var(--c2)}
+.pcv h3{font-size:1.3rem}
+.pcards{counter-reset:pc}
+.pcards .card.pc{counter-increment:pc;position:relative;border-top:6px solid var(--teal);padding-top:14px;transition:transform .15s,box-shadow .15s}
+.pc::before{content:counter(pc);position:absolute;top:6px;right:16px;font-family:var(--script);font-size:2.6rem;line-height:1;color:var(--c2);opacity:.3;pointer-events:none}
+.pc .plab{margin-bottom:4px}
+.pc .chips{background:var(--bg);border-radius:10px;padding:10px;margin-bottom:12px}
+.pc .ch{background:var(--card)}
+.pc .ch.hd{background:color-mix(in srgb,var(--c2) 16%,var(--card))}
+.pc .pexs{background:var(--ochre-soft);border:0;border-radius:10px;padding:10px 12px}
+.pcards .card:hover,.pcv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,76,83,.10)}
+.vsb{--edge:#6f6049;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--edge);border-radius:10px;overflow:hidden;margin:14px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;border:0}
+.vsb-in{display:grid;grid-template-columns:1fr 84px 1fr}
+.vsb-side{padding:16px 20px}
+.vsb-side h3{font-size:1.3rem;margin:0 0 4px}
+.vsb-mid{margin:16px 0;position:relative}.vsb-mid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.vsb-mid span{z-index:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--teal);border:4px solid var(--card);box-shadow:0 0 0 2px var(--edge);font-family:var(--script);font-size:2.3rem;line-height:1;color:#fff;padding-bottom:4px}
+.vsb-check{background:var(--blue-soft);padding:10px 20px;border-top:1px solid var(--line)}
+@media(max-width:620px){.vsb-in{grid-template-columns:1fr}.vsb-mid{height:44px;margin:0}.vsb-mid::before{left:20px;right:20px;top:50%;bottom:auto;width:auto;height:1px}.vsb-mid span{padding:0 0 4px}}
+
+/* Phrases Deep Dive */
+.dd-head{display:block!important}
+.dd-head .sub{margin:6px 0 0;max-width:62ch}
+.hl{font-style:italic;font-weight:700;color:var(--c2);text-shadow:0 0 8px rgba(58,106,153,.28);background:linear-gradient(transparent 64%,rgba(58,106,153,.13) 64%);padding:0 2px;border-radius:3px}
+.dd-types{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.dd-types button{font:inherit;font-family:var(--display);font-size:.98rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:8px 14px 8px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+.dd-types button:hover{color:var(--teal);border-top-color:var(--c1)}
+.dd-types button[aria-selected="true"]{color:var(--teal);background:var(--th);border-top-color:var(--teal);box-shadow:0 6px 14px rgba(44,76,83,.10)}
+.dd-types .n{font-family:var(--script);font-size:1.5rem;line-height:1;color:var(--c2)}
+.dd-panel{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:12px;padding:22px clamp(16px,3vw,32px) 26px}
+.dd-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;font-size:1.75rem;margin:0}
+.dd-title .ab{font-family:var(--script);font-size:2.2rem;color:var(--c2);line-height:1}
+.dd-fn{margin:4px 0 14px;color:var(--muted);font-style:italic}
+.dd-sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dd-sub button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:6px 16px;cursor:pointer}
+.dd-sub button:hover{color:var(--teal);border-color:var(--c1)}
+.dd-sub button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dd-sub .bd{font-size:.78rem;opacity:.85;margin-left:4px}
+.dd-panel h3{font-size:1.25rem;margin:26px 0 10px}
+.dd-panel h3:first-of-type{margin-top:6px}
+.dd-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.dd-legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:14px;border-radius:4px}
+.sw.h{background:var(--blue-soft);border:1.5px solid var(--c2)}
+.sw.r{background:#ececea;border:1.5px solid #8b8b86}
+.sw.o{background:#fff;border:1.5px dashed #8d9a9c}
+/* tree */
+.tree{text-align:center}
+.troot{display:inline-block;font-family:var(--display);color:#fff;background:var(--teal);border-radius:10px;padding:8px 22px;font-size:1.1rem}
+.tstem{width:2px;height:18px;background:var(--line);margin:0 auto}
+.tcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;border-top:2px solid var(--line);padding-top:0;text-align:left}
+.tcol{position:relative;padding-top:18px}
+.tcol::before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:var(--line)}
+.thead{font-family:var(--display);text-align:center;border-radius:9px;padding:7px 10px;font-size:.98rem;line-height:1.25}
+.thead small{display:block;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;opacity:.75}
+.tcol.k-opt .thead{border:1.5px dashed #8d9a9c}
+.tcol.k-req .thead{border:1.5px solid #8b8b86;background:#ececea!important}
+.tcol.k-head .thead{border:2px solid var(--c2);background:var(--blue-soft)!important;color:var(--c2)}
+.tcol ul{list-style:none;margin:10px 0 0;padding:0}
+.tcol li{padding:7px 10px;border-radius:8px;background:var(--bg);margin-bottom:6px;line-height:1.35;font-size:.93rem}
+.tcol li b{display:block;font-weight:600;color:var(--teal)}
+.tcol li i{color:var(--muted)}
+.s0{background:var(--th)}.s1{background:var(--olive-soft)}.s2{background:var(--ochre-soft)}.s3{background:var(--brown-soft)}.sh{background:var(--blue-soft)}.sr{background:#ececea}
+@media(max-width:760px){.tcols{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--line);padding-left:14px}.tcol{padding-top:0}.tcol::before{display:none}.tstem{display:none}.troot{display:block;text-align:center;margin-bottom:12px}}
+/* anatomy */
+.anat{font-size:1.15rem;line-height:2.6;font-style:italic}
+.ap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 3px}
+.aw{padding:1px 9px;border-radius:7px;font-style:italic}
+.aw.sh{font-weight:700;border:1.5px solid var(--c2);color:var(--c2)}
+.al{font-size:.7rem;font-style:normal;color:var(--muted);line-height:1.1;margin-top:2px;text-align:center;max-width:110px}
+/* sits + examples */
+.srow{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:4px 18px;padding:9px 12px;border-radius:8px}
+.srow:nth-child(odd){background:var(--bg)}
+.srow>b{font-family:var(--display);font-weight:400;color:var(--teal)}
+@media(max-width:620px){.srow{grid-template-columns:1fr}}
+.exl{list-style:none;margin:0;padding:0;counter-reset:ex}
+.exl li{counter-increment:ex;display:grid;grid-template-columns:28px 1fr;gap:0 6px;padding:9px 6px;border-bottom:1px dashed var(--line)}
+.exl li::before{content:counter(ex);font-family:var(--script);font-size:1.5rem;color:var(--c2);line-height:1.2}
+.exl .s{font-style:italic;font-size:1.04rem}
+.exl .nt{grid-column:2;font-size:.85rem;color:var(--muted)}
+.dd-tips{background:var(--ochre-soft);border-left:5px solid var(--c4);border-radius:0 10px 10px 0;padding:10px 18px 10px 38px;margin:0}
+.dd-tips li{margin:6px 0}
+.gor{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gor button,.dd-btn{font:inherit;font-size:.95rem;border:1.5px solid var(--teal);background:var(--teal);color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}
+.gor button.alt,.dd-btn.alt{background:var(--card);color:var(--teal)}
+.dd-btn:hover,.gor button:hover{filter:brightness(1.1)}
+.dd-btn.alt:hover,.gor button.alt:hover{background:var(--th)}
+/* lab */
+.bsel{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.bsel button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--muted)}
+.bsel button[aria-pressed="true"]{background:var(--th);color:var(--teal);border-color:var(--teal)}
+.bbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.bsent{font-size:1.3rem;font-style:italic;line-height:3.2;min-height:70px}
+.bsent .bp{padding:0}
+.bcap{color:var(--teal);font-weight:600;margin:6px 0 10px}
+.bnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.dots{display:flex;gap:6px}
+.dots span{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--c2)}
+.spot{padding:14px 0;border-bottom:1px dashed var(--line)}
+.spot .ask{margin:0 0 6px;color:var(--muted);font-size:.95rem}
+.spot .sn{font-family:var(--script);color:var(--c2);font-size:1.4rem;margin-right:6px}
+.stext{font-size:1.18rem;font-style:italic;line-height:2.1}
+.tk{cursor:pointer;padding:2px 2px;border-radius:6px;border-bottom:2px dashed transparent}
+.tk:hover{background:var(--th)}
+.tk.on{background:var(--blue-soft);border-bottom-color:var(--c2)}
+.tk.ok{background:#e1efce;border-bottom:2px solid var(--c3)}
+.tk.bad{background:#f4e1d2;border-bottom:2px solid var(--brown)}
+.tk.miss{background:var(--ochre-soft);border-bottom:2px dashed var(--c4)}
+.tk.hd{font-weight:700;font-style:italic}
+.spot .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.spot .msg{font-size:.95rem}
+.spot .msg.g{color:var(--c3)}
+.spot .msg.b{color:var(--brown)}
+/* quiz */
+.qscore{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:var(--blue-soft);border-radius:10px;padding:10px 16px;margin:0 0 16px}
+.qscore b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--teal)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--card)}
+.q .qq{margin:0 0 8px}
+.q .qn{font-family:var(--script);font-size:1.6rem;color:var(--c2);margin-right:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.opts button{font:inherit;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;color:var(--fg)}
+.opts button:hover:not(:disabled){border-color:var(--c1);background:var(--th)}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:#e1efce;border-color:var(--c3)}
+.opts button.no{background:#f4e1d2;border-color:var(--brown)}
+.q .ex2{margin:8px 0 0;font-size:.93rem;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body class="pg">
+<header class="site"><div class="site-in">
+<a class="gh-home" href="../../index.html" aria-label="Back to the home page">&larr; Home</a>
+<a class="brand" href="index.html"><span class="script">Sentences</span> Grammar</a>
+<nav aria-label="Notes"><a href="index.html">Index</a><a href="sentence-patterns.html">Sentence Pattern</a><a href="phrases.html" aria-current="page">Clause Builder</a><a href="sentence-skeleton.html">Sentence Skeleton</a><a href="exercises.html">Applied Grammar</a></nav>
+</div></header>
+<main>
+<nav class="subtabs" aria-label="Clause Builder"><a href="phrases.html">Phrases</a><a href="phrases-deep-dive.html" aria-current="page">Phrases Deep Dive</a><a href="clauses.html">Clauses</a><a href="fundamental-dimensions.html">Fundamental Dimensions</a><a href="minor-structures.html">Minor Fixed Structures</a><a href="slot-topics.html">Topic-to-Slot Reference</a></nav>
+
+<div class="page-head dd-head">
+<p class="eyebrow">The Building Blocks of Sentences</p>
+<h1>Phrases Deep Dive</h1>
+<p class="sub">Pick a phrase type. For each one: the diagram, what goes in every slot, where it sits, then practice.</p>
+</div>
+
+<div id="dd-types" class="dd-types" role="tablist" aria-label="Phrase types"></div>
+<section id="dd-panel" class="dd-panel" aria-live="polite"></section>
+
+<div class="pager"><a href="phrases.html"><span class="script">previous</span><br>&larr; Phrases</a><a href="clauses.html" style="text-align:right"><span class="script">next</span><br>Clauses &rarr;</a></div>
+<p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
+</main>
+<script>
+var DATA=[];
+DATA.push({
+id:'noun',short:'Noun',name:'Noun Phrase',abbr:'NP',
+fn:`Acts as a subject, object, or complement.`,
+slots:[
+ ['Determiner','opt',[['Articles','a, an, the'],['Possessives','my, Maya\u2019s'],['Demonstratives','this, those'],['Quantifiers','some, three']]],
+ ['Pre-modifiers','opt',[['Adjectives','tall, old'],['Adjective phrases','very tall'],['Noun modifiers','kitchen, school'],['Single participles','barking, broken']]],
+ ['Head noun','head',[['Noun','singular, plural, uncountable'],['Pronoun','she, it, they']]],
+ ['Post-modifiers','opt',[['Prepositional phrase','on the shelf'],['Participial phrase','standing there'],['Infinitive phrase','to study'],['Relative clause','who waved'],['Appositive',', a talented artist,']]]
+],
+anat:{pre:'',parts:[['The',0],['very tall old',1],['man',2],['in the corner who waved',3]],post:' smiled.'},
+sits:[
+ [`Subject`,`before the verb: <i>The old man smiled.</i>`],
+ [`Object`,`after an action verb: <i>I bought a new clock.</i>`],
+ [`Complement`,`after a linking verb: <i>She is my best friend.</i>`],
+ [`After a preposition`,`<i>We talked about the new plan.</i>`]
+],
+ex:[
+ [`<b class="hl">The very tall old man in the corner who waved</b> smiled.`,`subject, with every slot filled`],
+ [`I bought <b class="hl">a beautiful antique clock</b>.`,`direct object`],
+ [`She is <b class="hl">my best friend from school</b>.`,`subject complement`],
+ [`We talked about <b class="hl">the new plan for the summer</b>.`,`object of a preposition`],
+ [`<b class="hl">Three barking dogs</b> woke the neighbours.`,`<i>barking</i> is a pre-modifier`],
+ [`<b class="hl">She</b> left early.`,`a pronoun alone is a noun phrase`],
+ [`I gave <b class="hl">my sister</b> a gift.`,`indirect object`],
+ [`<b class="hl">The girl standing there</b> is my cousin.`,`participial post-modifier`]
+],
+tips:[
+ `A one-word noun phrase counts: <i>She</i>, <i>Tom</i>, <i>water</i>.`,
+ `To find the head, strip off the extras. The word that can stand alone is the head: <i>man</i>.`,
+ `A relative clause (<i>who waved</i>) has its own subject and verb, but it sits inside the noun phrase, so the whole thing is still one noun phrase.`
+],
+builds:[
+ {lead:'',tail:' smiled.',st:[
+  [`Start with the head.`,[['men',2]]],
+  [`Add a determiner.`,[['the',0],['men',2]]],
+  [`Add pre-modifiers.`,[['the',0],['very tall old',1],['men',2]]],
+  [`Add a post-modifier.`,[['the',0],['very tall old',1],['men',2],['in the corner',3]]],
+  [`Add a relative clause.`,[['the',0],['very tall old',1],['men',2],['in the corner who waved',3]]]
+ ]},
+ {lead:'We adopted ',tail:' last week.',st:[
+  [`Start with the head.`,[['dogs',2]]],
+  [`Add a quantifier.`,[['two',0],['dogs',2]]],
+  [`Add describing words.`,[['two',0],['small brown',1],['dogs',2]]],
+  [`Add a post-modifier.`,[['two',0],['small brown',1],['dogs',2],['from the shelter',3]]]
+ ]}
+],
+spots:[
+ [`[[The *teacher* in the blue scarf]] smiled.`,`Click the whole noun phrase that is the subject.`],
+ [`Maya bought [[a beautiful antique *clock*]] yesterday.`,`Click the noun phrase that is the object.`],
+ [`[[*She*]] left early.`,`Click the noun phrase. It is only one word.`],
+ [`We talked about [[the new *plan* for the summer]].`,`Click the noun phrase after the preposition <i>about</i>.`]
+],
+quiz:[
+ [`What is the head of <i>the very tall old man in the corner</i>?`,['very','tall','man','corner'],2,`The head is the word that can stand alone: <i>man</i>.`],
+ [`Which job can a noun phrase NOT do?`,['Subject','Object','Complement','Predicate'],3,`The predicate is the job of a verb phrase.`],
+ [`In <i>my three barking dogs</i>, <i>barking</i> is a ___.`,['determiner','pre-modifier','post-modifier','head'],1,`It sits before the head and describes it.`],
+ [`In <i>She left early</i>, which word is a noun phrase?`,['She','left','early','None of them'],0,`A pronoun alone is a one-word noun phrase.`],
+ [`In <i>The girl standing there is my cousin</i>, <i>standing there</i> is a ___.`,['determiner','pre-modifier','post-modifier','head'],2,`A participial phrase after the noun is a post-modifier.`],
+ [`Which slot is always required?`,['Determiner','Pre-modifiers','Head','Post-modifiers'],2,`Every noun phrase needs a head noun or pronoun.`],
+ [`What is the object noun phrase in <i>Tom ate a big green apple</i>?`,['Tom','Tom ate','a big green apple','ate a big green apple'],2,`Tom ate what? A big green apple.`],
+ [`In <i>the man who waved</i>, <i>who waved</i> is a ___.`,['relative clause (post-modifier)','verb phrase','determiner','head noun'],0,`It describes <i>man</i> and sits after it.`]
+]});
+
+DATA.push({
+id:'verb',short:'Verb',name:'Verb Phrase',abbr:'VP',
+fn:`Acts as the predicate. It shows action or state, tense, voice, or mood.`,
+slots:[
+ ['Helping verbs','opt',[['Modal','will, can, should'],['Perfect <i>have</i>','have, has, had'],['Continuous <i>be</i>','am, is, are, was, were, been'],['Passive <i>be</i>','be, being, been']]],
+ ['Negation / adverb','opt',[['not / never','not, never'],['Mid-position adverb','always, already, just']]],
+ ['Main verb','head',[['Base / -s / -ed / -ing / V3','work, working, worked, arrive']]]
+],
+anat:{pre:'She',parts:[['has',0],['not always',1],['been',0],['working',2]],post:' late.'},
+sits:[
+ [`In the predicate`,`right after the subject: <i>She has been working.</i>`],
+ [`In a question`,`the subject splits the first helper from the rest: <i>Has she been working?</i>`],
+ [`With <i>not</i>`,`after the first helper: <i>She has not been working.</i>`],
+ [`With an adverb`,`usually after the first helper: <i>She has always worked here.</i>`]
+],
+ex:[
+ [`She <b class="hl">has not always been working</b> late.`,`helpers + negation + adverb`],
+ [`They <b class="hl">will arrive</b> soon.`,`modal + main verb`],
+ [`<b class="hl">Has</b> she <b class="hl">worked</b> here long?`,`question: the subject splits the verb phrase`],
+ [`The window <b class="hl">was broken</b> by the storm.`,`passive: <i>be</i> + V3`],
+ [`He <b class="hl">should have been told</b>.`,`modal + perfect + passive`],
+ [`I <b class="hl">never eat</b> meat.`,`adverb before a one-word verb`],
+ [`We <b class="hl">are being watched</b>.`,`continuous + passive`],
+ [`She <b class="hl">sings</b> beautifully.`,`a one-word verb phrase`]
+],
+tips:[
+ `A single verb counts as a verb phrase: <i>sings</i>.`,
+ `Helpers follow a fixed order: modal, then <i>have</i>, then continuous <i>be</i>, then passive <i>be</i>, then the main verb.`,
+ `Words like <i>not</i> and <i>always</i> sit inside the verb group, but they are modifiers, not verbs.`
+],
+builds:[
+ {lead:'She ',tail:' here.',st:[
+  [`Start with the main verb.`,[['works',2]]],
+  [`Add a modal.`,[['will',0],['work',2]]],
+  [`Add negation.`,[['will',0],['not',1],['work',2]]],
+  [`Add perfect <i>have</i>.`,[['will',0],['not',1],['have',0],['worked',2]]],
+  [`Add continuous <i>been</i>.`,[['will',0],['not',1],['have',0],['been',0],['working',2]]]
+ ]},
+ {lead:'The letter ',tail:' yesterday.',st:[
+  [`Start with the main verb.`,[['arrived',2]]],
+  [`Make it passive.`,[['was',0],['delivered',2]]],
+  [`Add negation.`,[['was',0],['not',1],['delivered',2]]],
+  [`Add a modal and perfect.`,[['could',0],['not',1],['have',0],['been',0],['delivered',2]]]
+ ]}
+],
+spots:[
+ [`She [[has been *working*]] all day.`,`Click the verb phrase.`],
+ [`They [[will *arrive*]] soon.`,`Click the verb phrase.`],
+ [`Tom [[has not *finished*]] his homework.`,`Click the verb phrase.`],
+ [`The cake [[was *eaten*]] quickly.`,`Click the verb phrase.`]
+],
+quiz:[
+ [`What is the head of <i>has not always been working</i>?`,['has','not','been','working'],3,`The main verb is the head.`],
+ [`Which verb phrase has its helpers in the right order?`,['have will been working','will have been working','been will have working','working will have been'],1,`Modal, then <i>have</i>, then <i>been</i>, then the main verb.`],
+ [`In <i>Has she worked?</i>, the subject ___.`,['splits the verb phrase','comes after the verb','is missing','is the head'],0,`In questions the subject sits between the first helper and the rest.`],
+ [`In <i>She sings beautifully</i>, what is the verb phrase?`,['sings','sings beautifully','She sings','beautifully'],0,`<i>Beautifully</i> is an adverb phrase.`],
+ [`Which sentence has a passive verb phrase?`,['The cake was delicious.','The cake was eaten.','The cake was on the table.','They were eating.'],1,`Passive is <i>be</i> + V3: <i>was eaten</i>.`],
+ [`In <i>He has never visited Paris</i>, <i>never</i> is ___.`,['a helping verb','the main verb','an adverb inside the verb phrase','the object'],2,`It modifies the verb and sits after the first helper.`],
+ [`A verb phrase functions as the ___.`,['subject','predicate','object','modifier of a noun'],1,`It is the core of the predicate.`],
+ [`They ___ playing since morning.`,['have been','will be','would have','being'],0,`<i>Since morning</i> asks for present perfect continuous.`]
+]});
+
+DATA.push({
+id:'adj',short:'Adjective',name:'Adjective Phrase',abbr:'AdjP',
+fn:`Describes a noun or pronoun.`,
+slots:[
+ ['Pre-modifier','opt',[['Degree adverb','very, extremely, quite, really, too']]],
+ ['Head adjective','head',[['Adjective','tall, hot, afraid, happy, confident']]],
+ ['Post-modifiers','opt',[['<i>enough</i>','old enough'],['Prepositional phrase','of spiders'],['Infinitive phrase','to help'],['<i>that</i>-clause','that he would fail']]]
+],
+anat:{pre:'He seemed',parts:[['extremely',0],['confident',1],['about the test',2]],post:'.'},
+sits:[
+ [`Before a noun`,`<i>a very tall man</i>`],
+ [`After a linking verb`,`<i>She seems very happy.</i>`],
+ [`After the noun`,`when it has extras: <i>a man afraid of spiders</i>`],
+ [`After an object`,`<i>It made me really angry.</i>`]
+],
+ex:[
+ [`The <b class="hl">very tall</b> man waved.`,`before a noun`],
+ [`He seemed <b class="hl">extremely confident about the test</b>.`,`after a linking verb, with a post-modifier`],
+ [`I\u2019m <b class="hl">happy to help</b>.`,`infinitive post-modifier`],
+ [`She is <b class="hl">old enough to drive</b>.`,`<i>enough</i> + infinitive`],
+ [`The soup is <b class="hl">too hot</b>.`,`degree word + adjective`],
+ [`We were <b class="hl">afraid of the dark</b>.`,`prepositional post-modifier`],
+ [`It made me <b class="hl">really angry</b>.`,`after the object`],
+ [`I\u2019m <b class="hl">sure that he will win</b>.`,`<i>that</i>-clause post-modifier`]
+],
+tips:[
+ `<i>Enough</i> comes after the adjective: <i>old enough</i>, never <i>enough old</i>.`,
+ `Degree words (<i>very</i>, <i>too</i>) come before the adjective.`,
+ `A phrase with extras after the head cannot go before the noun: <i>a man afraid of spiders</i>, not <i>an afraid of spiders man</i>.`
+],
+builds:[
+ {lead:'She is ',tail:' today.',st:[
+  [`Start with the head.`,[['happy',1]]],
+  [`Add a degree word.`,[['very',0],['happy',1]]],
+  [`Add a post-modifier.`,[['very',0],['happy',1],['about the news',2]]]
+ ]},
+ {lead:'He is ',tail:'.',st:[
+  [`Start with the head.`,[['old',1]]],
+  [`Add <i>enough</i>.`,[['old',1],['enough',2]]],
+  [`Add an infinitive phrase.`,[['old',1],['enough',2],['to drive',2]]]
+ ]}
+],
+spots:[
+ [`The [[very *tall*]] man waved.`,`Click the adjective phrase.`],
+ [`He seemed [[extremely *confident* about the test]].`,`Click the adjective phrase.`],
+ [`I\u2019m [[*happy* to help]].`,`Click the adjective phrase.`],
+ [`The soup is [[too *hot*]] now.`,`Click the adjective phrase.`]
+],
+quiz:[
+ [`What is the head of <i>extremely confident about the test</i>?`,['extremely','confident','about','test'],1,`The adjective is the head.`],
+ [`Where does <i>enough</i> go?`,['Before the adjective','After the adjective','After the noun only','At the end of the sentence'],1,`<i>Old enough</i>, <i>fast enough</i>.`],
+ [`Which is correct?`,['an enough old boy','an old enough boy','an old boy enough','an boy old enough'],1,`<i>Enough</i> follows the adjective.`],
+ [`An adjective phrase modifies a ___.`,['verb','noun or pronoun','whole sentence','preposition'],1,`That is its job.`],
+ [`In <i>a man afraid of spiders</i>, the adjective phrase sits ___.`,['before the noun','after the noun','at the start','after the verb'],1,`With extras, it follows the noun.`],
+ [`Which word is a degree word?`,['very','tall','of','to'],0,`Degree words come before the head adjective.`],
+ [`In <i>I\u2019m happy to help</i>, <i>to help</i> is ___.`,['a relative clause','an infinitive phrase post-modifier','the head','the subject'],1,`It adds detail after the adjective.`],
+ [`In <i>She seems very happy</i>, <i>very happy</i> is the ___.`,['subject','object','subject complement','adverb'],2,`It follows a linking verb and describes the subject.`]
+]});
+
+DATA.push({
+id:'adv',short:'Adverb',name:'Adverb Phrase',abbr:'AdvP',
+fn:`Describes a verb, an adjective, or another adverb.`,
+slots:[
+ ['Pre-modifier','opt',[['Degree adverb','very, quite, rather, extremely, too']]],
+ ['Head adverb','head',[['Adverb','carefully, well, quickly, early']]],
+ ['Post-modifiers','opt',[['<i>enough</i>','fast enough'],['Prepositional phrase','for a beginner'],['Comparison / clause','than I expected']]]
+],
+anat:{pre:'She plays',parts:[['surprisingly',0],['well',1],['for a beginner',2]],post:'.'},
+sits:[
+ [`After the verb it describes`,`<i>He drove carefully.</i>`],
+ [`At the start of the sentence`,`followed by a comma: <i>Carefully, he drove down the hill.</i>`],
+ [`Before the main verb`,`usual for how-often words: <i>She often walks.</i>`],
+ [`Right before an adjective or adverb`,`<i>a really good idea</i>`]
+],
+ex:[
+ [`She plays <b class="hl">surprisingly well for a beginner</b>.`,`degree word + head + prepositional phrase`],
+ [`He drove <b class="hl">very carefully</b> down the hill.`,`after the verb`],
+ [`<b class="hl">Very carefully</b>, he drove down the hill.`,`moved to the start`],
+ [`She runs <b class="hl">fast enough</b> to win.`,`<i>enough</i> after the head`],
+ [`It turned out <b class="hl">better than I expected</b>.`,`comparison post-modifier`],
+ [`They arrived <b class="hl">quite early</b>.`,`when`],
+ [`He <b class="hl">often</b> forgets his keys.`,`a one-word adverb phrase`],
+ [`You speak <b class="hl">too quickly</b>.`,`how`]
+],
+tips:[
+ `A one-word adverb is already an adverb phrase: <i>often</i>, <i>well</i>.`,
+ `<i>Enough</i> goes after: <i>fast enough</i>.`,
+ `An adverb phrase answers how, when, where, how often, or how much.`
+],
+builds:[
+ {lead:'She plays ',tail:'.',st:[
+  [`Start with the head.`,[['well',1]]],
+  [`Add a degree adverb.`,[['surprisingly',0],['well',1]]],
+  [`Add a post-modifier.`,[['surprisingly',0],['well',1],['for a beginner',2]]]
+ ]},
+ {lead:'She finished ',tail:'.',st:[
+  [`Start with the head.`,[['early',1]]],
+  [`Add a degree adverb.`,[['quite',0],['early',1]]],
+  [`Add a post-modifier.`,[['quite',0],['early',1],['for a Monday',2]]]
+ ]}
+],
+spots:[
+ [`He drove [[very *carefully*]] down the hill.`,`Click the adverb phrase.`],
+ [`She plays [[surprisingly *well* for a beginner]].`,`Click the adverb phrase.`],
+ [`They arrived [[quite *early*]].`,`Click the adverb phrase.`],
+ [`You speak [[too *quickly*]] for me.`,`Click the adverb phrase.`]
+],
+quiz:[
+ [`What is the head of <i>surprisingly well for a beginner</i>?`,['surprisingly','well','for','beginner'],1,`<i>Well</i> is the adverb at the core.`],
+ [`What can an adverb phrase modify?`,['A verb, an adjective, or another adverb','Only a verb','A noun','A whole noun phrase'],0,`That is its range.`],
+ [`Where does <i>enough</i> go in an adverb phrase?`,['Before the adverb','After the adverb','At the start','It cannot be used'],1,`<i>Fast enough</i>.`],
+ [`In <i>quite early</i>, which word is the degree word?`,['quite','early','Both','Neither'],0,`<i>Quite</i> strengthens <i>early</i>.`],
+ [`In <i>Carefully, he drove</i>, the adverb phrase sits ___.`,['after the verb','at the start with a comma','before a noun','at the end'],1,`Moved to the front, it takes a comma.`],
+ [`Which question does an adverb phrase answer?`,['Which one?','How?','Who?','Whose?'],1,`How, when, where, how often, how much.`],
+ [`In <i>better than I expected</i>, <i>than I expected</i> is a ___.`,['determiner','comparison post-modifier','head','subject'],1,`It compares and sits after the head.`],
+ [`Which is an adverb phrase?`,['very carefully','very careful','the careful man','of care'],0,`An adverb with a degree word.`]
+]});
+
+DATA.push({
+id:'prep',short:'Prepositional',name:'Prepositional Phrase',abbr:'PP',
+fn:`Acts as an adjective or an adverb. It links a noun or pronoun to the rest of the sentence.`,
+slots:[
+ ['Pre-modifier','opt',[['Short intensifier','right, just, straight, directly']]],
+ ['Head preposition','head',[['Single or multi-word','in, on, at, under, with, next to, because of']]],
+ ['Object of the preposition','req',[['Noun / pronoun','me, them'],['Noun phrase','the wooden table'],['Gerund phrase','leaving early']]]
+],
+anat:{pre:'Leave your keys',parts:[['right',0],['on',1],['the kitchen counter',2]],post:'.'},
+sits:[
+ [`Right after the noun`,`adjective job: <i>the book on the table</i>`],
+ [`After the verb`,`adverb job: <i>She walked into the room.</i>`],
+ [`At the start of the sentence`,`with a comma: <i>In the morning, we left.</i>`],
+ [`After an adjective`,`<i>good at drawing</i>`]
+],
+ex:[
+ [`The book <b class="hl">on the table</b> is mine.`,`adjective: which book`],
+ [`She walked <b class="hl">into the room</b>.`,`adverb: where`],
+ [`<b class="hl">In the morning</b>, we left.`,`adverb: when, at the start`],
+ [`Leave your keys <b class="hl">right on the kitchen counter</b>.`,`with an intensifier`],
+ [`He is good <b class="hl">at drawing</b>.`,`gerund as the object`],
+ [`We stayed home <b class="hl">because of the rain</b>.`,`multi-word preposition`],
+ [`Give it <b class="hl">to me</b>.`,`pronoun as the object`],
+ [`The girl <b class="hl">with the red scarf</b> waved.`,`adjective: which girl`]
+],
+tips:[
+ `The object is a noun, pronoun, or gerund phrase, never a bare base verb: <i>at swimming</i>, not <i>at swim</i>.`,
+ `Use it as an adjective after a noun and as an adverb after a verb.`,
+ `Both the preposition and its object are required. Without the object, it is not a prepositional phrase.`
+],
+builds:[
+ {lead:'Leave your keys ',tail:'.',st:[
+  [`Start with the preposition and an object.`,[['on',1],['it',2]]],
+  [`Use a noun phrase.`,[['on',1],['the counter',2]]],
+  [`Expand the object.`,[['on',1],['the kitchen counter',2]]],
+  [`Add an intensifier.`,[['right',0],['on',1],['the kitchen counter',2]]]
+ ]},
+ {lead:'We left ',tail:'.',st:[
+  [`Start with the preposition and an object.`,[['after',1],['lunch',2]]],
+  [`Add an intensifier.`,[['just',0],['after',1],['lunch',2]]],
+  [`Use a gerund phrase as the object.`,[['just',0],['after',1],['eating lunch',2]]]
+ ]}
+],
+spots:[
+ [`The book [[*on* the table]] is mine.`,`Click the prepositional phrase.`],
+ [`She walked [[*into* the room]].`,`Click the prepositional phrase.`],
+ [`[[*In* the morning]], we left.`,`Click the prepositional phrase.`],
+ [`Leave your keys [[right *on* the kitchen counter]].`,`Click the whole prepositional phrase.`]
+],
+quiz:[
+ [`Which two parts does a prepositional phrase always need?`,['Pre-modifier and preposition','Preposition and object','Object only','Pre-modifier and object'],1,`Both the head preposition and its object are required.`],
+ [`Which is correct?`,['at swim','at swimming','at to swim','at swum'],1,`After a preposition, use a noun or gerund.`],
+ [`In <i>the book on the table</i>, the phrase works as an ___.`,['adjective','adverb'],0,`It tells which book.`],
+ [`In <i>She walked into the room</i>, the phrase works as an ___.`,['adjective','adverb'],1,`It tells where she walked.`],
+ [`Which is a multi-word preposition?`,['because of','very','before it','the rain'],0,`<i>Because of</i> works as one preposition.`],
+ [`In <i>right on the counter</i>, <i>right</i> is a ___.`,['head','pre-modifier (intensifier)','object','post-modifier'],1,`It strengthens the preposition.`],
+ [`Where can a prepositional phrase sit?`,['After a noun','After a verb','At the start, with a comma','All of these'],3,`It is very flexible.`],
+ [`Which is the prepositional phrase in <i>We stayed home because of the rain</i>?`,['stayed home','because of the rain','home because','the rain'],1,`Preposition <i>because of</i> + object <i>the rain</i>.`]
+]});
+
+DATA.push({
+id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',
+fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
+slots:[
+ ['Doer / subject','opt',[['Possessive','his, Maya\u2019s'],['Object (casual)','him, Maya']]],
+ ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','slowly, always']]],
+ ['Head gerund','head',[['<i>verb</i>-ing','reading, walking'],['<i>being</i> + V3','being told'],['<i>having</i> + V3','having finished'],['<i>having been</i> + V3','having been warned']]],
+ ['Objects / modifiers','opt',[['Direct / indirect object','mystery novels'],['Adverb','carefully'],['Prepositional phrase','in the ocean']]]
+],
+anat:{pre:'',parts:[['Maya\u2019s',0],['not',1],['practicing',2],['every day',3]],post:' slowed her progress.'},
+sits:[
+ [`As a subject`,`<i>Swimming in the ocean is fun.</i>`],
+ [`As an object`,`<i>I enjoy reading mystery novels.</i>`],
+ [`After a preposition`,`<i>She is good at solving puzzles.</i>`],
+ [`As a complement`,`<i>My hobby is painting landscapes.</i>`]
+],
+ex:[
+ [`<b class="hl">Swimming in the ocean</b> is fun.`,`subject`],
+ [`I enjoy <b class="hl">reading mystery novels</b>.`,`object of a verb`],
+ [`<b class="hl">Maya\u2019s singing</b> made us smile.`,`possessive doer`],
+ [`She is good at <b class="hl">solving puzzles quickly</b>.`,`object of a preposition`],
+ [`<b class="hl">Not finishing the work</b> will cost you.`,`negation inside`],
+ [`He admitted <b class="hl">having forgotten the keys</b>.`,`perfect gerund`],
+ [`My hobby is <b class="hl">painting landscapes</b>.`,`subject complement`],
+ [`<b class="hl">Being told the truth</b> felt good.`,`passive gerund`]
+],
+tips:[
+ `Gerund or participle? If you can swap the <i>-ing</i> phrase for <i>it</i>, it is a gerund: <i>Swimming is fun</i> becomes <i>It is fun</i>.`,
+ `After a preposition, use <i>-ing</i>: <i>at swimming</i>, never <i>at swim</i>.`,
+ `A possessive before a gerund is formal (<i>his leaving</i>); an object form is casual (<i>him leaving</i>).`
+],
+builds:[
+ {lead:'',tail:' is fun.',st:[
+  [`Start with the head.`,[['swimming',2]]],
+  [`Add a prepositional phrase.`,[['swimming',2],['in the ocean',3]]],
+  [`Add a doer.`,[['Tom\u2019s',0],['swimming',2],['in the ocean',3]]]
+ ]},
+ {lead:'Tom regrets ',tail:'.',st:[
+  [`Start with the head.`,[['leaving',2]]],
+  [`Add negation.`,[['not',1],['leaving',2]]],
+  [`Add an adverb.`,[['not',1],['leaving',2],['earlier',3]]],
+  [`Switch to a perfect gerund.`,[['not',1],['having left',2],['earlier',3]]]
+ ]}
+],
+spots:[
+ [`[[*Swimming* in the ocean]] is fun.`,`Click the gerund phrase.`],
+ [`I enjoy [[*reading* mystery novels]].`,`Click the gerund phrase.`],
+ [`She is good at [[*solving* puzzles quickly]].`,`Click the gerund phrase.`],
+ [`[[Maya\u2019s *singing*]] made us smile.`,`Click the gerund phrase.`]
+],
+quiz:[
+ [`A gerund phrase functions as a ___.`,['noun','adjective','adverb','verb'],0,`Always a noun.`],
+ [`In <i>Swimming in the ocean is fun</i>, what is the gerund phrase?`,['Swimming in the ocean','in the ocean','is fun','Swimming'],0,`The head plus its modifier.`],
+ [`Which sentence has a gerund phrase?`,['Walking home, I saw Tom.','I love walking home.','The man walking home waved.','She stood there, walking.'],1,`You can replace it with <i>it</i>: <i>I love it.</i>`],
+ [`Which is correct?`,['good at cook','good at cooking','good at to cook','good at cooks'],1,`A gerund follows a preposition.`],
+ [`What is the head of <i>Maya\u2019s not practicing every day</i>?`,['Maya\u2019s','not','practicing','every day'],2,`The <i>-ing</i> word is the head.`],
+ [`In <i>Maya\u2019s singing</i>, <i>Maya\u2019s</i> is the ___.`,['possessive doer','head','object','adverb'],0,`It tells who sings.`],
+ [`Which is a perfect gerund?`,['having forgotten','forgetting','to forget','forgotten'],0,`<i>Having</i> + V3.`],
+ [`In <i>My hobby is painting landscapes</i>, the gerund phrase is a ___.`,['subject complement','subject','object','adverb'],0,`It follows the linking verb <i>is</i>.`]
+]});
+
+DATA.push({
+id:'part',short:'Participial',name:'Participial Phrase',abbr:'PartP',
+fn:`Acts as an adjective, describing a nearby noun or pronoun.`,
+slots:[
+ ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','softly, fully']]],
+ ['Head participle','head',[['Present: <i>verb</i>-ing','walking, holding'],['Past: V3','exhausted, written'],['Perfect: <i>having</i> + V3','having finished'],['Perfect passive: <i>having been</i> + V3','having been warned']]],
+ ['Objects / modifiers','opt',[['Direct / indirect object','a heavy suitcase'],['Adverb','slowly, loudly'],['Prepositional phrase','through the park'],['Subject complement','confident']]]
+],
+anat:{pre:'',parts:[['Having finished',1],['her presentation',2]],post:', Priya answered questions.'},
+sits:[
+ [`At the start of the sentence`,`with a comma: <i>Walking down the street, I saw a dog.</i>`],
+ [`Right after the noun`,`<i>The man holding a heavy suitcase waved.</i>`],
+ [`At the end`,`after a comma: <i>Priya answered questions, smiling warmly.</i>`],
+ [`A single participle before a noun`,`<i>a broken window</i>`]
+],
+ex:[
+ [`<b class="hl">Having finished her presentation</b>, Priya answered questions.`,`perfect`],
+ [`<b class="hl">Walking down the street</b>, I saw a dog.`,`present`],
+ [`<b class="hl">Exhausted from the trip</b>, they slept.`,`past (V3)`],
+ [`The man <b class="hl">holding a heavy suitcase</b> waved.`,`after the noun`],
+ [`<b class="hl">Having been warned about the traffic</b>, we left early.`,`perfect passive`],
+ [`The letter <b class="hl">written in pencil</b> was hard to read.`,`past participle after a noun`],
+ [`<b class="hl">Not knowing the way</b>, she asked for help.`,`negation inside`],
+ [`Priya answered questions, <b class="hl">smiling warmly</b>.`,`at the end`]
+],
+tips:[
+ `The doer of the participle must be the subject right after the comma: <i>Walking down the street, I saw a dog</i> means I was walking.`,
+ `Dangling participle: <i>Walking down the street, a dog barked at me</i> seems to say the dog was walking.`,
+ `A past participle is passive in meaning: <i>exhausted</i> means <i>made tired</i>.`
+],
+builds:[
+ {lead:'',tail:', I saw a dog.',st:[
+  [`Start with the head.`,[['walking',1]]],
+  [`Add a prepositional phrase.`,[['walking',1],['down the street',2]]],
+  [`Add an adverb.`,[['slowly',0],['walking',1],['down the street',2]]]
+ ]},
+ {lead:'',tail:', we left early.',st:[
+  [`Start with a past participle.`,[['warned',1]]],
+  [`Add a prepositional phrase.`,[['warned',1],['about the traffic',2]]],
+  [`Switch to a perfect passive.`,[['having been warned',1],['about the traffic',2]]]
+ ]}
+],
+spots:[
+ [`[[*Walking* down the street]], I saw a dog.`,`Click the participial phrase.`],
+ [`The man [[*holding* a heavy suitcase]] waved.`,`Click the participial phrase.`],
+ [`[[*Exhausted* from the trip]], they slept.`,`Click the participial phrase.`],
+ [`[[*Having* *been* *warned* about the traffic]], we left early.`,`Click the participial phrase.`]
+],
+quiz:[
+ [`A participial phrase works as a(n) ___.`,['adjective','noun','adverb','verb'],0,`It describes a noun or pronoun.`],
+ [`Which phrase uses a past participle?`,['Walking home','Exhausted from the trip','To win the race','Having left'],1,`<i>Exhausted</i> is V3.`],
+ [`In <i>The boy swimming in the lake is Tom</i>, <i>swimming in the lake</i> is a ___.`,['gerund phrase','participial phrase','infinitive phrase','appositive'],1,`It describes <i>boy</i>.`],
+ [`A participial phrase at the start of a sentence needs ___.`,['a comma after it','no punctuation','a semicolon','a dash'],0,`Set it off with a comma.`],
+ [`What is wrong with <i>Walking down the street, a dog barked at me</i>?`,['Nothing','The phrase seems to describe the dog','A comma is missing','Wrong tense'],1,`It is a dangling participle.`],
+ [`Which is a perfect passive participle?`,['having been warned','warning','warned','being warned'],0,`<i>Having been</i> + V3.`],
+ [`In <i>Not knowing the way, she asked for help</i>, <i>Not</i> is in the ___ slot.`,['negation / adverb','head','objects / modifiers','determiner'],0,`It sits before the head participle.`],
+ [`Which sentence has a participial phrase after a noun?`,['The letter written in pencil was hard to read.','Writing is fun.','I want to write.','She writes daily.'],0,`<i>Written in pencil</i> describes <i>letter</i>.`]
+]});
+
+DATA.push({
+id:'inf',short:'Infinitive',name:'Infinitive Phrase',abbr:'InfP',
+fn:`Acts as a noun, an adjective, or an adverb.`,
+slots:[
+ ['Subject marker','opt',[['<i>for</i> + noun / pronoun','for her, for the team']]],
+ ['Negation / adverb','opt',[['not / never','not, never']]],
+ ['Head infinitive','head',[['<i>to</i> + base verb','to learn, to go'],['<i>to</i> + (adverb) + V','to easily forget'],['Perfect / passive','to have + V3, to be + V3']]],
+ ['Objects / modifiers','opt',[['Direct / indirect object','the new rules'],['Adverb','quickly'],['Prepositional phrase','on time']]]
+],
+anat:{pre:'It is important',parts:[['for her',0],['not',1],['to forget',2],['the rules',3]],post:'.'},
+sits:[
+ [`Where a noun can go`,`subject, object, or complement: <i>To learn English takes time. I want to learn English. My goal is to win.</i>`],
+ [`After a noun`,`adjective job: <i>She has a chance to win.</i>`],
+ [`After a verb`,`adverb job, usually purpose: <i>She came to help me.</i>`],
+ [`After <i>it is</i> + adjective`,`<i>It is important to rest.</i>`]
+],
+ex:[
+ [`I want <b class="hl">to learn English</b>.`,`noun: object`],
+ [`<b class="hl">To learn English</b> takes time.`,`noun: subject`],
+ [`My goal is <b class="hl">to win the race</b>.`,`noun: complement`],
+ [`She has a chance <b class="hl">to win</b>.`,`adjective: which chance`],
+ [`She came <b class="hl">to help me</b>.`,`adverb: why she came`],
+ [`It is important <b class="hl">for her not to forget the rules</b>.`,`with a doer and negation`],
+ [`He seems <b class="hl">to have forgotten</b> the way.`,`perfect infinitive`],
+ [`She hopes <b class="hl">to be chosen</b> for the team.`,`passive infinitive`]
+],
+tips:[
+ `An infinitive is <i>to</i> + base verb. <i>To school</i> is a prepositional phrase, not an infinitive.`,
+ `<i>For her</i> in <i>for her to go</i> names the doer of the action.`,
+ `<i>To easily forget</i> (a split infinitive) is accepted in modern English.`
+],
+builds:[
+ {lead:'It is important ',tail:'.',st:[
+  [`Start with the head.`,[['to learn',2]]],
+  [`Add an object.`,[['to learn',2],['the rules',3]]],
+  [`Add a doer.`,[['for her',0],['to learn',2],['the rules',3]]],
+  [`Add negation.`,[['for her',0],['not',1],['to forget',2],['the rules',3]]]
+ ]},
+ {lead:'She came ',tail:'.',st:[
+  [`Start with the head.`,[['to help',2]]],
+  [`Add an object.`,[['to help',2],['me',3]]],
+  [`Add an adverb.`,[['to help',2],['me',3],['quickly',3]]]
+ ]}
+],
+spots:[
+ [`I want [[*to learn* English]].`,`Click the infinitive phrase.`],
+ [`[[*To learn* English]] takes time.`,`Click the infinitive phrase.`],
+ [`She has a chance [[*to win*]].`,`Click the infinitive phrase.`],
+ [`It is important [[for her not *to forget* the rules]].`,`Click the infinitive phrase.`]
+],
+quiz:[
+ [`An infinitive phrase can work as ___.`,['only a noun','a noun, an adjective, or an adverb','only a verb','only an adverb'],1,`It is flexible.`],
+ [`Which is an infinitive?`,['to swim','to school','to the park','to them'],0,`<i>To</i> + base verb.`],
+ [`In <i>She came to help me</i>, the infinitive phrase works as an ___.`,['adverb (purpose)','adjective','subject','object'],0,`It tells why she came.`],
+ [`In <i>She has a chance to win</i>, the infinitive phrase works as an ___.`,['adverb','adjective','subject','object'],1,`It tells which chance.`],
+ [`In <i>for her to go</i>, <i>for her</i> names ___.`,['the doer','the object','the place','the time'],0,`It is the subject marker.`],
+ [`Which is a perfect infinitive?`,['to have gone','to going','to be gone','to go'],0,`<i>To have</i> + V3.`],
+ [`Which is a passive infinitive?`,['to be chosen','to choose','to have chosen','choosing'],0,`<i>To be</i> + V3.`],
+ [`What is the head of <i>for her not to forget the rules</i>?`,['for her','not','to forget','the rules'],2,`<i>To forget</i> is the infinitive.`]
+]});
+
+DATA.push({
+id:'app',short:'Appositive',name:'Appositive Phrase',abbr:'AppP',
+fn:`Renames or explains a noun sitting right beside it.`,
+slots:[
+ ['Anchor noun','req',[['The noun being renamed','My brother']]],
+ ['Appositive (noun phrase)','head',[['A noun or full noun phrase','a talented artist']]]
+],
+anat:{pre:'',parts:[['My brother,',0],['a talented artist,',1]],post:' painted this.'},
+sits:[
+ [`Right after the noun it renames`,`the most common spot: <i>My brother, a talented artist, painted this.</i>`],
+ [`Before the noun`,`flipped, at the start: <i>A talented artist, my brother painted this.</i>`],
+ [`With no commas`,`when it tells which one: <i>My brother Tom painted this.</i>`],
+ [`At the end of a sentence`,`<i>We visited Paris, the capital of France.</i>`]
+],
+ex:[
+ [`My brother, <b class="hl">a talented artist</b>, painted this.`,`extra information, so commas`],
+ [`<b class="hl">A talented artist</b>, my brother painted this.`,`flipped to the front`],
+ [`My brother <b class="hl">Tom</b> painted this.`,`tells which brother, so no commas`],
+ [`We visited Paris, <b class="hl">the capital of France</b>.`,`at the end`],
+ [`Maya, <b class="hl">my best friend since school</b>, moved to Texas.`,`longer appositive`],
+ [`The poet <b class="hl">Rumi</b> wrote about love.`,`no commas: which poet`],
+ [`Mr. Lee, <b class="hl">our new principal</b>, will speak.`,`commas around it`],
+ [`I love my dog, <b class="hl">a golden retriever named Buddy</b>.`,`full noun phrase`]
+],
+tips:[
+ `Comma test: if the sentence still makes clear who or what you mean without it, use commas. If it tells which one, use none.`,
+ `An appositive is a noun phrase, not a clause. It has no subject-verb pair.`,
+ `The anchor noun is not part of the appositive. It is the noun being renamed.`
+],
+builds:[
+ {lead:'',tail:' painted this.',st:[
+  [`Start with the anchor noun.`,[['My brother',0]]],
+  [`Add an appositive.`,[['My brother,',0],['an artist,',1]]],
+  [`Add describing words.`,[['My brother,',0],['a talented artist,',1]]],
+  [`Add a post-modifier.`,[['My brother,',0],['a talented young artist from Texas,',1]]]
+ ]},
+ {lead:'We visited ',tail:'.',st:[
+  [`Start with the anchor noun.`,[['Paris',0]]],
+  [`Add an appositive.`,[['Paris,',0],['the capital',1]]],
+  [`Add a post-modifier.`,[['Paris,',0],['the capital of France',1]]],
+  [`Add describing words.`,[['Paris,',0],['the beautiful capital of France',1]]]
+ ]}
+],
+spots:[
+ [`My brother, [[a talented *artist*]], painted this.`,`Click the appositive phrase.`],
+ [`[[A talented *artist*]], my brother painted this.`,`Click the appositive phrase.`],
+ [`We visited Paris, [[the *capital* of France]].`,`Click the appositive phrase.`],
+ [`My brother [[*Tom*]] painted this.`,`Click the appositive phrase.`]
+],
+quiz:[
+ [`An appositive phrase is ___.`,['a noun phrase that renames a nearby noun','a clause with a subject and verb','a verb phrase','an adverb phrase'],0,`It renames or explains.`],
+ [`Which sentence uses commas correctly?`,['My brother, a talented artist, painted this.','My brother a talented artist painted this.','My brother, a talented artist painted this.','My brother a talented artist, painted this.'],0,`Commas go on both sides of an extra-information appositive.`],
+ [`Why are there no commas in <i>My brother Tom painted this</i>?`,['It tells which brother','It is a clause','It is at the end','It is a verb'],0,`It is essential information.`],
+ [`In <i>A talented artist, my brother painted this</i>, the appositive is ___.`,['A talented artist','my brother','painted this','my brother painted'],0,`The appositive comes first.`],
+ [`Does an appositive have a subject-verb pair?`,['No, it is a noun phrase','Yes, always','Only at the end','Only with commas'],0,`It is not a clause.`],
+ [`Which sentence has an appositive?`,['Maya, my best friend, moved.','Maya moved quickly.','Maya was moving.','Maya moved to Texas.'],0,`<i>My best friend</i> renames <i>Maya</i>.`],
+ [`What is the head of <i>a talented young artist from Texas</i>?`,['talented','young','artist','Texas'],2,`<i>Artist</i> is the head noun.`],
+ [`Where does an appositive usually sit?`,['Right beside the noun it renames','At the start of every sentence','Before the verb always','After the object always'],0,`Next to the noun it renames.`]
+]});
+
+DATA.push({
+id:'abs',short:'Absolute',name:'Absolute Phrase',abbr:'AbsP',
+fn:`Brings its own subject and modifies the whole sentence, not just one word.`,
+slots:[
+ ['Optional linker','opt',[['<i>with</i> / <i>without</i>','with, without']]],
+ ['Own subject','req',[['Noun / pronoun','her homework, the weather']]],
+ ['Predicate element','head',[['Participle (-ing / V3)','finished, setting'],['Adjective','warm'],['Prepositional phrase','in hand']]],
+ ['Modifiers','opt',[['Adverb','completely'],['Prepositional phrase','in the west']]]
+],
+anat:{pre:'',parts:[['With',0],['the sun',1],['setting',2],['in the west',3]],post:', we packed up.'},
+sits:[
+ [`At the start of the sentence`,`with a comma: <i>Her homework finished, she went outside.</i>`],
+ [`At the end`,`after a comma: <i>She waited, her hands in her pockets.</i>`],
+ [`In the middle`,`set off by commas: <i>The team, its coach nodding, left.</i>`],
+ [`With a linker`,`<i>With the sun setting in the west, we packed up.</i>`]
+],
+ex:[
+ [`<b class="hl">Her homework finished</b>, she went outside.`,`participle`],
+ [`<b class="hl">With the sun setting in the west</b>, we packed up.`,`with a linker`],
+ [`<b class="hl">The weather warm</b>, we ate on the porch.`,`adjective`],
+ [`She waited, <b class="hl">her hands in her pockets</b>.`,`prepositional phrase, at the end`],
+ [`<b class="hl">Weather permitting</b>, we will leave at noon.`,`a set expression`],
+ [`He stood at the door, <b class="hl">arms crossed</b>.`,`participle`],
+ [`<b class="hl">The game over</b>, the fans went home.`,`adverb as the predicate element`],
+ [`<b class="hl">With his bag packed</b>, Sam left for the airport.`,`with a linker`]
+],
+tips:[
+ `Test: it has its own subject (<i>her homework</i>) but no finite verb (<i>finished</i> is only a participle), so it is a phrase, not a clause.`,
+ `Its subject is different from the main subject, so it is not a dangling participle: <i>her homework</i> vs <i>she</i>.`,
+ `Do not confuse it with a participial phrase: <i>Finishing her homework, she went outside</i> has the same doer as the main clause.`
+],
+builds:[
+ {lead:'',tail:', she went outside.',st:[
+  [`Start with the own subject and predicate element.`,[['her homework',1],['finished',2]]],
+  [`Add a modifier.`,[['her homework',1],['completely',3],['finished',2]]],
+  [`Add a linker.`,[['with',0],['her homework',1],['completely',3],['finished',2]]]
+ ]},
+ {lead:'',tail:', we packed up.',st:[
+  [`Start with the own subject and predicate element.`,[['the sun',1],['setting',2]]],
+  [`Add a modifier.`,[['the sun',1],['setting',2],['in the west',3]]],
+  [`Add a linker.`,[['with',0],['the sun',1],['setting',2],['in the west',3]]]
+ ]}
+],
+spots:[
+ [`[[Her homework *finished*]], she went outside.`,`Click the absolute phrase.`],
+ [`[[With the sun *setting* in the west]], we packed up.`,`Click the absolute phrase.`],
+ [`She waited, [[her hands *in* her pockets]].`,`Click the absolute phrase.`],
+ [`[[The weather *warm*]], we ate on the porch.`,`Click the absolute phrase.`]
+],
+quiz:[
+ [`What makes an absolute phrase special?`,['It has its own subject and modifies the whole sentence','It has a subject and a finite verb','It renames a noun','It is always at the end'],0,`That is the key idea.`],
+ [`Which sentence has an absolute phrase?`,['The weather warm, we ate outside.','Walking home, I saw Tom.','I want to eat outside.','We ate, and then we left.'],0,`<i>The weather warm</i> has its own subject.`],
+ [`Why is an absolute phrase not a clause?`,['It has no finite verb','It has no subject','It has no head','It is too long'],0,`<i>Finished</i> is a participle, not a finite verb.`],
+ [`In <i>The weather warm</i>, the predicate element is ___.`,['The','weather','warm','None'],2,`The adjective <i>warm</i> is the head.`],
+ [`Which can start an absolute phrase?`,['with','because','although','since'],0,`<i>With</i> and <i>without</i> are the linkers.`],
+ [`In <i>She waited, her hands in her pockets</i>, where is the absolute phrase?`,['At the end, after a comma','At the start','In the middle','There is none'],0,`It follows the main clause.`],
+ [`In <i>Walking home, I saw Tom</i>, is <i>Walking home</i> an absolute phrase?`,['No, its doer is the subject <i>I</i>','Yes','Yes, because of the comma','Only if it comes last'],0,`It is a participial phrase.`],
+ [`What does an absolute phrase modify?`,['The entire sentence','Only the subject','Only the verb','Only an adjective'],0,`It sets the scene for the whole sentence.`]
+]});
+
+
+(function(){
+var typesEl=document.getElementById('dd-types'), panel=document.getElementById('dd-panel');
+var SUBS=[['explain','Explanation'],['lab','Sentence lab'],['quiz','Quiz']];
+var cur={t:0,s:'explain'}, QS={}, BS={}, SP={};
+function slotCls(d,i){var k=d.slots[i][1];return k==='head'?'sh':k==='req'?'sr':'s'+(i%4);}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function strip(h){return h.replace(/<[^>]+>/g,'');}
+
+function treeHtml(d){
+  var h='<div class="tree"><div class="troot">'+d.name+' ('+d.abbr+')</div><div class="tstem"></div><div class="tcols" style="--n:'+d.slots.length+'">';
+  d.slots.forEach(function(s,i){
+    var k=s[1], lab=k==='head'?'required · head':k==='req'?'required':'optional';
+    h+='<div class="tcol k-'+k+'"><div class="thead '+slotCls(d,i)+'">'+s[0]+'<small>'+lab+'</small></div><ul>';
+    s[2].forEach(function(it){h+='<li><b>'+it[0]+'</b><i>'+it[1]+'</i></li>';});
+    h+='</ul></div>';
+  });
+  return h+'</div><div class="dd-legend"><span><i class="sw h"></i>head (the core word)</span><span><i class="sw r"></i>required, not the head</span><span><i class="sw o"></i>optional</span></div></div>';
+}
+function anatHtml(d){
+  var a=d.anat, h='<p class="anat">'+(a.pre?esc(a.pre)+' ':'');
+  a.parts.forEach(function(p){
+    h+='<span class="ap"><span class="aw '+slotCls(d,p[1])+'">'+esc(p[0])+'</span><span class="al">'+strip(d.slots[p[1]][0])+'</span></span> ';
+  });
+  return h+esc(a.post)+'</p>';
+}
+function explain(d){
+  var h='<h3>The diagram</h3>'+treeHtml(d);
+  h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
+  h+='<h3>Where it sits</h3><div>';
+  d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
+  h+='</div><h3>Examples</h3><ol class="exl">';
+  d.ex.forEach(function(e){h+='<li><span class="s">'+e[0]+'</span><span class="nt">'+e[1]+'</span></li>';});
+  h+='</ol><h3>Watch out</h3><ul class="dd-tips">';
+  d.tips.forEach(function(t){h+='<li>'+t+'</li>';});
+  h+='</ul><div class="gor"><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  return h;
+}
+
+/* builder */
+function bstate(d){return BS[d.id]||(BS[d.id]={b:0,st:0});}
+function builder(d){
+  var s=bstate(d), b=d.builds[s.b], st=b.st[s.st], parts=st[1];
+  var h='<h3>Build it up</h3><p class="dd-fn" style="margin-top:-4px">Add one slot at a time and watch the phrase grow. The colors match the diagram.</p>';
+  if(d.builds.length>1){h+='<div class="bsel">';d.builds.forEach(function(_,i){h+='<button data-act="bsel" data-b="'+i+'" aria-pressed="'+(i===s.b)+'">Example '+(i+1)+'</button>';});h+='</div>';}
+  var phrase='', seen={};
+  parts.forEach(function(p,i){
+    var t=p[0]; if(!b.lead && i===0) t=cap(t);
+    phrase+='<span class="ap"><span class="aw '+slotCls(d,p[1])+'">'+esc(t)+'</span><span class="al">'+strip(d.slots[p[1]][0])+'</span></span> ';
+  });
+  h+='<div class="bbox"><div class="bcap">Step '+(s.st+1)+' of '+b.st.length+': '+st[0]+'</div><div class="bsent">'+esc(b.lead?cap(b.lead):'')+'<span class="bp">'+phrase.trim()+'</span>'+esc(b.tail)+'</div>';
+  h+='<div class="bnav"><button class="dd-btn alt" data-act="bprev"'+(s.st===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><span class="dots">';
+  b.st.forEach(function(_,i){h+='<span'+(i<=s.st?' class="on"':'')+'></span>';});
+  h+='</span><button class="dd-btn" data-act="bnext"'+(s.st===b.st.length-1?' disabled style="opacity:.45"':'')+'>Add a slot &rarr;</button></div></div>';
+  return h;
+}
+
+/* spot */
+var PUNCT=/^[\(\"\u201c\u2018]+|[.,;:!?\)\"\u201d\u2019]+$/g;
+function parseSpot(str){
+  var segs=str.split(/(\[\[|\]\])/), inside=false, items=[], heads=[];
+  segs.forEach(function(sg){
+    if(sg==='[['){inside=true;return;} if(sg===']]'){inside=false;return;}
+    sg.split(/\s+/).filter(Boolean).forEach(function(w){
+      var hd=w.indexOf('*')>-1; w=w.replace(/\*/g,'');
+      var pre=(w.match(/^[\(\"\u201c\u2018]+/)||[''])[0], post=(w.match(/[.,;:!?\)\"\u201d]+$/)||[''])[0];
+      var core=w.slice(pre.length,w.length-post.length);
+      if(!core){items.push({txt:w,tok:false,punct:true});return;}
+      items.push({pre:pre,core:core,post:post,tok:true,tgt:inside,head:hd&&inside});
+    });
+  });
+  return items;
+}
+function spotHtml(d,k){
+  var sp=d.spots[k], items=parseSpot(sp[0]), n=0, h='<div class="spot" id="sp-'+d.id+'-'+k+'"><p class="ask"><span class="sn">'+(k+1)+'</span>'+sp[1]+'</p><div class="stext">';
+  items.forEach(function(it,i){
+    var sep=(i>0&&!(it.punct))?' ':'';
+    if(!it.tok){h+=esc(it.txt);return;}
+    h+=sep+esc(it.pre)+'<span class="tk" data-act="tok" data-i="'+i+'">'+esc(it.core)+'</span>'+esc(it.post);
+  });
+  h+='</div><div class="row"><button class="dd-btn" data-act="chk" data-k="'+k+'">Check</button><button class="dd-btn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="dd-btn alt" data-act="rst" data-k="'+k+'">Reset</button><span class="msg"></span></div></div>';
+  return h;
+}
+function lab(d){
+  var h=builder(d)+'<h3>Spot the phrase</h3><p class="dd-fn" style="margin-top:-4px">Click every word of the phrase, then press Check.</p>';
+  d.spots.forEach(function(_,k){h+=spotHtml(d,k);});
+  return h+'<div class="gor"><button data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+}
+
+/* quiz */
+function quiz(d){
+  var A=QS[d.id]||(QS[d.id]=[]), done=0, right=0;
+  d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
+  var h='<div class="qscore"><b>'+right+' / '+d.quiz.length+'</b><span>'+(done<d.quiz.length?done+' answered. Pick an answer for each question.':(right===d.quiz.length?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="dd-btn alt" data-act="retake" style="margin-left:auto">Retake</button>':'')+'</div>';
+  d.quiz.forEach(function(q,i){
+    var a=A[i];
+    h+='<div class="q"><p class="qq"><span class="qn">'+(i+1)+'</span>'+q[0]+'</p><div class="opts">';
+    q[1].forEach(function(o,j){
+      var c=''; if(a!==undefined){c=j===q[2]?'ok':(j===a?'no':'');}
+      h+='<button class="'+c+'" data-act="ans" data-q="'+i+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';
+    });
+    h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===q[2]?'Correct. ':'Not quite. ')+q[3]+'</p>':'')+'</div>';
+  });
+  return h;
+}
+
+function render(keepScroll){
+  var y=window.scrollY, d=DATA[cur.t];
+  typesEl.innerHTML=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
+  var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
+  var h='<h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><p class="dd-fn">'+d.fn+'</p><div class="dd-sub" role="tablist">';
+  SUBS.forEach(function(s){h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
+  h+='</div>'+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  var p=DATA[cur.t-1], n=DATA[cur.t+1];
+  h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
+  panel.innerHTML=h;
+  if(keepScroll)window.scrollTo(0,y);
+  try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?'':'/'+cur.s));}catch(e){}
+}
+function route(){
+  var m=(location.hash||'').replace('#','').split('/'), i=0;
+  DATA.forEach(function(x,k){if(x.id===m[0])i=k;});
+  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain';
+}
+function spotCheck(d,k,reveal){
+  var box=document.getElementById('sp-'+d.id+'-'+k), items=parseSpot(d.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
+  var ti=0, miss=0, bad=0, good=0, total=0, heads=[];
+  items.forEach(function(it,i){ if(!it.tok)return; var el=toks[ti++]; if(it.tgt)total++;
+    var on=el.classList.contains('on')||el.classList.contains('ok')||el.classList.contains('bad');
+    if(reveal){on=!!it.tgt;}
+    el.classList.remove('on','ok','bad','miss','hd');
+    if(it.tgt&&on){el.classList.add('ok');good++;}
+    else if(it.tgt&&!on){el.classList.add('miss');miss++;}
+    else if(!it.tgt&&on){el.classList.add('bad');bad++;}
+    if(it.head)heads.push(it.core);
+    if(it.head&&(it.tgt)&&(reveal||(on)))el.classList.add('hd');
+  });
+  if(reveal){msg.className='msg g';msg.textContent='Phrase shown. Head: '+heads.join(' ')+'.';return;}
+  if(!miss&&!bad){msg.className='msg g';msg.textContent='Correct! The head is "'+heads.join(' ')+'".';}
+  else{msg.className='msg b';msg.textContent='Not quite. '+(miss?miss+' word'+(miss>1?'s':'')+' missing. ':'')+(bad?bad+' extra word'+(bad>1?'s':'')+' picked. ':'')+'Fix your picks and check again.';}
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t)return; var a=t.getAttribute('data-act'), d=DATA[cur.t];
+  if(a==='type'){e.preventDefault();cur.t=+t.getAttribute('data-i');cur.s='explain';render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='sub'){cur.s=t.getAttribute('data-s');render(false);}
+  else if(a==='bsel'){var s=bstate(d);s.b=+t.getAttribute('data-b');s.st=0;render(true);}
+  else if(a==='bnext'){var s2=bstate(d);if(s2.st<d.builds[s2.b].st.length-1)s2.st++;render(true);}
+  else if(a==='bprev'){var s3=bstate(d);if(s3.st>0)s3.st--;render(true);}
+  else if(a==='tok'){var sel=t.classList.contains('on')||t.classList.contains('ok')||t.classList.contains('bad');t.classList.remove('on','ok','bad','miss','hd');if(!sel)t.classList.add('on');var m=t.closest('.spot').querySelector('.msg');m.textContent='';}
+  else if(a==='chk'){spotCheck(d,+t.getAttribute('data-k'),false);}
+  else if(a==='rev'){spotCheck(d,+t.getAttribute('data-k'),true);}
+  else if(a==='rst'){var bx=t.closest('.spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
+  else if(a==='ans'){var A=QS[d.id]||(QS[d.id]=[]);var qi=+t.getAttribute('data-q');if(A[qi]===undefined){A[qi]=+t.getAttribute('data-o');render(true);}}
+  else if(a==='retake'){QS[d.id]=[];render(true);}
+});
+window.addEventListener('hashchange',function(){route();render(false);});
+route();render(false);
+})();
+
+</script>
+<script>(function(){var s=document.querySelector('.site');function h(){document.documentElement.style.setProperty('--hh',(s?s.offsetHeight:58)+'px');}h();window.addEventListener('resize',h);})();</script>
+<script>(function(){var a=document.querySelector('header nav a[aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){var n=a.parentNode;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-4;}})();</script>
+</body>
+</html>
