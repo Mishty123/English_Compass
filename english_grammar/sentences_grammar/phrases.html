@@ -333,6 +333,19 @@ td b.hd{color:var(--c2)}
 .pc .ch small{font-size:.8em;color:var(--muted)}
 .pc .pwh{margin:0 0 10px;font-size:.95rem}
 .pc .pwh b{color:var(--c2)}
+#phrase-vs-clause,#types{border-bottom:0;padding-bottom:0}
+.pcv{border-top:6px solid var(--teal);padding-top:14px;transition:transform .15s,box-shadow .15s}
+.pcv2{border-top-color:var(--c2)}
+.pcv h3{font-size:1.3rem}
+.pcards{counter-reset:pc}
+.pcards .card.pc{counter-increment:pc;position:relative;border-top:6px solid var(--teal);padding-top:14px;transition:transform .15s,box-shadow .15s}
+.pc::before{content:counter(pc);position:absolute;top:6px;right:16px;font-family:var(--script);font-size:2.6rem;line-height:1;color:var(--c2);opacity:.3;pointer-events:none}
+.pc .plab{margin-bottom:4px}
+.pc .chips{background:var(--bg);border-radius:10px;padding:10px;margin-bottom:12px}
+.pc .ch{background:var(--card)}
+.pc .ch.hd{background:color-mix(in srgb,var(--c2) 16%,var(--card))}
+.pc .pexs{background:var(--ochre-soft);border:0;border-radius:10px;padding:10px 12px}
+.pcards .card:hover,.pcv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,76,83,.10)}
 </style>
 </head>
 <body class="pg">
@@ -354,8 +367,8 @@ td b.hd{color:var(--c2)}
 
 <h2 id="phrase-vs-clause">Phrase vs. Clause</h2>
 <div class="grid2">
-  <div class="card"><h3><b class="t t1">Phrase</b></h3><p>No subject-verb pair. Acts as a single part of speech (noun, verb, adjective, or adverb).</p><p><b>Example:</b> <em class="ex">Running down the street</em></p></div>
-  <div class="card"><h3><b class="t t2">Clause</b></h3><p>Has a subject <em>and</em> a verb together. May be independent (stands alone) or dependent (cannot stand alone).</p><p><b>Example:</b> <em class="ex">&hellip;because he was running down the street</em></p></div>
+  <div class="card pcv pcv1"><h3><b class="t t1">Phrase</b></h3><p>No subject-verb pair. Acts as a single part of speech (noun, verb, adjective, or adverb).</p><p><b>Example:</b> <em class="ex">Running down the street</em></p></div>
+  <div class="card pcv pcv2"><h3><b class="t t2">Clause</b></h3><p>Has a subject <em>and</em> a verb together. May be independent (stands alone) or dependent (cannot stand alone).</p><p><b>Example:</b> <em class="ex">&hellip;because he was running down the street</em></p></div>
 </div>
 
 <h2 id="types">Types of Phrases</h2>
