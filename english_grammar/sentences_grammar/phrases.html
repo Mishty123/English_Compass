@@ -347,14 +347,15 @@ td b.hd{color:var(--c2)}
 .pc .pexs{background:var(--ochre-soft);border:0;border-radius:10px;padding:10px 12px}
 .pcards .card:hover,.pcv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,76,83,.10)}
 .vsb{--edge:#6f6049;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--edge);border-radius:10px;overflow:hidden;margin:14px 0}
-.vsb-in{display:grid;grid-template-columns:1fr 64px 1fr}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;border:0}
+.vsb-in{display:grid;grid-template-columns:1fr 84px 1fr}
 .vsb-side{padding:16px 20px}
 .vsb-side h3{font-size:1.3rem;margin:0 0 4px}
 .vsb-mid{margin:16px 0;position:relative}.vsb-mid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
-.vsb-mid span{z-index:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);padding:6px 0;font-family:var(--script);font-size:1.9rem;line-height:1;color:var(--ochre)}
+.vsb-mid span{z-index:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--teal);border:4px solid var(--card);box-shadow:0 0 0 2px var(--edge);font-family:var(--script);font-size:2.3rem;line-height:1;color:#fff;padding-bottom:4px}
 .vsb-check{background:var(--blue-soft);padding:10px 20px;border-top:1px solid var(--line)}
 .pcards .card.pc{border-top-color:#6f6049}
-@media(max-width:620px){.vsb-in{grid-template-columns:1fr}.vsb-mid{height:44px;margin:0}.vsb-mid::before{left:20px;right:20px;top:50%;bottom:auto;width:auto;height:1px}.vsb-mid span{padding:0 8px}}
+@media(max-width:620px){.vsb-in{grid-template-columns:1fr}.vsb-mid{height:44px;margin:0}.vsb-mid::before{left:20px;right:20px;top:50%;bottom:auto;width:auto;height:1px}.vsb-mid span{padding:0 0 4px}}
 </style>
 </head>
 <body class="pg">
@@ -373,14 +374,14 @@ td b.hd{color:var(--c2)}
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
 </div>
 
-<h2 id="phrase-vs-clause">Phrase vs. Clause</h2>
+<h2 id="phrase-vs-clause" class="sr">Phrase vs. Clause</h2>
 <div class="vsb">
   <div class="vsb-in">
     <div class="vsb-side"><h3><b class="t t1">Phrase</b></h3><p>No subject-verb pair. Acts as a single part of speech (noun, verb, adjective, or adverb).</p><p><b>Example:</b> <em class="ex">Running down the street</em></p></div>
     <div class="vsb-mid"><span>vs</span></div>
     <div class="vsb-side"><h3><b class="t t2">Clause</b></h3><p>Has a subject <em>and</em> a verb together. May be independent (stands alone) or dependent (cannot stand alone).</p><p><b>Example:</b> <em class="ex">&hellip;because he was running down the street</em></p></div>
   </div>
-  <div class="vsb-check"><mark class="lab">Quick check</mark> Does it have both a <b class="kw">subject</b> <em>and</em> a <b class="kw">verb</b> working together? If no, it&rsquo;s a phrase, not a clause.</div>
+  <div class="vsb-check"><mark class="lab">Quick check</mark> Look for a <b class="kw">subject</b> and its <b class="kw">verb</b> working together. Both there? It&rsquo;s a <b>clause</b>. Missing one or both? It&rsquo;s a <b>phrase</b>.</div>
 </div>
 <h2 id="types">Types of Phrases</h2>
 <p><em>ten functional categories</em></p>
