@@ -303,8 +303,25 @@ table.vt td:nth-child(4){font-style:italic}
 .dim-layout>.card{margin:0}
 .dim-intro .page-head{padding-top:4px}
 .dim-map{margin:14px 0 0}
-.dim-map a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(31,58,64,.08)}
-.dim-map img{display:block;width:100%;height:auto}
+.dm{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(31,58,64,.08);padding:12px 12px 14px;border-top:5px solid var(--teal)}
+.dm-top{background:var(--th);border-radius:10px;text-align:center;padding:8px 10px;font-size:.92rem;color:var(--teal)}
+.dm-top b{font-family:var(--display);font-weight:400}
+.dm-sc{font-family:var(--script);font-size:1.35rem;color:var(--teal);text-align:center;margin:8px 0 6px}
+.dm-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dm-col{border-radius:10px;border:1px solid var(--line);padding:8px 7px 10px;min-height:150px;text-align:center}
+.dm h4{font-family:var(--display);font-weight:400;font-size:.95rem;line-height:1.2;margin:0}
+.dm small{display:block;font-style:italic;font-size:.72rem;color:var(--muted);margin:2px 0 8px;line-height:1.25}
+.c-sub{background:var(--th)}.c-verb{background:var(--olive-soft)}.c-verb h4{color:var(--olive)}
+.c-obj{background:var(--ochre-soft)}.c-obj h4{color:var(--ochre)}.c-adv{background:var(--blue-soft)}.c-adv h4{color:var(--c2)}
+.dm-none{font-style:italic;font-size:.8rem;color:var(--muted);margin:22px 0 0}
+.dm-it{position:relative;display:block;text-decoration:none;color:var(--teal);background:#98d5de;border:2px solid var(--teal);border-radius:9px;padding:6px 6px 6px 26px;margin:0 0 6px;font-size:.84rem;line-height:1.25;transition:transform .15s,box-shadow .15s}
+.dm-it:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(31,58,64,.18)}
+.dm-it b{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:50%;background:var(--teal);color:#fff;font:700 .7rem/17px var(--serif);text-align:center}
+.dm-whole{margin-top:10px;background:#f1efea;border:1px solid var(--line);border-radius:10px;padding:8px 8px 6px;text-align:center}
+.dm-whole h4{color:#5a5650}
+.dm-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dm-row .dm-it{margin:0}
+@media(max-width:560px){.dm-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dim-map figcaption{font-style:italic;font-size:.9rem;color:var(--muted);margin-top:8px}
 @media(max-width:1000px){.dim-layout{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -326,7 +343,19 @@ table.vt td:nth-child(4){font-style:italic}
 <div class="dim-layout">
 <div class="dim-intro">
 
-<figure class="dim-map"><a href="img/dimensions-map.png" target="_blank" rel="noopener" aria-label="Open the map larger"><img src="img/dimensions-map.png" width="1900" height="985" alt="Chart of where each tool and clause sits in a sentence: Subject, Verb, Object or Complement, Adverbial and Whole sentence. The five Fundamental Dimensions are highlighted and numbered: 1 Voice and 2 Mood in the Verb column, 3 Conditionals in Adverbial and Whole sentence, 4 Word order in Whole sentence, 5 Reported speech in Object or Complement."></a><figcaption>The five Fundamental Dimensions are highlighted and numbered 1&ndash;5. Tap the picture to see it larger.</figcaption></figure>
+<figure class="dim-map" aria-label="Where the five Fundamental Dimensions sit in a sentence">
+<div class="dm">
+<div class="dm-top"><b>The five Fundamental Dimensions</b> <span>and where each one sits</span></div>
+<p class="dm-sc">each dimension finds its home &darr;</p>
+<div class="dm-cols">
+<div class="dm-col c-sub"><h4>Subject</h4><small>who or what it is about</small><p class="dm-none">none of the five</p></div>
+<div class="dm-col c-verb"><h4>Verb</h4><small>0&ndash;3 auxiliaries + main verb</small><a class="dm-it" href="#voice"><b>1</b>Voice (active / passive)</a><a class="dm-it" href="#mood"><b>2</b>Mood</a></div>
+<div class="dm-col c-obj"><h4>Object / Complement</h4><small>what the verb needs next</small><a class="dm-it" href="#reported-speech"><b>5</b>Reported speech</a></div>
+<div class="dm-col c-adv"><h4>Adverbial</h4><small>when, where, how, why</small><a class="dm-it" href="#conditionals"><b>3</b>Conditionals</a></div>
+</div>
+<div class="dm-whole"><h4>Whole sentence</h4><small>no single slot &mdash; these work on the full clause</small><div class="dm-row"><a class="dm-it" href="#conditionals"><b>3</b>Conditionals</a><a class="dm-it" href="#word-order"><b>4</b>Word order / inversion</a></div></div>
+</div>
+<figcaption>The five Fundamental Dimensions are numbered 1&ndash;5. Tap a box to jump to its card.</figcaption></figure>
 </div>
 <div class="card" id="voice"><p class="kicker">1 &middot; Fundamental Dimension</p><h3>Voice — Active & Passive</h3><p>Whether the subject performs the action (active) or receives it (passive), across all four aspects.</p><div class="tw"><table><thead><tr><th>Aspect</th><th>Active</th><th>Passive</th></tr></thead><tbody><tr><td><b>Simple</b></td><td>Subject + verb</td><td>Subject + is/was + V3</td></tr><tr><td><b>Progressive</b></td><td>Subject + is/was + V-ing</td><td>Subject + is/was + being + V3</td></tr><tr><td><b>Perfect</b></td><td>Subject + has/had + V3</td><td>Subject + has/had + been + V3</td></tr><tr><td><b>Perfect Continuous</b></td><td>Subject + has/had + been + V-ing</td><td>rarely used in modern English</td></tr></tbody></table></div><ul class="exs"><li><em class="ex">Mario tests his friends. → His friends are tested (by Mario).</em></li><li><em class="ex">Mario is testing his friends. → His friends are being tested.</em></li><li><em class="ex">Mario has tested his friends. → His friends have been tested.</em></li></ul><div class="rule"><b class="lab">Rule to know:</b> Passive voice shifts focus away from the doer. Only include “by + agent” when the doer genuinely matters to the meaning.</div></div>
 <div class="card" id="mood"><p class="kicker">2 &middot; Fundamental Dimension</p><h3>Mood — Indicative, Imperative, Subjunctive</h3><p>Whether a verb states fact, gives a command, or expresses a wish/demand/hypothetical that isn't yet real.</p><div class="tw"><table><thead><tr><th>Mood</th><th>Form</th></tr></thead><tbody><tr><td><b>Indicative</b></td><td>normal tense forms for statements and questions</td></tr><tr><td><b>Imperative</b></td><td>base verb, subject dropped</td></tr><tr><td><b>Subjunctive</b></td><td>fixed base-verb form, unaffected by subject or tense back-shift</td></tr></tbody></table></div><ul class="exs"><li><em class="ex">He experienced the magic. (indicative)</em></li><li><em class="ex">Take it. (imperative)</em></li><li><em class="ex">It's essential that he sit still. / I wish he were here. (subjunctive)</em></li></ul><div class="rule"><b class="lab">Rule to know:</b> The subjunctive never inflects for person or number, and cannot take progressive or perfect-continuous forms — “he sit” stays “sit” no matter the subject.</div></div>
