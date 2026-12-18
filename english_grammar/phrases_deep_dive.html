@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phrases Deep Dive · Sentences Grammar</title>
+<title>Phrases Deep Dive · English Grammar</title>
 <meta name="description" content="A deep dive into the ten phrase types: diagrams, what goes in each slot, where each sits, examples, a sentence lab and quizzes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,7 +298,8 @@ table.vt td:nth-child(4){font-style:italic}
 .imgcols>.col:first-child{border-right:0}
 .sfsvg{max-width:520px}
 
-/* in-page list: right side of the page heading */
+code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(--th);color:var(--teal);border-radius:6px;padding:0 .35em;font-size:.95em}
+.mistake .bad code,.mistake .ok code{background:rgba(0,0,0,.05);color:inherit}
 .page-head{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start;padding-bottom:20px}
 .page-head>*{grid-column:1}
 .page-head>.rule-line{display:none}
@@ -311,50 +312,6 @@ table.vt td:nth-child(4){font-style:italic}
 .page-head .toc a{display:block;background:none;border-radius:0;border-left:2px solid transparent;margin-left:-1px;padding:4px 12px;font-size:.92rem;line-height:1.35;color:var(--muted)}
 .page-head .toc a:hover{background:none;color:var(--teal);border-left-color:var(--c1)}
 @media(max-width:860px){.page-head{display:block}.page-head>.toc{margin:14px 0 0}.page-head>.rule-line{display:block}}
-td b.hd{color:var(--c2)}
-.card .tw{margin:8px 0 0}
-.card>h3{margin:0 0 2px}
-.card>h3+p.muted{margin:0 0 4px;font-size:.95rem}
-.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin:14px 0}
-.pcards .card{margin:0;padding:16px 20px}
-.pc h3{margin:0 0 2px;font-size:1.15rem}
-.pc .pfn{margin:0 0 10px;color:var(--muted);font-size:.95rem}
-.pc .plab{margin:0 0 6px;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.pc .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.pc .ch{font-size:.9rem;padding:3px 10px;border:1px dashed var(--line);border-radius:7px;color:var(--muted)}
-.pc .ch.req{border-style:solid}
-.pc .ch.hd{border:0;background:color-mix(in srgb,var(--c2) 14%,transparent);color:var(--c2);font-weight:700}
-.pc .pun{color:var(--muted);font-weight:700}
-.pc .pex{margin:0 0 10px;font-size:.98rem}
-.pc .pexs{border-top:1px solid var(--line);padding-top:8px}
-.pc .pexs em{display:block;line-height:1.6}
-.pc .pcl{margin:6px 0 0;font-size:.95rem}
-@media(max-width:420px){.pcards{grid-template-columns:1fr}}
-.pc .ch small{font-size:.8em;color:var(--muted)}
-.pc .pwh{margin:0 0 10px;font-size:.95rem}
-.pc .pwh b{color:var(--c2)}
-#phrase-vs-clause,#types{border-bottom:0;padding-bottom:0}
-.pcv{border-top:6px solid var(--teal);padding-top:14px;transition:transform .15s,box-shadow .15s}
-.pcv2{border-top-color:var(--c2)}
-.pcv h3{font-size:1.3rem}
-.pcards{counter-reset:pc}
-.pcards .card.pc{counter-increment:pc;position:relative;border-top:6px solid var(--teal);padding-top:14px;transition:transform .15s,box-shadow .15s}
-.pc::before{content:counter(pc);position:absolute;top:6px;right:16px;font-family:var(--script);font-size:2.6rem;line-height:1;color:var(--c2);opacity:.3;pointer-events:none}
-.pc .plab{margin-bottom:4px}
-.pc .chips{background:var(--bg);border-radius:10px;padding:10px;margin-bottom:12px}
-.pc .ch{background:var(--card)}
-.pc .ch.hd{background:color-mix(in srgb,var(--c2) 16%,var(--card))}
-.pc .pexs{background:var(--ochre-soft);border:0;border-radius:10px;padding:10px 12px}
-.pcards .card:hover,.pcv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,76,83,.10)}
-.vsb{--edge:#6f6049;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--edge);border-radius:10px;overflow:hidden;margin:14px 0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;border:0}
-.vsb-in{display:grid;grid-template-columns:1fr 84px 1fr}
-.vsb-side{padding:16px 20px}
-.vsb-side h3{font-size:1.3rem;margin:0 0 4px}
-.vsb-mid{margin:16px 0;position:relative}.vsb-mid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
-.vsb-mid span{z-index:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--teal);border:4px solid var(--card);box-shadow:0 0 0 2px var(--edge);font-family:var(--script);font-size:2.3rem;line-height:1;color:#fff;padding-bottom:4px}
-.vsb-check{background:var(--blue-soft);padding:10px 20px;border-top:1px solid var(--line)}
-@media(max-width:620px){.vsb-in{grid-template-columns:1fr}.vsb-mid{height:44px;margin:0}.vsb-mid::before{left:20px;right:20px;top:50%;bottom:auto;width:auto;height:1px}.vsb-mid span{padding:0 0 4px}}
 
 /* Phrases Deep Dive */
 .dd-head{display:block!important}
@@ -467,15 +424,12 @@ td b.hd{color:var(--c2)}
 </head>
 <body class="pg">
 <header class="site"><div class="site-in">
-<a class="gh-home" href="../../index.html" aria-label="Back to the home page">&larr; Home</a>
-<a class="brand" href="index.html"><span class="script">Sentences</span> Grammar</a>
-<nav aria-label="Notes"><a href="index.html">Index</a><a href="sentence-patterns.html">Sentence Pattern</a><a href="phrases.html" aria-current="page">Clause Builder</a><a href="sentence-skeleton.html">Sentence Skeleton</a><a href="exercises.html">Applied Grammar</a></nav>
+<a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
+<a class="brand" href="../index.html"><span class="script">English</span> Grammar</a>
 </div></header>
 <main>
-<nav class="subtabs" aria-label="Clause Builder"><a href="phrases.html">Phrases</a><a href="phrases-deep-dive.html" aria-current="page">Phrases Deep Dive</a><a href="clauses.html">Clauses</a><a href="fundamental-dimensions.html">Fundamental Dimensions</a><a href="minor-structures.html">Minor Fixed Structures</a><a href="slot-topics.html">Topic-to-Slot Reference</a></nav>
-
 <div class="page-head dd-head">
-<p class="eyebrow">The Building Blocks of Sentences</p>
+<p class="eyebrow">Sentences</p>
 <h1>Phrases Deep Dive</h1>
 <p class="sub">Pick a phrase type. For each one: the diagram, what goes in every slot, where it sits, then practice.</p>
 </div>
@@ -483,7 +437,7 @@ td b.hd{color:var(--c2)}
 <div id="dd-types" class="dd-types" role="tablist" aria-label="Phrase types"></div>
 <section id="dd-panel" class="dd-panel" aria-live="polite"></section>
 
-<div class="pager"><a href="phrases.html"><span class="script">previous</span><br>&larr; Phrases</a><a href="clauses.html" style="text-align:right"><span class="script">next</span><br>Clauses &rarr;</a></div>
+<div class="pager"><a href="sentences_grammar/phrases.html"><span class="script">related</span><br>&larr; Phrases (overview)</a><a href="participial_phrases.html" style="text-align:right"><span class="script">related</span><br>Participial Phrases &rarr;</a></div>
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
 </main>
 <script>
