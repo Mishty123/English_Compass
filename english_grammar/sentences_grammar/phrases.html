@@ -346,6 +346,15 @@ td b.hd{color:var(--c2)}
 .pc .ch.hd{background:color-mix(in srgb,var(--c2) 16%,var(--card))}
 .pc .pexs{background:var(--ochre-soft);border:0;border-radius:10px;padding:10px 12px}
 .pcards .card:hover,.pcv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,76,83,.10)}
+.vsb{--edge:#6f6049;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--edge);border-radius:10px;overflow:hidden;margin:14px 0}
+.vsb-in{display:grid;grid-template-columns:1fr 64px 1fr}
+.vsb-side{padding:16px 20px}
+.vsb-side h3{font-size:1.3rem;margin:0 0 4px}
+.vsb-mid{margin:16px 0;position:relative}.vsb-mid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.vsb-mid span{z-index:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);padding:6px 0;font-family:var(--script);font-size:1.9rem;line-height:1;color:var(--ochre)}
+.vsb-check{background:var(--blue-soft);padding:10px 20px;border-top:1px solid var(--line)}
+.pcards .card.pc{border-top-color:#6f6049}
+@media(max-width:620px){.vsb-in{grid-template-columns:1fr}.vsb-mid{height:44px;margin:0}.vsb-mid::before{left:20px;right:20px;top:50%;bottom:auto;width:auto;height:1px}.vsb-mid span{padding:0 8px}}
 </style>
 </head>
 <body class="pg">
@@ -363,14 +372,16 @@ td b.hd{color:var(--c2)}
 <div class="rule-line"></div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
 </div>
-<div class="note"><p><mark class="lab">Quick check</mark> Does it have both a <b class="kw">subject</b> <em>and</em> a <b class="kw">verb</b> working together? If no, it's a phrase, not a clause.</p></div>
 
 <h2 id="phrase-vs-clause">Phrase vs. Clause</h2>
-<div class="grid2">
-  <div class="card pcv pcv1"><h3><b class="t t1">Phrase</b></h3><p>No subject-verb pair. Acts as a single part of speech (noun, verb, adjective, or adverb).</p><p><b>Example:</b> <em class="ex">Running down the street</em></p></div>
-  <div class="card pcv pcv2"><h3><b class="t t2">Clause</b></h3><p>Has a subject <em>and</em> a verb together. May be independent (stands alone) or dependent (cannot stand alone).</p><p><b>Example:</b> <em class="ex">&hellip;because he was running down the street</em></p></div>
+<div class="vsb">
+  <div class="vsb-in">
+    <div class="vsb-side"><h3><b class="t t1">Phrase</b></h3><p>No subject-verb pair. Acts as a single part of speech (noun, verb, adjective, or adverb).</p><p><b>Example:</b> <em class="ex">Running down the street</em></p></div>
+    <div class="vsb-mid"><span>vs</span></div>
+    <div class="vsb-side"><h3><b class="t t2">Clause</b></h3><p>Has a subject <em>and</em> a verb together. May be independent (stands alone) or dependent (cannot stand alone).</p><p><b>Example:</b> <em class="ex">&hellip;because he was running down the street</em></p></div>
+  </div>
+  <div class="vsb-check"><mark class="lab">Quick check</mark> Does it have both a <b class="kw">subject</b> <em>and</em> a <b class="kw">verb</b> working together? If no, it&rsquo;s a phrase, not a clause.</div>
 </div>
-
 <h2 id="types">Types of Phrases</h2>
 <p><em>ten functional categories</em></p>
 <div class="pcards">
