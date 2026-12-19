@@ -365,10 +365,10 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 #practice h3{font-size:1.25rem;margin:26px 0 10px}
 #practice .pfn{color:var(--muted);font-style:italic;margin:-4px 0 12px}
 #practice .intro{margin:6px 0 0;color:var(--muted);font-style:italic}
-.pt-row{display:flex;justify-content:flex-end;gap:4px;border-bottom:1px solid var(--line);margin:6px 0 18px}
-.pt-row button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-top:3px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 18px;cursor:pointer;margin-bottom:-1px}
+.pt-row{display:flex;gap:4px;margin-left:auto;align-self:flex-end;margin-bottom:-9px}
+.pt-row button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-top:3px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 18px 7px;cursor:pointer}
 .pt-row button:hover{color:var(--teal);border-top-color:var(--c1)}
-.pt-row button[aria-selected="true"]{background:var(--bg);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--bg)}
+.pt-row button[aria-selected="true"]{background:#fff;color:var(--teal);border-top-color:var(--teal);border-bottom-color:#fff}
 .pt-row .bd{font-size:.78rem;opacity:.85;margin-left:4px}
 .page-head.on-practice>.toc{display:none}
 </style>
@@ -377,6 +377,7 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 <header class="site"><div class="site-in">
 <a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
 <a class="brand" href="../index.html"><span class="script">English</span> Grammar</a>
+<div class="pt-row" role="tablist"><button role="tab" data-tab="guide" aria-selected="true">Guide</button><button role="tab" data-tab="practice" aria-selected="false">Practice<span class="bd" id="pt-badge"></span></button></div>
 </div></header>
 <main>
 <div class="page-head">
@@ -386,7 +387,6 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 <div class="rule-line"></div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
 </div>
-<div class="pt-row" role="tablist"><button role="tab" data-tab="guide" aria-selected="true">Guide</button><button role="tab" data-tab="practice" aria-selected="false">Practice<span class="bd" id="pt-badge"></span></button></div>
 <div id="guide">
 <div class="note"><p>A <span class="t t1">participial phrase</span> is a verb form plus any objects or modifiers, and it acts like an <span class="t t2">adjective</span>: its whole job is to describe a noun or pronoun. Because it starts with a verb form, it can carry objects and adverbs (like a verb) while describing a noun (like an adjective).</p>
 <p>Look at it in three layers: <b>1. what form it takes</b>, <b>2. where it sits</b>, and <b>3. the rules that keep it accurate</b>.</p></div>
