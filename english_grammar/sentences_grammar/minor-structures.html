@@ -305,10 +305,14 @@ table.vt td:nth-child(4){font-style:italic}
 .page-head .eyebrow{margin:0}
 .page-head h1{line-height:1.1;margin:0}
 .page-head .sub{margin:2px 0 0}
+.page-head>.ph-main{grid-column:1;grid-row:1 / span 3;align-self:center}
 .page-head>.toc{grid-column:2;grid-row:1 / span 3;margin:6px 0 0;padding:0;background:none;border:0;border-radius:0}
 .page-head .toc strong{display:block;font-size:.9rem}
 .page-head .toc ol{display:block;margin:6px 0 0;padding:0;border-left:1px solid var(--line)}
 .page-head .toc a{display:block;background:none;border-radius:0;border-left:2px solid transparent;margin-left:-1px;padding:4px 12px;font-size:.92rem;line-height:1.35;color:var(--muted)}
+.page-head .toc a{display:flex;align-items:baseline;gap:8px}
+.toc-n{flex:none;width:1.4em;font-family:var(--display);color:var(--c1)}
+.toc-c{margin-left:auto;flex:none;font-size:.74rem;background:var(--th);color:var(--teal);border-radius:999px;padding:0 8px;line-height:1.5}
 .page-head .toc a:hover{background:none;color:var(--teal);border-left-color:var(--c1)}
 @media(max-width:860px){.page-head{display:block}.page-head>.toc{margin:14px 0 0}.page-head>.rule-line{display:block}}
 .wl2{display:inline-block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;background:var(--th);color:var(--teal);border-radius:999px;padding:1px 10px;margin-right:6px}
@@ -350,9 +354,9 @@ main h2[id^="g"]+.gp{margin-top:0;border-radius:0 14px 14px 14px}
 <main>
 <nav class="subtabs" aria-label="Clause Builder"><a href="phrases.html">Phrases</a><a href="clauses.html">Clauses</a><a href="fundamental-dimensions.html">Fundamental Dimensions</a><a href="minor-structures.html" aria-current="page">Minor Fixed Structures</a><a href="slot-topics.html">Topic-to-Slot Reference</a></nav>
 <div class="page-head">
-<p class="eyebrow">English Grammar Reference</p>
+<div class="ph-main"><p class="eyebrow">English Grammar Reference</p>
 <h1>Minor Fixed Structures</h1>
-<p class="sub">Twenty-three smaller systems that sit alongside the five Fundamental Dimensions. Each has its own fixed formula — a slot-and-filler pattern that doesn't bend with context.</p>
+<p class="sub">Twenty-three smaller systems that sit alongside the five Fundamental Dimensions. Each has its own fixed formula — a slot-and-filler pattern that doesn't bend with context.</p></div>
 <div class="rule-line"></div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
 </div>
@@ -383,7 +387,7 @@ main h2[id^="g"]+.gp{margin-top:0;border-radius:0 14px 14px 14px}
   var hs=document.querySelectorAll('main h2[id]'), toc=document.getElementById('toc');
   if(!toc||hs.length<3)return;
   var ol=toc.querySelector('ol');
-  hs.forEach(function(h){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.getAttribute('data-short')||h.textContent;li.appendChild(a);ol.appendChild(li);});
+  hs.forEach(function(h,i){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;var g=h.nextElementSibling;while(g&&!g.classList.contains('mf-grid'))g=g.nextElementSibling;var cs=g?g.querySelectorAll('.card h3'):[];var n=document.createElement('span');n.className='toc-n';n.textContent=(i+1)+'.';var t=document.createElement('span');t.textContent=h.getAttribute('data-short')||h.textContent;var c=document.createElement('span');c.className='toc-c';c.textContent=cs.length;a.title=Array.prototype.map.call(cs,function(x){return x.textContent;}).join(' \u00b7 ');a.appendChild(n);a.appendChild(t);a.appendChild(c);li.appendChild(a);ol.appendChild(li);});
   toc.hidden=false;
 })();
 </script>
