@@ -326,13 +326,13 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;font-size:1.75rem;margin:0}
 .dd-title .ab{font-family:var(--script);font-size:2.2rem;color:var(--c2);line-height:1}
 .dd-fn{margin:4px 0 14px;color:var(--muted);font-style:italic}
-.dd-sub{position:absolute;right:clamp(14px,3vw,30px);top:-37px;display:flex;gap:4px;margin:0;padding:0;border:0}
-.dd-sub button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-bottom:0;border-top:3px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 16px 7px;cursor:pointer;position:relative}
+.dd-trow{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:8px}
+.dd-trow .dd-title{border:0;padding:0 0 6px}
+.dd-sub{display:flex;gap:4px;margin:0 0 -1px;padding:0;border:0}
+.dd-sub button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-bottom:1px solid var(--line);border-top:3px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 16px 6px;cursor:pointer}
 .dd-sub button:hover{color:var(--teal);border-top-color:var(--c1)}
-.dd-sub button[aria-selected="true"]{background:var(--th);color:var(--teal);border-color:var(--line);border-top-color:var(--teal);height:38px;margin-top:-1px;padding-bottom:12px;z-index:2}
-.dd-panel{position:relative;margin-top:40px}
-.dd-title+.dd-fn{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-@media(max-width:700px){.dd-sub{position:static;margin:0 0 14px;flex-wrap:wrap}.dd-sub button{border-radius:10px;border-bottom:1px solid var(--line)}.dd-panel{margin-top:0}}
+.dd-sub button[aria-selected="true"]{background:var(--card);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--card)}
+.dd-trow+.dd-fn{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .dd-sub .bd{font-size:.78rem;opacity:.85;margin-left:4px}
 .dd-panel h3{font-size:1.25rem;margin:26px 0 10px}
 .dd-panel h3:first-of-type{margin-top:6px}
@@ -1160,9 +1160,9 @@ function render(keepScroll){
   var y=window.scrollY, d=DATA[cur.t];
   typesEl.innerHTML=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
-  var h='<h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><p class="dd-fn">'+d.fn+'</p><div class="dd-sub" role="tablist">';
+  var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
   SUBS.forEach(function(s){h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
-  h+='</div>'+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  h+='</div></div><p class="dd-fn">'+d.fn+'</p>'+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
   h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
   panel.innerHTML=h;
