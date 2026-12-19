@@ -312,6 +312,65 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .page-head .toc a{display:block;background:none;border-radius:0;border-left:2px solid transparent;margin-left:-1px;padding:4px 12px;font-size:.92rem;line-height:1.35;color:var(--muted)}
 .page-head .toc a:hover{background:none;color:var(--teal);border-left-color:var(--c1)}
 @media(max-width:860px){.page-head{display:block}.page-head>.toc{margin:14px 0 0}.page-head>.rule-line{display:block}}
+#practice .anat{font-size:1.15rem;line-height:2.6;font-style:italic}
+#practice .ap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 3px}
+#practice .aw{padding:1px 9px;border-radius:7px;font-style:italic}
+#practice .aw.sh{font-weight:700;border:1.5px solid var(--c2);color:var(--c2)}
+#practice .al{font-size:.7rem;font-style:normal;color:var(--muted);line-height:1.1;margin-top:2px;text-align:center;max-width:110px}
+#practice .gor{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#practice .gor button,#practice .pbtn{font:inherit;font-size:.95rem;border:1.5px solid var(--teal);background:var(--teal);color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}
+#practice .gor button.alt,#practice .pbtn.alt{background:var(--card);color:var(--teal)}
+#practice .pbtn:hover,#practice .gor button:hover{filter:brightness(1.1)}
+#practice .pbtn.alt:hover,#practice .gor button.alt:hover{background:var(--th)}
+#practice .bsel{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#practice .bsel button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--muted)}
+#practice .bsel button[aria-pressed="true"]{background:var(--th);color:var(--teal);border-color:var(--teal)}
+#practice .bbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+#practice .bsent{font-size:1.3rem;font-style:italic;line-height:3.2;min-height:70px}
+#practice .bsent .bp{padding:0}
+#practice .bcap{color:var(--teal);font-weight:600;margin:6px 0 10px}
+#practice .bnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+#practice .dots{display:flex;gap:6px}
+#practice .dots span{width:11px;height:11px;border-radius:50%;background:var(--line)}
+#practice .dots span.on{background:var(--c2)}
+#practice .spot{padding:14px 0;border-bottom:1px dashed var(--line)}
+#practice .spot .ask{margin:0 0 6px;color:var(--muted);font-size:.95rem}
+#practice .spot .sn{font-family:var(--script);color:var(--c2);font-size:1.4rem;margin-right:6px}
+#practice .stext{font-size:1.18rem;font-style:italic;line-height:2.1}
+#practice .tk{cursor:pointer;padding:2px 2px;border-radius:6px;border-bottom:2px dashed transparent}
+#practice .tk:hover{background:var(--th)}
+#practice .tk.on{background:var(--blue-soft);border-bottom-color:var(--c2)}
+#practice .tk.ok{background:#e1efce;border-bottom:2px solid var(--c3)}
+#practice .tk.bad{background:#f4e1d2;border-bottom:2px solid var(--brown)}
+#practice .tk.miss{background:var(--ochre-soft);border-bottom:2px dashed var(--c4)}
+#practice .tk.hd{font-weight:700;font-style:italic}
+#practice .spot .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#practice .spot .msg{font-size:.95rem}
+#practice .spot .msg.g{color:var(--c3)}
+#practice .spot .msg.b{color:var(--brown)}
+#practice .qscore{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:var(--blue-soft);border-radius:10px;padding:10px 16px;margin:0 0 16px}
+#practice .qscore b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--teal)}
+#practice .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--card)}
+#practice .q .qq{margin:0 0 8px}
+#practice .q .qn{font-family:var(--script);font-size:1.6rem;color:var(--c2);margin-right:8px}
+#practice .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+#practice .opts button{font:inherit;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;color:var(--fg)}
+#practice .opts button:hover:not(:disabled){border-color:var(--c1);background:var(--th)}
+#practice .opts button:disabled{cursor:default}
+#practice .opts button.ok{background:#e1efce;border-color:var(--c3)}
+#practice .opts button.no{background:#f4e1d2;border-color:var(--brown)}
+#practice .q .ex2{margin:8px 0 0;font-size:.93rem;color:var(--muted);font-style:italic}
+#practice .sh,#practice .sr{} 
+#practice .s0{background:var(--th)}#practice .s1{background:var(--olive-soft)}#practice .s2{background:var(--ochre-soft)}#practice .s3{background:var(--brown-soft)}#practice .sh{background:var(--blue-soft)}#practice .sr{background:#ececea}
+#practice h3{font-size:1.25rem;margin:26px 0 10px}
+#practice .pfn{color:var(--muted);font-style:italic;margin:-4px 0 12px}
+#practice .intro{margin:6px 0 0;color:var(--muted);font-style:italic}
+.pt-row{display:flex;justify-content:flex-end;gap:4px;border-bottom:1px solid var(--line);margin:6px 0 18px}
+.pt-row button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-top:3px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 18px;cursor:pointer;margin-bottom:-1px}
+.pt-row button:hover{color:var(--teal);border-top-color:var(--c1)}
+.pt-row button[aria-selected="true"]{background:var(--bg);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--bg)}
+.pt-row .bd{font-size:.78rem;opacity:.85;margin-left:4px}
+.page-head.on-practice>.toc{display:none}
 </style>
 </head>
 <body class="pg">
@@ -327,6 +386,8 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 <div class="rule-line"></div>
 <nav class="toc" id="toc" hidden><strong>On this page</strong><ol></ol></nav>
 </div>
+<div class="pt-row" role="tablist"><button role="tab" data-tab="guide" aria-selected="true">Guide</button><button role="tab" data-tab="practice" aria-selected="false">Practice<span class="bd" id="pt-badge"></span></button></div>
+<div id="guide">
 <div class="note"><p>A <span class="t t1">participial phrase</span> is a verb form plus any objects or modifiers, and it acts like an <span class="t t2">adjective</span>: its whole job is to describe a noun or pronoun. Because it starts with a verb form, it can carry objects and adverbs (like a verb) while describing a noun (like an adjective).</p>
 <p>Look at it in three layers: <b>1. what form it takes</b>, <b>2. where it sits</b>, and <b>3. the rules that keep it accurate</b>.</p></div>
 
@@ -401,9 +462,160 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 <li>Beginning: comma after the phrase. Middle: no commas if essential, commas if extra. End: usually a comma.</li>
 <li>The noun right after the opening phrase must be the one it describes, or it dangles.</li>
 <li>Own subject inside the phrase? It is an <b>absolute phrase</b>.</li></ul></div>
+</div>
+<div id="practice" hidden></div>
 <div class="pager"><a href="sentences_grammar/phrases.html"><span class="script">related</span><br>&larr; Phrases</a><a href="verb_basics.html"><span class="script">related</span><br>Verb Basics: participles &rarr;</a></div>
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
 </main>
+<script>
+(function(){
+var PD={
+id:'part',short:'Participial',name:'Participial Phrase',abbr:'PartP',
+fn:`Acts as an adjective, describing a nearby noun or pronoun.`,
+slots:[
+ ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','softly, fully']]],
+ ['Head participle','head',[['Present: <i>verb</i>-ing','walking, holding'],['Past: V3','exhausted, written'],['Perfect: <i>having</i> + V3','having finished'],['Perfect passive: <i>having been</i> + V3','having been warned']]],
+ ['Objects / modifiers','opt',[['Direct / indirect object','a heavy suitcase'],['Adverb','slowly, loudly'],['Prepositional phrase','through the park'],['Subject complement','confident']]]
+],
+anat:{pre:'',parts:[['Having finished',1],['her presentation',2]],post:', Priya answered questions.'},
+sits:[
+ [`At the start of the sentence`,`with a comma: <i>Walking down the street, I saw a dog.</i>`],
+ [`Right after the noun`,`<i>The man holding a heavy suitcase waved.</i>`],
+ [`At the end`,`after a comma: <i>Priya answered questions, smiling warmly.</i>`],
+ [`A single participle before a noun`,`<i>a broken window</i>`]
+],
+ex:[
+ [`<b class="hl">Having finished her presentation</b>, Priya answered questions.`,`perfect`],
+ [`<b class="hl">Walking down the street</b>, I saw a dog.`,`present`],
+ [`<b class="hl">Exhausted from the trip</b>, they slept.`,`past (V3)`],
+ [`The man <b class="hl">holding a heavy suitcase</b> waved.`,`after the noun`],
+ [`<b class="hl">Having been warned about the traffic</b>, we left early.`,`perfect passive`],
+ [`The letter <b class="hl">written in pencil</b> was hard to read.`,`past participle after a noun`],
+ [`<b class="hl">Not knowing the way</b>, she asked for help.`,`negation inside`],
+ [`Priya answered questions, <b class="hl">smiling warmly</b>.`,`at the end`]
+],
+tips:[
+ `The doer of the participle must be the subject right after the comma: <i>Walking down the street, I saw a dog</i> means I was walking.`,
+ `Dangling participle: <i>Walking down the street, a dog barked at me</i> seems to say the dog was walking.`,
+ `A past participle is passive in meaning: <i>exhausted</i> means <i>made tired</i>.`
+],
+builds:[
+ {lead:'',tail:', I saw a dog.',st:[
+  [`Start with the head.`,[['walking',1]]],
+  [`Add a prepositional phrase.`,[['walking',1],['down the street',2]]],
+  [`Add an adverb.`,[['slowly',0],['walking',1],['down the street',2]]]
+ ]},
+ {lead:'',tail:', we left early.',st:[
+  [`Start with a past participle.`,[['warned',1]]],
+  [`Add a prepositional phrase.`,[['warned',1],['about the traffic',2]]],
+  [`Switch to a perfect passive.`,[['having been warned',1],['about the traffic',2]]]
+ ]}
+],
+spots:[
+ [`[[*Walking* down the street]], I saw a dog.`,`Click the participial phrase.`],
+ [`The man [[*holding* a heavy suitcase]] waved.`,`Click the participial phrase.`],
+ [`[[*Exhausted* from the trip]], they slept.`,`Click the participial phrase.`],
+ [`[[*Having* *been* *warned* about the traffic]], we left early.`,`Click the participial phrase.`]
+],
+quiz:[
+ [`A participial phrase works as a(n) ___.`,['adjective','noun','adverb','verb'],0,`It describes a noun or pronoun.`],
+ [`Which phrase uses a past participle?`,['Walking home','Exhausted from the trip','To win the race','Having left'],1,`<i>Exhausted</i> is V3.`],
+ [`In <i>The boy swimming in the lake is Tom</i>, <i>swimming in the lake</i> is a ___.`,['gerund phrase','participial phrase','infinitive phrase','appositive'],1,`It describes <i>boy</i>.`],
+ [`A participial phrase at the start of a sentence needs ___.`,['a comma after it','no punctuation','a semicolon','a dash'],0,`Set it off with a comma.`],
+ [`What is wrong with <i>Walking down the street, a dog barked at me</i>?`,['Nothing','The phrase seems to describe the dog','A comma is missing','Wrong tense'],1,`It is a dangling participle.`],
+ [`Which is a perfect passive participle?`,['having been warned','warning','warned','being warned'],0,`<i>Having been</i> + V3.`],
+ [`In <i>Not knowing the way, she asked for help</i>, <i>Not</i> is in the ___ slot.`,['negation / adverb','head','objects / modifiers','determiner'],0,`It sits before the head participle.`],
+ [`Which sentence has a participial phrase after a noun?`,['The letter written in pencil was hard to read.','Writing is fun.','I want to write.','She writes daily.'],0,`<i>Written in pencil</i> describes <i>letter</i>.`]
+]};
+var D=PD, panel=document.getElementById('practice'), guide=document.getElementById('guide'), head=document.querySelector('.page-head');
+var QA=[], BS={b:0,st:0};
+function slotCls(i){var k=D.slots[i][1];return k==='head'?'sh':k==='req'?'sr':'s'+(i%4);}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function strip(h){return h.replace(/<[^>]+>/g,'');}
+function builder(){
+  var b=D.builds[BS.b], st=b.st[BS.st], parts=st[1];
+  var h='<h3>Build it up</h3><p class="pfn">Add one slot at a time and watch the phrase grow.</p>';
+  if(D.builds.length>1){h+='<div class="bsel">';D.builds.forEach(function(_,i){h+='<button data-act="bsel" data-b="'+i+'" aria-pressed="'+(i===BS.b)+'">Example '+(i+1)+'</button>';});h+='</div>';}
+  var phrase='';
+  parts.forEach(function(p,i){var t=p[0]; if(!b.lead&&i===0)t=cap(t);phrase+='<span class="ap"><span class="aw '+slotCls(p[1])+'">'+esc(t)+'</span><span class="al">'+strip(D.slots[p[1]][0])+'</span></span> ';});
+  h+='<div class="bbox"><div class="bcap">Step '+(BS.st+1)+' of '+b.st.length+': '+st[0]+'</div><div class="bsent">'+esc(b.lead?cap(b.lead):'')+'<span class="bp">'+phrase.trim()+'</span>'+esc(b.tail)+'</div>';
+  h+='<div class="bnav"><button class="pbtn alt" data-act="bprev"'+(BS.st===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><span class="dots">';
+  b.st.forEach(function(_,i){h+='<span'+(i<=BS.st?' class="on"':'')+'></span>';});
+  h+='</span><button class="pbtn" data-act="bnext"'+(BS.st===b.st.length-1?' disabled style="opacity:.45"':'')+'>Add a slot &rarr;</button></div></div>';
+  return h;
+}
+function parseSpot(str){
+  var segs=str.split(/(\[\[|\]\])/), inside=false, items=[];
+  segs.forEach(function(sg){
+    if(sg==='[['){inside=true;return;} if(sg===']]'){inside=false;return;}
+    sg.split(/\s+/).filter(Boolean).forEach(function(w){
+      var hd=w.indexOf('*')>-1; w=w.replace(/\*/g,'');
+      var pre=(w.match(/^[\(\"\u201c\u2018]+/)||[''])[0], post=(w.match(/[.,;:!?\)\"\u201d]+$/)||[''])[0];
+      var core=w.slice(pre.length,w.length-post.length);
+      if(!core){items.push({txt:w,tok:false,punct:true});return;}
+      items.push({pre:pre,core:core,post:post,tok:true,tgt:inside,head:hd&&inside});
+    });
+  });
+  return items;
+}
+function spotHtml(k){
+  var sp=D.spots[k], items=parseSpot(sp[0]), h='<div class="spot" id="sp-'+k+'"><p class="ask"><span class="sn">'+(k+1)+'</span>'+sp[1]+'</p><div class="stext">';
+  items.forEach(function(it,i){var sep=(i>0&&!it.punct)?' ':''; if(!it.tok){h+=esc(it.txt);return;} h+=sep+esc(it.pre)+'<span class="tk" data-act="tok">'+esc(it.core)+'</span>'+esc(it.post);});
+  return h+'</div><div class="row"><button class="pbtn" data-act="chk" data-k="'+k+'">Check</button><button class="pbtn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="pbtn alt" data-act="rst">Reset</button><span class="msg"></span></div></div>';
+}
+function quiz(){
+  var done=0,right=0; D.quiz.forEach(function(q,i){if(QA[i]!==undefined){done++;if(QA[i]===q[2])right++;}});
+  var h='<div class="qscore"><b>'+right+' / '+D.quiz.length+'</b><span>'+(done<D.quiz.length?done+' answered. Pick an answer for each question.':(right===D.quiz.length?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="pbtn alt" data-act="retake" style="margin-left:auto">Retake</button>':'')+'</div>';
+  D.quiz.forEach(function(q,i){var a=QA[i];
+    h+='<div class="q"><p class="qq"><span class="qn">'+(i+1)+'</span>'+q[0]+'</p><div class="opts">';
+    q[1].forEach(function(o,j){var c='';if(a!==undefined){c=j===q[2]?'ok':(j===a?'no':'');}h+='<button class="'+c+'" data-act="ans" data-q="'+i+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';});
+    h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===q[2]?'Correct. ':'Not quite. ')+q[3]+'</p>':'')+'</div>';});
+  return h;
+}
+function render(keep){
+  var y=window.scrollY, h='<p class="intro">Build the phrase, spot it in a sentence, then test yourself.</p>'+builder()+'<h3>Spot the phrase</h3><p class="pfn">Click every word of the phrase, then press Check.</p>';
+  D.spots.forEach(function(_,k){h+=spotHtml(k);});
+  h+='<h3>Quiz</h3>'+quiz();
+  panel.innerHTML=h; if(keep)window.scrollTo(0,y);
+  var done=0,right=0; D.quiz.forEach(function(q,i){if(QA[i]!==undefined){done++;if(QA[i]===q[2])right++;}});
+  var bd=document.getElementById('pt-badge'); if(bd)bd.textContent=done?right+'/'+D.quiz.length:'';
+}
+function spotCheck(k,reveal){
+  var box=document.getElementById('sp-'+k), items=parseSpot(D.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
+  var ti=0,miss=0,bad=0,heads=[];
+  items.forEach(function(it){ if(!it.tok)return; var el=toks[ti++];
+    var on=el.classList.contains('on')||el.classList.contains('ok')||el.classList.contains('bad'); if(reveal)on=!!it.tgt;
+    el.classList.remove('on','ok','bad','miss','hd');
+    if(it.tgt&&on)el.classList.add('ok'); else if(it.tgt&&!on){el.classList.add('miss');miss++;} else if(!it.tgt&&on){el.classList.add('bad');bad++;}
+    if(it.head)heads.push(it.core); if(it.head&&it.tgt&&on)el.classList.add('hd');});
+  if(reveal){msg.className='msg g';msg.textContent='Phrase shown. Head: '+heads.join(' ')+'.';return;}
+  if(!miss&&!bad){msg.className='msg g';msg.textContent='Correct! The head is "'+heads.join(' ')+'".';}
+  else{msg.className='msg b';msg.textContent='Not quite. '+(miss?miss+' word'+(miss>1?'s':'')+' missing. ':'')+(bad?bad+' extra word'+(bad>1?'s':'')+' picked. ':'')+'Fix your picks and check again.';}
+}
+panel.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t)return; var a=t.getAttribute('data-act');
+  if(a==='bsel'){BS.b=+t.getAttribute('data-b');BS.st=0;render(true);}
+  else if(a==='bnext'){if(BS.st<D.builds[BS.b].st.length-1)BS.st++;render(true);}
+  else if(a==='bprev'){if(BS.st>0)BS.st--;render(true);}
+  else if(a==='tok'){var sel=t.classList.contains('on')||t.classList.contains('ok')||t.classList.contains('bad');t.classList.remove('on','ok','bad','miss','hd');if(!sel)t.classList.add('on');t.closest('.spot').querySelector('.msg').textContent='';}
+  else if(a==='chk'){spotCheck(+t.getAttribute('data-k'),false);}
+  else if(a==='rev'){spotCheck(+t.getAttribute('data-k'),true);}
+  else if(a==='rst'){var bx=t.closest('.spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
+  else if(a==='ans'){var qi=+t.getAttribute('data-q');if(QA[qi]===undefined){QA[qi]=+t.getAttribute('data-o');render(true);}}
+  else if(a==='retake'){QA=[];render(true);}
+});
+var tabs=document.querySelectorAll('.pt-row button');
+function show(which,push){
+  var pr=which==='practice'; guide.hidden=pr; panel.hidden=!pr; head.classList.toggle('on-practice',pr);
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===which);});
+  if(pr)render(false);
+  if(push){try{history.replaceState(null,'',pr?'#practice':location.pathname+location.search);}catch(e){}}
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'),true);});});
+if(location.hash==='#practice')show('practice',false);
+})();
+</script>
 <script>
 (function(){
   var hs=document.querySelectorAll('main h2[id]'), toc=document.getElementById('toc');
