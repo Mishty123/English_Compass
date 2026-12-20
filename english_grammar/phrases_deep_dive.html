@@ -786,17 +786,9 @@ quiz:[
 DATA.push({
 id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',
 fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
-def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers: it can take objects, be modified by adverbs, and show timing and voice.`,
+def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers and can still show timing and voice.`,
 fam:`It is one of the three non-finite verb forms (alongside participles and infinitives), so it does not change form for tense or subject agreement on its own.`,
-rich:{form:`<h3>How a gerund is formed</h3>
-<p class="pfn2">Every gerund starts with the base verb + <i>-ing</i>.</p>
-<div class="fgrid">
-<div><b>Regular</b><span><i>read</i> &rarr; <i>reading</i>, <i>cook</i> &rarr; <i>cooking</i></span></div>
-<div><b>Drop silent <i>-e</i></b><span><i>write</i> &rarr; <i>writing</i>, <i>bake</i> &rarr; <i>baking</i></span></div>
-<div><b>Double the final consonant (CVC)</b><span><i>swim</i> &rarr; <i>swimming</i>, <i>run</i> &rarr; <i>running</i></span></div>
-<div><b>Change <i>-ie</i> to <i>-y</i></b><span><i>lie</i> &rarr; <i>lying</i>, <i>die</i> &rarr; <i>dying</i></span></div>
-</div>
-<h3>Single-word gerund or gerund phrase</h3>
+rich:{form:`<h3>Single-word gerund or gerund phrase</h3>
 <div class="srows">
 <div class="srow"><b>Single-word gerund</b><span>Just the <i>-ing</i> word by itself: <i>I enjoy <b class="hl">reading</b>.</i></span></div>
 <div class="srow"><b>Gerund phrase</b><span>The <i>-ing</i> word plus its objects, adverbs, or prepositional phrases: <i>I enjoy <b class="hl">reading mystery novels before bed</b>.</i></span></div>
@@ -815,10 +807,11 @@ rich:{form:`<h3>How a gerund is formed</h3>
 <li><i>be worth</i> + gerund: <i>This book is worth reading.</i></li>
 <li><i>spend / waste</i> (time or money) + gerund: <i>She spent an hour studying.</i></li>
 <li><i>There&rsquo;s no</i> + gerund: <i>There&rsquo;s no denying it.</i></li></ul></div>`},
-after:[
+more:[
  ['Core test',`If you can replace the <i>-ing</i> word (or the entire phrase it leads) with <i>it</i> or <i>something</i>, it is a gerund. <i>Cooking</i> relaxes me. &rarr; <i>It</i> relaxes me.`],
  ['Dual nature',`Because it comes from a verb, it can still take objects (<i>reading books</i>), adverbs (<i>driving carefully</i>), and negation (<i>not knowing</i>).`]
 ],
+job:`Subject, object, complement, or object of a preposition.`,
 slots:[
  ['Doer / subject','opt',[['Possessive','his, Maya\u2019s'],['Object (casual)','him, Maya']]],
  ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','slowly, always']]],
@@ -1156,8 +1149,7 @@ function explain(d){
     return partBar(d)+d.rich.timing+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Part 1</button><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
   }
   var h=(d.rich?partBar(d):'')+'<h3>The diagram</h3>'+treeHtml(d);
-  if(d.after){h+='<div class="dd-after">';d.after.forEach(function(a){h+='<p><b>'+a[0]+'</b>'+a[1]+'</p>';});h+='</div>';}
-  h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
+  if(!d.rich)h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
   if(d.rich){return h+d.rich.form+d.rich.jobs+'<div class="gor"><button data-act="part" data-p="2">Next: Timing &amp; voice &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
   h+='<h3>Where it sits</h3><div>';
   d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
@@ -1242,7 +1234,7 @@ function render(keepScroll){
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
   var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
   SUBS.forEach(function(s){h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
-  h+='</div></div>'+(cur.s==='explain'&&d.def&&!(d.rich&&cur.p===2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+'<span class="k">Its job</span><span class="v j">'+d.fn+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  h+='</div></div>'+(cur.s==='explain'&&d.def&&!(d.rich&&cur.p===2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+(d.more?d.more.map(function(a){return '<span class="k">'+a[0]+'</span><span class="v">'+a[1]+'</span>';}).join(''):'')+'<span class="k">Its job</span><span class="v j">'+(d.job||d.fn)+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
   h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
   panel.innerHTML=h;
