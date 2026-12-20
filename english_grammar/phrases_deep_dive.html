@@ -332,6 +332,11 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-sub button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-bottom:1px solid var(--line);border-top:3px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 16px 6px;cursor:pointer}
 .dd-sub button:hover{color:var(--teal);border-top-color:var(--c1)}
 .dd-sub button[aria-selected="true"]{background:var(--card);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--card)}
+.dd-intro{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:14px 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.dd-intro .k{font-family:var(--script);font-size:1.7rem;line-height:1;color:var(--c2);white-space:nowrap}
+.dd-intro .v{font-style:italic;line-height:1.6}
+.dd-intro .v.j{color:var(--muted)}
+@media(max-width:620px){.dd-intro{grid-template-columns:1fr}.dd-intro .k{margin-top:4px}}
 .dd-trow+.dd-fn{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .dd-sub .bd{font-size:.78rem;opacity:.85;margin-left:4px}
 .dd-panel h3{font-size:1.25rem;margin:26px 0 10px}
@@ -448,6 +453,7 @@ var DATA=[];
 DATA.push({
 id:'noun',short:'Noun',name:'Noun Phrase',abbr:'NP',
 fn:`Acts as a subject, object, or complement.`,
+def:`A noun phrase is a noun plus the words that point to it or describe it. The whole group does the work of a single noun in the sentence.`,
 slots:[
  ['Determiner','opt',[['Articles','a, an, the'],['Possessives','my, Maya\u2019s'],['Demonstratives','this, those'],['Quantifiers','some, three']]],
  ['Pre-modifiers','opt',[['Adjectives','tall, old'],['Adjective phrases','very tall'],['Noun adjuncts','kitchen, school'],['Single participles','barking, broken']]],
@@ -511,6 +517,7 @@ quiz:[
 DATA.push({
 id:'verb',short:'Verb',name:'Verb Phrase',abbr:'VP',
 fn:`Acts as the predicate. It shows action or state, tense, voice, or mood.`,
+def:`A verb phrase is a main verb plus any helping verbs. Together they show tense, mood, and voice, and form the core of the predicate.`,
 slots:[
  ['Helping verbs','opt',[['Modal','will, can, should'],['Perfect <i>have</i>','have, has, had'],['Continuous <i>be</i>','am, is, are, was, were, been'],['Passive <i>be</i>','be, being, been']]],
  ['Negation / adverb','opt',[['not / never','not, never'],['Mid-position adverb','always, already, just']]],
@@ -573,6 +580,7 @@ quiz:[
 DATA.push({
 id:'adj',short:'Adjective',name:'Adjective Phrase',abbr:'AdjP',
 fn:`Describes a noun or pronoun.`,
+def:`An adjective phrase is an adjective plus any words that modify or complete it. The whole group describes a noun or pronoun.`,
 slots:[
  ['Pre-modifier','opt',[['Degree adverb','very, extremely, quite, really, too']]],
  ['Head adjective','head',[['Adjective','tall, hot, afraid, happy, confident']]],
@@ -632,6 +640,7 @@ quiz:[
 DATA.push({
 id:'adv',short:'Adverb',name:'Adverb Phrase',abbr:'AdvP',
 fn:`Describes a verb, an adjective, or another adverb.`,
+def:`An adverb phrase is an adverb plus any words that strengthen or modify it. The whole group tells how, when, where, or how much.`,
 slots:[
  ['Pre-modifier','opt',[['Degree adverb','very, quite, rather, extremely, too']]],
  ['Head adverb','head',[['Adverb','carefully, well, quickly, early']]],
@@ -691,6 +700,7 @@ quiz:[
 DATA.push({
 id:'prep',short:'Prepositional',name:'Prepositional Phrase',abbr:'PP',
 fn:`Acts as an adjective or an adverb. It links a noun or pronoun to the rest of the sentence.`,
+def:`A prepositional phrase is a preposition plus its object and any modifiers. The whole group works as an adjective or an adverb.`,
 slots:[
  ['Pre-modifier','opt',[['Short intensifier','right, just, straight, directly']]],
  ['Head preposition','head',[['Single or multi-word','in, on, at, under, with, next to, because of']]],
@@ -751,6 +761,7 @@ quiz:[
 DATA.push({
 id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',
 fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
+def:`A gerund is a verb-ing word that acts like a noun. Because it comes from a verb, it can still carry objects, adverbs, or show timing and voice. The whole word or phrase fills a noun slot in the sentence.`,
 slots:[
  ['Doer / subject','opt',[['Possessive','his, Maya\u2019s'],['Object (casual)','him, Maya']]],
  ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','slowly, always']]],
@@ -812,6 +823,7 @@ quiz:[
 DATA.push({
 id:'part',short:'Participial',name:'Participial Phrase',abbr:'PartP',
 fn:`Acts as an adjective, describing a nearby noun or pronoun.`,
+def:`A participial phrase is a participle (verb-ing or V3) plus its objects and modifiers. Because it comes from a verb, it can still carry objects and adverbs. The whole phrase describes a noun or pronoun.`,
 slots:[
  ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','softly, fully']]],
  ['Head participle','head',[['Present: <i>verb</i>-ing','walking, holding'],['Past: V3','exhausted, written'],['Perfect: <i>having</i> + V3','having finished'],['Perfect passive: <i>having been</i> + V3','having been warned']]],
@@ -871,6 +883,7 @@ quiz:[
 DATA.push({
 id:'inf',short:'Infinitive',name:'Infinitive Phrase',abbr:'InfP',
 fn:`Acts as a noun, an adjective, or an adverb.`,
+def:`An infinitive phrase is <i>to</i> plus a base verb and its objects or modifiers. The whole phrase can fill a noun, adjective, or adverb slot.`,
 slots:[
  ['Subject marker','opt',[['<i>for</i> + noun / pronoun','for her, for the team']]],
  ['Negation / adverb','opt',[['not / never','not, never']]],
@@ -932,6 +945,7 @@ quiz:[
 DATA.push({
 id:'app',short:'Appositive',name:'Appositive Phrase',abbr:'AppP',
 fn:`Renames or explains a noun sitting right beside it.`,
+def:`An appositive phrase is a noun phrase placed beside another noun to rename or explain it. It adds identifying or extra information about that noun.`,
 slots:[
  ['Anchor noun','req',[['The noun being renamed','My brother']]],
  ['Appositive (noun phrase)','head',[['A noun or full noun phrase','a talented artist']]]
@@ -992,6 +1006,7 @@ quiz:[
 DATA.push({
 id:'abs',short:'Absolute',name:'Absolute Phrase',abbr:'AbsP',
 fn:`Brings its own subject and modifies the whole sentence, not just one word.`,
+def:`An absolute phrase is a noun plus a participle or other modifier, with its own subject. It stands apart and describes the whole rest of the sentence.`,
 slots:[
  ['Optional linker','opt',[['<i>with</i> / <i>without</i>','with, without']]],
  ['Own subject','req',[['Noun / pronoun','her homework, the weather']]],
@@ -1162,7 +1177,7 @@ function render(keepScroll){
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
   var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
   SUBS.forEach(function(s){h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
-  h+='</div></div><p class="dd-fn">'+d.fn+'</p>'+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  h+='</div></div>'+(cur.s==='explain'&&d.def?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span><span class="k">Its job</span><span class="v j">'+d.fn+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
   h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
   panel.innerHTML=h;
