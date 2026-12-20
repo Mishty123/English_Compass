@@ -335,6 +335,28 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-intro{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:14px 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
 .dd-intro .k{font-family:var(--script);font-size:1.7rem;line-height:1;color:var(--c2);white-space:nowrap}
 .dd-intro .v{font-style:italic;line-height:1.6}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.pbar button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 16px;cursor:pointer;color:var(--muted)}
+.pbar button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pfn2{color:var(--muted);font-style:italic;margin:-4px 0 12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fgrid>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.fgrid b{display:block;font-family:var(--display);font-weight:400;color:var(--teal);margin-bottom:2px}
+.jb{border:1px solid var(--line);border-top:4px solid var(--c1);border-radius:12px;padding:12px 18px 14px;margin:0 0 14px;background:var(--card)}
+.jb h4{font-size:1.1rem;margin:0 0 4px}
+.jb h4 small{font-family:var(--serif);font-size:.82rem;color:var(--muted);margin-left:8px;font-style:italic}
+.jb .jn{font-family:var(--script);font-size:1.8rem;color:var(--c2);margin-right:10px;line-height:1}
+.jb .jd{margin:0 0 6px;color:var(--muted)}
+.gl{margin:6px 0 0;padding-left:1.4rem;font-style:italic}
+.gl li{padding:3px 0;line-height:1.55}
+.gl .gn{display:block;font-style:normal;font-size:.88rem;color:var(--muted)}
+.gl2{margin:4px 0 0;padding-left:1.3rem}.gl2 li{padding:3px 0}
+.tipbox{margin:10px 0 0;background:var(--ochre-soft);border-left:5px solid var(--c4);border-radius:0 10px 10px 0;padding:8px 14px;line-height:1.55}
+.tipbox b{font-family:var(--display);font-weight:400;color:var(--ochre)}
+.srows{margin-bottom:16px}
+.srows .srow:nth-child(odd){background:var(--bg)}
+.pbar+h3{margin-top:18px!important}
+.dd-panel{scroll-margin-top:calc(var(--hh,58px) + 12px)}
 .dd-after{margin:16px 0 0;border-left:5px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:6px 18px}
 .dd-after p{margin:8px 0;line-height:1.6}
 .dd-after b{font-family:var(--display);font-weight:400;color:var(--teal);margin-right:10px}
@@ -766,6 +788,33 @@ id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',
 fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
 def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers: it can take objects, be modified by adverbs, and show timing and voice.`,
 fam:`It is one of the three non-finite verb forms (alongside participles and infinitives), so it does not change form for tense or subject agreement on its own.`,
+rich:{form:`<h3>How a gerund is formed</h3>
+<p class="pfn2">Every gerund starts with the base verb + <i>-ing</i>.</p>
+<div class="fgrid">
+<div><b>Regular</b><span><i>read</i> &rarr; <i>reading</i>, <i>cook</i> &rarr; <i>cooking</i></span></div>
+<div><b>Drop silent <i>-e</i></b><span><i>write</i> &rarr; <i>writing</i>, <i>bake</i> &rarr; <i>baking</i></span></div>
+<div><b>Double the final consonant (CVC)</b><span><i>swim</i> &rarr; <i>swimming</i>, <i>run</i> &rarr; <i>running</i></span></div>
+<div><b>Change <i>-ie</i> to <i>-y</i></b><span><i>lie</i> &rarr; <i>lying</i>, <i>die</i> &rarr; <i>dying</i></span></div>
+</div>
+<h3>Single-word gerund or gerund phrase</h3>
+<div class="srows">
+<div class="srow"><b>Single-word gerund</b><span>Just the <i>-ing</i> word by itself: <i>I enjoy <b class="hl">reading</b>.</i></span></div>
+<div class="srow"><b>Gerund phrase</b><span>The <i>-ing</i> word plus its objects, adverbs, or prepositional phrases: <i>I enjoy <b class="hl">reading mystery novels before bed</b>.</i></span></div>
+<div class="srow"><b>Lead-in words</b><span>A possessive (<i>his</i>, <i>Maya&rsquo;s</i>), a negative (<i>not</i>, <i>never</i>), or a helping form (<i>having</i>, <i>being</i>) can sit in front: <i><b class="hl">Not knowing the answer</b> bothered him.</i> / <i><b class="hl">His arriving late</b> surprised us.</i></span></div>
+</div>`,jobs:`<h3>The 7 jobs of a gerund</h3><p class="pfn2">Each job comes with five examples. The gerund or gerund phrase is highlighted.</p><div class="jb"><h4><span class="jn">1</span>Subject of the sentence</h4><p class="jd">The gerund is the &ldquo;doer&rdquo; or topic before the main verb.</p><ol class="gl"><li><b class="hl">Walking every morning</b> keeps my energy steady.</li><li><b class="hl">Reading</b> helps build a stronger vocabulary.</li><li><b class="hl">Waking up early</b> feels difficult in winter.</li><li><b class="hl">Learning a new language</b> takes patience and consistency.</li><li><b class="hl">Making homemade sourdough</b> requires careful timing.</li></ol><p class="tipbox"><b>Grammar tip.</b> Always use a singular verb after a gerund subject, even if a plural noun is inside the phrase: <i>Making flashcards helps me study</i>, not <i>help</i>.</p></div><div class="jb"><h4><span class="jn">2</span>Direct object of a verb</h4><p class="jd">The gerund receives the action of verbs that take gerunds, such as <i>enjoy, avoid, finish, suggest, keep, practice, consider, mind, admit, deny</i>.</p><ol class="gl"><li>She enjoys <b class="hl">painting on weekends</b>.</li><li>They avoided <b class="hl">talking about the mistake</b>.</li><li>He finished <b class="hl">cleaning the kitchen</b> before dinner.</li><li>We should consider <b class="hl">taking the earlier train</b>.</li><li>Do you mind <b class="hl">opening the window</b>?</li></ol></div><div class="jb"><h4><span class="jn">3</span>Object of a preposition</h4><p class="jd">The gerund sits right after a preposition (<i>in, on, at, by, for, about, of, without, before, after, instead of</i>).</p><ol class="gl"><li>She learned fluency by <b class="hl">practicing every day</b>.</li><li>He left without <b class="hl">saying goodbye</b>.</li><li>Thank you for <b class="hl">helping me organize these notes</b>.</li><li>Are you interested in <b class="hl">joining our book club</b>?</li><li>I am tired of <b class="hl">waiting in long lines</b>.</li></ol><p class="tipbox"><b>Grammar tip.</b> The <i>to</i> trap: when <i>to</i> is a preposition (<i>look forward to, be used to, get used to, object to, in addition to</i>), follow it with a gerund, not a base verb: <i>I look forward to meeting you</i>, never <i>to meet you</i>.</p></div><div class="jb"><h4><span class="jn">4</span>Subject complement</h4><p class="jd">The gerund follows a linking verb (<i>is, are, was, were, became</i>) and renames or defines the subject.</p><ol class="gl"><li>My favorite evening habit is <b class="hl">reading</b>.</li><li>Her main responsibility was <b class="hl">training new hires</b>.</li><li>The hardest part of the trip was <b class="hl">packing lightly</b>.</li><li>His biggest fear is <b class="hl">speaking in front of a crowd</b>.</li><li>The goal of this exercise is <b class="hl">improving your timing</b>.</li></ol></div><div class="jb"><h4><span class="jn">5</span>Appositive</h4><p class="jd">The gerund sits right beside a noun to rename or explain it, usually set off by commas.</p><ol class="gl"><li>His job, <b class="hl">teaching</b>, keeps him busy all week.</li><li>My favorite hobby, <b class="hl">baking</b>, helps me relax.</li><li>Her dream, <b class="hl">traveling around Europe</b>, finally came true.</li><li>That habit, <b class="hl">checking his phone at night</b>, ruined his sleep.</li><li>Their secret, <b class="hl">listening carefully</b>, made every meeting smoother.</li></ol></div><div class="jb"><h4><span class="jn">6</span>Part of a compound noun (purpose)</h4><p class="jd">A single gerund sits in front of another noun and tells what that noun is used for.</p><ol class="gl"><li>We bought a new <b class="hl">washing</b> machine yesterday. <span class="gn">(a machine for washing)</span></li><li>The kids spent the afternoon at the <b class="hl">swimming</b> pool. <span class="gn">(a pool for swimming)</span></li><li>Please put on your <b class="hl">running</b> shoes. <span class="gn">(shoes for running)</span></li><li>She checked her notes in the <b class="hl">waiting</b> room. <span class="gn">(a room for waiting)</span></li><li>He placed the lamp on the <b class="hl">writing</b> desk. <span class="gn">(a desk for writing)</span></li></ol></div><div class="jb"><h4><span class="jn">7</span>After <i>go</i> for recreational activities</h4><p class="jd">Used with <i>go</i> to name common outdoor or leisure activities.</p><ol class="gl"><li>Let&rsquo;s go <b class="hl">shopping</b> this afternoon.</li><li>They went <b class="hl">hiking</b> in the mountains last weekend.</li><li>Do you want to go <b class="hl">swimming</b> at the lake?</li><li>We usually go <b class="hl">bowling</b> on Friday nights.</li><li>He goes <b class="hl">jogging</b> every morning before work.</li></ol></div>`,timing:`<h3>Timing and voice</h3><p class="pfn2">Gerunds have no tense of their own (past, present, future). They borrow their time from the main verb. Instead they show two things:</p><div class="srows"><div class="srow"><b>Timing (aspect)</b><span>The same time or in general (simple) vs. earlier than the main verb (perfect).</span></div><div class="srow"><b>Voice</b><span>The subject does the action (active) vs. receives the action (passive).</span></div></div><div class="jb"><h4>A. Simple active <small>verb-ing &middot; same time or general</small></h4><p class="jd"></p><ol class="gl gx"><li>She loves <b class="hl">cooking for her family</b>.<span class="gn">General ongoing enjoyment of the active task <i>cooking</i>.</span></li><li><b class="hl">Driving in heavy rain</b> requires focus.<span class="gn">General statement about the active act of driving.</span></li><li>He suggested <b class="hl">leaving an hour earlier</b>.<span class="gn"><i>Leaving</i> is viewed simply as the action itself, tied to <i>suggested</i>.</span></li><li>They kept <b class="hl">asking great questions</b>.<span class="gn">The asking happened actively at the same time as <i>kept</i>.</span></li><li><b class="hl">Drinking enough water</b> improves concentration.<span class="gn">A general, timeless active habit.</span></li></ol></div><div class="jb"><h4>B. Simple passive <small>being + V3 &middot; same time, receiving the action</small></h4><p class="jd"></p><ol class="gl gx"><li>He hates <b class="hl">being interrupted during meetings</b>.<span class="gn">He does not interrupt others; he receives the interruption.</span></li><li>The puppy enjoyed <b class="hl">being petted by everyone</b>.<span class="gn">Someone else is petting the puppy; the puppy receives it.</span></li><li>She avoided <b class="hl">being seen by the photographer</b>.<span class="gn">She did not want others to see her (passive, at the same time as <i>avoided</i>).</span></li><li>Nobody likes <b class="hl">being ignored in a conversation</b>.<span class="gn">General dislike of receiving the action of ignoring.</span></li><li>I appreciate <b class="hl">being included in the planning</b>.<span class="gn">The speaker is receiving the invitation or inclusion.</span></li></ol></div><div class="jb"><h4>C. Perfect active <small>having + V3 &middot; completed earlier, active</small></h4><p class="jd"></p><ol class="gl gx"><li>She denied <b class="hl">having taken the keys</b>.<span class="gn">Taking the keys happened before she denied it.</span></li><li>He regretted <b class="hl">having spoken so sharply</b>.<span class="gn">First he spoke sharply; later he felt regret.</span></li><li><b class="hl">Having finished her project early</b> gave her a free weekend.<span class="gn">Finishing happened before it gave her the free weekend.</span></li><li>They admitted <b class="hl">having made a small calculation error</b>.<span class="gn">The error happened earlier than the admission.</span></li><li>She was proud of <b class="hl">having completed the course on time</b>.<span class="gn">Completing happened before feeling proud.</span></li></ol></div><p class="tipbox"><b>Grammar tip.</b> In everyday speech, people often use a simple active gerund instead of the perfect active when the time order is already obvious: <i>He regretted speaking so sharply.</i> Use <i>having</i> + V3 when you want to stress that the action happened clearly earlier.</p><div class="jb"><h4>D. Perfect passive <small>having been + V3 &middot; completed earlier, receiving the action</small></h4><p class="jd"></p><ol class="gl gx"><li>He was upset about <b class="hl">having been left off the guest list</b>.<span class="gn">First someone left him off the list (passive); later he felt upset.</span></li><li>She mentioned <b class="hl">having been promoted last spring</b>.<span class="gn">The company promoted her before she mentioned it.</span></li><li><b class="hl">Having been warned about the delay</b> helped us plan better.<span class="gn">Receiving the warning happened before it helped us plan.</span></li><li>He denied <b class="hl">having been told about the rule change</b>.<span class="gn">First someone allegedly told him (passive); later he denied it.</span></li><li>They complained about <b class="hl">having been charged twice</b>.<span class="gn">Being charged twice happened before they complained.</span></li></ol></div><div class="jb"><h4>E. Negative gerunds <small>not + gerund &middot; the action did not happen</small></h4><p class="jd">Place <i>not</i> directly before the gerund (or before <i>being</i> / <i>having</i>).</p><ol class="gl gx"><li><b class="hl">Not knowing the schedule</b> made everyone nervous.<span class="gn">Simple active negative: the lack of knowing caused nervousness.</span></li><li>She apologized for <b class="hl">not calling back sooner</b>.<span class="gn">Simple active negative after a preposition (<i>for</i>).</span></li><li>He disliked <b class="hl">not being invited to the dinner</b>.<span class="gn">Simple passive negative: he disliked not receiving an invitation.</span></li><li>They regretted <b class="hl">not having booked the tickets earlier</b>.<span class="gn">Perfect active negative: failing to book happened earlier than the regret.</span></li><li>I am surprised by <b class="hl">not having been informed about the update</b>.<span class="gn">Perfect passive negative: not receiving the information happened earlier.</span></li></ol></div>`,traps:`<h3>Essential grammar tips: quick traps to avoid</h3>
+<div class="jb"><h4>Possessive before a gerund (<i>his</i> vs. <i>him</i>)</h4>
+<ul class="gl2"><li>In formal writing, use a possessive (<i>my, your, his, her, their, Maya&rsquo;s</i>): <i>I appreciate your helping me.</i></li>
+<li>In casual speech, the object pronoun (<i>me, you, him, her, them</i>) is common: <i>I appreciate you helping me.</i></li>
+<li>When the gerund phrase is the subject of the sentence, stick with the possessive: <i>His leaving early surprised us.</i></li></ul></div>
+<div class="jb"><h4>Gerund vs. present participle (both end in <i>-ing</i>)</h4>
+<ul class="gl2"><li><b>Gerund = noun.</b> <i>Swimming relaxes me.</i> &rarr; <i>It relaxes me.</i></li>
+<li><b>Participle = adjective or continuous verb.</b> <i>The swimming child laughed.</i> / <i>She is swimming.</i> You cannot replace these with <i>it</i>.</li></ul></div>
+<div class="jb"><h4>Fixed gerund expressions (always take <i>-ing</i>)</h4>
+<ul class="gl2"><li><i>It&rsquo;s no use / no good</i> + gerund: <i>It&rsquo;s no use worrying.</i></li>
+<li><i>can&rsquo;t help / can&rsquo;t stand / can&rsquo;t bear</i> + gerund: <i>I can&rsquo;t help smiling.</i></li>
+<li><i>be worth</i> + gerund: <i>This book is worth reading.</i></li>
+<li><i>spend / waste</i> (time or money) + gerund: <i>She spent an hour studying.</i></li>
+<li><i>There&rsquo;s no</i> + gerund: <i>There&rsquo;s no denying it.</i></li></ul></div>`},
 after:[
  ['Core test',`If you can replace the <i>-ing</i> word (or the entire phrase it leads) with <i>it</i> or <i>something</i>, it is a gerund. <i>Cooking</i> relaxes me. &rarr; <i>It</i> relaxes me.`],
  ['Dual nature',`Because it comes from a verb, it can still take objects (<i>reading books</i>), adverbs (<i>driving carefully</i>), and negation (<i>not knowing</i>).`]
@@ -1076,7 +1125,7 @@ quiz:[
 (function(){
 var typesEl=document.getElementById('dd-types'), panel=document.getElementById('dd-panel');
 var SUBS=[['explain','Explanation'],['lab','Sentence lab'],['quiz','Quiz']];
-var cur={t:0,s:'explain'}, QS={}, BS={}, SP={};
+var cur={t:0,s:'explain',p:1}, QS={}, BS={}, SP={};
 function slotCls(d,i){var k=d.slots[i][1];return k==='head'?'sh':k==='req'?'sr':'s'+(i%4);}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -1099,10 +1148,17 @@ function anatHtml(d){
   });
   return h+esc(a.post)+'</p>';
 }
+function partBar(d){
+  return '<div class="pbar"><button data-act="part" data-p="1" aria-pressed="'+(cur.p!==2)+'">Part 1 &middot; Form, diagram &amp; jobs</button><button data-act="part" data-p="2" aria-pressed="'+(cur.p===2)+'">Part 2 &middot; Timing &amp; voice</button></div>';
+}
 function explain(d){
-  var h='<h3>The diagram</h3>'+treeHtml(d);
+  if(d.rich&&cur.p===2){
+    return partBar(d)+d.rich.timing+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Part 1</button><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  }
+  var h=(d.rich?partBar(d):'')+'<h3>The diagram</h3>'+treeHtml(d);
   if(d.after){h+='<div class="dd-after">';d.after.forEach(function(a){h+='<p><b>'+a[0]+'</b>'+a[1]+'</p>';});h+='</div>';}
   h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
+  if(d.rich){return h+d.rich.form+d.rich.jobs+'<div class="gor"><button data-act="part" data-p="2">Next: Timing &amp; voice &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
   h+='<h3>Where it sits</h3><div>';
   d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
   h+='</div><h3>Examples</h3><ol class="exl">';
@@ -1186,17 +1242,17 @@ function render(keepScroll){
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
   var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
   SUBS.forEach(function(s){h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
-  h+='</div></div>'+(cur.s==='explain'&&d.def?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+'<span class="k">Its job</span><span class="v j">'+d.fn+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  h+='</div></div>'+(cur.s==='explain'&&d.def&&!(d.rich&&cur.p===2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+'<span class="k">Its job</span><span class="v j">'+d.fn+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
   h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
   panel.innerHTML=h;
   if(keepScroll)window.scrollTo(0,y);
-  try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?'':'/'+cur.s));}catch(e){}
+  try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?(d.rich&&cur.p===2?'/part2':''):'/'+cur.s));}catch(e){}
 }
 function route(){
   var m=(location.hash||'').replace('#','').split('/'), i=0;
   DATA.forEach(function(x,k){if(x.id===m[0])i=k;});
-  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain';
+  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2')?2:1;
 }
 function spotCheck(d,k,reveal){
   var box=document.getElementById('sp-'+d.id+'-'+k), items=parseSpot(d.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
@@ -1217,8 +1273,9 @@ function spotCheck(d,k,reveal){
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]'); if(!t)return; var a=t.getAttribute('data-act'), d=DATA[cur.t];
-  if(a==='type'){e.preventDefault();cur.t=+t.getAttribute('data-i');cur.s='explain';render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
-  else if(a==='sub'){cur.s=t.getAttribute('data-s');render(false);}
+  if(a==='type'){e.preventDefault();cur.t=+t.getAttribute('data-i');cur.s='explain';cur.p=1;render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='sub'){cur.s=t.getAttribute('data-s');cur.p=1;render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='part'){cur.p=+t.getAttribute('data-p');render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
   else if(a==='bsel'){var s=bstate(d);s.b=+t.getAttribute('data-b');s.st=0;render(true);}
   else if(a==='bnext'){var s2=bstate(d);if(s2.st<d.builds[s2.b].st.length-1)s2.st++;render(true);}
   else if(a==='bprev'){var s3=bstate(d);if(s3.st>0)s3.st--;render(true);}
