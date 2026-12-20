@@ -335,6 +335,9 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-intro{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:14px 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
 .dd-intro .k{font-family:var(--script);font-size:1.7rem;line-height:1;color:var(--c2);white-space:nowrap}
 .dd-intro .v{font-style:italic;line-height:1.6}
+.dd-after{margin:16px 0 0;border-left:5px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:6px 18px}
+.dd-after p{margin:8px 0;line-height:1.6}
+.dd-after b{font-family:var(--display);font-weight:400;color:var(--teal);margin-right:10px}
 .dd-intro .v.j{color:var(--muted)}
 @media(max-width:620px){.dd-intro{grid-template-columns:1fr}.dd-intro .k{margin-top:4px}}
 .dd-trow+.dd-fn{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -761,7 +764,12 @@ quiz:[
 DATA.push({
 id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',
 fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
-def:`A gerund is a verb-ing word that acts like a noun. Because it comes from a verb, it can still carry objects, adverbs, or show timing and voice. The whole word or phrase fills a noun slot in the sentence.`,
+def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers: it can take objects, be modified by adverbs, and show timing and voice.`,
+fam:`It is one of the three non-finite verb forms (alongside participles and infinitives), so it does not change form for tense or subject agreement on its own.`,
+after:[
+ ['Core test',`If you can replace the <i>-ing</i> word (or the entire phrase it leads) with <i>it</i> or <i>something</i>, it is a gerund. <i>Cooking</i> relaxes me. &rarr; <i>It</i> relaxes me.`],
+ ['Dual nature',`Because it comes from a verb, it can still take objects (<i>reading books</i>), adverbs (<i>driving carefully</i>), and negation (<i>not knowing</i>).`]
+],
 slots:[
  ['Doer / subject','opt',[['Possessive','his, Maya\u2019s'],['Object (casual)','him, Maya']]],
  ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','slowly, always']]],
@@ -1093,6 +1101,7 @@ function anatHtml(d){
 }
 function explain(d){
   var h='<h3>The diagram</h3>'+treeHtml(d);
+  if(d.after){h+='<div class="dd-after">';d.after.forEach(function(a){h+='<p><b>'+a[0]+'</b>'+a[1]+'</p>';});h+='</div>';}
   h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
   h+='<h3>Where it sits</h3><div>';
   d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
@@ -1177,7 +1186,7 @@ function render(keepScroll){
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
   var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
   SUBS.forEach(function(s){h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
-  h+='</div></div>'+(cur.s==='explain'&&d.def?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span><span class="k">Its job</span><span class="v j">'+d.fn+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  h+='</div></div>'+(cur.s==='explain'&&d.def?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+'<span class="k">Its job</span><span class="v j">'+d.fn+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
   h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
   panel.innerHTML=h;
