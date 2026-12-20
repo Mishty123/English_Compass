@@ -332,6 +332,14 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-sub button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-bottom:1px solid var(--line);border-top:3px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 16px 6px;cursor:pointer}
 .dd-sub button:hover{color:var(--teal);border-top-color:var(--c1)}
 .dd-sub button[aria-selected="true"]{background:var(--card);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--card)}
+.dd-intro2{margin:14px 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line);line-height:1.6}
+.dd-intro2 p{margin:0 0 6px}
+.dd-intro2 ul{margin:4px 0 6px;padding-left:1.4rem}
+.dd-intro2 ul ul{margin:2px 0 4px;padding-left:1.2rem}
+.dd-intro2 li{margin:3px 0}
+.dd-intro2 li::marker{color:var(--c1)}
+.dd-intro2 .mk{background:var(--ochre-soft);border-radius:4px;padding:0 5px;font-style:italic}
+.dd-intro2 .mb{background:var(--blue-soft);border-radius:4px;padding:0 5px;font-style:italic}
 .dd-intro{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:14px 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
 .dd-intro .k{font-family:var(--script);font-size:1.7rem;line-height:1;color:var(--c2);white-space:nowrap}
 .dd-intro .v{font-style:italic;line-height:1.6}
@@ -786,6 +794,17 @@ quiz:[
 DATA.push({
 id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',
 fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
+intro:`<p>A gerund is the <span class="mk">-ing form</span> of a verb that acts as a <span class="mk">noun</span>. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers.</p>
+<ul>
+<li>Can still show <i>timing</i> and <i>voice</i></li>
+<li>One of the three <b>non-finite</b> verb forms (with participles and infinitives)
+ <ul><li>Does not change form for tense or subject agreement on its own</li></ul></li>
+<li><b>Core test:</b> replace it with <i>it</i> or <i>something</i>
+ <ul><li><span class="mb">Cooking</span> relaxes me. &rarr; <span class="mb">It</span> relaxes me.</li></ul></li>
+<li><b>Dual nature:</b> it still takes
+ <ul><li>objects: <i>reading books</i></li><li>adverbs: <i>driving carefully</i></li><li>negation: <i>not knowing</i></li></ul></li>
+<li>Job: subject, object, complement, or object of a preposition</li>
+</ul>`,
 def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers and can still show timing and voice.`,
 fam:`It is one of the three non-finite verb forms (alongside participles and infinitives), so it does not change form for tense or subject agreement on its own.`,
 rich:{form:`<h3>Single-word gerund or gerund phrase</h3>
@@ -1234,7 +1253,7 @@ function render(keepScroll){
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
   var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
   SUBS.forEach(function(s){h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
-  h+='</div></div>'+(cur.s==='explain'&&d.def&&!(d.rich&&cur.p===2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+(d.more?d.more.map(function(a){return '<span class="k">'+a[0]+'</span><span class="v">'+a[1]+'</span>';}).join(''):'')+'<span class="k">Its job</span><span class="v j">'+(d.job||d.fn)+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  h+='</div></div>'+(cur.s==='explain'&&d.intro&&!(d.rich&&cur.p===2)?'<div class="dd-intro2">'+d.intro+'</div>':cur.s==='explain'&&d.def&&!(d.rich&&cur.p===2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+(d.more?d.more.map(function(a){return '<span class="k">'+a[0]+'</span><span class="v">'+a[1]+'</span>';}).join(''):'')+'<span class="k">Its job</span><span class="v j">'+(d.job||d.fn)+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
   h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
   panel.innerHTML=h;
