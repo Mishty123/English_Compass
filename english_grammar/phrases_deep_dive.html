@@ -332,7 +332,11 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-sub button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-bottom:1px solid var(--line);border-top:3px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 16px 6px;cursor:pointer}
 .dd-sub button:hover{color:var(--teal);border-top-color:var(--c1)}
 .dd-sub button[aria-selected="true"]{background:var(--card);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--card)}
-.dd-intro2{margin:14px 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line);line-height:1.6}
+.dd-intro2{margin:14px 0 26px;line-height:1.6}
+.dgbox{margin:0 0 22px}
+.dgtab{display:inline-block;background:#9a5560;color:#fff;font-family:var(--display);font-size:1.05rem;border-radius:9px 9px 0 0;padding:4px 20px}
+.dgframe{border:1px solid #9a5560;border-radius:0 12px 12px 12px;padding:6px 16px 12px;background:#fff}
+.dgframe>*:first-child{margin-top:8px}
 .dd-intro2 p{margin:0 0 6px}
 .dd-intro2 ul{margin:4px 0 6px;padding-left:1.4rem}
 .dd-intro2 ul ul{margin:2px 0 4px;padding-left:1.2rem}
@@ -1171,7 +1175,7 @@ function explain(d){
   if(d.rich&&cur.p===2){
     return d.rich.timing+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Part 1</button><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
   }
-  var h='<h3>The diagram</h3>'+treeHtml(d);
+  var h=d.rich?'<div class="dgbox"><span class="dgtab">The diagram</span><div class="dgframe">'+treeHtml(d)+'</div></div>':'<h3>The diagram</h3>'+treeHtml(d);
   if(!d.rich)h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
   if(d.rich){return h+d.rich.form+d.rich.jobs+'<div class="gor"><button data-act="part" data-p="2">Next: Timing &amp; voice &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
   h+='<h3>Where it sits</h3><div>';
