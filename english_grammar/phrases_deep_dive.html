@@ -371,6 +371,12 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .lbl p{margin:0 0 10px;line-height:1.7}
 .tg{display:inline-block;font-size:.8rem;border-radius:999px;padding:0 11px;margin-right:10px;font-style:normal;line-height:1.6}
 .tg1{background:var(--th);color:var(--teal)}.tg2{background:var(--olive-soft);color:var(--olive)}.tg3{background:var(--ochre-soft);color:var(--ochre)}
+.dd-utils{display:flex;gap:8px;flex-wrap:wrap;margin-left:6px;padding-left:16px;border-left:3px solid rgba(154,85,96,.55)}
+.dd-types button.util{font-style:italic;background:var(--bg);border-top-color:#d9b9bd}
+.dd-types button.util:hover{border-top-color:#9a5560}
+.dd-types button.util[aria-selected="true"]{background:#f3e6e8;color:#7d3f49;border-top-color:#9a5560}
+.opts.small{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.opts.small button{text-align:center;padding:6px 8px}
 .jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
 .jgrid .jb{margin:0}
 .jgrid .tipcell{margin:0;align-self:start}
@@ -1145,7 +1151,7 @@ quiz:[
 (function(){
 var typesEl=document.getElementById('dd-types'), panel=document.getElementById('dd-panel');
 var SUBS=[['explain','Explanation'],['lab','Sentence lab'],['quiz','Quiz']];
-var cur={t:0,s:'explain',p:1}, QS={}, BS={}, SP={};
+var cur={t:0,s:'explain',p:1,u:null}, QS={}, BS={}, SP={};
 function slotCls(d,i){var k=d.slots[i][1];return k==='head'?'sh':k==='req'?'sr':'s'+(i%4);}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -1256,22 +1262,125 @@ function quiz(d){
 }
 
 function render(keepScroll){
-  var y=window.scrollY, d=DATA[cur.t];
-  typesEl.innerHTML=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
+  var y=window.scrollY; if(cur.u){renderUtil();if(keepScroll)window.scrollTo(0,y);return;}
+  var d=DATA[cur.t];
+  drawTypes();var _unused=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
   var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
   if(d.rich){h+='<button role="tab" data-act="part" data-p="1" aria-selected="'+(cur.s==='explain'&&cur.p!==2)+'">Explanation 1</button><button role="tab" data-act="part" data-p="2" aria-selected="'+(cur.s==='explain'&&cur.p===2)+'">Explanation 2</button>';}
   SUBS.forEach(function(s){if(d.rich&&s[0]==='explain')return;h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
   h+='</div></div>'+(cur.s==='explain'&&d.intro&&!(d.rich&&cur.p===2)?'<div class="dd-intro2">'+d.intro+'</div>':cur.s==='explain'&&d.def&&!(d.rich&&cur.p===2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+(d.more?d.more.map(function(a){return '<span class="k">'+a[0]+'</span><span class="v">'+a[1]+'</span>';}).join(''):'')+'<span class="k">Its job</span><span class="v j">'+(d.job||d.fn)+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
-  h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':'')+'</div>';
+  var lastNext=(!n)?'<a href="#lookalikes" data-act="util" data-u="lookalikes" style="text-align:right"><span class="script">next</span><br>Look-Alikes &rarr;</a>':'';
+  h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':lastNext)+'</div>';
   panel.innerHTML=h;
   if(keepScroll)window.scrollTo(0,y);
   try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?(d.rich&&cur.p===2?'/part2':''):'/'+cur.s));}catch(e){}
 }
+
+/* ===== utility tabs: Look-Alikes + Mixed Practice ===== */
+var UTIL=[{id:'lookalikes',short:'Look-Alikes',name:'Look-Alikes'},{id:'mixed',short:'Mixed Practice',name:'Mixed Practice'}];
+var UA={}, UM={sub:'spot'};
+function mk(t){return t.replace(/\[\[(.+?)\]\]/g,'<b class="hl">$1</b>');}
+var LOOK=[
+{t:'Gerund vs. Present Participle',n:'both use verb-ing',test:'Replace it with <i>it</i>: it works for a gerund (a noun). If it describes a noun, it is a participle (an adjective).',
+ a:['Gerund (noun)',['[[Swimming]] relaxes me. &rarr; <i>It</i> relaxes me.']],
+ b:['Participle (adjective)',['The [[swimming]] child laughed. (describes <i>child</i>)']]},
+{t:'Gerund vs. Infinitive',n:'both can act as nouns',test:'Some verbs take only one (<i>enjoy</i> + -ing, <i>want</i> + to). A few change meaning: <i>stop smoking</i> vs. <i>stop to smoke</i>.',
+ a:['Gerund after the verb',['I enjoy [[reading]].','He stopped [[smoking]]. (he quit)']],
+ b:['Infinitive after the verb',['I want [[to read]].','He stopped [[to smoke]]. (he paused in order to smoke)']]},
+{t:'Participle vs. Main Verb',n:'continuous or passive',test:'Is there a helping verb showing tense (<i>is walking</i>, <i>was broken</i>)? Yes: verb phrase. No: participial phrase.',
+ a:['Verb phrase (has a helper)',['She [[is walking]] home.','The door [[was broken]].']],
+ b:['Participial phrase (no helper)',['[[Walking home]], she saw Tom.','The door, [[broken by the storm]], stayed shut.']]},
+{t:'Participial Phrase vs. Absolute Phrase',n:'both can start with a participle',test:'Does it borrow the main clause&rsquo;s subject? Participial. Does it bring its own separate subject? Absolute.',
+ a:['Participial (shared subject)',['[[Walking to school]], Maya saw a fox. (Maya walks)']],
+ b:['Absolute (own subject)',['[[The rain having stopped]], Maya walked to school. (<i>the rain</i> is its own subject)']]},
+{t:'Prepositional Phrase vs. Infinitive',n:'both use <i>to</i>',test:'<i>to</i> + noun, pronoun, or gerund: prepositional. <i>to</i> + base verb: infinitive.',
+ a:['Prepositional',['I went [[to the store]].','I look forward [[to meeting you]].']],
+ b:['Infinitive',['I want [[to learn]] piano.']]},
+{t:'Appositive vs. Noun Modifier',n:'a noun beside a noun',test:'Does it rename the noun beside it (<i>My brother, a doctor</i>)? Appositive. Does it say what kind of noun (<i>the kitchen table</i>)? Noun modifier inside a noun phrase.',
+ a:['Appositive (renames)',['My brother, [[a doctor]], called.']],
+ b:['Noun modifier (what kind)',['The [[kitchen]] table is new.']]}
+];
+function lookHtml(){
+  var h='<p class="pfn2">Pairs that really get mixed up in real sentences, each with a one-line test.</p><div class="jgrid">';
+  LOOK.forEach(function(c,i){
+    h+='<div class="jb"><h4><span class="jn">'+(i+1)+'</span>'+c.t+' <small>'+c.n+'</small></h4><p class="tipbox" style="margin:6px 0 8px"><b>Test.</b> '+c.test+'</p>';
+    [c.a,c.b].forEach(function(x,j){h+='<p style="margin:8px 0 2px"><span class="tg '+(j?'tg3':'tg1')+'">'+x[0]+'</span></p><ul class="gl">'+x[1].map(function(e){return '<li>'+mk(e)+'</li>';}).join('')+'</ul>';});
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+var TYPES=['Noun','Verb','Adjective','Adverb','Prepositional','Gerund','Participial','Infinitive','Appositive','Absolute'];
+var SPOT=[
+['[[The tall man in the red coat]] waved.',0,'A noun phrase: the head noun <i>man</i> plus its modifiers, working as the subject.'],
+['She [[has been studying]] all week.',1,'A verb phrase: helping verbs <i>has been</i> plus the main verb <i>studying</i>.'],
+['The soup was [[surprisingly hot]].',2,'An adjective phrase: <i>hot</i> plus <i>surprisingly</i>, describing <i>soup</i>.'],
+['He answered [[quite politely]].',3,'An adverb phrase: <i>politely</i> plus <i>quite</i>, telling how he answered.'],
+['The keys are [[on the kitchen table]].',4,'A prepositional phrase: <i>on</i> plus its object <i>the kitchen table</i>.'],
+['[[Reading before bed]] helps me relax.',5,'A gerund phrase: an -ing phrase working as the subject. (<i>It</i> helps me relax.)'],
+['[[Surprised by the noise]], the cat jumped.',6,'A participial phrase: it describes <i>the cat</i> and has no helping verb.'],
+['Maya wants [[to learn the piano]].',7,'An infinitive phrase: <i>to</i> + base verb + object, working as the object of <i>wants</i>.'],
+['My sister, [[a nurse at the city hospital]], works nights.',8,'An appositive phrase: it renames <i>my sister</i>.'],
+['[[The rain having stopped]], we went outside.',9,'An absolute phrase: it has its own subject, <i>the rain</i>, apart from <i>we</i>.']];
+var SAME=[
+{w:'running',items:[['[[Running]] keeps me fit.',0],['The [[running]] water was cold.',1],['She is [[running]] late.',2]],opts:['Gerund (noun)','Participle (adjective)','Part of a verb phrase'],
+ why:['Replace it with <i>it</i>: <i>It</i> keeps me fit. A gerund.','It describes <i>water</i>. A participle.','<i>is</i> + <i>running</i> is a continuous verb phrase.']},
+{w:'broken',items:[['The [[broken]] window needs a repair.',0],['The window was [[broken]] by the storm.',1],['[[Broken by the storm]], the sign fell.',2]],opts:['Participle before a noun','Part of a passive verb phrase','Start of a participial phrase'],
+ why:['A single participle before <i>window</i>, working as an adjective.','<i>was</i> + <i>broken</i> is a passive verb phrase.','It begins the phrase and describes <i>the sign</i>.']},
+{w:'to',items:[['I walked [[to]] the store.',0],['I want [[to]] learn piano.',1],['I look forward [[to]] meeting you.',2]],opts:['Preposition + noun','Infinitive marker + base verb','Preposition + gerund'],
+ why:['<i>to the store</i> is a prepositional phrase.','<i>to learn</i> is an infinitive.','<i>to</i> is a preposition, so a gerund follows: <i>meeting</i>.']}];
+var FIX=[
+['Walking to school, the rain started.',['Walking to school, the rain started.','Walking to school, Maya got caught in the rain.','The rain started walking to school.'],1,'Dangling participle: the phrase must describe the subject that follows. Rain does not walk, so name who was walking.'],
+['My neighbor a retired teacher grows roses.',['My neighbor, a retired teacher, grows roses.','My neighbor a retired teacher, grows roses.','My neighbor, a retired teacher grows roses.'],0,'A non-essential appositive is set off by a comma on both sides.'],
+['I look forward to meet you.',['I look forward to meet you.','I look forward to meeting you.','I look forward for meeting you.'],1,'Here <i>to</i> is a preposition, so a gerund follows, not a base verb.'],
+['Making flashcards help me study.',['Making flashcards help me study.','Making flashcards helps me study.','Make flashcards helps me study.'],1,'A gerund subject is singular, even with a plural noun inside the phrase.'],
+['She enjoys to paint on weekends.',['She enjoys to paint on weekends.','She enjoys painting on weekends.','She enjoys paint on weekends.'],1,'<i>Enjoy</i> takes a gerund, not an infinitive.'],
+['Having finished the report, the weekend was free.',['Having finished the report, the weekend was free.','Having finished the report, she enjoyed a free weekend.','The weekend having finished the report was free.'],1,'Dangling participle: who finished the report? A person, so make the person the subject.']];
+function mcq(key,prompt,opts,ci,why,small){
+  var a=UA[key], h='<div class="q"><p class="qq">'+prompt+'</p><div class="opts'+(small?' small':'')+'">';
+  opts.forEach(function(o,j){var c='';if(a!==undefined){c=j===ci?'ok':(j===a?'no':'');}h+='<button class="'+c+'" data-act="uans" data-k="'+key+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';});
+  h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===ci?'Correct. ':'Not quite. ')+why+'</p>':'')+'</div>';
+  return {h:h,done:a!==undefined,right:a===ci};
+}
+function mixedHtml(){
+  var out='', done=0, right=0, total=0;
+  function add(r){out+=r.h; total++; if(r.done){done++; if(r.right)right++;}}
+  if(UM.sub==='spot'){
+    out+='<p class="pfn2">Pick which of the 10 phrase types the highlighted words are.</p>';
+    SPOT.forEach(function(x,i){add(mcq('s'+i,'<span class="qn">'+(i+1)+'</span>'+mk(x[0]),TYPES,x[1],x[2],true));});
+  } else if(UM.sub==='same'){
+    out+='<p class="pfn2">The same word, doing different jobs. Pick the job of the highlighted word in each sentence.</p>';
+    SAME.forEach(function(g,gi){
+      out+='<h3>&ldquo;'+g.w+'&rdquo;</h3>';
+      g.items.forEach(function(it,i){add(mcq('w'+gi+'_'+i,'<span class="qn">'+(i+1)+'</span>'+mk(it[0]),g.opts,it[1],g.why[i]));});
+    });
+  } else {
+    out+='<p class="pfn2">Each sentence has a common trap. Pick the corrected version.</p>';
+    FIX.forEach(function(x,i){add(mcq('f'+i,'<span class="qn">'+(i+1)+'</span><i>'+x[0]+'</i>',x[1],x[2],x[3]));});
+  }
+  var head='<div class="qscore"><b>'+right+' / '+total+'</b><span>'+(done<total?done+' answered. Pick an answer for each question.':(right===total?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="dd-btn alt" data-act="uretake" style="margin-left:auto">Retake</button>':'')+'</div>';
+  return head+out;
+}
+function drawTypes(){
+  var h=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(!cur.u&&i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
+  h+='<span class="dd-utils">'+UTIL.map(function(u){return '<button role="tab" class="util" data-act="util" data-u="'+u.id+'" aria-selected="'+(cur.u===u.id)+'">'+u.short+'</button>';}).join('')+'</span>';
+  typesEl.innerHTML=h;
+}
+function renderUtil(){
+  drawTypes();
+  var u=UTIL.filter(function(x){return x.id===cur.u;})[0], h='<div class="dd-trow"><h2 class="dd-title">'+u.name+'</h2>';
+  if(cur.u==='mixed'){h+='<div class="dd-sub" role="tablist">'+[['spot','Spot &amp; Label'],['same','Same Words, Different Job'],['fix','Fix the Trap']].map(function(x){return '<button role="tab" data-act="msub" data-m="'+x[0]+'" aria-selected="'+(UM.sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  h+='</div>'+(cur.u==='lookalikes'?lookHtml():mixedHtml());
+  var pv=cur.u==='lookalikes'?DATA[DATA.length-1]:UTIL[0], nx=cur.u==='lookalikes'?UTIL[1]:null;
+  h+='<div class="pager" style="margin-top:30px">'+(cur.u==='lookalikes'?'<a href="#'+pv.id+'" data-act="type" data-i="'+(DATA.length-1)+'"><span class="script">previous</span><br>&larr; '+pv.name+'</a>':'<a href="#lookalikes" data-act="util" data-u="lookalikes"><span class="script">previous</span><br>&larr; Look-Alikes</a>')+(nx?'<a href="#mixed" data-act="util" data-u="mixed" style="text-align:right"><span class="script">next</span><br>Mixed Practice &rarr;</a>':'')+'</div>';
+  panel.innerHTML=h;
+  try{history.replaceState(null,'','#'+cur.u+(cur.u==='mixed'&&UM.sub!=='spot'?'/'+UM.sub:''));}catch(e){}
+}
 function route(){
   var m=(location.hash||'').replace('#','').split('/'), i=0;
   DATA.forEach(function(x,k){if(x.id===m[0])i=k;});
+  cur.u=null; UTIL.forEach(function(u){if(u.id===m[0])cur.u=u.id;}); if(cur.u==='mixed')UM.sub=(m[1]==='same'||m[1]==='fix')?m[1]:'spot';
   cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2')?2:1;
 }
 function spotCheck(d,k,reveal){
@@ -1293,7 +1402,11 @@ function spotCheck(d,k,reveal){
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]'); if(!t)return; var a=t.getAttribute('data-act'), d=DATA[cur.t];
-  if(a==='type'){e.preventDefault();cur.t=+t.getAttribute('data-i');cur.s='explain';cur.p=1;render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
+  if(a==='util'){e.preventDefault();cur.u=t.getAttribute('data-u');UM.sub='spot';render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='msub'){UM.sub=t.getAttribute('data-m');render(false);}
+  else if(a==='uans'){var uk=t.getAttribute('data-k');if(UA[uk]===undefined){UA[uk]=+t.getAttribute('data-o');render(true);}}
+  else if(a==='uretake'){UA={};render(true);}
+  else if(a==='type'){e.preventDefault();cur.u=null;cur.t=+t.getAttribute('data-i');cur.s='explain';cur.p=1;render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
   else if(a==='sub'){cur.s=t.getAttribute('data-s');cur.p=1;render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
   else if(a==='part'){cur.s='explain';cur.p=+t.getAttribute('data-p');render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
   else if(a==='bsel'){var s=bstate(d);s.b=+t.getAttribute('data-b');s.st=0;render(true);}
