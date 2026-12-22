@@ -7,7 +7,16 @@
       frame: "I can't quite [VERB] it.",
       use: "Polite hesitation when your brain is buffering.",
       swaps: ["phrase", "explain", "place", "put my finger on"],
-      end: "...you know what I mean? (check-in tag)" }
+      end: "...you know what I mean? (check-in tag)",
+      drill: "I can't quite ___",
+      cards: [
+        ["You recognize an actor's face, but forgot the movie.", "I can't quite place him."],
+        ["You have an idea in your head, but the words are not coming.", "I can't quite phrase it."],
+        ["A friend asks why you like a song, and you are not sure how to say it.", "I can't quite explain it."],
+        ["Something feels different at home today, but you don't know what.", "I can't quite put my finger on it."]
+      ],
+      line: "Sorry, I can't quite phrase it, you know what I mean, right?",
+      sounds: "\"cant-quite\" and \"know-whadda-mean.\"" }
   ];
   var TOTAL = 45, KEY = 'phrase45-examples-v1';
   var saved = {};
@@ -27,13 +36,20 @@
       '<div class="pat"><h3><span class="num">3</span>Audio shadowing</h3><p>Say the whole line at natural speed, linking the words: <b>Sorry, I can\'t quite phrase it, you know what I mean, right?</b></p><p>It sounds like "cant-quite" and "know-whadda-mean." For real human voices, search the phrase on <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a>.</p></div>';
   }
 
+  function practice(d) {
+    return '<div class="pat"><h3><span class="num">1</span>The 3-swap drill</h3><p>Cover the swaps, look only at the frame (<b>' + esc(d.drill) + '</b>) and say three versions out loud in under five seconds.</p></div>' +
+      '<div class="pat"><h3><span class="num">2</span>Front-and-back flashcards</h3>' +
+      d.cards.map(function (c) { return '<p><b>Front:</b> ' + esc(c[0]) + '<br><b>Back:</b> ' + esc(c[1]) + '</p>'; }).join('') + '</div>' +
+      '<div class="pat"><h3><span class="num">3</span>Audio shadowing</h3><p>Say the whole line at natural speed, linking the words: <b>' + esc(d.line) + '</b></p><p>It sounds like ' + esc(d.sounds) + ' For real human voices, search the phrase on <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a>.</p></div>';
+  }
+
   function day(i) {
     var d = DAYS[i];
     return '<h2>Day ' + (i + 1) + ': ' + esc(d.title) + '</h2><p class="meaning">' + esc(d.type) + '</p>' +
       '<div class="pat"><p><b>How it works:</b> ' + esc(d.how) + '</p><p><b>The frame:</b> ' + esc(d.frame) + '</p>' +
       '<p><b>Vibe / use:</b> ' + esc(d.use) + '</p><p><b>Common swaps:</b> ' + d.swaps.map(esc).join(' / ') + '</p>' +
       '<p><b>End chunk:</b> ' + esc(d.end) + '</p>' +
-      '<div class="turn"><label for="p45ex">My example</label><textarea id="p45ex" data-day="' + i + '" placeholder="Write one sentence about your own day using the frame">' + esc(saved[i] || '') + '</textarea></div></div>';
+      '<div class="turn"><label for="p45ex">My example</label><textarea id="p45ex" data-day="' + i + '" placeholder="Write one sentence about your own day using the frame">' + esc(saved[i] || '') + '</textarea></div></div>' + practice(d);
   }
 
   function render() {
