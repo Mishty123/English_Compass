@@ -20,7 +20,10 @@
     return '<h2>How to Practice These Notes</h2>' +
       '<p class="meaning">One phrase a day for 45 days. Learn it, swap the words, then say it out loud.</p>' +
       '<div class="pat"><h3><span class="num">1</span>The 3-swap drill</h3><p>Cover the swaps, look only at the frame (<b>I can\'t quite ___</b>) and say three versions out loud in under five seconds.</p></div>' +
-      '<div class="pat"><h3><span class="num">2</span>Front-and-back flashcards</h3><p><b>Front:</b> You recognize an actor\'s face, but forgot the movie.<br><b>Back:</b> I can\'t quite place him.</p></div>' +
+      '<div class="pat"><h3><span class="num">2</span>Front-and-back flashcards</h3><p><b>Front:</b> You recognize an actor\'s face, but forgot the movie.<br><b>Back:</b> I can\'t quite place him.</p>' +
+      '<p><b>Front:</b> You have an idea in your head, but the words are not coming.<br><b>Back:</b> I can\'t quite phrase it.</p>' +
+      '<p><b>Front:</b> A friend asks why you like a song, and you are not sure how to say it.<br><b>Back:</b> I can\'t quite explain it.</p>' +
+      '<p><b>Front:</b> Something feels different at home today, but you don\'t know what.<br><b>Back:</b> I can\'t quite put my finger on it.</p></div>' +
       '<div class="pat"><h3><span class="num">3</span>Audio shadowing</h3><p>Say the whole line at natural speed, linking the words: <b>Sorry, I can\'t quite phrase it, you know what I mean, right?</b></p><p>It sounds like "cant-quite" and "know-whadda-mean." For real human voices, search the phrase on <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a>.</p></div>';
   }
 
