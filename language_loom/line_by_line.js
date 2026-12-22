@@ -198,6 +198,14 @@
   });
   $('q').addEventListener('input', refresh);
 
+  /* After a refresh, reopen the 45-day tab right away, at the same scroll position. */
+  var SCROLLKEY = 'line-by-line-scroll';
+  window.addEventListener('pagehide', function () { try { sessionStorage.setItem(SCROLLKEY, window.scrollY); } catch (e) {} });
+  if (tab === 'p45') {
+    refresh();
+    window.addEventListener('load', function () { try { window.scrollTo(0, +sessionStorage.getItem(SCROLLKEY) || 0); } catch (e) {} });
+  }
+
   fetch(SHEET_LIVE + '&t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (text) {

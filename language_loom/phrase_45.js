@@ -21,26 +21,38 @@
   var TOTAL = 45, KEY = 'phrase45-examples-v1';
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-  var view = 'how';
+  /* Remember which page of the practice is open, so a refresh stays there. */
+  var VIEWKEY = 'phrase45-view-v1', view = 'how', card = 0, flipped = false;
+  try { var v0 = localStorage.getItem(VIEWKEY); if (v0 && v0 !== 'how' && DAYS[+v0]) view = +v0; } catch (e) {}
   var box = document.getElementById('p45');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function howTo() {
     return '<h2>How to Practice These Notes</h2>' +
-      '<p class="meaning">One phrase a day for 45 days. Learn it, swap the words, then say it out loud.</p>' +
-      '<div class="pat"><h3><span class="num">1</span>The 3-swap drill</h3><p>Cover the swaps, look only at the frame (<b>I can\'t quite ___</b>) and say three versions out loud in under five seconds.</p></div>' +
-      '<div class="pat"><h3><span class="num">2</span>Front-and-back flashcards</h3><p><b>Front:</b> You recognize an actor\'s face, but forgot the movie.<br><b>Back:</b> I can\'t quite place him.</p>' +
-      '<p><b>Front:</b> You have an idea in your head, but the words are not coming.<br><b>Back:</b> I can\'t quite phrase it.</p>' +
-      '<p><b>Front:</b> A friend asks why you like a song, and you are not sure how to say it.<br><b>Back:</b> I can\'t quite explain it.</p>' +
-      '<p><b>Front:</b> Something feels different at home today, but you don\'t know what.<br><b>Back:</b> I can\'t quite put my finger on it.</p></div>' +
-      '<div class="pat"><h3><span class="num">3</span>Audio shadowing</h3><p>Say the whole line at natural speed, linking the words: <b>Sorry, I can\'t quite phrase it, you know what I mean, right?</b></p><p>It sounds like "cant-quite" and "know-whadda-mean." For real human voices, search the phrase on <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a>.</p></div>';
+      '<p class="meaning">One phrase a day for 45 days. Learn it, swap the words, then say it out loud.</p>' + practice(DAYS[0]);
   }
 
   function practice(d) {
     return '<div class="pat"><h3><span class="num">1</span>The 3-swap drill</h3><p>Cover the swaps, look only at the frame (<b>' + esc(d.drill) + '</b>) and say three versions out loud in under five seconds.</p></div>' +
-      '<div class="pat"><h3><span class="num">2</span>Front-and-back flashcards</h3>' +
-      d.cards.map(function (c) { return '<p><b>Front:</b> ' + esc(c[0]) + '<br><b>Back:</b> ' + esc(c[1]) + '</p>'; }).join('') + '</div>' +
-      '<div class="pat"><h3><span class="num">3</span>Audio shadowing</h3><p>Say the whole line at natural speed, linking the words: <b>' + esc(d.line) + '</b></p><p>It sounds like ' + esc(d.sounds) + ' For real human voices, search the phrase on <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a>.</p></div>';
+      '<div class="pat"><h3><span class="num">2</span>Front-and-back flashcards</h3>' + flashcard(d) + '</div>' +
+      '<div class="pat"><h3><span class="num">3</span>Audio shadowing</h3><p>Listen, then repeat at natural speed, linking the words: <b>' + esc(d.line) + '</b></p>' +
+      ('speechSynthesis' in window ? '<p class="p45-row"><button type="button" class="btn" data-say="0.95">&#9654; Play</button><button type="button" class="btn" data-say="0.65">&#9654; Play slowly</button></p>' : '') +
+      '<p>It sounds like ' + esc(d.sounds) + ' Play is a computer voice. For real human voices, search the phrase on <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a>.</p></div>';
+  }
+
+  function flashcard(d) {
+    var c = d.cards[card % d.cards.length];
+    return '<div class="p45-card" aria-live="polite"><small>' + (flipped ? 'Back' : 'Front') + ' &middot; Card ' + (card % d.cards.length + 1) + ' of ' + d.cards.length + '</small><p>' + esc(c[flipped ? 1 : 0]) + '</p></div>' +
+      '<p class="p45-row"><button type="button" class="btn" data-card="-1">&larr; Previous</button><button type="button" class="btn" data-flip>' + (flipped ? 'Show question' : 'Show answer') + '</button><button type="button" class="btn" data-card="1">Next &rarr;</button></p>';
+  }
+
+  /* Reads the line aloud with the best English voice this device has. */
+  function say(text, rate) {
+    var all = speechSynthesis.getVoices().filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var best = all.filter(function (v) { return /natural|enhanced|premium|neural|google|samantha/i.test(v.name); })[0] || all[0];
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = rate; if (best) u.voice = best;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
 
   function day(i) {
@@ -61,8 +73,16 @@
   }
 
   box.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-v]'); if (!b) return;
-    var v = b.getAttribute('data-v'); view = v === 'how' ? v : +v; render();
+    var b = e.target.closest('button'); if (!b) return;
+    var d = DAYS[view === 'how' ? 0 : view];
+    if (b.hasAttribute('data-say')) { say(d.line, +b.getAttribute('data-say')); return; }
+    if (b.hasAttribute('data-flip')) flipped = !flipped;
+    else if (b.hasAttribute('data-card')) { card = (card + +b.getAttribute('data-card') + d.cards.length) % d.cards.length; flipped = false; }
+    else if (b.hasAttribute('data-v')) {
+      var v = b.getAttribute('data-v'); view = v === 'how' ? v : +v; card = 0; flipped = false;
+      try { localStorage.setItem(VIEWKEY, v); } catch (err) {}
+    } else return;
+    var y = window.scrollY; render(); window.scrollTo(0, y);
   });
   box.addEventListener('input', function (e) {
     var t = e.target.closest('textarea[data-day]'); if (!t) return;
