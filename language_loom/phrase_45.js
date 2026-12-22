@@ -46,14 +46,35 @@
       '<p class="p45-row"><button type="button" class="btn" data-card="-1">&larr; Previous</button><button type="button" class="btn" data-flip>' + (flipped ? 'Show question' : 'Show answer') + '</button><button type="button" class="btn" data-card="1">Next &rarr;</button></p>';
   }
 
-  /* Reads the line aloud with the best English voice this device has. */
-  function say(text, rate) {
-    var all = speechSynthesis.getVoices().filter(function (v) { return /^en[-_]US/i.test(v.lang); });
-    var best = all.filter(function (v) { return /natural|enhanced|premium|neural|google|samantha/i.test(v.name); })[0] || all[0];
+  /* Reads the line aloud with the best English voice this device has.
+     Order: natural / neural / premium / enhanced, then Google US English (Chrome),
+     then Google UK English, then Samantha / Ava, then any en-US, then any English. */
+  var VOICE_ORDER = [/natural|neural|premium|enhanced/i, /google us english/i, /google uk english/i, /samantha|ava|allison|zoe/i];
+  function bestVoice() {
+    var list = speechSynthesis.getVoices();
+    var us = list.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var en = list.filter(function (v) { return /^en/i.test(v.lang); });
+    for (var i = 0; i < VOICE_ORDER.length; i++) {
+      var hit = us.concat(en).filter(function (v) { return VOICE_ORDER[i].test(v.name); })[0];
+      if (hit) return hit;
+    }
+    return us[0] || en[0] || null;
+  }
+  function speakNow(text, rate) {
+    var best = bestVoice();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = rate; if (best) u.voice = best;
+    u.lang = best ? best.lang : 'en-US'; u.rate = rate; if (best) u.voice = best;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
+  function say(text, rate) {
+    /* Chrome loads its voice list late, so wait for it on the very first click. */
+    if (speechSynthesis.getVoices().length) { speakNow(text, rate); return; }
+    var done = false;
+    function go() { if (done) return; done = true; speakNow(text, rate); }
+    speechSynthesis.addEventListener('voiceschanged', go, { once: true });
+    setTimeout(go, 800);
+  }
+  if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', function () { speechSynthesis.getVoices(); }); }
 
   function day(i) {
     var d = DAYS[i];
