@@ -96,11 +96,15 @@
       html += '<button class="settab" type="button" role="tab" data-tab="' + s + '" aria-selected="' + (tab === String(s)) + '">Set ' + (s + 1) + '<small>' + part.filter(isKnown).length + '/' + part.length + '</small></button>';
     }
     html += '<button class="settab unk" type="button" role="tab" data-tab="unknown" aria-selected="' + (tab === 'unknown') + '">Unknown<small>' + lines.filter(function (l) { return !isKnown(l); }).length + '</small></button>';
+    html += '<button class="settab" type="button" role="tab" data-tab="p45" aria-selected="' + (tab === 'p45') + '">45-Day Phrase Practice</button>';
     $('setTabs').innerHTML = html;
   }
 
   function refresh() {
     renderTabs();
+    $('p45').hidden = tab !== 'p45';
+    $('lineView').hidden = tab === 'p45';
+    if (tab === 'p45') return;
     view = tabItems();
     var k = view.filter(function (x) { return isKnown(x.l); }).length;
     $('count').textContent = tab === 'unknown'
