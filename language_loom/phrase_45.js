@@ -6,6 +6,13 @@
       how: "Native speakers pair \"can't quite\" with thinking or speaking verbs to mean \"almost able to, but just missing the mark.\"",
       frame: "I can't quite [VERB] it.",
       use: "Polite hesitation when your brain is buffering.",
+      after: [
+        ["A pronoun or noun", "I can't quite reach <i>it</i> / <i>him</i> / <i>them</i> / <i>the top shelf</i>. I can't quite hear <i>you</i>."],
+        ["Nothing at all", "Some verbs need no object: I can't quite <i>see</i>. It can't quite <i>fit</i>."],
+        ["A clause or phrase", "I can't quite remember <i>where I left it</i>. I can't quite tell <i>if he's joking</i>."],
+        ["A fixed phrase", "I can't quite put my finger on <i>it</i>. Here <i>it</i> is part of the phrase and doesn't change."]
+      ],
+      afterNote: "<i>It</i> and <i>that</i> are the most common, because you usually point back to something already mentioned: I can't quite explain <i>it</i>. But <i>me, you, him, her, us, them</i> all work when the verb takes a person as its object.",
       swaps: ["phrase", "explain", "place", "put my finger on"],
       end: "...you know what I mean? (check-in tag)",
       drill: "I can't quite ___",
@@ -76,11 +83,19 @@
   }
   if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', function () { speechSynthesis.getVoices(); }); }
 
+  /* What can come after the verb (optional per day). The text is trusted HTML written in DAYS above. */
+  function afterHtml(d) {
+    if (!d.after) return '';
+    return '<p><b>What comes after the verb?</b> Not only <i>it</i>:</p><ul class="p45-after">' +
+      d.after.map(function (a) { return '<li><b>' + esc(a[0]) + ':</b> ' + a[1] + '</li>'; }).join('') + '</ul>' +
+      (d.afterNote ? '<p>' + d.afterNote + '</p>' : '');
+  }
+
   function day(i) {
     var d = DAYS[i];
     return '<h2>Day ' + (i + 1) + ': ' + esc(d.title) + '</h2><p class="meaning">' + esc(d.type) + '</p>' +
       '<div class="pat"><p><b>How it works:</b> ' + esc(d.how) + '</p><p><b>The frame:</b> ' + esc(d.frame) + '</p>' +
-      '<p><b>Vibe / use:</b> ' + esc(d.use) + '</p><p><b>Common swaps:</b> ' + d.swaps.map(esc).join(' / ') + '</p>' +
+      '<p><b>Vibe / use:</b> ' + esc(d.use) + '</p>' + afterHtml(d) + '<p><b>Common swaps:</b> ' + d.swaps.map(esc).join(' / ') + '</p>' +
       '<p><b>End chunk:</b> ' + esc(d.end) + '</p>' +
       '<div class="turn"><label for="p45ex">My example</label><textarea id="p45ex" data-day="' + i + '" placeholder="Write one sentence about your own day using the frame">' + esc(saved[i] || '') + '</textarea></div></div>' + practice(d);
   }
