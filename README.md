@@ -1,5 +1,9 @@
 All about English Grammar
 
+## Conventions
+
+- [Terminology (slot, role, zone)](https://github.com/Mishty123/English_Compass/blob/main/conventions.md)
+
 ## Pages
 
 ### English Grammar
