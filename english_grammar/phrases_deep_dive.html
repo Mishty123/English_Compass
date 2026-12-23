@@ -443,6 +443,9 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .tcol li{padding:7px 10px;border-radius:8px;background:var(--bg);margin-bottom:6px;line-height:1.35;font-size:.93rem}
 .tcol li b{display:block;font-weight:600;color:var(--teal)}
 .tcol li i{color:var(--muted)}
+.tcol li b .pt{background:rgba(154,85,96,.16);border-radius:4px;padding:0 5px}
+.tcol li b.wt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px}
+.tcol li b .tg{font-style:italic;font-weight:400;font-size:.76rem;color:var(--c1);background:var(--th);border-radius:10px;padding:1px 8px}
 .s0{background:var(--th)}.s1{background:var(--olive-soft)}.s2{background:var(--ochre-soft)}.s3{background:var(--brown-soft)}.sh{background:var(--blue-soft)}.sr{background:#ececea}
 @media(max-width:760px){.tcols{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--line);padding-left:14px}.tcol{padding-top:0}.tcol::before{display:none}.tstem{display:none}.troot{display:block;text-align:center;margin-bottom:12px}}
 /* anatomy */
@@ -941,9 +944,9 @@ more:[
 ],
 job:`Subject, object, complement, or object of a preposition.`,
 slots:[
- ['Doer / subject','opt',[['Possessive','his, Maya\u2019s'],['Object (casual)','him, Maya']]],
+ ['Doer / subject','opt',[['Possessive determiner / noun','his, Maya\u2019s'],['Object pronoun / plain noun','him, Maya']],'the phrase\u2019s subject'],
  ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','slowly, always']]],
- ['Head gerund','head',[['<i>verb</i>-ing','reading, walking'],['<i>being</i> + V3','being told'],['<i>having</i> + V3','having finished'],['<i>having been</i> + V3','having been warned']]],
+ ['Head gerund','head',[['Simple: <span class="pt"><i>verb</i>-ing</span>','reading, walking'],['Simple passive: <span class="pt"><i>being</i> + V3</span>','being told'],['Perfect: <span class="pt"><i>having</i> + V3</span>','having finished'],['Perfect passive: <span class="pt"><i>having been</i> + V3</span>','having been warned']]],
  ['Objects / modifiers','opt',[['Direct / indirect object','mystery novels'],['Adverb','carefully'],['Prepositional phrase','in the ocean']]]
 ],
 anat:{pre:'',parts:[['Maya\u2019s',0],['not',1],['practicing',2],['every day',3]],post:' slowed her progress.'},
@@ -1256,8 +1259,8 @@ function treeHtml(d){
   var h='<div class="tree"><div class="troot">'+d.name+' ('+d.abbr+')</div><div class="tstem"></div><div class="tcols" style="--n:'+d.slots.length+'">';
   d.slots.forEach(function(s,i){
     var k=s[1], lab=k==='head'?'required · head':k==='req'?'required':'optional';
-    h+='<div class="tcol k-'+k+'"><div class="thead '+slotCls(d,i)+'">'+s[0]+'<small>'+lab+'</small></div><ul>';
-    s[2].forEach(function(it){h+='<li><b>'+it[0]+'</b><i>'+it[1]+'</i></li>';});
+    h+='<div class="tcol k-'+k+'"><div class="thead '+slotCls(d,i)+'">'+s[0]+'<small>'+(s[3]?s[3]+' · ':'')+lab+'</small></div><ul>';
+    s[2].forEach(function(it){h+='<li>'+(it[2]?'<b class="wt"><span>'+it[0]+'</span><em class="tg">'+it[2]+'</em></b>':'<b>'+it[0]+'</b>')+'<i>'+it[1]+'</i></li>';});
     h+='</ul></div>';
   });
   return h+'</div><div class="dd-legend"><span><i class="sw h"></i>head (the core word)</span><span><i class="sw r"></i>required, not the head</span><span><i class="sw o"></i>optional</span></div></div>';
