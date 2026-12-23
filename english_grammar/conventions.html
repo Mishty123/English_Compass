@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conventions · English Grammar</title>
+<meta name="description" content="The words used across these pages: slot (sentence level), role (verb phrase level) and zone (modifier-based phrase level), with examples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f1; --card:#ffffff; --fg:#1d3338; --muted:#5a6667; --line:#e0d6cb;
+  --teal:#2c4c53; --th:#e3ebec; --blue-soft:#e3edf3; --olive-soft:#eef0d6; --ochre-soft:#f7edc9;
+  --c1:#2c6b78; --c2:#3a6a99; --c3:#667a2a; --c4:#8a6a12;
+  --serif:'Lora',Georgia,'Times New Roman',serif; --display:'Yeseva One',Georgia,serif; --script:'Great Vibes','Snell Roundhand',cursive;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--teal);line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem)} h2{font-size:1.6rem;margin:40px 0 10px} h3{font-size:1.3rem}
+p{margin:0 0 12px} a{color:var(--c2)}
+.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.site-in{max-width:1200px;margin:0 auto;padding:8px clamp(18px,4vw,40px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.gh-home{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#fff;color:#1d3338;border:2px solid #e0d6cb;font:600 .9rem Lora,Georgia,serif;text-decoration:none}
+.brand{font-family:var(--display);color:var(--teal);text-decoration:none;font-size:1.1rem}
+.brand .script{font-family:var(--script);font-size:1.5rem;color:var(--c1)}
+main{max-width:1200px;margin:0 auto;padding:30px clamp(18px,4vw,40px) 70px}
+.eyebrow{font-family:var(--script);font-size:1.8rem;color:var(--c1);line-height:1;margin:0 0 4px}
+.sub{font-size:1.05rem;color:var(--muted);font-style:italic;margin:10px 0 0;max-width:62ch}
+.rule-line{height:1px;background:linear-gradient(90deg,var(--teal),transparent);opacity:.35;margin:18px 0 6px}
+.k{font-weight:700;border-radius:4px;padding:0 3px}
+.k-slot{color:#2c6b78;background:rgba(44,107,120,.10);text-shadow:0 0 7px rgba(44,107,120,.45)}
+.k-role{color:#8a6a12;background:rgba(138,106,18,.11);text-shadow:0 0 7px rgba(138,106,18,.45)}
+.k-zone{color:#566a1f;background:rgba(102,122,42,.12);text-shadow:0 0 7px rgba(102,122,42,.45)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
+.lv{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:18px 20px}
+.lv.s{--c:#2c6b78}.lv.r{--c:#8a6a12}.lv.z{--c:#667a2a}
+.lv .lvl{font-family:var(--script);font-size:1.6rem;color:var(--c);line-height:1}
+.lv h3{font-size:1.9rem;margin:2px 0 6px;color:var(--c)}
+.lv .how{font-style:italic;color:var(--muted);margin:0 0 10px}
+.lv ul{margin:6px 0 12px;padding-left:1.3rem}.lv li{margin:3px 0}.lv li::marker{color:var(--c)}
+.demo{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.demo .cap{font-size:.86rem;color:var(--muted);font-style:italic;margin:8px 0 0}
+.strip{display:flex;flex-wrap:wrap;gap:8px}
+.ch{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ch b{font-style:italic;font-weight:600;padding:5px 11px;border-radius:9px;border:1.5px solid var(--c);background:#fff}
+.ch small{font-size:.74rem;color:var(--muted);margin-top:3px;max-width:9em;line-height:1.25}
+.lv.z .ch.opt b{border-style:dashed}
+.lv.z .ch.head b{border-width:2px;background:var(--blue-soft);color:var(--c2);border-color:var(--c2)}
+.tw{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;min-width:560px;background:var(--card);border:1px solid var(--line)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--th);font-family:var(--display);font-weight:400;color:var(--teal)}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.rel div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rel b{font-family:var(--display);font-weight:400;color:var(--teal);font-size:1.1rem;display:block}
+.where a{display:inline-block;margin:4px 8px 4px 0;padding:4px 14px;border-radius:999px;background:var(--th);color:var(--teal);text-decoration:none;font-size:.92rem}
+.where a:hover{background:#d4e3e6}
+</style>
+</head>
+<body>
+<header class="site"><div class="site-in">
+<a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
+<a class="brand" href="../index.html"><span class="script">English</span> Grammar</a>
+</div></header>
+<main>
+<p class="eyebrow">Reference</p>
+<h1>Conventions</h1>
+<p class="sub">The words used across these pages, used the same way every time. Three levels, three words, chosen by how strict each level is.</p>
+<div class="rule-line"></div>
+
+<div class="three">
+ <section class="lv s">
+  <p class="lvl">Sentence level</p>
+  <h3>Slot</h3>
+  <p class="how">A place in the sentence skeleton that a word or phrase fills.</p>
+  <ul><li>Subject slot</li><li>Verb slot</li><li>Object / Complement slot</li><li>Adverbial slot</li></ul>
+  <div class="demo"><div class="strip">
+   <div class="ch"><b>Maya</b><small>Subject slot</small></div>
+   <div class="ch"><b>reads</b><small>Verb slot</small></div>
+   <div class="ch"><b>mystery novels</b><small>Object / Complement slot</small></div>
+   <div class="ch"><b>every night</b><small>Adverbial slot</small></div>
+  </div><p class="cap">The sentence needs places; phrases fill them.</p></div>
+ </section>
+ <section class="lv r">
+  <p class="lvl">Verb phrase level</p>
+  <h3>Role</h3>
+  <p class="how">A strict position with a fixed order: helpers first, main verb last.</p>
+  <ul><li>Auxiliary roles (modal, perfect, progressive, passive)</li><li>Then the main verb role</li></ul>
+  <div class="demo"><div class="strip">
+   <div class="ch"><b>will</b><small>modal</small></div>
+   <div class="ch"><b>have</b><small>perfect</small></div>
+   <div class="ch"><b>been</b><small>progressive</small></div>
+   <div class="ch"><b>working</b><small>main verb</small></div>
+  </div><p class="cap">The order never changes.</p></div>
+ </section>
+ <section class="lv z">
+  <p class="lvl">Modifier-based phrase level</p>
+  <h3>Zone</h3>
+  <p class="how">A flexible, optional area around the head word (Gerund, Noun, Adjective phrases and so on).</p>
+  <ul><li>Before the head</li><li>The head itself</li><li>After the head</li></ul>
+  <div class="demo"><div class="strip">
+   <div class="ch opt"><b>Maya&rsquo;s</b><small>doer zone</small></div>
+   <div class="ch opt"><b>not</b><small>negation zone</small></div>
+   <div class="ch head"><b>reading</b><small>head (required)</small></div>
+   <div class="ch opt"><b>mystery novels</b><small>objects zone</small></div>
+  </div><p class="cap">A gerund phrase. Only the head is required.</p></div>
+ </section>
+</div>
+
+<h2>The rule of thumb</h2>
+<div class="tw"><table>
+<thead><tr><th>Word</th><th>Level</th><th>Order</th><th>Required?</th></tr></thead>
+<tbody>
+<tr><td><span class="k k-slot">Slot</span></td><td>Sentence</td><td>Follows the sentence skeleton</td><td>What the sentence needs</td></tr>
+<tr><td><span class="k k-role">Role</span></td><td>Verb phrase</td><td>Strict and fixed: helpers, then the main verb</td><td>The main verb; helpers are added as needed</td></tr>
+<tr><td><span class="k k-zone">Zone</span></td><td>Modifier-based phrases</td><td>Flexible, around the head</td><td>Only the head; zones are optional</td></tr>
+</tbody></table></div>
+
+<h2>Related words</h2>
+<div class="rel">
+ <div><b>Head</b>The core word of a phrase: the noun in a noun phrase, the <i>-ing</i> verb in a gerund phrase. A zone is always described in relation to the head.</div>
+ <div><b>Job</b>What a phrase does in the sentence it sits in (subject, object, complement, object of a preposition). A phrase fills a slot and has a job there.</div>
+ <div><b>Optional / required</b>A zone is optional unless it is the head. A slot is required if the sentence needs it.</div>
+</div>
+
+<h2>Where you'll meet them</h2>
+<p class="where"><a href="sentences_grammar/index.html">Sentences Grammar</a><a href="verb_basics.html">Verb Basics</a><a href="phrases_deep_dive.html">Phrases Deep Dive</a></p>
+</main>
+</body>
+</html>
