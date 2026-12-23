@@ -4,7 +4,7 @@
   var DAYS = [
     { title: "Can't quite [verb]", type: "Semi-fixed frame",
       how: "Native speakers pair \"can't quite\" with thinking or speaking verbs to mean \"almost able to, but just missing the mark.\"",
-      frame: "I can't quite [VERB] it.",
+      frame: "I can't quite [VERB] (it / that / him / them / nothing).",
       use: "Polite hesitation when your brain is buffering.",
       after: [
         ["A pronoun or noun", "I can't quite reach <i>it</i> / <i>him</i> / <i>them</i> / <i>the top shelf</i>. I can't quite hear <i>you</i>."],
@@ -86,7 +86,7 @@
   /* What can come after the verb (optional per day). The text is trusted HTML written in DAYS above. */
   function afterHtml(d) {
     if (!d.after) return '';
-    return '<p><b>What comes after the verb?</b> Not only <i>it</i>:</p><ul class="p45-after">' +
+    return '<p><b>After the verb:</b> what follows depends on the verb, and it isn&rsquo;t always <i>it</i>.</p><ul class="p45-after">' +
       d.after.map(function (a) { return '<li><b>' + esc(a[0]) + ':</b> ' + a[1] + '</li>'; }).join('') + '</ul>' +
       (d.afterNote ? '<p>' + d.afterNote + '</p>' : '');
   }
