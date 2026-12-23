@@ -4,6 +4,8 @@ Terminology used across the English Compass pages. Use these words the same way 
 
 ## Three levels, three words
 
+Each word names a part inside one level: a slot is a part of a sentence, a role is a part of a verb phrase, and a zone is a part of a modifier-based phrase.
+
 | Level | Word | How it behaves | Examples |
 | --- | --- | --- | --- |
 | Sentence | **Slot** | A place in the sentence skeleton that a word or phrase fills. | Subject slot, Verb slot, Object / Complement slot, Adverbial slot |
