@@ -1304,15 +1304,18 @@ function partBar(d){
   return '<div class="pbar"><button data-act="part" data-p="1" aria-pressed="'+(cur.p!==2)+'">Part 1 &middot; Form, diagram &amp; jobs</button><button data-act="part" data-p="2" aria-pressed="'+(cur.p===2)+'">Part 2 &middot; Timing &amp; voice</button></div>';
 }
 function explain(d){
+  if(d.rich&&cur.p===4){
+    return d.rich.timing+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Explanation 1</button><button data-act="part" data-p="2">Next: Explanation 2 &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  }
   if(d.rich&&cur.p===3){
     return d.rich.examples+'<div class="gor"><button class="alt" data-act="part" data-p="2">&larr; Explanation 2</button><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
   }
   if(d.rich&&cur.p===2){
-    return d.rich.jobs+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Explanation 1</button><button data-act="part" data-p="3">Next: Examples &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.jobs+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="4">&larr; Aspect &amp; Voice</button><button data-act="part" data-p="3">Next: Examples &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
   }
   var h=d.rich?'<div class="dgbox"><span class="dgtab">The diagram</span><div class="dgframe">'+treeHtml(d)+'</div></div>':'<h3>The diagram</h3>'+treeHtml(d);
   if(!d.rich)h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
-  if(d.rich){return h+d.rich.form+d.rich.timing+'<div class="gor"><button data-act="part" data-p="2">Next: The 7 jobs &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
+  if(d.rich){return h+d.rich.form+'<div class="gor"><button data-act="part" data-p="4">Next: Aspect &amp; Voice &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
   h+='<h3>Where it sits</h3><div>';
   d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
   h+='</div><h3>Examples</h3><ol class="exl">';
@@ -1396,7 +1399,7 @@ function render(keepScroll){
   drawTypes();var _unused=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
   var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
   var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
-  if(d.rich){h+='<button role="tab" data-act="part" data-p="1" aria-selected="'+(cur.s==='explain'&&cur.p!==2&&cur.p!==3)+'">Explanation 1</button><button role="tab" data-act="part" data-p="2" aria-selected="'+(cur.s==='explain'&&cur.p===2)+'">Explanation 2</button><button role="tab" data-act="part" data-p="3" aria-selected="'+(cur.s==='explain'&&cur.p===3)+'">Examples</button>';}
+  if(d.rich){h+='<button role="tab" data-act="part" data-p="1" aria-selected="'+(cur.s==='explain'&&cur.p===1)+'">Explanation 1</button><button role="tab" data-act="part" data-p="4" aria-selected="'+(cur.s==='explain'&&cur.p===4)+'">Aspect &amp; Voice</button><button role="tab" data-act="part" data-p="2" aria-selected="'+(cur.s==='explain'&&cur.p===2)+'">Explanation 2</button><button role="tab" data-act="part" data-p="3" aria-selected="'+(cur.s==='explain'&&cur.p===3)+'">Examples</button>';}
   SUBS.forEach(function(s){if(d.rich&&s[0]==='explain')return;h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
   h+='</div></div>'+(cur.s==='explain'&&d.intro&&!(d.rich&&cur.p>=2)?'<div class="dd-intro2">'+d.intro+'</div>':cur.s==='explain'&&d.def&&!(d.rich&&cur.p>=2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+(d.more?d.more.map(function(a){return '<span class="k">'+a[0]+'</span><span class="v">'+a[1]+'</span>';}).join(''):'')+'<span class="k">Its job</span><span class="v j">'+(d.job||d.fn)+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
   var p=DATA[cur.t-1], n=DATA[cur.t+1];
@@ -1404,7 +1407,7 @@ function render(keepScroll){
   h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':lastNext)+'</div>';
   panel.innerHTML=h;
   if(keepScroll)window.scrollTo(0,y);
-  try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?(d.rich&&cur.p===2?'/part2':d.rich&&cur.p===3?'/examples':''):'/'+cur.s));}catch(e){}
+  try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?(d.rich&&cur.p===2?'/part2':d.rich&&cur.p===3?'/examples':d.rich&&cur.p===4?'/aspect-voice':''):'/'+cur.s));}catch(e){}
 }
 
 /* ===== utility tabs: Look-Alikes + Mixed Practice ===== */
@@ -1510,7 +1513,7 @@ function route(){
   var m=(location.hash||'').replace('#','').split('/'), i=0;
   DATA.forEach(function(x,k){if(x.id===m[0])i=k;});
   cur.u=null; UTIL.forEach(function(u){if(u.id===m[0])cur.u=u.id;}); if(cur.u==='mixed')UM.sub=(m[1]==='same'||m[1]==='fix')?m[1]:'spot';
-  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2')?2:(m[1]==='examples')?3:1;
+  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2')?2:(m[1]==='examples')?3:(m[1]==='aspect-voice')?4:1;
 }
 function spotCheck(d,k,reveal){
   var box=document.getElementById('sp-'+d.id+'-'+k), items=parseSpot(d.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
