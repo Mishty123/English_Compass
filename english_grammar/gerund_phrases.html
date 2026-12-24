@@ -435,6 +435,12 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .z2dia{margin:0 auto;width:100%;max-width:300px}
 .zdia.z2dia .zh{background:#eceed6;border-color:#8a9a8e}
 @media(max-width:760px){.z2top{grid-template-columns:1fr}.z2dia{order:-1}}
+.z2lead{margin:0 0 12px;line-height:1.6}
+.z2row{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.z2lab{font-family:var(--display);font-size:1.3rem;line-height:1.2}
+.z2body p{margin:0 0 8px;line-height:1.6}
+.z2ex{font-style:italic;line-height:1.75}
+@media(max-width:560px){.z2row{grid-template-columns:1fr;gap:4px}}
 .z1top ul.cl{margin:4px 0 0}
 .z1g{margin-top:0}
 .zmap{position:relative;margin-top:16px}
@@ -631,13 +637,13 @@ rich:{zone1:`<h3>Zone 1: Doer / subject <small class="mut" style="font-size:.8re
 `,zone2:`<h3>Zone 2: Negation / Adverb <small class="mut" style="font-size:.8rem;font-style:italic">optional</small></h3>
 <div class="z2top">
 <div class="z2txt">
-<h4 class="z2h">What this zone does</h4>
-<p class="z1l"><span class="ln">This optional zone sits <b>directly before the head gerund</b></span><span class="ln">to make the action negative or to add an adverb.</span></p>
-<p class="z1l"><b class="kk">Negation</b><span class="ln">To negate a gerund of any aspect or voice,</span><span class="ln">place <b class="ko"><i>not</i></b> or <b class="ko"><i>never</i></b> right in front of it.</span></p>
-<p class="z1l"><b class="kk">Adverb</b><span class="ln">You can also place a short adverb in this spot:</span><span class="ln">most naturally a frequency or focus adverb like <b class="kp"><i>always</i></b> or <b class="kp"><i>often</i></b>,</span><span class="ln">or a manner adverb like <b class="kp"><i>slowly</i></b>.</span></p>
-
-<h4 class="z2h">Examples</h4>
-<table class="mt mt-use"><thead><tr><th>Type</th><th>Examples</th></tr></thead><tbody><tr><td><b class="ko">Negation</b></td><td><span class="ln"><i>&ldquo;<b class="hl">Not</b> knowing the schedule made everyone nervous&rdquo;</i></span><span class="ln"><i>&ldquo;<b class="hl">Not</b> being invited bothered him&rdquo;</i></span></td></tr><tr><td><b class="kp">Adverb</b></td><td><span class="ln"><i>&ldquo;<b class="hl">Always</b> checking your work prevents errors&rdquo;</i></span><span class="ln"><i>&ldquo;His <b class="hl">slowly</b> walking away surprised us&rdquo;</i></span></td></tr></tbody></table>
+<p class="z2lead"><span class="ln">This optional zone sits <b>directly before the head gerund</b></span><span class="ln">to make the action negative or to add an adverb.</span></p>
+<div class="z2row"><div class="z2lab ko">Negation</div><div class="z2body">
+<p>To negate a gerund of any aspect or voice, place <b class="ko"><i>not</i></b> or <b class="ko"><i>never</i></b> right in front of it.</p>
+<p class="z2ex"><span class="ln">&ldquo;<b class="hl">Not</b> knowing the schedule made everyone nervous&rdquo;</span><span class="ln">&ldquo;<b class="hl">Not</b> being invited bothered him&rdquo;</span></p></div></div>
+<div class="z2row"><div class="z2lab kp">Adverb</div><div class="z2body">
+<p>You can also place a short adverb in this spot: most naturally a frequency or focus adverb like <b class="kp"><i>always</i></b> or <b class="kp"><i>often</i></b>, or a manner adverb like <b class="kp"><i>slowly</i></b>.</p>
+<p class="z2ex"><span class="ln">&ldquo;<b class="hl">Always</b> checking your work prevents errors&rdquo;</span><span class="ln">&ldquo;His <b class="hl">slowly</b> walking away surprised us&rdquo;</span></p></div></div>
 </div>
 <div class="zdia z2dia" aria-hidden="true"><div class="zh"><b>Negation / adverb</b><span>optional</span></div><div class="zr"><b>not / never</b><i>not, never</i></div><div class="zr"><b>Adverb</b><i>slowly, always</i></div></div>
 </div>
