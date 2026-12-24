@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerund Phrases · English Grammar</title>
+<meta name="description" content="A deep dive into the ten phrase types: diagrams, what goes in each slot, where each sits, examples, a sentence lab and quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+/* Sentences Grammar — shared style
+   Headings: Yeseva One · Body: Lora · Examples: italic Lora · Script touches: Great Vibes
+   Palette: matte, light; blue / teal / olive / ochre (no purple, no red). */
+:root{
+  --bg:#faf6f1; --card:#ffffff; --fg:#1d3338; --muted:#5a6667; --line:#e0d6cb;
+  --teal:#2c4c53; --th:#e3ebec; --blue-soft:#e3edf3;
+  --olive:#5f6a22; --olive-soft:#eef0d6;
+  --ochre:#7d600d; --ochre-soft:#f7edc9;
+  --brown:#8a5a2b; --brown-soft:#f6eadc;
+  --c1:#2c6b78; --c2:#3a6a99; --c3:#667a2a; --c4:#8a6a12;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --display:'Yeseva One',Georgia,serif;
+  --script:'Great Vibes','Snell Roundhand',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;color:var(--teal);line-height:1.22;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(2rem,6vw,3rem)}
+h2{font-size:1.65rem;margin:44px 0 10px;scroll-margin-top:76px}
+h3{font-size:1.2rem;margin:26px 0 8px;scroll-margin-top:76px}
+h4{font-size:1.02rem;margin:18px 0 6px}
+p{margin:0 0 12px}
+a{color:var(--c2)}
+em,.ex{font-style:italic}
+b.ex,.ex b{font-weight:700}
+.script{font-family:var(--script);font-weight:400;letter-spacing:.01em}
+.muted{color:var(--muted)}
+
+/* ---- site header ---- */
+.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.site-in{max-width:1600px;margin:0 auto;padding:8px clamp(18px,4vw,56px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--display);color:var(--teal);text-decoration:none;font-size:1.1rem;white-space:nowrap}
+.gh-home{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:#fff;color:#1d3338;border:2px solid #e0d6cb;font:600 .9rem Lora,Georgia,serif;text-decoration:none;white-space:nowrap}.gh-home:hover{border-color:#2c4c53}.gh-home:focus-visible{outline:3px solid #2c4c53;outline-offset:2px}
+.brand .script{font-size:1.5rem;color:var(--c1)}
+.site nav{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;padding:2px 0}
+.site nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.86rem;padding:5px 11px;border-radius:999px;border:1px solid transparent}
+.site nav a:hover{background:var(--th);color:var(--teal)}
+.site nav a[aria-current="page"]{background:var(--th);color:var(--teal);border-color:#c9d9dc;font-weight:600}
+
+main{max-width:1600px;margin:0 auto;padding:30px clamp(18px,4vw,56px) 70px}
+.page-head{padding:14px 0 6px}
+.eyebrow{font-family:var(--script);font-size:1.7rem;color:var(--c1);line-height:1;margin:0 0 4px}
+.sub{font-size:1.04rem;color:var(--muted);font-style:italic;margin:10px 0 0;max-width:62ch}
+.rule-line{height:1px;background:linear-gradient(90deg,var(--teal),transparent);opacity:.35;margin:18px 0 6px}
+
+/* ---- on-this-page ---- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0 8px}
+.toc strong{font-family:var(--display);font-weight:400;color:var(--teal);font-size:.95rem}
+.toc ol{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.toc a{display:inline-block;font-size:.84rem;text-decoration:none;color:var(--teal);background:var(--th);border-radius:999px;padding:3px 11px}
+.toc a:hover{background:#d4e3e6}
+
+/* ---- cards & layout ---- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.card>:last-child{margin-bottom:0}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
+.grid2 .card{margin:0}
+.lead{font-size:1.06rem;max-width:68ch}
+ul,ol{margin:6px 0 12px;padding-left:1.35em}
+li{margin:3px 0}
+li>ul{margin:3px 0}
+
+.num{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--display);font-size:.88rem;margin-right:9px;vertical-align:1px}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;background:var(--th);color:var(--teal);border-radius:999px;padding:2px 10px;font-family:var(--serif);font-weight:600;font-style:normal}
+.tag.olive{background:var(--olive-soft);color:var(--olive)}
+.tag.ochre{background:var(--ochre-soft);color:var(--ochre)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>td,tr:last-child>th{border-bottom:0}
+thead th{background:var(--th);color:var(--teal);box-shadow:inset 0 5px 0 var(--teal);padding-top:15px;font-family:var(--display);font-weight:400;font-size:.98rem;white-space:nowrap}
+tbody th{font-weight:700;background:#fbfaf7}
+td .ex,td em{display:inline}
+.tw.centre td,.tw.centre th{text-align:center}
+.n0{background:#f3f0ea;color:var(--muted)}
+
+/* ---- terms: shine + faint glow ---- */
+.t{--c:var(--c1);font-weight:700;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff) 0%,var(--c) 50%,color-mix(in srgb,var(--c) 84%,#000) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--c) 12%,transparent))}
+.t1{--c:var(--c1)} .t2{--c:var(--c2)} .t3{--c:var(--c3)} .t4{--c:var(--c4)}
+table .t{background:none;-webkit-text-fill-color:currentColor;color:var(--c);filter:none;text-shadow:0 0 4px color-mix(in srgb,var(--c) 11%,transparent)}
+.t.i{font-style:italic}
+
+/* ---- slot chips (S V O C A) ---- */
+.chip{display:inline-block;font-family:var(--display);font-size:.85rem;border-radius:7px;padding:0 .5em;line-height:1.55;margin:0 1px;font-style:normal}
+.chip.s{background:#dcebee;color:#245b66}
+.chip.v{background:#dde9f4;color:#2f5b87}
+.chip.o{background:#e8edd2;color:#55641d}
+.chip.a{background:#f3e8c3;color:#765a0c}
+
+/* ---- notes, rules, mistakes ---- */
+.note{border-left:4px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.note>:last-child{margin-bottom:0}
+.rule{border-left:4px solid var(--ochre);background:var(--ochre-soft);border-radius:0 10px 10px 0;padding:11px 16px;margin:12px 0 0;font-size:.97rem}
+.rule b.lab{font-family:var(--display);font-weight:400;color:var(--ochre)}
+.remember{background:var(--olive-soft);border:1px solid #d9dcb2;border-radius:14px;padding:16px 22px;margin:26px 0}
+.remember h3{margin:0 0 6px;font-family:var(--script);font-size:2rem;color:var(--olive);line-height:1.1}
+.remember ul{margin-bottom:0}
+.mistake{display:grid;grid-template-columns:1.6rem 1fr;gap:2px 8px;margin:6px 0 14px;align-items:start}
+.mistake .g{font-weight:700;text-align:center}
+.mistake .bad{color:var(--brown)} .mistake .ok{color:var(--olive)}
+.mistake .why{color:var(--muted);font-size:.94rem}
+.formula{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--teal);font-size:1.08rem;margin:6px 0}
+.big-formula{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;text-align:center;font-size:1.1rem;margin:14px 0}
+
+/* ---- formula lines (minor structures) ---- */
+.formulas{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
+.formulas li{background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:6px 12px;margin:0;font-style:italic}
+
+/* ---- index list ---- */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.note-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;transition:border-color .15s,transform .15s}
+.note-card:hover{border-color:var(--c1);transform:translateY(-2px)}
+.note-card .no{font-family:var(--script);font-size:1.6rem;color:var(--c1);line-height:1}
+.note-card h3{margin:2px 0 4px;font-size:1.15rem}
+.note-card p{margin:0;color:var(--muted);font-size:.93rem}
+.sect{border-top:3px solid var(--teal);background:var(--card);border-radius:0 0 14px 14px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 22px 16px;margin:22px 0}
+.sect h2{margin:12px 0 2px;font-size:1.35rem}
+.sect .intro{font-style:italic;color:var(--muted);margin-bottom:6px}
+.item{margin:12px 0 4px}
+.item h3{font-size:1.04rem;margin:0}
+.item h3 .num{width:1.6rem;height:1.6rem}
+.item h3 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--c1)}
+.item h3 a:hover{color:var(--c1)}
+.item ul{margin:4px 0 4px}
+
+/* ---- pager ---- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:54px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{text-decoration:none;color:var(--teal);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:.93rem}
+.pager a:hover{border-color:var(--c1)}
+.pager .script{font-size:1.25rem;color:var(--c1)}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+
+/* ---- skeleton diagram ---- */
+.skel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.skel .slot{border-radius:12px;padding:10px 12px;text-align:center;font-family:var(--display);font-size:1.05rem}
+.skel .slot small{display:block;font-family:var(--serif);font-style:italic;font-size:.82rem;opacity:.85;margin-top:2px}
+.skel .s{background:#dcebee;color:#245b66}.skel .v{background:#dde9f4;color:#2f5b87}.skel .o{background:#e8edd2;color:#55641d}
+.skel-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.skel-tools>div{display:flex;flex-direction:column;gap:6px}
+.skel-tools .tool{background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:.88rem;font-style:italic}
+.skel-whole{margin-top:6px;border:1.5px dashed var(--muted);border-radius:12px;padding:10px 14px;font-size:.92rem}
+.skel-whole .tool{display:inline-block;background:#f6f3ec;border:1px solid var(--line);border-radius:9px;padding:3px 10px;margin:3px 4px 0 0;font-style:italic;font-size:.88rem}
+@media(max-width:620px){.skel,.skel-tools{grid-template-columns:1fr}}
+
+@media(max-width:620px){body{font-size:16px}main{padding:22px 14px 60px}.card{padding:15px 16px}h2{font-size:1.45rem}}
+@media print{.site,.toc,.pager{display:none}body{background:#fff}}
+.kicker{font-family:var(--script);font-size:1.45rem;color:var(--c1);line-height:1;margin:0 0 2px}
+.card .kicker+h3{margin-top:0}
+.exs{margin:10px 0 12px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0}
+.cols2>.col{padding:0 28px}
+.cols2>.col:first-child{padding-left:0;border-right:2px solid var(--teal)}
+.cols2>.col:last-child{padding-right:0}
+.cols2 .col>h3:first-child{margin-top:0}
+.cols2 .tw{display:inline-block;min-width:60%;max-width:100%}
+.cols2 .card{margin-top:0}
+.cols2 .tag{text-align:center;font-style:italic;color:var(--ochre);margin:0 0 4px}
+@media(max-width:900px){.cols2{grid-template-columns:1fr}.cols2>.col{padding:0}.cols2>.col:first-child{border-right:0;border-bottom:2px solid var(--teal);padding-bottom:14px;margin-bottom:14px}}
+.cols2 .col h3{margin:20px 0 4px;font-size:1.2rem}
+.cols2 .col h3+p{margin:0 0 8px;font-size:.98rem}
+.cols2 .col .tw{margin:6px 0 14px}
+.cols2 .col td,.cols2 .col th{padding:8px 14px;font-size:1.02rem;line-height:1.45}
+.cols2 .tag{margin:0 0 6px}
+.cols2 .tw{min-width:0;display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+@media(max-width:620px){.pair{grid-template-columns:1fr}}
+/* easy-reading highlights */
+.kw{font-style:italic;font-weight:700;color:var(--fg)}
+.kw1{color:var(--c4);text-shadow:0 0 4px color-mix(in srgb,var(--c4) 18%,transparent)}
+mark.lab{background:#1f5560;color:#fff;font-weight:700;padding:1px 7px;border-radius:4px}
+.st{font-size:.92rem;font-weight:500;margin-left:8px}
+.st1{color:var(--c3)} .st2{color:var(--c4)}
+h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.lead{font-size:1.1rem;max-width:none}
+.grid2.split{gap:0}
+.grid2.split .card{border:0;border-radius:0;background:transparent;padding:6px 28px}
+.grid2.split .card:first-child{padding-left:0;border-right:4px solid var(--teal)}
+.grid2.split li::marker{content:"\25A0  ";font-size:.7em;color:var(--teal)}
+@media(max-width:620px){.grid2.split .card:first-child{border-right:0;border-bottom:3px solid var(--teal)}}
+.types thead th{color:var(--c2)}
+.types td.begins{color:var(--c3);font-weight:500}
+.types td:nth-child(2){color:#44585d}
+.cols2 td:first-child{font-weight:700}
+.cols2 .tw td:nth-child(2){color:var(--c3)}
+/* sub-tabs */
+.subtabs{display:flex;flex-wrap:wrap;gap:2px 6px;margin:0 0 6px;padding:0;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:var(--hh,58px);z-index:20}
+.subtabs a{font-family:var(--display);font-size:1rem;text-decoration:none;color:var(--muted);padding:10px 16px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.subtabs a:hover{color:var(--teal)}
+.subtabs a[aria-current="page"]{color:var(--teal);background:var(--th);border-bottom-color:var(--teal);border-radius:10px 10px 0 0}
+@media(max-width:700px){.subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subtabs::-webkit-scrollbar{display:none}.subtabs a{white-space:nowrap;padding:9px 12px 8px}}
+/* tools-vs-blocks map */
+.map{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 12px;margin:14px 0}
+.map-top{background:var(--th);border-radius:10px;padding:10px 16px;text-align:center;color:var(--teal);box-shadow:inset 0 4px 0 var(--teal)}
+.map-top b{font-family:var(--display);font-size:1.15rem;margin-right:8px}
+.map-arrow{text-align:center;color:var(--teal);margin:6px 0 2px}
+.map-arrow .script{font-size:1.5rem} .map-arrow i{font-style:normal;font-size:1.6rem;vertical-align:-3px}
+.map-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mcol.a{background:#edf1f6;border-color:#bccbdc;--k:var(--c2)}
+.mc small{display:block;font-size:.78rem;color:#4a5558;line-height:1.3}
+@media(max-width:1000px){.map-cols{grid-template-columns:repeat(2,1fr)}}
+.mcol,.mwhole{border-radius:12px;padding:10px 12px 8px;border:1px solid var(--line)}
+.mcol.s{background:#e8f0f1;border-color:#b9cfd2;--k:var(--c1)} .mcol.v{background:#eef1e0;border-color:#cfd7ad;--k:var(--c3)} .mcol.o{background:#f6efd9;border-color:#e0d2a0;--k:var(--c4)}
+.mwhole{margin-top:14px;background:#f3f1ee;border-color:#d9d4cb;--k:#5b5b55}
+.mh{font-family:var(--display);color:var(--k);font-size:1.15rem;text-align:center;margin-bottom:8px;line-height:1.2}
+.mh small{display:block;font-family:var(--serif,inherit);font-size:.8rem;color:#555;font-style:italic}
+.mc{display:block;background:#fff;border:1px solid var(--k,#bbb);border-radius:8px;padding:5px 10px;margin:0 0 6px;font-size:.95rem;text-align:center;color:#26373b}
+.mc.multi{border-style:dashed;border-width:2px}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .mrow .mc{display:inline-block;margin:0}
+.mkey{font-size:.85rem;color:#555;margin:10px 0 2px;text-align:center} .mkey .mc{display:inline-block;margin:0 4px 0 0;padding:1px 8px;font-size:.8rem}
+@media(max-width:760px){.map-cols{grid-template-columns:1fr}}
+.mc.cl{background:color-mix(in srgb,var(--k,#999) 16%,#fff);font-style:italic;border-radius:999px}
+.mc.cl small{display:block;font-size:.78rem;color:#4a5558;font-style:normal;line-height:1.3}
+.map-top .plus{margin:0 8px}
+.mwhole .mc.cl{max-width:560px}
+/* concise index */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 6px}
+.jump .script{font-size:1.6rem;color:var(--c1);margin-right:6px}
+.jump a{text-decoration:none;color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.95rem}
+.jump a:hover{border-color:var(--c1);background:var(--th)}
+.sect.idx{padding:6px 0 4px;overflow:hidden}
+.sect.idx h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;padding:12px 22px;background:var(--th);border-bottom:1px solid var(--line);font-size:1.3rem}
+.sect.idx h2 .letter{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:8px;background:var(--teal);color:#fff;font-size:1rem;margin-right:2px;align-self:center}
+.sect.idx h2 small{font-family:var(--serif,inherit);font-size:.9rem;font-weight:400;font-style:italic;color:var(--muted)}
+.irow{display:grid;grid-template-columns:minmax(210px,28%) 1fr;gap:6px 22px;padding:11px 22px;border-bottom:1px solid var(--line)}
+.irow:last-child{border-bottom:0}
+.ilab{font-family:var(--display);color:var(--teal);font-size:1.05rem;line-height:1.3}
+.ilab a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--c1)}
+.ilab small{display:block;font-family:var(--serif,inherit);font-size:.85rem;color:var(--muted);font-style:italic;margin:2px 0 0 2.4rem}
+.ival p{margin:0 0 5px}
+.ival p:last-child{margin-bottom:0}
+.ival .aside{font-size:.88rem;color:var(--muted);font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:#eef3f4;border:1px solid #d5e1e3;border-radius:999px;padding:2px 11px;font-size:.92rem;line-height:1.45}
+.sub3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
+.sub3>div{background:#faf8f4;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.sub3 h4{margin:0 0 4px;font-family:var(--display);color:var(--teal);font-size:1rem}
+.sub3 h4 small{font-family:var(--serif,inherit);font-weight:400;font-style:italic;color:var(--muted);font-size:.82rem}
+.sub3 ul{margin:0;padding-left:1.1rem;font-size:.92rem;line-height:1.45}
+@media(max-width:760px){.irow{grid-template-columns:1fr}}
+.verbcols .col>*:first-child{margin-top:0}
+.verbcols .col:last-child .tw{margin:0}
+.verbcols .col:last-child td,.verbcols .col:last-child th{padding:10px 14px;font-size:1.02rem}
+.verbcols .note{margin-top:12px}
+sub.lbl{font-family:var(--serif,inherit);font-style:normal;font-weight:700;font-size:.72rem;color:var(--c2);margin:0 5px 0 1px;vertical-align:-3px}
+table.vt{table-layout:fixed;width:100%}
+table.vt th:nth-child(1){width:14%}
+table.vt th:nth-child(2){width:18%}
+table.vt th:nth-child(3){width:38%}
+table.vt th:nth-child(4){width:30%}
+table.vt td:nth-child(4){font-style:italic}
+
+
+.imgcols{align-items:center}
+.imgcols .pfig{margin:0}
+.imgcols .pfig img{display:block;width:100%;height:auto;border-radius:10px}
+
+/* sentence-structure figure */
+.sfcols>.col:last-child{padding-left:28px}
+.sfig{margin:0}
+.sfsvg{display:block;width:100%;height:auto}
+.sfsvg text{font-family:var(--serif);fill:#1d3338}
+.sfsvg .sf-h{font-family:var(--display);font-size:18px;fill:#2c4c53}
+.sfsvg .bt{font-size:16px}
+.sfsvg .sfb{font-weight:700;font-size:16px}
+.sfsvg .sfs{font-size:13px;fill:#4a585a}
+.sfsvg .sf-cap{font-size:15px;font-style:italic;fill:#4a585a}
+.sfsvg .sf-s{fill:#d6ebe2;stroke:#2f7d6b;stroke-width:1.4}
+.sfsvg .sf-v{fill:#dce8f4;stroke:#2f7d6b;stroke-width:1.4}
+.sfsvg .sf-c{fill:#e6e4dd;stroke:#8d8b80;stroke-width:1.4}
+.sfsvg .sf-o{fill:#bfe0da;stroke:#2f7d6b;stroke-width:1.6}
+.sfsvg .sf-in{fill:#e3f2ef;stroke:none}
+.sfsvg .sf-d{fill:#ebe8e1;stroke:#9a9484;stroke-width:1.3}
+.sfsvg .sf-o2{fill:#bfe0da;stroke:#2f7d6b;stroke-width:1.6}
+.sfsvg .sf-p{fill:#f3ecd6;stroke:#9a8440;stroke-width:1.4}
+.imgcols{align-items:start}
+.sfcols>.col:first-child{border-right:0}
+.sfcols{margin-bottom:6px}
+.sfcols>.col:first-child{border-right:0}
+.sfcols>.col:last-child{padding-left:36px}
+.imgcols>.col:first-child{border-right:0}
+.sfsvg{max-width:520px}
+
+code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(--th);color:var(--teal);border-radius:6px;padding:0 .35em;font-size:.95em}
+.mistake .bad code,.mistake .ok code{background:rgba(0,0,0,.05);color:inherit}
+.page-head{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start;padding-bottom:20px}
+.page-head>*{grid-column:1}
+.page-head>.rule-line{display:none}
+.page-head .eyebrow{margin:0}
+.page-head h1{line-height:1.1;margin:0}
+.page-head .sub{margin:2px 0 0}
+.page-head>.toc{grid-column:2;grid-row:1 / span 3;margin:6px 0 0;padding:0;background:none;border:0;border-radius:0}
+.page-head .toc strong{display:block;font-size:.9rem}
+.page-head .toc ol{display:block;margin:6px 0 0;padding:0;border-left:1px solid var(--line)}
+.page-head .toc a{display:block;background:none;border-radius:0;border-left:2px solid transparent;margin-left:-1px;padding:4px 12px;font-size:.92rem;line-height:1.35;color:var(--muted)}
+.page-head .toc a:hover{background:none;color:var(--teal);border-left-color:var(--c1)}
+@media(max-width:860px){.page-head{display:block}.page-head>.toc{margin:14px 0 0}.page-head>.rule-line{display:block}}
+
+/* Phrases Deep Dive */
+.dd-head{display:block!important}
+.dd-head .sub{margin:6px 0 0;max-width:62ch}
+.hl{font-style:italic;font-weight:700;color:var(--c2);text-shadow:0 0 8px rgba(58,106,153,.28);background:linear-gradient(transparent 64%,rgba(58,106,153,.13) 64%);padding:0 2px;border-radius:3px}
+.dd-types{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.dd-types button{font:inherit;font-family:var(--display);font-size:.98rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:8px 14px 8px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+.dd-types button:hover{color:var(--teal);border-top-color:var(--c1)}
+.dd-types button[aria-selected="true"]{color:var(--teal);background:var(--th);border-top-color:var(--teal);box-shadow:0 6px 14px rgba(44,76,83,.10)}
+.dd-types .n{font-family:var(--script);font-size:1.5rem;line-height:1;color:var(--c2)}
+.dd-panel{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:12px;padding:22px clamp(16px,3vw,32px) 26px}
+.dd-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;font-size:1.75rem;margin:0}
+.dd-title .ab{font-family:var(--script);font-size:2.2rem;color:var(--c2);line-height:1}
+.dd-fn{margin:4px 0 14px;color:var(--muted);font-style:italic}
+.dd-trow{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:8px}
+.dd-trow .dd-title{border:0;padding:0 0 6px}
+.dd-sub{display:flex;gap:4px;margin:0 0 -1px;padding:0;border:0}
+.dd-sub button{font:inherit;font-family:var(--display);font-size:.95rem;border:1px solid var(--line);border-bottom:1px solid var(--line);border-top:3px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;padding:6px 16px 6px;cursor:pointer}
+.dd-sub button:hover{color:var(--teal);border-top-color:var(--c1)}
+.dd-sub button[aria-selected="true"]{background:var(--card);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--card)}
+.dd-intro2{margin:14px 0 26px;line-height:1.6}
+.dgbox{margin:0 0 22px}
+.dgtab{display:inline-block;background:#9a5560;color:#fff;font-family:var(--display);font-size:1.05rem;border-radius:9px 9px 0 0;padding:4px 20px}
+.dgframe{border:1px solid #9a5560;border-radius:0 12px 12px 12px;padding:6px 16px 12px;background:#fff}
+.dgframe>*:first-child{margin-top:8px}
+.dd-intro2 p{margin:0 0 6px}
+.dd-intro2 ul{margin:4px 0 6px;padding-left:1.4rem}
+.dd-intro2 ul ul{margin:2px 0 4px;padding-left:1.2rem}
+.dd-intro2 li{margin:3px 0}
+.dd-intro2 li::marker{color:var(--c1)}
+.dd-intro2 .mk{background:var(--ochre-soft);border-radius:4px;padding:0 5px;font-style:italic}
+.dd-intro2 .mb{background:var(--blue-soft);border-radius:4px;padding:0 5px;font-style:italic}
+.dd-intro{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:14px 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.dd-intro .k{font-family:var(--script);font-size:1.7rem;line-height:1;color:var(--c2);white-space:nowrap}
+.dd-intro .v{font-style:italic;line-height:1.6}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.pbar button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 16px;cursor:pointer;color:var(--muted)}
+.pbar button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pfn2{color:var(--muted);font-style:italic;margin:-4px 0 12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fgrid>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.fgrid b{display:block;font-family:var(--display);font-weight:400;color:var(--teal);margin-bottom:2px}
+.jb{border:1px solid var(--line);border-top:4px solid var(--c1);border-radius:12px;padding:12px 18px 14px;margin:0 0 14px;background:var(--card)}
+.jb h4{font-size:1.1rem;margin:0 0 4px}
+.jb h4 small{font-family:var(--serif);font-size:.82rem;color:var(--muted);margin-left:8px;font-style:italic}
+.jb .jn{font-family:var(--script);font-size:1.8rem;color:var(--c2);margin-right:10px;line-height:1}
+.jb .jd{margin:0 0 6px;color:var(--muted)}
+.gl{margin:6px 0 0;padding-left:1.4rem;font-style:italic}
+.gl li{padding:3px 0;line-height:1.55}
+.gl .gn{display:block;font-style:normal;font-size:.88rem;color:var(--muted)}
+.gl2{margin:4px 0 0;padding-left:1.3rem}.gl2 li{padding:3px 0}
+.tipbox{margin:10px 0 0;background:var(--ochre-soft);border-left:5px solid var(--c4);border-radius:0 10px 10px 0;padding:8px 14px;line-height:1.55}
+.tipbox b{font-family:var(--display);font-weight:400;color:var(--ochre)}
+.srows{margin-bottom:16px}
+.srows .srow:nth-child(odd){background:var(--bg)}
+.pbar+h3{margin-top:18px!important}
+.lbl p{margin:0 0 10px;line-height:1.7}
+.tg{display:inline-block;font-size:.8rem;border-radius:999px;padding:0 11px;margin-right:10px;font-style:normal;line-height:1.6}
+.tg1{background:var(--th);color:var(--teal)}.tg2{background:var(--olive-soft);color:var(--olive)}.tg3{background:var(--ochre-soft);color:var(--ochre)}
+.dd-utils{display:flex;gap:8px;flex-wrap:wrap;margin-left:6px;padding-left:16px;border-left:3px solid rgba(154,85,96,.55)}
+.dd-types button.util{font-style:italic;background:var(--bg);border-top-color:#d9b9bd}
+.dd-types button.util:hover{border-top-color:#9a5560}
+.dd-types button.util[aria-selected="true"]{background:#f3e6e8;color:#7d3f49;border-top-color:#9a5560}
+.opts.small{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.opts.small button{text-align:center;padding:6px 8px}
+.zl{margin:8px 0 2px}
+.zsub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.zsub .zl:first-child{margin-top:0}
+.zt td.mut{color:var(--muted)}
+@media(max-width:820px){.zsub{grid-template-columns:1fr}}
+.atw{overflow-x:auto;margin:6px 0 18px}
+.at{width:100%;border-collapse:collapse;min-width:560px}
+.at th,.at td{padding:9px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.at th{background:var(--th);color:var(--teal);font-family:var(--display);font-weight:400}
+.at th small{font-family:var(--serif);font-size:.8rem;color:var(--muted);font-style:italic}
+.at td:first-child{white-space:nowrap}
+.cl{margin:8px 0 0;padding-left:1.4rem;list-style:circle}
+.cl li{padding:5px 0;line-height:1.6}
+.cl li::marker{color:var(--c1)}
+.bigc{border:1px solid var(--line);border-top:4px solid var(--c1);border-radius:12px;background:var(--card);margin:0 0 18px;overflow:hidden}
+.bpart{padding:14px 20px 12px}
+.bpart h4{font-size:1.1rem;margin:0 0 4px}
+.bpart h4 small{font-family:var(--serif);font-size:.82rem;color:var(--muted);margin-left:8px;font-style:italic}
+.bpart.story{background:var(--ochre-soft);border-bottom:1px solid var(--line)}
+.bpart.story p{margin:0 0 6px}
+.bpart.how{border-bottom:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hgrid .jd{margin:0 0 2px}
+.cl .stp{margin:4px 0 2px;padding-left:1.3rem;list-style:decimal}
+.cl .stp li{padding:2px 0}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}
+.bsec{padding:8px 20px;background:var(--th);color:var(--teal);font-family:var(--display);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cl .why{display:block;color:var(--muted);font-size:.95em;margin-top:2px}
+.cl .mut{color:var(--muted)}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bgrid .bpart{border-bottom:1px solid var(--line)}
+.bgrid .bpart:nth-child(odd){border-right:1px solid var(--line)}
+.bpart.sum .atw{margin:6px 0 4px}
+.bpart .sm{font-family:var(--serif);font-size:.8rem;color:var(--muted);font-style:italic;font-weight:400}
+@media(max-width:820px){.bgrid{grid-template-columns:1fr}.bgrid .bpart:nth-child(odd){border-right:0}}
+.jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.jgrid .jb{margin:0}
+.jgrid .tipcell{margin:0;align-self:start}
+@media(max-width:820px){.jgrid{grid-template-columns:1fr}}
+.dd-panel{scroll-margin-top:calc(var(--hh,58px) + 12px)}
+.dd-after{margin:16px 0 0;border-left:5px solid var(--c1);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:6px 18px}
+.dd-after p{margin:8px 0;line-height:1.6}
+.dd-after b{font-family:var(--display);font-weight:400;color:var(--teal);margin-right:10px}
+.dd-intro .v.j{color:var(--muted)}
+@media(max-width:620px){.dd-intro{grid-template-columns:1fr}.dd-intro .k{margin-top:4px}}
+.dd-trow+.dd-fn{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dd-sub .bd{font-size:.78rem;opacity:.85;margin-left:4px}
+.dd-panel h3{font-size:1.25rem;margin:26px 0 10px}
+.dd-panel h3:first-of-type{margin-top:6px}
+.dd-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.dd-legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:14px;border-radius:4px}
+.sw.h{background:var(--blue-soft);border:1.5px solid var(--c2)}
+.sw.r{background:#ececea;border:1.5px solid #8b8b86}
+.sw.o{background:#fff;border:1.5px dashed #8d9a9c}
+/* tree */
+.tree{text-align:center}
+.troot{display:inline-block;font-family:var(--display);color:#fff;background:var(--teal);border-radius:10px;padding:8px 22px;font-size:1.1rem}
+.tstem{width:2px;height:18px;background:var(--line);margin:0 auto}
+.tcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;border-top:2px solid var(--line);padding-top:0;text-align:left}
+.tcol{position:relative;padding-top:18px}
+.tcol::before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:var(--line)}
+.thead{font-family:var(--display);text-align:center;border-radius:9px;padding:7px 10px;font-size:.98rem;line-height:1.25}
+.thead small{display:block;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;opacity:.75}
+.tcol.k-opt .thead{border:1.5px dashed #8d9a9c}
+.tcol.k-req .thead{border:1.5px solid #8b8b86;background:#ececea!important}
+.tcol.k-head .thead{border:2px solid var(--c2);background:var(--blue-soft)!important;color:var(--c2)}
+.tcol ul{list-style:none;margin:10px 0 0;padding:0}
+.tcol li{padding:7px 10px;border-radius:8px;background:var(--bg);margin-bottom:6px;line-height:1.35;font-size:.93rem}
+.tcol li b{display:block;font-weight:600;color:var(--teal)}
+.tcol li i{color:var(--muted)}
+.tcol li b .pt{background:rgba(154,85,96,.16);border-radius:4px;padding:0 5px}
+.tcol li b.wt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px}
+.tcol li b .tg{font-style:italic;font-weight:400;font-size:.76rem;color:var(--c1);background:var(--th);border-radius:10px;padding:1px 8px}
+.s0{background:var(--th)}.s1{background:var(--olive-soft)}.s2{background:var(--ochre-soft)}.s3{background:var(--brown-soft)}.sh{background:var(--blue-soft)}.sr{background:#ececea}
+@media(max-width:760px){.tcols{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--line);padding-left:14px}.tcol{padding-top:0}.tcol::before{display:none}.tstem{display:none}.troot{display:block;text-align:center;margin-bottom:12px}}
+/* anatomy */
+.anat{font-size:1.15rem;line-height:2.6;font-style:italic}
+.ap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 3px}
+.aw{padding:1px 9px;border-radius:7px;font-style:italic}
+.aw.sh{font-weight:700;border:1.5px solid var(--c2);color:var(--c2)}
+.al{font-size:.7rem;font-style:normal;color:var(--muted);line-height:1.1;margin-top:2px;text-align:center;max-width:110px}
+/* sits + examples */
+.srow{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:4px 18px;padding:9px 12px;border-radius:8px}
+.srow:nth-child(odd){background:var(--bg)}
+.srow>b{font-family:var(--display);font-weight:400;color:var(--teal)}
+@media(max-width:620px){.srow{grid-template-columns:1fr}}
+.exl{list-style:none;margin:0;padding:0;counter-reset:ex}
+.exl li{counter-increment:ex;display:grid;grid-template-columns:28px 1fr;gap:0 6px;padding:9px 6px;border-bottom:1px dashed var(--line)}
+.exl li::before{content:counter(ex);font-family:var(--script);font-size:1.5rem;color:var(--c2);line-height:1.2}
+.exl .s{font-style:italic;font-size:1.04rem}
+.exl .nt{grid-column:2;font-size:.85rem;color:var(--muted)}
+.dd-tips{background:var(--ochre-soft);border-left:5px solid var(--c4);border-radius:0 10px 10px 0;padding:10px 18px 10px 38px;margin:0}
+.dd-tips li{margin:6px 0}
+.gor{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gor button,.dd-btn{font:inherit;font-size:.95rem;border:1.5px solid var(--teal);background:var(--teal);color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}
+.gor button.alt,.dd-btn.alt{background:var(--card);color:var(--teal)}
+.dd-btn:hover,.gor button:hover{filter:brightness(1.1)}
+.dd-btn.alt:hover,.gor button.alt:hover{background:var(--th)}
+/* lab */
+.bsel{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.bsel button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--muted)}
+.bsel button[aria-pressed="true"]{background:var(--th);color:var(--teal);border-color:var(--teal)}
+.bbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.bsent{font-size:1.3rem;font-style:italic;line-height:3.2;min-height:70px}
+.bsent .bp{padding:0}
+.bcap{color:var(--teal);font-weight:600;margin:6px 0 10px}
+.bnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.dots{display:flex;gap:6px}
+.dots span{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--c2)}
+.spot{padding:14px 0;border-bottom:1px dashed var(--line)}
+.spot .ask{margin:0 0 6px;color:var(--muted);font-size:.95rem}
+.spot .sn{font-family:var(--script);color:var(--c2);font-size:1.4rem;margin-right:6px}
+.stext{font-size:1.18rem;font-style:italic;line-height:2.1}
+.tk{cursor:pointer;padding:2px 2px;border-radius:6px;border-bottom:2px dashed transparent}
+.tk:hover{background:var(--th)}
+.tk.on{background:var(--blue-soft);border-bottom-color:var(--c2)}
+.tk.ok{background:#e1efce;border-bottom:2px solid var(--c3)}
+.tk.bad{background:#f4e1d2;border-bottom:2px solid var(--brown)}
+.tk.miss{background:var(--ochre-soft);border-bottom:2px dashed var(--c4)}
+.tk.hd{font-weight:700;font-style:italic}
+.spot .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.spot .msg{font-size:.95rem}
+.spot .msg.g{color:var(--c3)}
+.spot .msg.b{color:var(--brown)}
+/* quiz */
+.qscore{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:var(--blue-soft);border-radius:10px;padding:10px 16px;margin:0 0 16px}
+.qscore b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--teal)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--card)}
+.q .qq{margin:0 0 8px}
+.q .qn{font-family:var(--script);font-size:1.6rem;color:var(--c2);margin-right:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.opts button{font:inherit;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;color:var(--fg)}
+.opts button:hover:not(:disabled){border-color:var(--c1);background:var(--th)}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:#e1efce;border-color:var(--c3)}
+.opts button.no{background:#f4e1d2;border-color:var(--brown)}
+.q .ex2{margin:8px 0 0;font-size:.93rem;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body class="pg">
+<header class="site"><div class="site-in">
+<a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
+<a class="brand" href="../index.html"><span class="script">English</span> Grammar</a>
+</div></header>
+<main>
+<div class="page-head dd-head">
+<p class="eyebrow">Sentences · <a href="phrases_deep_dive.html" style="color:inherit">&larr; All phrase types</a></p>
+<h1>Gerund Phrases</h1>
+<p class="sub">A verb&rsquo;s <i>-ing</i> form doing a noun&rsquo;s job: the form, the diagram, aspect and voice, the seven jobs, stories, then practice.</p>
+</div>
+
+<div id="dd-types" class="dd-types" role="tablist" aria-label="Phrase types" hidden></div>
+<section id="dd-panel" class="dd-panel" aria-live="polite"></section>
+
+<p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
+</main>
+<script>
+var DATA=[];
+DATA.push({
+id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',
+fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
+intro:`<p>A gerund is the <span class="mk">-ing form</span> of a verb that acts as a <span class="mk">noun</span> (naming an action, activity, or state) while keeping its verb features.</p>
+<ul>
+<li><b>What a gerund can name:</b>
+ <ul><li><b>Activity:</b> <i>swimming, jogging, dancing, skating</i></li><li><b>Action:</b> <i>crying, pulling, driving, cooking</i></li><li><b>State:</b> <i>knowing, having, liking, wishing, thinking</i><br><i><b>Note:</b> Stative verbs don&rsquo;t usually take <i>-ing</i> in continuous tenses, like <s>&ldquo;I am knowing&rdquo;</s>, but they can take <i>-ing</i> as gerunds, because a gerund acts as a <i>noun</i>, not a tense.</i></li></ul></li>
+<li><b>Verb features:</b> still shows <i>aspect</i> (simple or perfect) and <i>voice</i> (active or passive) relative to the main verb&rsquo;s tense, and can take:
+ <ul><li><b>objects:</b> <i>reading books</i></li><li><b>adverbs:</b> <i>driving carefully</i></li><li><b>negation:</b> <i>not knowing</i></li></ul></li>
+<li><b>Category:</b> one of the three <b>non-finite</b> verb forms (along with participles and infinitives); it does not change for tense or subject agreement on its own.</li>
+<li><b>Job:</b> acts as a subject, object, complement, or object of a preposition.</li>
+<li><b>Core test:</b> replace it with <i>it</i> or <i>something</i>: <span class="mb">Cooking</span> relaxes me. &rarr; <span class="mb">It</span> relaxes me.</li>
+</ul>`,
+def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers and can still show aspect and voice.`,
+fam:`It is one of the three non-finite verb forms (alongside participles and infinitives), so it does not change form for tense or subject agreement on its own.`,
+rich:{form:`<h3>How each zone works</h3>
+<div class="jgrid">
+<div class="jb"><h4>A. Zone 1: Doer / subject <small>optional</small></h4>
+<p class="zl"><b>Possessive determiner or noun</b> <span class="mut">(formal / standard)</span></p><ul class="cl"><li><i><b class="hl">His arriving late</b> surprised us.</i></li><li><i>I appreciated <b class="hl">Maya&rsquo;s helping</b> with the move.</i></li></ul>
+<p class="zl"><b>Object pronoun or plain noun</b> <span class="mut">(casual / everyday speech)</span></p><ul class="cl"><li><i><b class="hl">Him arriving late</b> surprised us.</i></li><li><i>I appreciated <b class="hl">Maya helping</b> with the move.</i></li></ul></div>
+<div class="jb"><h4>B. Zone 2: Negation / adverb <small>optional</small></h4>
+<p class="zl"><b>not / never</b></p><ul class="cl"><li><i><b class="hl">Not knowing the answer</b> bothered him.</i></li><li><i>She regretted <b class="hl">never learning to swim</b>.</i></li></ul>
+<p class="zl"><b>Adverb before the gerund</b></p><ul class="cl"><li><i><b class="hl">Always double-checking your work</b> pays off.</i></li><li><i><b class="hl">Slowly walking up the hill</b> tired them out.</i></li></ul></div>
+<div class="jb" style="grid-column:1/-1"><h4>C. Helping forms inside Zone 3 <small>head gerund</small></h4>
+<p class="zl">The head gerund itself can expand from a simple <i>verb</i>-ing into one of three multi-word forms:</p>
+<div class="zsub">
+<div><p class="zl"><b>Simple passive</b> <span class="mut">(being + V3)</span></p><ul class="cl"><li><i>Nobody likes <b class="hl">being told</b> what to do.</i></li><li><i><b class="hl">Being invited</b> to the dinner made her day.</i></li></ul></div>
+<div><p class="zl"><b>Perfect</b> <span class="mut">(having + V3)</span></p><ul class="cl"><li><i><b class="hl">Having finished</b> the project early, we left at noon.</i></li><li><i>He denied <b class="hl">having seen</b> the document.</i></li></ul></div>
+<div><p class="zl"><b>Perfect passive</b> <span class="mut">(having been + V3)</span></p><ul class="cl"><li><i><b class="hl">Having been warned</b> about the storm, they stayed inside.</i></li><li><i>She was upset about <b class="hl">having been left</b> off the list.</i></li></ul></div>
+</div></div>
+</div>
+<h3>Putting all four zones together</h3>
+<div class="atw"><table class="at zt"><thead><tr><th>Zone 1<br><small>Doer</small></th><th>Zone 2<br><small>Negation / adverb</small></th><th>Zone 3<br><small>Head gerund</small></th><th>Zone 4<br><small>Objects / modifiers</small></th></tr></thead><tbody>
+<tr><td class="mut">&mdash;</td><td class="mut">&mdash;</td><td><b><i>reading</i></b></td><td class="mut">&mdash;</td></tr>
+<tr><td class="mut">&mdash;</td><td class="mut">&mdash;</td><td><b><i>reading</i></b></td><td><i>mystery novels before bed</i></td></tr>
+<tr><td><i>His</i></td><td><i>not</i></td><td><b><i>having finished</i></b></td><td><i>the report on time</i></td></tr>
+<tr><td><i>Maya&rsquo;s</i></td><td><i>never</i></td><td><b><i>having been told</i></b></td><td><i>about the meeting</i></td></tr>
+</tbody></table></div>
+<h3>Single-word gerund or gerund phrase</h3>
+<div class="lbl">
+<p><span class="tg tg1">Single word</span>Just the <i>-ing</i> word by itself: <i>I enjoy <b class="hl">reading</b>.</i></p>
+<p><span class="tg tg2">Phrase</span>The <i>-ing</i> word plus its objects, adverbs, or prepositional phrases: <i>I enjoy <b class="hl">reading mystery novels before bed</b>.</i></p>
+<p><span class="tg tg3">Lead-in</span>A possessive (<i>his, Maya&rsquo;s</i>), a negative (<i>not, never</i>), or a helping form (<i>having, being</i>) can sit in front: <i><b class="hl">Not knowing the answer</b> bothered him.</i> / <i><b class="hl">His arriving late</b> surprised us.</i></p>
+</div></div>`,jobs:`<h3>The 7 jobs of a gerund</h3><p class="pfn2">Each job comes with five examples. The gerund or gerund phrase is highlighted.</p><div class="jgrid"><div class="jb"><h4><span class="jn">1</span>Subject of the sentence</h4><p class="jd">The gerund is the &ldquo;doer&rdquo; or topic before the main verb.</p><ol class="gl"><li><b class="hl">Walking every morning</b> keeps my energy steady.</li><li><b class="hl">Reading</b> helps build a stronger vocabulary.</li><li><b class="hl">Waking up early</b> feels difficult in winter.</li><li><b class="hl">Learning a new language</b> takes patience and consistency.</li><li><b class="hl">Making homemade sourdough</b> requires careful timing.</li></ol><p class="tipbox"><b>Grammar tip.</b> Always use a singular verb after a gerund subject, even if a plural noun is inside the phrase: <i>Making flashcards helps me study</i>, not <i>help</i>.</p></div><div class="jb"><h4><span class="jn">2</span>Direct object of a verb</h4><p class="jd">The gerund receives the action of verbs that take gerunds, such as <i>enjoy, avoid, finish, suggest, keep, practice, consider, mind, admit, deny</i>.</p><ol class="gl"><li>She enjoys <b class="hl">painting on weekends</b>.</li><li>They avoided <b class="hl">talking about the mistake</b>.</li><li>He finished <b class="hl">cleaning the kitchen</b> before dinner.</li><li>We should consider <b class="hl">taking the earlier train</b>.</li><li>Do you mind <b class="hl">opening the window</b>?</li></ol></div><div class="jb"><h4><span class="jn">3</span>Object of a preposition</h4><p class="jd">The gerund sits right after a preposition (<i>in, on, at, by, for, about, of, without, before, after, instead of</i>).</p><ol class="gl"><li>She learned fluency by <b class="hl">practicing every day</b>.</li><li>He left without <b class="hl">saying goodbye</b>.</li><li>Thank you for <b class="hl">helping me organize these notes</b>.</li><li>Are you interested in <b class="hl">joining our book club</b>?</li><li>I am tired of <b class="hl">waiting in long lines</b>.</li></ol><p class="tipbox"><b>Grammar tip.</b> The <i>to</i> trap: when <i>to</i> is a preposition (<i>look forward to, be used to, get used to, object to, in addition to</i>), follow it with a gerund, not a base verb: <i>I look forward to meeting you</i>, never <i>to meet you</i>.</p></div><div class="jb"><h4><span class="jn">4</span>Subject complement</h4><p class="jd">The gerund follows a linking verb (<i>is, are, was, were, became</i>) and renames or defines the subject.</p><ol class="gl"><li>My favorite evening habit is <b class="hl">reading</b>.</li><li>Her main responsibility was <b class="hl">training new hires</b>.</li><li>The hardest part of the trip was <b class="hl">packing lightly</b>.</li><li>His biggest fear is <b class="hl">speaking in front of a crowd</b>.</li><li>The goal of this exercise is <b class="hl">improving your timing</b>.</li></ol></div><div class="jb"><h4><span class="jn">5</span>Appositive</h4><p class="jd">The gerund sits right beside a noun to rename or explain it, usually set off by commas.</p><ol class="gl"><li>His job, <b class="hl">teaching</b>, keeps him busy all week.</li><li>My favorite hobby, <b class="hl">baking</b>, helps me relax.</li><li>Her dream, <b class="hl">traveling around Europe</b>, finally came true.</li><li>That habit, <b class="hl">checking his phone at night</b>, ruined his sleep.</li><li>Their secret, <b class="hl">listening carefully</b>, made every meeting smoother.</li></ol></div><div class="jb"><h4><span class="jn">6</span>Part of a compound noun (purpose)</h4><p class="jd">A single gerund sits in front of another noun and tells what that noun is used for.</p><ol class="gl"><li>We bought a new <b class="hl">washing</b> machine yesterday. <span class="gn">(a machine for washing)</span></li><li>The kids spent the afternoon at the <b class="hl">swimming</b> pool. <span class="gn">(a pool for swimming)</span></li><li>Please put on your <b class="hl">running</b> shoes. <span class="gn">(shoes for running)</span></li><li>She checked her notes in the <b class="hl">waiting</b> room. <span class="gn">(a room for waiting)</span></li><li>He placed the lamp on the <b class="hl">writing</b> desk. <span class="gn">(a desk for writing)</span></li></ol></div><div class="jb"><h4><span class="jn">7</span>After <i>go</i> for recreational activities</h4><p class="jd">Used with <i>go</i> to name common outdoor or leisure activities.</p><ol class="gl"><li>Let&rsquo;s go <b class="hl">shopping</b> this afternoon.</li><li>They went <b class="hl">hiking</b> in the mountains last weekend.</li><li>Do you want to go <b class="hl">swimming</b> at the lake?</li><li>We usually go <b class="hl">bowling</b> on Friday nights.</li><li>He goes <b class="hl">jogging</b> every morning before work.</li></ol></div></div>`,timing:`<h3>Aspect and voice</h3><p class="pfn2">A gerund is a non-finite verb form, so it cannot show tense (past, present, or future) on its own. It borrows its time from the main verb. Instead it shows two things:</p><div class="atw"><table class="at"><thead><tr><th>Aspect</th><th>Active voice<br><small>subject does it</small></th><th>Passive voice<br><small>subject receives it</small></th><th>What the aspect means</th></tr></thead><tbody>
+<tr><td><b>Simple</b></td><td>verb-ing<br><i><b class="hl">reading</b></i></td><td>being + V3<br><i><b class="hl">being told</b></i></td><td>Same time as the main verb, or a general action</td></tr>
+<tr><td><b>Perfect</b></td><td>having + V3<br><i><b class="hl">having finished</b></i></td><td>having been + V3<br><i><b class="hl">having been warned</b></i></td><td>Finished earlier than the main verb</td></tr></tbody></table></div>
+<h3>How it depends on the main verb&rsquo;s tense</h3>
+<p class="pfn2">Think of the main verb as a clock. It sets the actual time on the timeline (past, present, or future). The gerund never has its own clock. It simply reads the main verb&rsquo;s clock and tells you whether its action is at the same time (simple) or one step earlier (perfect).</p>
+<div class="jgrid">
+<div class="jb"><h4>A. Simple active <small>verb-ing &middot; same time, doing the action</small></h4>
+<ul class="cl"><li><b>Present main verb:</b> She <i>enjoys</i> <b class="hl">cooking</b>. &rarr; <i>Enjoys</i> now, <i>cooking</i> in general / now.</li><li><b>Past main verb:</b> She <i>enjoyed</i> <b class="hl">cooking</b>. &rarr; <i>Enjoyed</i> in the past, <i>cooking</i> in the past.</li><li><b>Future main verb:</b> She <i>will enjoy</i> <b class="hl">cooking</b>. &rarr; <i>Will enjoy</i> in the future, <i>cooking</i> in the future.</li></ul>
+<p class="tipbox" style="margin-top:8px">The gerund never changed spelling. It just borrowed its time from <i>enjoy</i>.</p></div>
+<div class="jb"><h4>B. Simple passive <small>being + V3 &middot; same time, receiving the action</small></h4>
+<ul class="cl"><li><b>Present main verb:</b> He <i>hates</i> <b class="hl">being interrupted</b>. &rarr; <i>Hates</i> now, <i>being interrupted</i> in general / now.</li><li><b>Past main verb:</b> He <i>hated</i> <b class="hl">being interrupted</b>. &rarr; <i>Hated</i> in the past, <i>being interrupted</i> in the past.</li><li><b>Future main verb:</b> He <i>will hate</i> <b class="hl">being interrupted</b>. &rarr; <i>Will hate</i> in the future, <i>being interrupted</i> in the future.</li></ul></div>
+<div class="jb"><h4>C. Perfect active <small>having + V3 &middot; one step earlier, doing the action</small></h4>
+<ul class="cl"><li><b>Present main verb:</b> She <i>regrets</i> <b class="hl">having spoken sharply</b>. &rarr; <i>Spoke sharply</i> earlier (past) &rarr; <i>regrets</i> it now.</li><li><b>Past main verb:</b> She <i>regretted</i> <b class="hl">having spoken sharply</b>. &rarr; <i>Spoke sharply</i> earlier (earlier past) &rarr; <i>regretted</i> it later (past).</li><li><b>Future main verb:</b> By Friday, she <i>will regret</i> <b class="hl">having spent so much</b>. &rarr; <i>Spent</i> earlier (before Friday) &rarr; <i>will regret</i> it later (Friday).</li></ul></div>
+<div class="jb"><h4>D. Perfect passive <small>having been + V3 &middot; one step earlier, receiving the action</small></h4>
+<ul class="cl"><li><b>Present main verb:</b> He <i>denies</i> <b class="hl">having been told</b>. &rarr; <i>Was told</i> earlier (past) &rarr; <i>denies</i> it now.</li><li><b>Past main verb:</b> He <i>denied</i> <b class="hl">having been told</b>. &rarr; <i>Was told</i> earlier (earlier past) &rarr; <i>denied</i> it later (past).</li><li><b>Future main verb:</b> By Monday, he <i>will forget</i> <b class="hl">having been warned</b>. &rarr; <i>Was warned</i> earlier (before Monday) &rarr; <i>will forget</i> it later (Monday).</li></ul></div>
+</div>
+`,examples:`<h3>One story, four forms</h3>
+<div class="bigc">
+<div class="bpart story"><h4>The story: Priya and the missing library book</h4><p>Priya borrowed a rare hardcover book from the local library. On Friday afternoon, she accidentally left it on a park bench. A kind stranger found it, returned it to the library desk, and the librarian called Priya to let her know it was safe.</p></div>
+<div class="bpart how"><h4>How active and passive gerunds work in this story</h4>
+<div class="hgrid"><div><p class="jd">Think of <b>who</b> the sentence is focusing on:</p><ul class="cl"><li><b>Active</b> = the person <b>does</b> the action.</li><li><b>Passive</b> = the person <b>receives</b> the action.</li></ul></div>
+<div><p class="jd">And think of <b>when</b> the gerund happens compared to the main verb:</p><ul class="cl"><li><b>Simple</b> = <b>same time</b> (or general habit).</li><li><b>Perfect</b> = <b>one step earlier</b> than the main verb.</li></ul></div></div></div>
+<div class="bgrid">
+<div class="bpart"><h4>1. Simple active <small>verb-ing &middot; same time, doing the action</small></h4><ul class="cl"><li><b>Example:</b> Priya <i>loves</i> <b class="hl">reading</b> rare books at the park.</li><li><b>Why active?</b> Priya is the one <b>doing</b> the reading.</li><li><b>Why simple?</b> Reading is a general habit tied to the same time as <i>loves</i> (not something that finished before she loved it).</li></ul></div>
+<div class="bpart"><h4>2. Simple passive <small>being + V3 &middot; same time, receiving the action</small></h4><ul class="cl"><li><b>Example:</b> Priya <i>disliked</i> <b class="hl">being questioned</b> by the librarian.</li><li><b>Why passive?</b> Priya did not question anyone. <b>The librarian questioned Priya</b>, so Priya <b>received</b> the action.</li><li><b>Why simple?</b> The questioning happened at the same time she felt dislike (not as an earlier completed event).</li></ul></div>
+<div class="bpart"><h4>3. Perfect active <small>having + V3 &middot; one step earlier, doing the action</small></h4><ul class="cl"><li><b>Example:</b> Priya <i>regretted</i> <b class="hl">having left</b> the book on the bench.</li><li><b>Why active?</b> Priya is the one who <b>did</b> the leaving.</li><li><b>Why perfect?</b> There are two clear steps in time:<ol class="stp"><li><i>Earlier:</i> Priya <b>left</b> the book on the bench.</li><li><i>Later:</i> Priya <b>regretted</b> it.</li></ol></li></ul></div>
+<div class="bpart"><h4>4. Perfect passive <small>having been + V3 &middot; one step earlier, receiving the action</small></h4><ul class="cl"><li><b>Example:</b> Priya <i>was</i> relieved about <b class="hl">having been called</b> with good news.</li><li><b>Why passive?</b> Priya did not make the phone call. <b>The librarian called Priya</b>, so she <b>received</b> the call.</li><li><b>Why perfect?</b> Again, there are two clear steps in time:<ol class="stp"><li><i>Earlier:</i> The librarian <b>called</b> Priya (she received the call).</li><li><i>Later:</i> Priya <b>felt relieved</b> about it.</li></ol></li></ul></div>
+</div>
+<div class="bpart sum"><h4>Quick side-by-side recap</h4><div class="atw"><table class="at"><thead><tr><th>Form</th><th>Pattern</th><th>Sentence from the story</th><th>Why this form is used</th></tr></thead><tbody>
+<tr><td><b>Simple active</b></td><td><i>verb-ing</i></td><td>Priya <i>loves</i> <b class="hl">reading</b> rare books.</td><td>Priya <b>does</b> it (active), general / same time (simple).</td></tr>
+<tr><td><b>Simple passive</b></td><td><i>being + V3</i></td><td>Priya <i>disliked</i> <b class="hl">being questioned</b>.</td><td>Priya <b>receives</b> it (passive), same time (simple).</td></tr>
+<tr><td><b>Perfect active</b></td><td><i>having + V3</i></td><td>Priya <i>regretted</i> <b class="hl">having left</b> the book.</td><td>Priya <b>did</b> it (active), happened <b>earlier</b> (perfect).</td></tr>
+<tr><td><b>Perfect passive</b></td><td><i>having been + V3</i></td><td>Priya <i>was</i> relieved about <b class="hl">having been called</b>.</td><td>Priya <b>received</b> it (passive), happened <b>earlier</b> (perfect).</td></tr>
+</tbody></table></div></div>
+</div>
+<h3>Another story: negatives and possessives</h3>
+<div class="bigc">
+<div class="bpart story"><h4>The story: Leo and the job interview</h4><p>Leo applied for a graphic design job at a small studio. He arrived early, waited nervously, and the team interviewed him with tough questions. The next morning, the manager called to offer him the job.</p><p class="jd">This story covers the four core forms, plus two extra pieces: the negative gerund (<i>not</i> + gerund) and the possessive before a gerund (<i>his / her / Leo&rsquo;s</i> + gerund).</p></div>
+<div class="bsec">The 4 core forms</div>
+<div class="bgrid">
+<div class="bpart"><h4>1. Simple active <small>verb-ing &middot; same time, doing the action</small></h4><ul class="cl"><li><b>Example:</b> Leo <i>enjoys</i> <b class="hl">designing</b> logos on his laptop.</li><li><b>Why active?</b> Leo is the one <b>doing</b> the designing.</li><li><b>Why simple?</b> It describes his general habit at the same time as <i>enjoys</i>.</li></ul></div>
+<div class="bpart"><h4>2. Simple passive <small>being + V3 &middot; same time, receiving the action</small></h4><ul class="cl"><li><b>Example:</b> During the interview, Leo <i>disliked</i> <b class="hl">being asked</b> trick questions.</li><li><b>Why passive?</b> Leo wasn&rsquo;t asking questions. <b>The team asked him</b>, so he <b>received</b> the action.</li><li><b>Why simple?</b> It happened at the same time he felt dislike.</li></ul></div>
+<div class="bpart"><h4>3. Perfect active <small>having + V3 &middot; one step earlier, doing the action</small></h4><ul class="cl"><li><b>Example:</b> Leo <i>felt</i> confident after <b class="hl">having practiced</b> his answers all week.</li><li><b>Why active?</b> Leo <b>did</b> the practicing himself.</li><li><b>Why perfect?</b> Two clear steps in time:<ol class="stp"><li><i>Earlier:</i> He <b>practiced</b> all week.</li><li><i>Later:</i> He <b>felt confident</b>.</li></ol></li></ul></div>
+<div class="bpart"><h4>4. Perfect passive <small>having been + V3 &middot; one step earlier, receiving the action</small></h4><ul class="cl"><li><b>Example:</b> Leo <i>celebrated</i> <b class="hl">having been offered</b> the job.</li><li><b>Why passive?</b> Leo didn&rsquo;t give the offer. <b>The manager gave it to him</b>, so he <b>received</b> it.</li><li><b>Why perfect?</b> Two clear steps in time:<ol class="stp"><li><i>Earlier:</i> The manager <b>offered</b> him the job (he received it).</li><li><i>Later:</i> He <b>celebrated</b>.</li></ol></li></ul></div>
+</div>
+<div class="bsec">The 2 extra pieces</div>
+<div class="bgrid">
+<div class="bpart"><h4>5. Negative gerund <small>not + gerund &middot; when an action did not happen</small></h4><ul class="cl">
+<li><b>Simple active negative:</b> Leo <i>worried</i> about <b class="hl">not knowing</b> every software tool.<span class="why"><b>Why?</b> Putting <b>not</b> right before <i>knowing</i> names the lack of that action.</span></li>
+<li><b>Perfect active negative:</b> He <i>regretted</i> <b class="hl">not having brought</b> an extra copy of his portfolio.<span class="why"><b>Why?</b> Two steps: (1) earlier, he <i>didn&rsquo;t bring</i> it &rarr; (2) later, he <i>regretted</i> it.</span></li>
+<li><b>Simple passive negative:</b> He <i>hated</i> <b class="hl">not being told</b> how long the interview would take.<span class="why"><b>Why?</b> He <i>didn&rsquo;t receive</i> that information at the time.</span></li></ul></div>
+<div class="bpart"><h4>6. Possessive before a gerund <small>his / her / Leo&rsquo;s + gerund &middot; showing who did it</small></h4><ul class="cl">
+<li><b>Example:</b> The manager <i>appreciated</i> <b class="hl">Leo&rsquo;s arriving</b> ten minutes early. <span class="mut">(Casual: <i>appreciated Leo arriving</i>.)</span></li>
+<li><b>Why?</b> When a different person does the gerund action (not the subject, <i>the manager</i>), we put a possessive (<i>Leo&rsquo;s, his, her</i>) in front of it.</li></ul></div>
+</div>
+<div class="bpart sum"><h4>Quick side-by-side recap</h4><div class="atw"><table class="at"><thead><tr><th>Form</th><th>Pattern</th><th>Sentence from the story</th><th>Why this form is used</th></tr></thead><tbody>
+<tr><td><b>Simple active</b></td><td><i>verb-ing</i></td><td>Leo <i>enjoys</i> <b class="hl">designing</b> logos.</td><td>Leo <b>does</b> it (active), general / same time.</td></tr>
+<tr><td><b>Simple passive</b></td><td><i>being + V3</i></td><td>Leo <i>disliked</i> <b class="hl">being asked</b> trick questions.</td><td>Leo <b>receives</b> it (passive), same time.</td></tr>
+<tr><td><b>Perfect active</b></td><td><i>having + V3</i></td><td>He <i>felt</i> confident after <b class="hl">having practiced</b>.</td><td>Leo <b>did</b> it (active), <b>earlier</b>.</td></tr>
+<tr><td><b>Perfect passive</b></td><td><i>having been + V3</i></td><td>Leo <i>celebrated</i> <b class="hl">having been offered</b> the job.</td><td>Leo <b>received</b> it (passive), <b>earlier</b>.</td></tr>
+<tr><td><b>Negative</b></td><td><i>not + gerund</i></td><td>He <i>worried</i> about <b class="hl">not knowing</b> every tool.</td><td>Shows the action <b>didn&rsquo;t</b> happen.</td></tr>
+<tr><td><b>Possessive + gerund</b></td><td><i>name&rsquo;s / his + gerund</i></td><td>The manager <i>appreciated</i> <b class="hl">Leo&rsquo;s arriving</b> early.</td><td>Names <b>who</b> did the gerund action.</td></tr>
+</tbody></table></div></div>
+</div>
+`,traps:`<h3>Essential grammar tips: quick traps to avoid</h3>
+<div class="jb"><h4>Possessive before a gerund (<i>his</i> vs. <i>him</i>)</h4>
+<ul class="gl2"><li>In formal writing, use a possessive (<i>my, your, his, her, their, Maya&rsquo;s</i>): <i>I appreciate your helping me.</i></li>
+<li>In casual speech, the object pronoun (<i>me, you, him, her, them</i>) is common: <i>I appreciate you helping me.</i></li>
+<li>When the gerund phrase is the subject of the sentence, stick with the possessive: <i>His leaving early surprised us.</i></li></ul></div>
+<div class="jb"><h4>Gerund vs. present participle (both end in <i>-ing</i>)</h4>
+<ul class="gl2"><li><b>Gerund = noun.</b> <i>Swimming relaxes me.</i> &rarr; <i>It relaxes me.</i></li>
+<li><b>Participle = adjective or continuous verb.</b> <i>The swimming child laughed.</i> / <i>She is swimming.</i> You cannot replace these with <i>it</i>.</li></ul></div>
+<div class="jb"><h4>Fixed gerund expressions (always take <i>-ing</i>)</h4>
+<ul class="gl2"><li><i>It&rsquo;s no use / no good</i> + gerund: <i>It&rsquo;s no use worrying.</i></li>
+<li><i>can&rsquo;t help / can&rsquo;t stand / can&rsquo;t bear</i> + gerund: <i>I can&rsquo;t help smiling.</i></li>
+<li><i>be worth</i> + gerund: <i>This book is worth reading.</i></li>
+<li><i>spend / waste</i> (time or money) + gerund: <i>She spent an hour studying.</i></li>
+<li><i>There&rsquo;s no</i> + gerund: <i>There&rsquo;s no denying it.</i></li></ul></div>`},
+more:[
+ ['Core test',`If you can replace the <i>-ing</i> word (or the entire phrase it leads) with <i>it</i> or <i>something</i>, it is a gerund. <i>Cooking</i> relaxes me. &rarr; <i>It</i> relaxes me.`],
+ ['Dual nature',`Because it comes from a verb, it can still take objects (<i>reading books</i>), adverbs (<i>driving carefully</i>), and negation (<i>not knowing</i>).`]
+],
+job:`Subject, object, complement, or object of a preposition.`,
+slots:[
+ ['Doer / subject','opt',[['Possessive determiner / noun','his, Maya\u2019s'],['Object pronoun / plain noun','him, Maya']],'the phrase\u2019s subject'],
+ ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','slowly, always']]],
+ ['Head gerund','head',[['Simple: <span class="pt"><i>verb</i>-ing</span>','reading, walking'],['Simple passive: <span class="pt"><i>being</i> + V3</span>','being told'],['Perfect: <span class="pt"><i>having</i> + V3</span>','having finished'],['Perfect passive: <span class="pt"><i>having been</i> + V3</span>','having been warned']]],
+ ['Objects / modifiers','opt',[['Direct / indirect object','mystery novels'],['Adverb','carefully'],['Prepositional phrase','in the ocean']]]
+],
+anat:{pre:'',parts:[['Maya\u2019s',0],['not',1],['practicing',2],['every day',3]],post:' slowed her progress.'},
+sits:[
+ [`As a subject`,`<i>Swimming in the ocean is fun.</i>`],
+ [`As an object`,`<i>I enjoy reading mystery novels.</i>`],
+ [`After a preposition`,`<i>She is good at solving puzzles.</i>`],
+ [`As a complement`,`<i>My hobby is painting landscapes.</i>`]
+],
+ex:[
+ [`<b class="hl">Swimming in the ocean</b> is fun.`,`subject`],
+ [`I enjoy <b class="hl">reading mystery novels</b>.`,`object of a verb`],
+ [`<b class="hl">Maya\u2019s singing</b> made us smile.`,`possessive doer`],
+ [`She is good at <b class="hl">solving puzzles quickly</b>.`,`object of a preposition`],
+ [`<b class="hl">Not finishing the work</b> will cost you.`,`negation inside`],
+ [`He admitted <b class="hl">having forgotten the keys</b>.`,`perfect gerund`],
+ [`My hobby is <b class="hl">painting landscapes</b>.`,`subject complement`],
+ [`<b class="hl">Being told the truth</b> felt good.`,`passive gerund`]
+],
+tips:[
+ `Gerund or participle? If you can swap the <i>-ing</i> phrase for <i>it</i>, it is a gerund: <i>Swimming is fun</i> becomes <i>It is fun</i>.`,
+ `After a preposition, use <i>-ing</i>: <i>at swimming</i>, never <i>at swim</i>.`,
+ `A possessive before a gerund is formal (<i>his leaving</i>); an object form is casual (<i>him leaving</i>).`
+],
+builds:[
+ {lead:'',tail:' is fun.',st:[
+  [`Start with the head.`,[['swimming',2]]],
+  [`Add a prepositional phrase.`,[['swimming',2],['in the ocean',3]]],
+  [`Add a doer.`,[['Tom\u2019s',0],['swimming',2],['in the ocean',3]]]
+ ]},
+ {lead:'Tom regrets ',tail:'.',st:[
+  [`Start with the head.`,[['leaving',2]]],
+  [`Add negation.`,[['not',1],['leaving',2]]],
+  [`Add an adverb.`,[['not',1],['leaving',2],['earlier',3]]],
+  [`Switch to a perfect gerund.`,[['not',1],['having left',2],['earlier',3]]]
+ ]}
+],
+spots:[
+ [`[[*Swimming* in the ocean]] is fun.`,`Click the gerund phrase.`],
+ [`I enjoy [[*reading* mystery novels]].`,`Click the gerund phrase.`],
+ [`She is good at [[*solving* puzzles quickly]].`,`Click the gerund phrase.`],
+ [`[[Maya\u2019s *singing*]] made us smile.`,`Click the gerund phrase.`]
+],
+quiz:[
+ [`A gerund phrase functions as a ___.`,['noun','adjective','adverb','verb'],0,`Always a noun.`],
+ [`In <i>Swimming in the ocean is fun</i>, what is the gerund phrase?`,['Swimming in the ocean','in the ocean','is fun','Swimming'],0,`The head plus its modifier.`],
+ [`Which sentence has a gerund phrase?`,['Walking home, I saw Tom.','I love walking home.','The man walking home waved.','She stood there, walking.'],1,`You can replace it with <i>it</i>: <i>I love it.</i>`],
+ [`Which is correct?`,['good at cook','good at cooking','good at to cook','good at cooks'],1,`A gerund follows a preposition.`],
+ [`What is the head of <i>Maya\u2019s not practicing every day</i>?`,['Maya\u2019s','not','practicing','every day'],2,`The <i>-ing</i> word is the head.`],
+ [`In <i>Maya\u2019s singing</i>, <i>Maya\u2019s</i> is the ___.`,['possessive doer','head','object','adverb'],0,`It tells who sings.`],
+ [`Which is a perfect gerund?`,['having forgotten','forgetting','to forget','forgotten'],0,`<i>Having</i> + V3.`],
+ [`In <i>My hobby is painting landscapes</i>, the gerund phrase is a ___.`,['subject complement','subject','object','adverb'],0,`It follows the linking verb <i>is</i>.`]
+]});
+
+
+(function(){
+var typesEl=document.getElementById('dd-types'), panel=document.getElementById('dd-panel');
+var SUBS=[['explain','Explanation'],['lab','Sentence lab'],['quiz','Quiz']];
+var cur={t:0,s:'explain',p:1,u:null}, QS={}, BS={}, SP={};
+function slotCls(d,i){var k=d.slots[i][1];return k==='head'?'sh':k==='req'?'sr':'s'+(i%4);}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function strip(h){return h.replace(/<[^>]+>/g,'');}
+
+function treeHtml(d){
+  var h='<div class="tree"><div class="troot">'+d.name+' ('+d.abbr+')</div><div class="tstem"></div><div class="tcols" style="--n:'+d.slots.length+'">';
+  d.slots.forEach(function(s,i){
+    var k=s[1], lab=k==='head'?'required · head':k==='req'?'required':'optional';
+    h+='<div class="tcol k-'+k+'"><div class="thead '+slotCls(d,i)+'">'+s[0]+'<small>'+(s[3]?s[3]+' · ':'')+lab+'</small></div><ul>';
+    s[2].forEach(function(it){h+='<li>'+(it[2]?'<b class="wt"><span>'+it[0]+'</span><em class="tg">'+it[2]+'</em></b>':'<b>'+it[0]+'</b>')+'<i>'+it[1]+'</i></li>';});
+    h+='</ul></div>';
+  });
+  return h+'</div><div class="dd-legend"><span><i class="sw h"></i>head (the core word)</span><span><i class="sw r"></i>required, not the head</span><span><i class="sw o"></i>optional</span></div></div>';
+}
+function anatHtml(d){
+  var a=d.anat, h='<p class="anat">'+(a.pre?esc(a.pre)+' ':'');
+  a.parts.forEach(function(p){
+    h+='<span class="ap"><span class="aw '+slotCls(d,p[1])+'">'+esc(p[0])+'</span><span class="al">'+strip(d.slots[p[1]][0])+'</span></span> ';
+  });
+  return h+esc(a.post)+'</p>';
+}
+function partBar(d){
+  return '<div class="pbar"><button data-act="part" data-p="1" aria-pressed="'+(cur.p!==2)+'">Part 1 &middot; Form, diagram &amp; jobs</button><button data-act="part" data-p="2" aria-pressed="'+(cur.p===2)+'">Part 2 &middot; Timing &amp; voice</button></div>';
+}
+function explain(d){
+  if(d.rich&&cur.p===4){
+    return d.rich.timing+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Explanation 1</button><button data-act="part" data-p="2">Next: Explanation 2 &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  }
+  if(d.rich&&cur.p===3){
+    return d.rich.examples+'<div class="gor"><button class="alt" data-act="part" data-p="2">&larr; Explanation 2</button><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  }
+  if(d.rich&&cur.p===2){
+    return d.rich.jobs+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="4">&larr; Aspect &amp; Voice</button><button data-act="part" data-p="3">Next: Examples &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  }
+  var h=d.rich?'<div class="dgbox"><span class="dgtab">The diagram</span><div class="dgframe">'+treeHtml(d)+'</div></div>':'<h3>The diagram</h3>'+treeHtml(d);
+  if(!d.rich)h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
+  if(d.rich){return h+d.rich.form+'<div class="gor"><button data-act="part" data-p="4">Next: Aspect &amp; Voice &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
+  h+='<h3>Where it sits</h3><div>';
+  d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
+  h+='</div><h3>Examples</h3><ol class="exl">';
+  d.ex.forEach(function(e){h+='<li><span class="s">'+e[0]+'</span><span class="nt">'+e[1]+'</span></li>';});
+  h+='</ol><h3>Watch out</h3><ul class="dd-tips">';
+  d.tips.forEach(function(t){h+='<li>'+t+'</li>';});
+  h+='</ul><div class="gor"><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  return h;
+}
+
+/* builder */
+function bstate(d){return BS[d.id]||(BS[d.id]={b:0,st:0});}
+function builder(d){
+  var s=bstate(d), b=d.builds[s.b], st=b.st[s.st], parts=st[1];
+  var h='<h3>Build it up</h3><p class="dd-fn" style="margin-top:-4px">Add one slot at a time and watch the phrase grow. The colors match the diagram.</p>';
+  if(d.builds.length>1){h+='<div class="bsel">';d.builds.forEach(function(_,i){h+='<button data-act="bsel" data-b="'+i+'" aria-pressed="'+(i===s.b)+'">Example '+(i+1)+'</button>';});h+='</div>';}
+  var phrase='', seen={};
+  parts.forEach(function(p,i){
+    var t=p[0]; if(!b.lead && i===0) t=cap(t);
+    phrase+='<span class="ap"><span class="aw '+slotCls(d,p[1])+'">'+esc(t)+'</span><span class="al">'+strip(d.slots[p[1]][0])+'</span></span> ';
+  });
+  h+='<div class="bbox"><div class="bcap">Step '+(s.st+1)+' of '+b.st.length+': '+st[0]+'</div><div class="bsent">'+esc(b.lead?cap(b.lead):'')+'<span class="bp">'+phrase.trim()+'</span>'+esc(b.tail)+'</div>';
+  h+='<div class="bnav"><button class="dd-btn alt" data-act="bprev"'+(s.st===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><span class="dots">';
+  b.st.forEach(function(_,i){h+='<span'+(i<=s.st?' class="on"':'')+'></span>';});
+  h+='</span><button class="dd-btn" data-act="bnext"'+(s.st===b.st.length-1?' disabled style="opacity:.45"':'')+'>Add a slot &rarr;</button></div></div>';
+  return h;
+}
+
+/* spot */
+var PUNCT=/^[\(\"\u201c\u2018]+|[.,;:!?\)\"\u201d\u2019]+$/g;
+function parseSpot(str){
+  var segs=str.split(/(\[\[|\]\])/), inside=false, items=[], heads=[];
+  segs.forEach(function(sg){
+    if(sg==='[['){inside=true;return;} if(sg===']]'){inside=false;return;}
+    sg.split(/\s+/).filter(Boolean).forEach(function(w){
+      var hd=w.indexOf('*')>-1; w=w.replace(/\*/g,'');
+      var pre=(w.match(/^[\(\"\u201c\u2018]+/)||[''])[0], post=(w.match(/[.,;:!?\)\"\u201d]+$/)||[''])[0];
+      var core=w.slice(pre.length,w.length-post.length);
+      if(!core){items.push({txt:w,tok:false,punct:true});return;}
+      items.push({pre:pre,core:core,post:post,tok:true,tgt:inside,head:hd&&inside});
+    });
+  });
+  return items;
+}
+function spotHtml(d,k){
+  var sp=d.spots[k], items=parseSpot(sp[0]), n=0, h='<div class="spot" id="sp-'+d.id+'-'+k+'"><p class="ask"><span class="sn">'+(k+1)+'</span>'+sp[1]+'</p><div class="stext">';
+  items.forEach(function(it,i){
+    var sep=(i>0&&!(it.punct))?' ':'';
+    if(!it.tok){h+=esc(it.txt);return;}
+    h+=sep+esc(it.pre)+'<span class="tk" data-act="tok" data-i="'+i+'">'+esc(it.core)+'</span>'+esc(it.post);
+  });
+  h+='</div><div class="row"><button class="dd-btn" data-act="chk" data-k="'+k+'">Check</button><button class="dd-btn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="dd-btn alt" data-act="rst" data-k="'+k+'">Reset</button><span class="msg"></span></div></div>';
+  return h;
+}
+function lab(d){
+  var h=builder(d)+'<h3>Spot the phrase</h3><p class="dd-fn" style="margin-top:-4px">Click every word of the phrase, then press Check.</p>';
+  d.spots.forEach(function(_,k){h+=spotHtml(d,k);});
+  return h+'<div class="gor"><button data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+}
+
+/* quiz */
+function quiz(d){
+  var A=QS[d.id]||(QS[d.id]=[]), done=0, right=0;
+  d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
+  var h='<div class="qscore"><b>'+right+' / '+d.quiz.length+'</b><span>'+(done<d.quiz.length?done+' answered. Pick an answer for each question.':(right===d.quiz.length?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="dd-btn alt" data-act="retake" style="margin-left:auto">Retake</button>':'')+'</div>';
+  d.quiz.forEach(function(q,i){
+    var a=A[i];
+    h+='<div class="q"><p class="qq"><span class="qn">'+(i+1)+'</span>'+q[0]+'</p><div class="opts">';
+    q[1].forEach(function(o,j){
+      var c=''; if(a!==undefined){c=j===q[2]?'ok':(j===a?'no':'');}
+      h+='<button class="'+c+'" data-act="ans" data-q="'+i+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';
+    });
+    h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===q[2]?'Correct. ':'Not quite. ')+q[3]+'</p>':'')+'</div>';
+  });
+  return h;
+}
+
+function render(keepScroll){
+  var y=window.scrollY; if(cur.u){renderUtil();if(keepScroll)window.scrollTo(0,y);return;}
+  var d=DATA[cur.t];
+  drawTypes();var _unused=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
+  var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
+  var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
+  if(d.rich){h+='<button role="tab" data-act="part" data-p="1" aria-selected="'+(cur.s==='explain'&&cur.p===1)+'">Explanation 1</button><button role="tab" data-act="part" data-p="4" aria-selected="'+(cur.s==='explain'&&cur.p===4)+'">Aspect &amp; Voice</button><button role="tab" data-act="part" data-p="2" aria-selected="'+(cur.s==='explain'&&cur.p===2)+'">Explanation 2</button><button role="tab" data-act="part" data-p="3" aria-selected="'+(cur.s==='explain'&&cur.p===3)+'">Examples</button>';}
+  SUBS.forEach(function(s){if(d.rich&&s[0]==='explain')return;h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
+  h+='</div></div>'+(cur.s==='explain'&&d.intro&&!(d.rich&&cur.p>=2)?'<div class="dd-intro2">'+d.intro+'</div>':cur.s==='explain'&&d.def&&!(d.rich&&cur.p>=2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+(d.more?d.more.map(function(a){return '<span class="k">'+a[0]+'</span><span class="v">'+a[1]+'</span>';}).join(''):'')+'<span class="k">Its job</span><span class="v j">'+(d.job||d.fn)+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
+  var p=DATA[cur.t-1], n=DATA[cur.t+1];
+  var lastNext=(!n)?'<a href="#lookalikes" data-act="util" data-u="lookalikes" style="text-align:right"><span class="script">next</span><br>Look-Alikes &rarr;</a>':'';
+  h+='<div class="pager" style="margin-top:30px"><a href="phrases_deep_dive.html"><span class="script">back to</span><br>&larr; Phrases Deep Dive</a><a href="phrases_deep_dive.html#participial" style="text-align:right"><span class="script">next phrase type</span><br>Participial Phrase &rarr;</a></div>';
+  panel.innerHTML=h;
+  if(keepScroll)window.scrollTo(0,y);
+  try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?(d.rich&&cur.p===2?'/part2':d.rich&&cur.p===3?'/examples':d.rich&&cur.p===4?'/aspect-voice':''):'/'+cur.s));}catch(e){}
+}
+
+/* ===== utility tabs: Look-Alikes + Mixed Practice ===== */
+var UTIL=[{id:'lookalikes',short:'Look-Alikes',name:'Look-Alikes'},{id:'mixed',short:'Mixed Practice',name:'Mixed Practice'}];
+var UA={}, UM={sub:'spot'};
+function mk(t){return t.replace(/\[\[(.+?)\]\]/g,'<b class="hl">$1</b>');}
+var LOOK=[
+{t:'Gerund vs. Present Participle',n:'both use verb-ing',test:'Replace it with <i>it</i>: it works for a gerund (a noun). If it describes a noun, it is a participle (an adjective).',
+ a:['Gerund (noun)',['[[Swimming]] relaxes me. &rarr; <i>It</i> relaxes me.']],
+ b:['Participle (adjective)',['The [[swimming]] child laughed. (describes <i>child</i>)']]},
+{t:'Gerund vs. Infinitive',n:'both can act as nouns',test:'Some verbs take only one (<i>enjoy</i> + -ing, <i>want</i> + to). A few change meaning: <i>stop smoking</i> vs. <i>stop to smoke</i>.',
+ a:['Gerund after the verb',['I enjoy [[reading]].','He stopped [[smoking]]. (he quit)']],
+ b:['Infinitive after the verb',['I want [[to read]].','He stopped [[to smoke]]. (he paused in order to smoke)']]},
+{t:'Participle vs. Main Verb',n:'continuous or passive',test:'Is there a helping verb showing tense (<i>is walking</i>, <i>was broken</i>)? Yes: verb phrase. No: participial phrase.',
+ a:['Verb phrase (has a helper)',['She [[is walking]] home.','The door [[was broken]].']],
+ b:['Participial phrase (no helper)',['[[Walking home]], she saw Tom.','The door, [[broken by the storm]], stayed shut.']]},
+{t:'Participial Phrase vs. Absolute Phrase',n:'both can start with a participle',test:'Does it borrow the main clause&rsquo;s subject? Participial. Does it bring its own separate subject? Absolute.',
+ a:['Participial (shared subject)',['[[Walking to school]], Maya saw a fox. (Maya walks)']],
+ b:['Absolute (own subject)',['[[The rain having stopped]], Maya walked to school. (<i>the rain</i> is its own subject)']]},
+{t:'Prepositional Phrase vs. Infinitive',n:'both use <i>to</i>',test:'<i>to</i> + noun, pronoun, or gerund: prepositional. <i>to</i> + base verb: infinitive.',
+ a:['Prepositional',['I went [[to the store]].','I look forward [[to meeting you]].']],
+ b:['Infinitive',['I want [[to learn]] piano.']]},
+{t:'Appositive vs. Noun Modifier',n:'a noun beside a noun',test:'Does it rename the noun beside it (<i>My brother, a doctor</i>)? Appositive. Does it say what kind of noun (<i>the kitchen table</i>)? Noun modifier inside a noun phrase.',
+ a:['Appositive (renames)',['My brother, [[a doctor]], called.']],
+ b:['Noun modifier (what kind)',['The [[kitchen]] table is new.']]}
+];
+function lookHtml(){
+  var h='<p class="pfn2">Pairs that really get mixed up in real sentences, each with a one-line test.</p><div class="jgrid">';
+  LOOK.forEach(function(c,i){
+    h+='<div class="jb"><h4><span class="jn">'+(i+1)+'</span>'+c.t+' <small>'+c.n+'</small></h4><p class="tipbox" style="margin:6px 0 8px"><b>Test.</b> '+c.test+'</p>';
+    [c.a,c.b].forEach(function(x,j){h+='<p style="margin:8px 0 2px"><span class="tg '+(j?'tg3':'tg1')+'">'+x[0]+'</span></p><ul class="gl">'+x[1].map(function(e){return '<li>'+mk(e)+'</li>';}).join('')+'</ul>';});
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+var TYPES=['Noun','Verb','Adjective','Adverb','Prepositional','Gerund','Participial','Infinitive','Appositive','Absolute'];
+var SPOT=[
+['[[The tall man in the red coat]] waved.',0,'A noun phrase: the head noun <i>man</i> plus its modifiers, working as the subject.'],
+['She [[has been studying]] all week.',1,'A verb phrase: helping verbs <i>has been</i> plus the main verb <i>studying</i>.'],
+['The soup was [[surprisingly hot]].',2,'An adjective phrase: <i>hot</i> plus <i>surprisingly</i>, describing <i>soup</i>.'],
+['He answered [[quite politely]].',3,'An adverb phrase: <i>politely</i> plus <i>quite</i>, telling how he answered.'],
+['The keys are [[on the kitchen table]].',4,'A prepositional phrase: <i>on</i> plus its object <i>the kitchen table</i>.'],
+['[[Reading before bed]] helps me relax.',5,'A gerund phrase: an -ing phrase working as the subject. (<i>It</i> helps me relax.)'],
+['[[Surprised by the noise]], the cat jumped.',6,'A participial phrase: it describes <i>the cat</i> and has no helping verb.'],
+['Maya wants [[to learn the piano]].',7,'An infinitive phrase: <i>to</i> + base verb + object, working as the object of <i>wants</i>.'],
+['My sister, [[a nurse at the city hospital]], works nights.',8,'An appositive phrase: it renames <i>my sister</i>.'],
+['[[The rain having stopped]], we went outside.',9,'An absolute phrase: it has its own subject, <i>the rain</i>, apart from <i>we</i>.']];
+var SAME=[
+{w:'running',items:[['[[Running]] keeps me fit.',0],['The [[running]] water was cold.',1],['She is [[running]] late.',2]],opts:['Gerund (noun)','Participle (adjective)','Part of a verb phrase'],
+ why:['Replace it with <i>it</i>: <i>It</i> keeps me fit. A gerund.','It describes <i>water</i>. A participle.','<i>is</i> + <i>running</i> is a continuous verb phrase.']},
+{w:'broken',items:[['The [[broken]] window needs a repair.',0],['The window was [[broken]] by the storm.',1],['[[Broken by the storm]], the sign fell.',2]],opts:['Participle before a noun','Part of a passive verb phrase','Start of a participial phrase'],
+ why:['A single participle before <i>window</i>, working as an adjective.','<i>was</i> + <i>broken</i> is a passive verb phrase.','It begins the phrase and describes <i>the sign</i>.']},
+{w:'to',items:[['I walked [[to]] the store.',0],['I want [[to]] learn piano.',1],['I look forward [[to]] meeting you.',2]],opts:['Preposition + noun','Infinitive marker + base verb','Preposition + gerund'],
+ why:['<i>to the store</i> is a prepositional phrase.','<i>to learn</i> is an infinitive.','<i>to</i> is a preposition, so a gerund follows: <i>meeting</i>.']}];
+var FIX=[
+['Walking to school, the rain started.',['Walking to school, the rain started.','Walking to school, Maya got caught in the rain.','The rain started walking to school.'],1,'Dangling participle: the phrase must describe the subject that follows. Rain does not walk, so name who was walking.'],
+['My neighbor a retired teacher grows roses.',['My neighbor, a retired teacher, grows roses.','My neighbor a retired teacher, grows roses.','My neighbor, a retired teacher grows roses.'],0,'A non-essential appositive is set off by a comma on both sides.'],
+['I look forward to meet you.',['I look forward to meet you.','I look forward to meeting you.','I look forward for meeting you.'],1,'Here <i>to</i> is a preposition, so a gerund follows, not a base verb.'],
+['Making flashcards help me study.',['Making flashcards help me study.','Making flashcards helps me study.','Make flashcards helps me study.'],1,'A gerund subject is singular, even with a plural noun inside the phrase.'],
+['She enjoys to paint on weekends.',['She enjoys to paint on weekends.','She enjoys painting on weekends.','She enjoys paint on weekends.'],1,'<i>Enjoy</i> takes a gerund, not an infinitive.'],
+['Having finished the report, the weekend was free.',['Having finished the report, the weekend was free.','Having finished the report, she enjoyed a free weekend.','The weekend having finished the report was free.'],1,'Dangling participle: who finished the report? A person, so make the person the subject.']];
+function mcq(key,prompt,opts,ci,why,small){
+  var a=UA[key], h='<div class="q"><p class="qq">'+prompt+'</p><div class="opts'+(small?' small':'')+'">';
+  opts.forEach(function(o,j){var c='';if(a!==undefined){c=j===ci?'ok':(j===a?'no':'');}h+='<button class="'+c+'" data-act="uans" data-k="'+key+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';});
+  h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===ci?'Correct. ':'Not quite. ')+why+'</p>':'')+'</div>';
+  return {h:h,done:a!==undefined,right:a===ci};
+}
+function mixedHtml(){
+  var out='', done=0, right=0, total=0;
+  function add(r){out+=r.h; total++; if(r.done){done++; if(r.right)right++;}}
+  if(UM.sub==='spot'){
+    out+='<p class="pfn2">Pick which of the 10 phrase types the highlighted words are.</p>';
+    SPOT.forEach(function(x,i){add(mcq('s'+i,'<span class="qn">'+(i+1)+'</span>'+mk(x[0]),TYPES,x[1],x[2],true));});
+  } else if(UM.sub==='same'){
+    out+='<p class="pfn2">The same word, doing different jobs. Pick the job of the highlighted word in each sentence.</p>';
+    SAME.forEach(function(g,gi){
+      out+='<h3>&ldquo;'+g.w+'&rdquo;</h3>';
+      g.items.forEach(function(it,i){add(mcq('w'+gi+'_'+i,'<span class="qn">'+(i+1)+'</span>'+mk(it[0]),g.opts,it[1],g.why[i]));});
+    });
+  } else {
+    out+='<p class="pfn2">Each sentence has a common trap. Pick the corrected version.</p>';
+    FIX.forEach(function(x,i){add(mcq('f'+i,'<span class="qn">'+(i+1)+'</span><i>'+x[0]+'</i>',x[1],x[2],x[3]));});
+  }
+  var head='<div class="qscore"><b>'+right+' / '+total+'</b><span>'+(done<total?done+' answered. Pick an answer for each question.':(right===total?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="dd-btn alt" data-act="uretake" style="margin-left:auto">Retake</button>':'')+'</div>';
+  return head+out;
+}
+function drawTypes(){
+  return;
+  var h=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(!cur.u&&i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
+  h+='<span class="dd-utils">'+UTIL.map(function(u){return '<button role="tab" class="util" data-act="util" data-u="'+u.id+'" aria-selected="'+(cur.u===u.id)+'">'+u.short+'</button>';}).join('')+'</span>';
+  typesEl.innerHTML=h;
+}
+function renderUtil(){
+  drawTypes();
+  var u=UTIL.filter(function(x){return x.id===cur.u;})[0], h='<div class="dd-trow"><h2 class="dd-title">'+u.name+'</h2>';
+  if(cur.u==='mixed'){h+='<div class="dd-sub" role="tablist">'+[['spot','Spot &amp; Label'],['same','Same Words, Different Job'],['fix','Fix the Trap']].map(function(x){return '<button role="tab" data-act="msub" data-m="'+x[0]+'" aria-selected="'+(UM.sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  h+='</div>'+(cur.u==='lookalikes'?lookHtml():mixedHtml());
+  var pv=cur.u==='lookalikes'?DATA[DATA.length-1]:UTIL[0], nx=cur.u==='lookalikes'?UTIL[1]:null;
+  h+='<div class="pager" style="margin-top:30px">'+(cur.u==='lookalikes'?'<a href="#'+pv.id+'" data-act="type" data-i="'+(DATA.length-1)+'"><span class="script">previous</span><br>&larr; '+pv.name+'</a>':'<a href="#lookalikes" data-act="util" data-u="lookalikes"><span class="script">previous</span><br>&larr; Look-Alikes</a>')+(nx?'<a href="#mixed" data-act="util" data-u="mixed" style="text-align:right"><span class="script">next</span><br>Mixed Practice &rarr;</a>':'')+'</div>';
+  panel.innerHTML=h;
+  try{history.replaceState(null,'','#'+cur.u+(cur.u==='mixed'&&UM.sub!=='spot'?'/'+UM.sub:''));}catch(e){}
+}
+function route(){
+  var m=(location.hash||'').replace('#','').split('/'), i=0;
+  cur.u=null;
+  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2')?2:(m[1]==='examples')?3:(m[1]==='aspect-voice')?4:1;
+}
+function spotCheck(d,k,reveal){
+  var box=document.getElementById('sp-'+d.id+'-'+k), items=parseSpot(d.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
+  var ti=0, miss=0, bad=0, good=0, total=0, heads=[];
+  items.forEach(function(it,i){ if(!it.tok)return; var el=toks[ti++]; if(it.tgt)total++;
+    var on=el.classList.contains('on')||el.classList.contains('ok')||el.classList.contains('bad');
+    if(reveal){on=!!it.tgt;}
+    el.classList.remove('on','ok','bad','miss','hd');
+    if(it.tgt&&on){el.classList.add('ok');good++;}
+    else if(it.tgt&&!on){el.classList.add('miss');miss++;}
+    else if(!it.tgt&&on){el.classList.add('bad');bad++;}
+    if(it.head)heads.push(it.core);
+    if(it.head&&(it.tgt)&&(reveal||(on)))el.classList.add('hd');
+  });
+  if(reveal){msg.className='msg g';msg.textContent='Phrase shown. Head: '+heads.join(' ')+'.';return;}
+  if(!miss&&!bad){msg.className='msg g';msg.textContent='Correct! The head is "'+heads.join(' ')+'".';}
+  else{msg.className='msg b';msg.textContent='Not quite. '+(miss?miss+' word'+(miss>1?'s':'')+' missing. ':'')+(bad?bad+' extra word'+(bad>1?'s':'')+' picked. ':'')+'Fix your picks and check again.';}
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t)return; var a=t.getAttribute('data-act'), d=DATA[cur.t];
+  if(a==='util'){e.preventDefault();cur.u=t.getAttribute('data-u');UM.sub='spot';render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='msub'){UM.sub=t.getAttribute('data-m');render(false);}
+  else if(a==='uans'){var uk=t.getAttribute('data-k');if(UA[uk]===undefined){UA[uk]=+t.getAttribute('data-o');render(true);}}
+  else if(a==='uretake'){UA={};render(true);}
+  else if(a==='type'){e.preventDefault();cur.u=null;cur.t=+t.getAttribute('data-i');cur.s='explain';cur.p=1;render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='sub'){cur.s=t.getAttribute('data-s');cur.p=1;render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='part'){cur.s='explain';cur.p=+t.getAttribute('data-p');render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='bsel'){var s=bstate(d);s.b=+t.getAttribute('data-b');s.st=0;render(true);}
+  else if(a==='bnext'){var s2=bstate(d);if(s2.st<d.builds[s2.b].st.length-1)s2.st++;render(true);}
+  else if(a==='bprev'){var s3=bstate(d);if(s3.st>0)s3.st--;render(true);}
+  else if(a==='tok'){var sel=t.classList.contains('on')||t.classList.contains('ok')||t.classList.contains('bad');t.classList.remove('on','ok','bad','miss','hd');if(!sel)t.classList.add('on');var m=t.closest('.spot').querySelector('.msg');m.textContent='';}
+  else if(a==='chk'){spotCheck(d,+t.getAttribute('data-k'),false);}
+  else if(a==='rev'){spotCheck(d,+t.getAttribute('data-k'),true);}
+  else if(a==='rst'){var bx=t.closest('.spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
+  else if(a==='ans'){var A=QS[d.id]||(QS[d.id]=[]);var qi=+t.getAttribute('data-q');if(A[qi]===undefined){A[qi]=+t.getAttribute('data-o');render(true);}}
+  else if(a==='retake'){QS[d.id]=[];render(true);}
+});
+window.addEventListener('hashchange',function(){route();render(false);});
+route();render(false);
+})();
+
+</script>
+<script>(function(){var s=document.querySelector('.site');function h(){document.documentElement.style.setProperty('--hh',(s?s.offsetHeight:58)+'px');}h();window.addEventListener('resize',h);})();</script>
+<script>(function(){var a=document.querySelector('header nav a[aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){var n=a.parentNode;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-4;}})();</script>
+</body>
+</html>
