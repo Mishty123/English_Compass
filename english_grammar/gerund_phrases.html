@@ -413,7 +413,22 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .bpart .sm{font-family:var(--serif);font-size:.8rem;color:var(--muted);font-style:italic;font-weight:400}
 @media(max-width:820px){.bgrid{grid-template-columns:1fr}.bgrid .bpart:nth-child(odd){border-right:0}}
 .z1top ul.cl{margin:4px 0 0}
-.z1g{margin-top:14px}
+.z1g{margin-top:0}
+.zmap{position:relative;margin-top:16px}
+.zdia{width:300px;max-width:100%;margin:0 auto 40px;position:relative;z-index:1}
+.zdia .zh{height:54px;box-sizing:border-box;border:2px dashed #7a9ba3;border-radius:10px;background:#e4ecee;text-align:center;display:flex;flex-direction:column;justify-content:center;margin-bottom:8px}
+.zdia .zh b{font-family:var(--display);font-weight:400;color:var(--teal);font-size:1.05rem}
+.zdia .zh span{font-size:.82rem;color:var(--muted);font-style:italic}
+.zdia .zr{height:62px;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:8px;display:flex;flex-direction:column;justify-content:center}
+.zdia .zr:last-child{margin-bottom:0}
+.zdia .zr b{font-family:var(--display);font-weight:400;color:var(--teal);font-size:.98rem}
+.zdia .zr i{color:var(--muted)}
+.zc{display:none;position:absolute;border:3px solid #9a5560;border-radius:10px 0 0 0;z-index:0}
+@media(min-width:760px){
+ .zc{display:block}
+ .zc1{left:calc(25% - 3.5px);right:calc(50% + 150px);top:93px;height:141px;border-right:0;border-bottom:0}
+ .zc2{right:calc(25% - 3.5px);left:calc(50% + 150px);top:163px;height:71px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+}
 .z1g .jb h4 small{font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--muted);display:block;margin-top:2px}
 .z1h{margin:12px 0 0;font-family:var(--display);color:var(--teal);font-size:1.02rem}
 .z1s{margin:0 0 2px;color:var(--muted);font-style:italic;font-size:.92rem}
@@ -565,12 +580,15 @@ rich:{zone1:`<h3>Zone 1: Doer / subject <small class="mut" style="font-size:.8re
 <h4>What this zone does</h4><ul class="cl"><li>This optional zone names the phrase&rsquo;s own subject, meaning who performs the gerund action (or receives it in a passive gerund, such as <i>&ldquo;I hated <b class="hl">his</b> being ignored&rdquo;</i>), rather than the subject of the whole sentence.</li><li>You <b>leave it empty</b> when talking in general or when the main sentence subject is already doing the action.</li><li>You <b>fill it</b> when a different person does the action or when you want to name the actor clearly.</li></ul>
 <h4 style="margin-top:14px">Which form to use</h4><ul class="cl"><li><b>Formal and standard English</b> (especially at the start of a sentence as the subject): use a possessive determiner or noun such as <i>his</i> or <i>Maya&rsquo;s</i>. <i>&ldquo;<b class="hl">His</b> leaving early surprised everyone&rdquo;</i> or <i>&ldquo;I appreciated <b class="hl">Maya&rsquo;s</b> helping me&rdquo;</i>.</li><li><b>Casual, everyday speech</b> (after a verb or preposition): an object pronoun or plain noun such as <i>him</i> or <i>Maya</i> is common. <i>&ldquo;We talked about <b class="hl">him</b> moving&rdquo;</i> or <i>&ldquo;I didn&rsquo;t mind <b class="hl">Maya</b> calling so soon&rdquo;</i>.</li></ul>
 </div>
+<div class="zmap">
+<div class="zdia"><div class="zh"><b>Doer / subject</b><span>the phrase&rsquo;s subject &middot; optional</span></div><div class="zr"><b>Possessive determiner / noun</b><i>his, Maya&rsquo;s</i></div><div class="zr"><b>Object pronoun / plain noun</b><i>him, Maya</i></div></div>
+<span class="zc zc1" aria-hidden="true"></span><span class="zc zc2" aria-hidden="true"></span>
 <div class="jgrid z1g">
 <div class="jb"><h4>1. Possessive Determiner or Possessive Noun <small>Formal &amp; Standard</small></h4>
 <p class="z1h">A. Possessive Determiners <span class="mut">(also called possessive adjectives)</span></p>
-<p class="z1s">7 core terms + 1 rare form</p><ul class="cl"><li><b>1st person:</b> <i>my</i> (singular), <i>our</i> (plural)</li><li><b>2nd person:</b> <i>your</i> (singular and plural)</li><li><b>3rd person:</b> <i>his</i>, <i>her</i>, <i>its</i> (singular), <i>their</i> (plural)</li><li><b>Relative / interrogative (rare):</b> <i>whose</i></li></ul>
+<p class="z1s">7 core terms + 1 rare form</p><ul class="cl"><li><b>1st person:</b> <i>my</i> (singular), <i>our</i> (plural)</li><li><b>2nd person:</b> <i>your</i> (singular and plural)</li><li><b>3rd person:</b> <i>his</i>, <i>her</i>, <i>its</i> (singular), <i>their</i> (plural)</li><li><b>Relative / interrogative (rare):</b> <i>whose</i>, used only in questions and relative clauses (e.g., <i>&ldquo;Whose leaving early surprised you?&rdquo;</i>)</li></ul>
 <p class="z1h">B. Possessive Nouns &amp; Indefinite Pronouns</p>
-<p class="z1s">open class: formed with <i>&rsquo;s</i> or <i>s&rsquo;</i></p><ul class="cl"><li><b>Singular common noun + &rsquo;s:</b> <i>the teacher&rsquo;s</i>, <i>a child&rsquo;s</i>, <i>the dog&rsquo;s</i></li><li><b>Plural common noun + &rsquo; (regular) or &rsquo;s (irregular):</b> <i>the students&rsquo;</i>, <i>the team&rsquo;s</i>, <i>the children&rsquo;s</i></li><li><b>Proper noun + &rsquo;s:</b> <i>Maya&rsquo;s</i>, <i>Sam&rsquo;s</i></li><li><b>Compound or joint noun (&rsquo;s on the final word):</b> <i>my sister-in-law&rsquo;s</i>, <i>Maya and Sam&rsquo;s</i></li><li><b>Indefinite pronoun + &rsquo;s:</b> <i>someone&rsquo;s</i>, <i>anyone&rsquo;s</i>, <i>everyone&rsquo;s</i>, <i>nobody&rsquo;s</i>, <i>no one&rsquo;s</i>, <i>somebody&rsquo;s</i>, <i>anybody&rsquo;s</i>, <i>everybody&rsquo;s</i></li></ul>
+<p class="z1s">open class: formed with <i>&rsquo;s</i> or <i>s&rsquo;</i></p><ul class="cl"><li><b>Singular common noun + &rsquo;s:</b> <i>the teacher&rsquo;s</i>, <i>a child&rsquo;s</i>, <i>the dog&rsquo;s</i>, <i>the team&rsquo;s</i> (collective noun)</li><li><b>Plural common noun + &rsquo; (regular) or &rsquo;s (irregular):</b> <i>the students&rsquo;</i>, <i>the children&rsquo;s</i></li><li><b>Proper noun + &rsquo;s:</b> <i>Maya&rsquo;s</i>, <i>Sam&rsquo;s</i></li><li><b>Compound or joint noun (&rsquo;s on the final word):</b> <i>my sister-in-law&rsquo;s</i>, <i>Maya and Sam&rsquo;s</i></li><li><b>Indefinite pronoun + &rsquo;s:</b> <i>someone&rsquo;s</i>, <i>anyone&rsquo;s</i>, <i>everyone&rsquo;s</i>, <i>nobody&rsquo;s</i>, <i>no one&rsquo;s</i>, <i>somebody&rsquo;s</i>, <i>anybody&rsquo;s</i>, <i>everybody&rsquo;s</i></li></ul>
 <p class="z1n"><i><b>Note:</b> Abstract or inanimate nouns (like <i>the rain</i> or <i>the bus</i>) rarely take a possessive <i>&rsquo;s</i> before a gerund, even in formal English. Speakers usually prefer the plain form or rephrase the sentence.</i></p>
 </div>
 <div class="jb"><h4>2. Object Pronoun or Plain Noun <small>Casual &amp; Everyday Speech</small></h4>
@@ -579,6 +597,7 @@ rich:{zone1:`<h3>Zone 1: Doer / subject <small class="mut" style="font-size:.8re
 <p class="z1h">B. Plain Nouns &amp; Other Noun-like Terms</p>
 <p class="z1s">unmarked: no <i>&rsquo;s</i></p><ul class="cl"><li><b>Proper nouns:</b> <i>Maya</i>, <i>Sam</i></li><li><b>Singular or plural common nouns / noun phrases:</b> <i>the teacher</i>, <i>the students</i>, <i>my sister-in-law</i>, <i>the rain</i>, <i>the bus</i></li><li><b>Indefinite pronouns:</b> <i>someone</i>, <i>anyone</i>, <i>everyone</i>, <i>nobody</i>, <i>no one</i>, <i>somebody</i>, <i>anybody</i>, <i>everybody</i></li><li><b>Demonstrative pronouns:</b> <i>this</i>, <i>that</i>, <i>these</i>, <i>those</i> (rarely used with <i>&rsquo;s</i>)</li></ul>
 </div></div>
+<p class="z1n"><b>Note:</b> <i>Her</i> appears in both lists because the possessive determiner and the object pronoun have the exact same form (<i>&ldquo;her leaving&rdquo;</i> looks identical in formal and casual English; only the context or surrounding style tells them apart).</p>
 `,form:`<h3>Single-word gerund or gerund phrase</h3>
 <div class="lbl">
 <p><span class="tg tg1">Single word</span>Just the <i>-ing</i> word by itself: <i>I enjoy <b class="hl">reading</b>.</i></p>
