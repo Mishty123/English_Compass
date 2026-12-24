@@ -333,16 +333,20 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-sub button:hover{color:var(--teal);border-top-color:var(--c1)}
 .dd-sub button[aria-selected="true"]{background:var(--card);color:var(--teal);border-top-color:var(--teal);border-bottom-color:var(--card)}
 /* zone title + active tab colours (match diagrams) */
-.dd-panel h3.tz1{color:#4f7580}
+.dd-panel h3.tz{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:var(--zb);border-left:5px solid var(--zc);border-radius:0 10px 10px 0;padding:8px 18px 10px;margin:8px 0 16px;color:var(--teal)}
+.dd-panel h3.tz .zw{font-family:var(--script);font-weight:400;font-size:2.1rem;line-height:1;color:var(--zc)}
+.dd-panel h3.tz .zt{font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--teal)}
+.dd-panel h3.tz small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.85rem;color:var(--muted)}
+.dd-panel h3.tz1{--zc:#4f7580;--zb:#e3ebec}
 .dd-sub button[data-p="5"][aria-selected="true"]{color:#4f7580;border-top-color:#4f7580}
 .dd-sub button[data-p="5"]:hover{color:#4f7580;border-top-color:#4f7580}
-.dd-panel h3.tz2{color:#667a2a}
+.dd-panel h3.tz2{--zc:#667a2a;--zb:#eef0d6}
 .dd-sub button[data-p="6"][aria-selected="true"]{color:#667a2a;border-top-color:#667a2a}
 .dd-sub button[data-p="6"]:hover{color:#667a2a;border-top-color:#667a2a}
-.dd-panel h3.tz3{color:#3d6a9c}
+.dd-panel h3.tz3{--zc:#3d6a9c;--zb:#e3edf3}
 .dd-sub button[data-p="7"][aria-selected="true"]{color:#3d6a9c;border-top-color:#3d6a9c}
 .dd-sub button[data-p="7"]:hover{color:#3d6a9c;border-top-color:#3d6a9c}
-.dd-panel h3.tz4{color:#96632b}
+.dd-panel h3.tz4{--zc:#96632b;--zb:#f6eadc}
 .dd-sub button[data-p="8"][aria-selected="true"]{color:#96632b;border-top-color:#96632b}
 .dd-sub button[data-p="8"]:hover{color:#96632b;border-top-color:#96632b}
 .dd-intro2{margin:14px 0 26px;line-height:1.6}
@@ -663,7 +667,7 @@ intro:`<p>A gerund is the <span class="mk">-ing form</span> of a verb that acts 
 </ul>`,
 def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers and can still show aspect and voice.`,
 fam:`It is one of the three non-finite verb forms (alongside participles and infinitives), so it does not change form for tense or subject agreement on its own.`,
-rich:{zone1:`<h3 class="tz tz1">Zone 1: Doer / subject <small class="mut" style="font-size:.8rem;font-style:italic">optional</small></h3>
+rich:{zone1:`<h3 class="tz tz1"><span class="zw">Zone 1</span><span class="zt">Doer / subject</span><small>optional</small></h3>
 <div class="z1row">
 <div class="z1top plain">
 <h4>What this zone does</h4>
@@ -693,7 +697,7 @@ rich:{zone1:`<h3 class="tz tz1">Zone 1: Doer / subject <small class="mut" style=
 <div class="nt know nt-s"><span class="nt-l">Good to know</span><p><i>Her</i> appears in both lists because the possessive determiner and the object pronoun have the exact same form.<br><i>&ldquo;her leaving&rdquo;</i> looks identical in formal and casual English;<br>only the context or surrounding style tells them apart.</p></div>
 
 </div></div></div>
-`,zone2:`<h3 class="tz tz2">Zone 2: Negation / Adverb <small class="mut" style="font-size:.8rem;font-style:italic">optional</small></h3>
+`,zone2:`<h3 class="tz tz2"><span class="zw">Zone 2</span><span class="zt">Negation / Adverb</span><small>optional</small></h3>
 <div class="z2top">
 <div class="z2txt">
 <p class="z2lead"><span class="ln">This optional zone sits <b>directly before the head gerund</b></span><span class="ln">to make the action negative or to add an adverb.</span></p>
@@ -721,7 +725,7 @@ rich:{zone1:`<h3 class="tz tz1">Zone 1: Doer / subject <small class="mut" style=
 <div class="jb" style="margin-top:14px"><h4>Side-by-Side Quick Reference</h4>
 <table class="mt mt-use"><thead><tr><th>Category</th><th>Core terms</th><th>Notes</th></tr></thead><tbody><tr><td><b class="ko">Negation</b></td><td><b class="ko"><i>not</i></b>, <b class="ko"><i>never</i></b></td><td>Works before every aspect / voice (<i>not knowing</i>, <i>not being told</i>, <i>not having finished</i>)</td></tr><tr><td><b class="ko">Near-negatives</b></td><td><b class="ko"><i>hardly</i></b>, <b class="ko"><i>barely</i></b>, <b class="ko"><i>scarcely</i></b>, <b class="ko"><i>rarely</i></b>, <b class="ko"><i>seldom</i></b></td><td>Soften the action without fully negating it</td></tr><tr><td><b class="kp">Frequency</b></td><td><b class="kp"><i>always</i></b>, <b class="kp"><i>often</i></b>, <b class="kp"><i>usually</i></b>, <b class="kp"><i>sometimes</i></b>, <b class="kp"><i>constantly</i></b>, <b class="kp"><i>repeatedly</i></b></td><td>Most natural adverbs in Zone 2</td></tr><tr><td><b class="kp">Focus / Emphasis</b></td><td><b class="kp"><i>only</i></b>, <b class="kp"><i>just</i></b>, <b class="kp"><i>simply</i></b>, <b class="kp"><i>even</i></b>, <b class="kp"><i>also</i></b>, <b class="kp"><i>really</i></b>, <b class="kp"><i>actually</i></b>, <b class="kp"><i>necessarily</i></b></td><td>Pinpoint or emphasize the gerund</td></tr><tr><td><b class="kp">Degree</b></td><td><b class="kp"><i>completely</i></b>, <b class="kp"><i>fully</i></b>, <b class="kp"><i>totally</i></b>, <b class="kp"><i>almost</i></b>, <b class="kp"><i>nearly</i></b>, <b class="kp"><i>partly</i></b>, <b class="kp"><i>slightly</i></b></td><td>Show how much or to what extent</td></tr><tr><td><b class="kp">Manner</b></td><td><b class="kp"><i>slowly</i></b>, <b class="kp"><i>quickly</i></b>, <b class="kp"><i>carefully</i></b>, <b class="kp"><i>quietly</i></b>, <b class="kp"><i>suddenly</i></b>, <b class="kp"><i>openly</i></b></td><td>Smoother in Zone 4 unless preceded by a Zone 1 possessive (<i>his slowly walking away</i>)</td></tr><tr><td><b class="kp">Time / Sequence</b></td><td><b class="kp"><i>already</i></b>, <b class="kp"><i>still</i></b>, <b class="kp"><i>soon</i></b>, <b class="kp"><i>immediately</i></b>, <b class="kp"><i>finally</i></b>, <b class="kp"><i>eventually</i></b>, <b class="kp"><i>recently</i></b></td><td>Anchor timing right before the gerund</td></tr></tbody></table>
 </div>
-`,zone3:`<h3 class="tz tz3">Zone 3: Head Gerund <small class="mut" style="font-size:.8rem;font-style:italic">required &middot; head</small></h3>
+`,zone3:`<h3 class="tz tz3"><span class="zw">Zone 3</span><span class="zt">Head Gerund</span><small>required &middot; head</small></h3>
 <div class="z2top">
 <div class="z2txt">
 <p class="z2lead"><span class="ln">This is the <b>core and only required part</b> of a gerund phrase.</span><span class="ln">Even though it acts like a noun, it keeps its verb features,</span><span class="ln">showing <b>aspect</b> (Simple vs. Perfect) and <b>voice</b> (Active vs. Passive)</span><span class="ln">relative to the main clause&rsquo;s tense.</span></p>
@@ -752,7 +756,7 @@ rich:{zone1:`<h3 class="tz tz1">Zone 1: Doer / subject <small class="mut" style=
 <div class="jb" style="margin-top:14px"><h4>Side-by-Side Quick Reference</h4>
 <table class="mt mt-use"><thead><tr><th>Form</th><th>Fixed auxiliary</th><th>Main verb class allowed</th><th>Example</th></tr></thead><tbody><tr><td><b class="kp">Simple Active</b></td><td><span class="mut">(none)</span></td><td>Any lexical, linking, stative or phrasal verb</td><td><b class="kp"><i>reading</i></b>, <b class="kp"><i>being</i></b>, <b class="kp"><i>knowing</i></b>, <b class="kp"><i>giving up</i></b></td></tr><tr><td><b class="ko">Simple Passive</b></td><td><b class="kx"><i>being</i></b></td><td>Transitive / ditransitive / complex-transitive / transitive phrasal</td><td><b class="ko"><i>being told</i></b>, <b class="ko"><i>being given</i></b>, <b class="ko"><i>being turned down</i></b></td></tr><tr><td><b class="kp">Perfect Active</b></td><td><b class="kx"><i>having</i></b></td><td>Any lexical, linking, stative or phrasal verb</td><td><b class="kp"><i>having finished</i></b>, <b class="kp"><i>having been</i></b>, <b class="kp"><i>having known</i></b></td></tr><tr><td><b class="ko">Perfect Passive</b></td><td><b class="kx"><i>having been</i></b></td><td>Transitive / ditransitive / complex-transitive / transitive phrasal</td><td><b class="ko"><i>having been warned</i></b>, <b class="ko"><i>having been offered</i></b></td></tr></tbody></table>
 </div>
-`,zone4:`<h3 class="tz tz4">Zone 4: Objects / Modifiers <small class="mut" style="font-size:.8rem;font-style:italic">optional</small></h3>
+`,zone4:`<h3 class="tz tz4"><span class="zw">Zone 4</span><span class="zt">Objects / Modifiers</span><small>optional</small></h3>
 <div class="z2top">
 <div class="z2txt">
 <p class="z2lead"><span class="ln">Because the gerund retains its verb powers,</span><span class="ln">this optional zone <b>attaches extra details right after the head word</b>.</span></p>
