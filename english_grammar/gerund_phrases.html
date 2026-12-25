@@ -632,6 +632,7 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .dd-tips{background:var(--ochre-soft);border-left:5px solid var(--c4);border-radius:0 10px 10px 0;padding:10px 18px 10px 38px;margin:0}
 .dd-tips li{margin:6px 0}
 .gor{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gor.sp{justify-content:space-between}.gor.sp button:only-child{margin-left:auto}
 .gor button,.dd-btn{font:inherit;font-size:.95rem;border:1.5px solid var(--teal);background:var(--teal);color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}
 .gor button.alt,.dd-btn.alt{background:var(--card);color:var(--teal)}
 .dd-btn:hover,.gor button:hover{filter:brightness(1.1)}
@@ -1015,29 +1016,29 @@ function partBar(d){
 }
 function explain(d){
   if(d.rich&&cur.p===8){
-    return d.rich.zone4+'<div class="gor"><button class="alt" data-act="part" data-p="7">&larr; Zone 3</button><button data-act="part" data-p="2">Next: 7 Jobs &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.zone4+'<div class="gor sp"><button class="alt" data-act="part" data-p="7">&larr; Zone 3</button><button data-act="part" data-p="2">Next: 7 Jobs &rarr;</button></div>';
   }
   if(d.rich&&cur.p===7){
-    return d.rich.zone3+'<div class="gor"><button class="alt" data-act="part" data-p="6">&larr; Zone 2</button><button data-act="part" data-p="8">Next: Zone 4 &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.zone3+'<div class="gor sp"><button class="alt" data-act="part" data-p="6">&larr; Zone 2</button><button data-act="part" data-p="8">Next: Zone 4 &rarr;</button></div>';
   }
   if(d.rich&&cur.p===6){
-    return d.rich.zone2+'<div class="gor"><button class="alt" data-act="part" data-p="5">&larr; Zone 1</button><button data-act="part" data-p="7">Next: Zone 3 &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.zone2+'<div class="gor sp"><button class="alt" data-act="part" data-p="5">&larr; Zone 1</button><button data-act="part" data-p="7">Next: Zone 3 &rarr;</button></div>';
   }
   if(d.rich&&cur.p===5){
-    return d.rich.zone1+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Intro</button><button data-act="part" data-p="6">Next: Zone 2 &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.zone1+'<div class="gor sp"><button class="alt" data-act="part" data-p="1">&larr; Intro</button><button data-act="part" data-p="6">Next: Zone 2 &rarr;</button></div>';
   }
   if(d.rich&&cur.p===4){
-    return d.rich.timing+'<div class="gor"><button class="alt" data-act="part" data-p="2">&larr; 7 Jobs</button><button data-act="part" data-p="3">Next: Examples &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.timing+'<div class="gor sp"><button class="alt" data-act="part" data-p="2">&larr; 7 Jobs</button><button data-act="part" data-p="3">Next: Examples &rarr;</button></div>';
   }
   if(d.rich&&cur.p===3){
-    return d.rich.examples+'<div class="gor"><button class="alt" data-act="part" data-p="4">&larr; Aspect &amp; Voice</button><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.examples+'<div class="gor sp"><button class="alt" data-act="part" data-p="4">&larr; Aspect &amp; Voice</button><button data-act="sub" data-s="lab">Next: Sentence lab &rarr;</button></div>';
   }
   if(d.rich&&cur.p===2){
-    return d.rich.jobs+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="8">&larr; Zone 4</button><button data-act="part" data-p="4">Next: Aspect &amp; Voice &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return d.rich.jobs+d.rich.traps+'<div class="gor sp"><button class="alt" data-act="part" data-p="8">&larr; Zone 4</button><button data-act="part" data-p="4">Next: Aspect &amp; Voice &rarr;</button></div>';
   }
   var h=d.rich?'<div class="dgbox"><span class="dgtab">The diagram</span><div class="dgframe">'+treeHtml(d)+'</div></div>':'<h3>The diagram</h3>'+treeHtml(d);
   if(!d.rich)h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
-  if(d.rich){return h+d.rich.form+'<div class="gor"><button data-act="part" data-p="5">Next: Zone 1 &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
+  if(d.rich){return h+d.rich.form+'<div class="gor sp"><button data-act="part" data-p="5">Next: Zone 1 &rarr;</button></div>';}
   h+='<h3>Where it sits</h3><div>';
   d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
   h+='</div><h3>Examples</h3><ol class="exl">';
