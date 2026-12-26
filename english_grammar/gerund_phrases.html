@@ -1259,7 +1259,7 @@ function ownCheck(d,m){
   st.msg='Found: '+F[idx].l.toLowerCase()+'.';st.mc='g';
 }
 function lab(d){
-  function sec(n,t,sub,c,body,id){var bg={'#2d6678':'#e4ebed','#97595f':'#f3e4e4','#4a6340':'#eef0d6','#6e5040':'#efe3dc'}[c];
+  function sec(n,t,sub,c,body,id){var bg={'#2d6678':'#f2f5f6','#97595f':'#f9f2f2','#4a6340':'#f7f8ea','#6e5040':'#f7f1ed'}[c];
     return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'><span class="lbn">Practice '+n+'</span><span class="lbt">'+t+'</span><small>'+sub+'</small></h3>'+body+'</section>';}
   return sec(1,'Build it up','Tap the words to make each form','#2d6678','<div id="owna">'+ownInner(d,'a')+'</div>')
    +sec(2,'Spot the phrase','Click every word of the phrase','#97595f','<div id="spotbox">'+spotRun(d)+'</div>')
