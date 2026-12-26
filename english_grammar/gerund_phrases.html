@@ -413,6 +413,7 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .sd.shown::before{background:var(--c4);border-color:var(--c4)}
 .sd.cur::before{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--c2)}
 .sd.ok.cur::before,.sd.shown.cur::before{border-color:var(--c2)}
+.sprst{padding:6px 16px}
 .spsc{margin-left:auto;font-size:.95rem;color:var(--muted)}
 .spsc b{color:var(--teal);font-family:var(--display);font-weight:400}
 .spnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
@@ -1139,7 +1140,7 @@ function spotHtml(d,k){
     var c=(rs&&it.tgt)?' ok'+(it.head?' hd':''):'';
     h+=sep+esc(it.pre)+'<span class="tk'+c+'" data-act="tok" data-i="'+i+'">'+esc(it.core)+'</span>'+esc(it.post);
   });
-  h+='</div><div class="row"><button class="dd-btn" data-act="chk" data-k="'+k+'">Check</button><button class="dd-btn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="dd-btn alt" data-act="rst" data-k="'+k+'">Reset</button>'+msg+'</div></div>';
+  h+='</div><div class="row"><button class="dd-btn alt" data-act="spback"'+(spSt(d).i===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><button class="dd-btn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="dd-btn" data-act="spnext">'+(k===d.spots.length-1?'See results':'Next')+' &rarr;</button>'+msg+'</div></div>';
   return h;
 }
 function spDots(d){
@@ -1154,9 +1155,8 @@ function spotRun(d){
     var sc=spScore(d), h='<div class="qscore"><b>'+sc+' / '+n+'</b><span>'+(sc===n?'Perfect score. Well done!':'solved without peeking at the answer. Go back to any dot to try again.')+'</span><button class="dd-btn alt" data-act="sprestart" style="margin-left:auto">Start again</button></div><div class="sdots sdots-r">'+spDots(d)+'</div>';
     return h+'<div class="gor"><button class="alt" data-act="spback">&larr; Back</button><button data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
   }
-  return '<div class="sphead"><span class="spq">Question '+(st.i+1)+'<small> of '+n+'</small></span><span class="sdots">'+spDots(d)+'</span><span class="spsc">Solved: <b>'+spScore(d)+'</b></span></div>'
-    +spotHtml(d,st.i)
-    +'<div class="spnav"><button class="dd-btn alt" data-act="spback"'+(st.i===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><button class="dd-btn" data-act="spnext">'+(st.i===n-1?'See results':'Next')+' &rarr;</button></div>';
+  return '<div class="sphead"><span class="spq">Question '+(st.i+1)+'<small> of '+n+'</small></span><span class="sdots">'+spDots(d)+'</span><span class="spsc">Solved: <b>'+spScore(d)+'</b></span><button class="dd-btn alt sprst" data-act="rst" data-k="'+st.i+'">Reset</button></div>'
+    +spotHtml(d,st.i);
 }
 function lab(d){
   var h=builder(d)+'<h3>Spot the phrase</h3><p class="dd-fn" style="margin-top:-4px">Click every word of the phrase, then press Check.</p>';
@@ -1304,9 +1304,10 @@ function route(){
 function spRefresh(d){var dd=document.querySelector('#spotbox .sdots'),sc=document.querySelector('#spotbox .spsc b');if(dd)dd.innerHTML=spDots(d);if(sc)sc.textContent=spScore(d);}
 function spotCheck(d,k,reveal){
   var box=document.getElementById('sp-'+d.id+'-'+k), items=parseSpot(d.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
-  var ti=0, miss=0, bad=0, good=0, total=0, heads=[];
+  var pre=true, ti=0, miss=0, bad=0, good=0, total=0, heads=[];
   items.forEach(function(it,i){ if(!it.tok)return; var el=toks[ti++]; if(it.tgt)total++;
     var on=el.classList.contains('on')||el.classList.contains('ok')||el.classList.contains('bad');
+    if(reveal&&(on!==!!it.tgt))pre=false;
     if(reveal){on=!!it.tgt;}
     el.classList.remove('on','ok','bad','miss','hd');
     if(it.tgt&&on){el.classList.add('ok');good++;}
@@ -1316,7 +1317,7 @@ function spotCheck(d,k,reveal){
     if(it.head&&(it.tgt)&&(reveal||(on)))el.classList.add('hd');
   });
   var rr=spSt(d).res;
-  if(reveal){msg.className='msg g';msg.textContent='Phrase shown. Head: '+heads.join(' ')+'.';if(!rr[k])rr[k]='shown';spRefresh(d);return;}
+  if(reveal){msg.className='msg g';var hit=pre&&!rr[k];msg.textContent=(hit?'Correct! ':'Phrase shown. ')+'Head: '+heads.join(' ')+'.';if(!rr[k])rr[k]=hit?'ok':'shown';spRefresh(d);return;}
   if(!miss&&!bad){msg.className='msg g';msg.textContent='Correct! The head is "'+heads.join(' ')+'".';if(rr[k]!=='ok'&&rr[k]!=='shown')rr[k]='ok';spRefresh(d);}
   else{msg.className='msg b';msg.textContent='Not quite. '+(miss?miss+' word'+(miss>1?'s':'')+' missing. ':'')+(bad?bad+' extra word'+(bad>1?'s':'')+' picked. ':'')+'Fix your picks and check again.';}
 }
@@ -1339,7 +1340,7 @@ document.addEventListener('click',function(e){
   else if(a==='sprestart'){SP[d.id]={i:0,res:[]};render(true);}
   else if(a==='chk'){spotCheck(d,+t.getAttribute('data-k'),false);}
   else if(a==='rev'){spotCheck(d,+t.getAttribute('data-k'),true);}
-  else if(a==='rst'){var bx=t.closest('.spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
+  else if(a==='rst'){var bx=document.querySelector('#spotbox .spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
   else if(a==='ans'){var A=QS[d.id]||(QS[d.id]=[]);var qi=+t.getAttribute('data-q');if(A[qi]===undefined){A[qi]=+t.getAttribute('data-o');render(true);}}
   else if(a==='retake'){QS[d.id]=[];render(true);}
 });
