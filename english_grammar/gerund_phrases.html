@@ -406,9 +406,30 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .lsec{background:var(--bb);border-left:6px solid var(--bc);border-radius:0 8px 8px 0;margin:30px 0 14px;padding:8px 20px 20px 18px}
 .lsec:first-child{margin-top:8px}
 h3.lband{color:var(--bc);padding:0 0 12px;margin:0;font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.3}
-.lband .lw{display:block;font-family:var(--script);font-size:2.3rem;line-height:1.05}
-.lband .lt{display:block}
-.lband small{display:block;margin-top:2px;font-family:var(--serif);font-style:normal;font-size:.95rem;color:var(--fg)}
+.lband .lbn{display:block;font-family:var(--script);font-size:1.9rem;line-height:1;opacity:.85}
+.lband .lbt{display:block;font-size:1.55rem;line-height:1.2;margin-top:2px}
+.lband small{display:block;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--muted)}
+.lsec{padding:14px 24px 22px 22px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+h3.lband{padding:0 0 14px;margin:0 0 4px;border-bottom:1px solid color-mix(in srgb,var(--bc) 25%,transparent)}
+.lsec .dd-btn:not(.alt){background:var(--bc);border-color:var(--bc);color:#fff}
+.lsec .dd-btn.alt{background:#fff}
+.lsec .bsel button{background:#fff}
+.lsec .bsel button[aria-pressed="true"]{background:var(--bc);color:#fff;border-color:var(--bc)}
+.lsec .obank button{background:#fff;border-color:color-mix(in srgb,var(--bc) 30%,#fff)}
+.lsec .obank button:hover{background:var(--bb);border-color:var(--bc)}
+.lsec .oblank{border-bottom-color:var(--bc);color:var(--bc)}
+.lsec .obar{background:#fff}.lsec .obar i{background:var(--bc)}
+.lsec .oprog b,.lsec .spq,.lsec .spsc b{color:var(--bc)}
+.lsec .oprog{margin-top:14px}
+.lsec .olist .orow{border-top-color:color-mix(in srgb,var(--bc) 18%,transparent)}
+.lsec .otag{background:#fff;color:var(--muted);border:1px solid color-mix(in srgb,var(--bc) 18%,#fff);text-align:left;padding:3px 10px}
+.lsec .otag.ok{background:#e1efce;color:#3d5a14;border-color:#c5dba5}
+.lsec .otag.sh{background:var(--ochre-soft);color:var(--brown);border-color:#ecd9a6}
+.lsec .sd.cur::before{border-color:var(--bc);box-shadow:0 0 0 3px color-mix(in srgb,var(--bc) 20%,#fff)}
+.lsec .spot{border-bottom:0;padding-bottom:4px}
+.lsec .omsg{min-height:1.2em}
+.lsec .oin{border-color:color-mix(in srgb,var(--bc) 30%,#fff)}
+.lsec .q{border-color:color-mix(in srgb,var(--bc) 18%,#fff)}
 .osent{font-size:1.15rem;font-style:italic;margin:6px 0 10px}
 .oblank{display:inline-block;min-width:150px;border-bottom:2px solid var(--c2);font-weight:700;padding:0 8px;margin:0 3px}
 .obank{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
@@ -1235,7 +1256,7 @@ function ownCheck(d,m){
 }
 function lab(d){
   function sec(n,t,sub,c,body,id){var bg={'#2d6678':'#e4ebed','#97595f':'#f3e4e4','#4a6340':'#eef0d6','#6e5040':'#efe3dc'}[c];
-    return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'><span class="lw">Practice '+n+'</span><span class="lt">'+t+'</span><small>'+sub+'</small></h3>'+body+'</section>';}
+    return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'><span class="lbn">Practice '+n+'</span><span class="lbt">'+t+'</span><small>'+sub+'</small></h3>'+body+'</section>';}
   return sec(1,'Build it up','Tap the words to make each form','#2d6678','<div id="owna">'+ownInner(d,'a')+'</div>')
    +sec(2,'Spot the phrase','Click every word of the phrase','#97595f','<div id="spotbox">'+spotRun(d)+'</div>')
    +sec(3,'Quiz','Ten questions, one at a time','#4a6340','<div id="quizbox">'+quiz(d)+'</div>','quizhead')
