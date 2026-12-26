@@ -430,6 +430,8 @@ h3.lband{padding:0 0 14px;margin:0 0 4px;border-bottom:1px solid color-mix(in sr
 .lsec .omsg{min-height:1.2em}
 .lsec .oin{border-color:color-mix(in srgb,var(--bc) 30%,#fff)}
 .lsec .q{border-color:color-mix(in srgb,var(--bc) 18%,#fff)}
+.ohead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:10px 0 10px}
+.ohead .osent,.ohead .bsel{margin:0}
 .osent{font-size:1.15rem;font-style:italic;margin:6px 0 10px}
 .oblank{display:inline-block;min-width:150px;border-bottom:2px solid var(--c2);font-weight:700;padding:0 8px;margin:0 3px}
 .obank{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
@@ -461,7 +463,8 @@ h3.lband{padding:0 0 14px;margin:0 0 4px;border-bottom:1px solid color-mix(in sr
 .sd.cur::before{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--c2)}
 .sd.ok.cur::before,.sd.shown.cur::before{border-color:var(--c2)}
 .sprst{padding:6px 16px}
-.spsc{margin-left:auto;font-size:.95rem;color:var(--muted)}
+.sphead{justify-content:flex-end}
+.spsc{margin-left:0;font-size:.95rem;color:var(--muted)}
 .spsc b{color:var(--teal);font-family:var(--display);font-weight:400}
 .spnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 .sdots-r{margin:0 0 14px}
@@ -1228,14 +1231,15 @@ function ownSt(d,m){var k=d.id+m+OSET[m];return OW[k]||(OW[k]={f:[],tok:[],txt:'
 function ownInner(d,m){
   var S=d.own[m][OSET[m]], st=ownSt(d,m), F=ownForms(S), n=0, h='';
   F.forEach(function(_,i){if(st.f[i])n++;});
-  if(d.own[m].length>1){h+='<div class="bsel">';d.own[m].forEach(function(_,i){h+='<button data-act="oset" data-m="'+m+'" data-i="'+i+'" aria-pressed="'+(i===OSET[m])+'">Set '+(i+1)+'</button>';});h+='</div>';}
+  var sets='';
+  if(d.own[m].length>1){sets='<div class="bsel">';d.own[m].forEach(function(_,i){sets+='<button data-act="oset" data-m="'+m+'" data-i="'+i+'" aria-pressed="'+(i===OSET[m])+'">Set '+(i+1)+'</button>';});sets+='</div>';}
   var parts=S.fr.split('___');
   if(m==='a'){
-    h+='<div class="osent">'+esc(parts[0])+'<span class="oblank">'+(st.tok.length?esc(st.tok.join(' ')):'&nbsp;')+'</span>'+esc(parts[1])+'</div><div class="obank">';
+    h+='<div class="ohead"><div class="osent">'+esc(parts[0])+'<span class="oblank">'+(st.tok.length?esc(st.tok.join(' ')):'&nbsp;')+'</span>'+esc(parts[1])+'</div>'+sets+'</div><div class="obank">';
     [['not'],['having'],['being'],['been'],[S.ing],[S.v3],[S.obj],['by']].forEach(function(w,i){h+='<button data-act="otap" data-w="'+esc(w[0])+'">'+esc(w[0])+'</button>';});
     h+='</div><div class="orow2"><button class="dd-btn" data-act="ochk" data-m="a">Check</button><button class="dd-btn alt" data-act="oundo">Undo</button><button class="dd-btn alt" data-act="oclr">Clear</button></div>';
   } else {
-    h+='<div class="osent">'+esc(parts[0])+'<span class="oblank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'+esc(parts[1])+'</div><div class="obank">Words: <b class="ow">'+esc(S.w)+'</b><b class="ow">'+esc(S.obj)+'</b><b class="ow">not</b></div>';
+    h+='<div class="ohead"><div class="osent">'+esc(parts[0])+'<span class="oblank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'+esc(parts[1])+'</div>'+sets+'</div><div class="obank">Words: <b class="ow">'+esc(S.w)+'</b><b class="ow">'+esc(S.obj)+'</b><b class="ow">not</b></div>';
     h+='<div class="orow2"><input type="text" id="oin" class="oin" value="'+esc(st.txt)+'" placeholder="Write the whole sentence" aria-label="Your sentence" autocomplete="off"><button class="dd-btn" data-act="ochk" data-m="b">Check</button></div>';
   }
   h+='<p class="omsg '+st.mc+'" aria-live="polite">'+esc(st.msg)+'</p>';
