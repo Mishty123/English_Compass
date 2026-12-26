@@ -403,14 +403,10 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .zstrip .zs small{font-family:var(--serif);font-style:normal;font-weight:400;font-size:.7rem;opacity:.9}
 .kt2c{background:#667a2a}.kt3c{background:#3d6a9c}.kt4c{background:#96632b}
 @media(max-width:600px){.fq summary{padding:12px 14px;gap:12px}.fqn{width:36px;height:36px;font-size:1.5rem}.fqt{font-size:1rem}.fqa{padding:2px 14px 14px}}
-.lsec{background:var(--bb);border-left:6px solid var(--bc);border-radius:0 8px 8px 0;margin:30px 0 14px;padding:8px 20px 20px 18px}
-.lsec:first-child{margin-top:8px}
-h3.lband{color:var(--bc);padding:0 0 12px;margin:0;font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.3}
-.lband .lbn{display:block;font-family:var(--script);font-size:1.9rem;line-height:1;opacity:.85}
-.lband .lbt{display:block;font-size:1.55rem;line-height:1.2;margin-top:2px}
-.lband small{display:block;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--muted)}
-.lsec{padding:14px 24px 22px 22px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
-h3.lband{padding:0 0 14px;margin:0 0 4px;border-bottom:1px solid color-mix(in srgb,var(--bc) 25%,transparent)}
+.lsec{position:relative;background:var(--bb);border-top:3px solid var(--bc);border-radius:0 8px 8px 8px;margin:58px 0 16px;padding:16px 24px 22px}
+.lsec:first-child{margin-top:50px}
+h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;background:var(--bc);color:#fff;border-radius:8px 8px 0 0;font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.3}
+.lsub{margin:0 0 12px;font-style:italic;color:var(--muted)}
 .lsec .dd-btn:not(.alt){background:var(--bc);border-color:var(--bc);color:#fff}
 .lsec .dd-btn.alt{background:#fff}
 .lsec .bsel button{background:#fff}
@@ -1260,7 +1256,7 @@ function ownCheck(d,m){
 }
 function lab(d){
   function sec(n,t,sub,c,body,id){var bg={'#2d6678':'#f2f5f6','#97595f':'#f9f2f2','#4a6340':'#f7f8ea','#6e5040':'#f7f1ed'}[c];
-    return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'><span class="lbn">Practice '+n+'</span><span class="lbt">'+t+'</span><small>'+sub+'</small></h3>'+body+'</section>';}
+    return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'>'+t+'</h3><p class="lsub">'+sub+'</p>'+body+'</section>';}
   return sec(1,'Build it up','Tap the words to make each form','#2d6678','<div id="owna">'+ownInner(d,'a')+'</div>')
    +sec(2,'Spot the phrase','Click every word of the phrase','#97595f','<div id="spotbox">'+spotRun(d)+'</div>')
    +sec(3,'Quiz','Ten questions, one at a time','#4a6340','<div id="quizbox">'+quiz(d)+'</div>','quizhead')
