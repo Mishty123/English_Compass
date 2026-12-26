@@ -403,6 +403,20 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .zstrip .zs small{font-family:var(--serif);font-style:normal;font-weight:400;font-size:.7rem;opacity:.9}
 .kt2c{background:#667a2a}.kt3c{background:#3d6a9c}.kt4c{background:#96632b}
 @media(max-width:600px){.fq summary{padding:12px 14px;gap:12px}.fqn{width:36px;height:36px;font-size:1.5rem}.fqt{font-size:1rem}.fqa{padding:2px 14px 14px}}
+.sphead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0 2px}
+.spq{font-family:var(--script);font-size:1.7rem;color:var(--c2);line-height:1}
+.spq small{font-family:var(--serif);font-size:.95rem;color:var(--muted)}
+.sdots{display:flex;flex-wrap:wrap;gap:4px}
+.sd{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.sd::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.sd.ok::before{background:var(--c3);border-color:var(--c3)}
+.sd.shown::before{background:var(--c4);border-color:var(--c4)}
+.sd.cur::before{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--c2)}
+.sd.ok.cur::before,.sd.shown.cur::before{border-color:var(--c2)}
+.spsc{margin-left:auto;font-size:.95rem;color:var(--muted)}
+.spsc b{color:var(--teal);font-family:var(--display);font-weight:400}
+.spnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.sdots-r{margin:0 0 14px}
 .jb.jbc{border-top-color:var(--jc)}
 .jb h4.jh{margin:-12px -18px 10px;padding:7px 18px;background:var(--jc);color:#fff;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:var(--display);font-weight:400;font-size:1.08rem;border-radius:8px 8px 0 0}
 .jh .jw{font-family:var(--script);font-size:1.9rem;line-height:1;white-space:nowrap}
@@ -993,7 +1007,13 @@ spots:[
  [`[[*Swimming* in the ocean]] is fun.`,`Click the gerund phrase.`],
  [`I enjoy [[*reading* mystery novels]].`,`Click the gerund phrase.`],
  [`She is good at [[*solving* puzzles quickly]].`,`Click the gerund phrase.`],
- [`[[Maya\u2019s *singing*]] made us smile.`,`Click the gerund phrase.`]
+ [`[[Maya\u2019s *singing*]] made us smile.`,`Click the gerund phrase.`],
+ [`[[Not *knowing* the answer]] bothered him.`,`Click the gerund phrase.`],
+ [`She apologized for [[*being* late]].`,`Click the gerund phrase.`],
+ [`Sam regrets [[*having* missed the train]].`,`Click the gerund phrase.`],
+ [`Priya hates [[*being* interrupted]] during meetings.`,`Click the gerund phrase.`],
+ [`[[*Learning* a new language]] takes patience.`,`Click the gerund phrase.`],
+ [`Nora improved her English by [[*watching* movies every night]].`,`Click the gerund phrase.`]
 ],
 quiz:[
  [`A gerund phrase functions as a ___.`,['noun','adjective','adverb','verb'],0,`Always a noun.`],
@@ -1105,20 +1125,42 @@ function parseSpot(str){
   });
   return items;
 }
+function spSt(d){return SP[d.id]||(SP[d.id]={i:0,res:[]});}
 function spotHtml(d,k){
-  var sp=d.spots[k], items=parseSpot(sp[0]), n=0, h='<div class="spot" id="sp-'+d.id+'-'+k+'"><p class="ask"><span class="sn">'+(k+1)+'</span>'+sp[1]+'</p><div class="stext">';
+  var sp=d.spots[k], items=parseSpot(sp[0]), rs=spSt(d).res[k], heads=[], msg='';
+  items.forEach(function(it){if(it.tok&&it.head)heads.push(it.core);});
+  if(rs==='ok')msg='<span class="msg g">Correct! The head is "'+esc(heads.join(' '))+'".</span>';
+  else if(rs==='shown')msg='<span class="msg g">Phrase shown. Head: '+esc(heads.join(' '))+'.</span>';
+  else msg='<span class="msg"></span>';
+  var h='<div class="spot" id="sp-'+d.id+'-'+k+'"><p class="ask"><span class="sn">'+(k+1)+'</span>'+sp[1]+'</p><div class="stext">';
   items.forEach(function(it,i){
     var sep=(i>0&&!(it.punct))?' ':'';
     if(!it.tok){h+=esc(it.txt);return;}
-    h+=sep+esc(it.pre)+'<span class="tk" data-act="tok" data-i="'+i+'">'+esc(it.core)+'</span>'+esc(it.post);
+    var c=(rs&&it.tgt)?' ok'+(it.head?' hd':''):'';
+    h+=sep+esc(it.pre)+'<span class="tk'+c+'" data-act="tok" data-i="'+i+'">'+esc(it.core)+'</span>'+esc(it.post);
   });
-  h+='</div><div class="row"><button class="dd-btn" data-act="chk" data-k="'+k+'">Check</button><button class="dd-btn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="dd-btn alt" data-act="rst" data-k="'+k+'">Reset</button><span class="msg"></span></div></div>';
+  h+='</div><div class="row"><button class="dd-btn" data-act="chk" data-k="'+k+'">Check</button><button class="dd-btn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="dd-btn alt" data-act="rst" data-k="'+k+'">Reset</button>'+msg+'</div></div>';
   return h;
+}
+function spDots(d){
+  var st=spSt(d), h='';
+  d.spots.forEach(function(_,k){h+='<button class="sd'+(st.res[k]?' '+st.res[k]:'')+(k===st.i?' cur':'')+'" data-act="spgo" data-k="'+k+'" aria-label="Question '+(k+1)+(st.res[k]==='ok'?', solved':st.res[k]==='shown'?', answer shown':'')+'"></button>';});
+  return h;
+}
+function spScore(d){var n=0;spSt(d).res.forEach(function(r){if(r==='ok')n++;});return n;}
+function spotRun(d){
+  var st=spSt(d), n=d.spots.length;
+  if(st.i>=n){
+    var sc=spScore(d), h='<div class="qscore"><b>'+sc+' / '+n+'</b><span>'+(sc===n?'Perfect score. Well done!':'solved without peeking at the answer. Go back to any dot to try again.')+'</span><button class="dd-btn alt" data-act="sprestart" style="margin-left:auto">Start again</button></div><div class="sdots sdots-r">'+spDots(d)+'</div>';
+    return h+'<div class="gor"><button class="alt" data-act="spback">&larr; Back</button><button data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  }
+  return '<div class="sphead"><span class="spq">Question '+(st.i+1)+'<small> of '+n+'</small></span><span class="sdots">'+spDots(d)+'</span><span class="spsc">Solved: <b>'+spScore(d)+'</b></span></div>'
+    +spotHtml(d,st.i)
+    +'<div class="spnav"><button class="dd-btn alt" data-act="spback"'+(st.i===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><button class="dd-btn" data-act="spnext">'+(st.i===n-1?'See results':'Next')+' &rarr;</button></div>';
 }
 function lab(d){
   var h=builder(d)+'<h3>Spot the phrase</h3><p class="dd-fn" style="margin-top:-4px">Click every word of the phrase, then press Check.</p>';
-  d.spots.forEach(function(_,k){h+=spotHtml(d,k);});
-  return h+'<div class="gor"><button data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  return h+'<div id="spotbox">'+spotRun(d)+'</div>';
 }
 
 /* quiz */
@@ -1259,6 +1301,7 @@ function route(){
   cur.u=null;
   cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2'||m[1]==='7-jobs')?2:(m[1]==='examples')?3:(m[1]==='faq'||m[1]==='aspect-voice')?4:(m[1]==='zone-1')?5:(m[1]==='zone-2')?6:(m[1]==='zone-3')?7:(m[1]==='zone-4')?8:1;
 }
+function spRefresh(d){var dd=document.querySelector('#spotbox .sdots'),sc=document.querySelector('#spotbox .spsc b');if(dd)dd.innerHTML=spDots(d);if(sc)sc.textContent=spScore(d);}
 function spotCheck(d,k,reveal){
   var box=document.getElementById('sp-'+d.id+'-'+k), items=parseSpot(d.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
   var ti=0, miss=0, bad=0, good=0, total=0, heads=[];
@@ -1272,8 +1315,9 @@ function spotCheck(d,k,reveal){
     if(it.head)heads.push(it.core);
     if(it.head&&(it.tgt)&&(reveal||(on)))el.classList.add('hd');
   });
-  if(reveal){msg.className='msg g';msg.textContent='Phrase shown. Head: '+heads.join(' ')+'.';return;}
-  if(!miss&&!bad){msg.className='msg g';msg.textContent='Correct! The head is "'+heads.join(' ')+'".';}
+  var rr=spSt(d).res;
+  if(reveal){msg.className='msg g';msg.textContent='Phrase shown. Head: '+heads.join(' ')+'.';if(!rr[k])rr[k]='shown';spRefresh(d);return;}
+  if(!miss&&!bad){msg.className='msg g';msg.textContent='Correct! The head is "'+heads.join(' ')+'".';if(rr[k]!=='ok'&&rr[k]!=='shown')rr[k]='ok';spRefresh(d);}
   else{msg.className='msg b';msg.textContent='Not quite. '+(miss?miss+' word'+(miss>1?'s':'')+' missing. ':'')+(bad?bad+' extra word'+(bad>1?'s':'')+' picked. ':'')+'Fix your picks and check again.';}
 }
 document.addEventListener('click',function(e){
@@ -1289,6 +1333,10 @@ document.addEventListener('click',function(e){
   else if(a==='bnext'){var s2=bstate(d);if(s2.st<d.builds[s2.b].st.length-1)s2.st++;render(true);}
   else if(a==='bprev'){var s3=bstate(d);if(s3.st>0)s3.st--;render(true);}
   else if(a==='tok'){var sel=t.classList.contains('on')||t.classList.contains('ok')||t.classList.contains('bad');t.classList.remove('on','ok','bad','miss','hd');if(!sel)t.classList.add('on');var m=t.closest('.spot').querySelector('.msg');m.textContent='';}
+  else if(a==='spnext'){var q1=spSt(d);if(q1.i<d.spots.length)q1.i++;render(true);}
+  else if(a==='spback'){var q2=spSt(d);if(q2.i>0)q2.i--;render(true);}
+  else if(a==='spgo'){spSt(d).i=+t.getAttribute('data-k');render(true);}
+  else if(a==='sprestart'){SP[d.id]={i:0,res:[]};render(true);}
   else if(a==='chk'){spotCheck(d,+t.getAttribute('data-k'),false);}
   else if(a==='rev'){spotCheck(d,+t.getAttribute('data-k'),true);}
   else if(a==='rst'){var bx=t.closest('.spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
