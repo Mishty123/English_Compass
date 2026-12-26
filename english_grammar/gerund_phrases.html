@@ -403,8 +403,9 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .zstrip .zs small{font-family:var(--serif);font-style:normal;font-weight:400;font-size:.7rem;opacity:.9}
 .kt2c{background:#667a2a}.kt3c{background:#3d6a9c}.kt4c{background:#96632b}
 @media(max-width:600px){.fq summary{padding:12px 14px;gap:12px}.fqn{width:36px;height:36px;font-size:1.5rem}.fqt{font-size:1rem}.fqa{padding:2px 14px 14px}}
-h3.lband{background:var(--bb);color:var(--bc);border-left:6px solid var(--bc);border-radius:0 8px 8px 0;padding:8px 20px 12px 18px;margin:30px 0 14px;font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.3}
-h3.lband:first-child{margin-top:8px}
+.lsec{background:var(--bb);border-left:6px solid var(--bc);border-radius:0 8px 8px 0;margin:30px 0 14px;padding:8px 20px 20px 18px}
+.lsec:first-child{margin-top:8px}
+h3.lband{color:var(--bc);padding:0 0 12px;margin:0;font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.3}
 .lband .lw{display:block;font-family:var(--script);font-size:2.3rem;line-height:1.05}
 .lband .lt{display:block}
 .lband small{display:block;margin-top:2px;font-family:var(--serif);font-style:normal;font-size:.95rem;color:var(--fg)}
@@ -1233,11 +1234,12 @@ function ownCheck(d,m){
   st.msg='Found: '+F[idx].l.toLowerCase()+'.';st.mc='g';
 }
 function lab(d){
-  function band(n,t,sub,c,id){var bg={'#2d6678':'#e4ebed','#97595f':'#f3e4e4','#4a6340':'#eef0d6','#6e5040':'#efe3dc'}[c];return '<h3 class="lband"'+(id?' id="'+id+'"':'')+' style="--bc:'+c+';--bb:'+bg+'"><span class="lw">Practice '+n+'</span><span class="lt">'+t+'</span><small>'+sub+'</small></h3>';}
-  return band(1,'Build it up','Tap the words to make each form','#2d6678')+'<div id="owna">'+ownInner(d,'a')+'</div>'
-   +band(2,'Spot the phrase','Click every word of the phrase','#97595f')+'<div id="spotbox">'+spotRun(d)+'</div>'
-   +band(3,'Quiz','Ten questions, one at a time','#4a6340','quizhead')+'<div id="quizbox">'+quiz(d)+'</div>'
-   +band(4,'Write your own','Type your own sentences','#6e5040')+'<div id="ownb">'+ownInner(d,'b')+'</div>';
+  function sec(n,t,sub,c,body,id){var bg={'#2d6678':'#e4ebed','#97595f':'#f3e4e4','#4a6340':'#eef0d6','#6e5040':'#efe3dc'}[c];
+    return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'><span class="lw">Practice '+n+'</span><span class="lt">'+t+'</span><small>'+sub+'</small></h3>'+body+'</section>';}
+  return sec(1,'Build it up','Tap the words to make each form','#2d6678','<div id="owna">'+ownInner(d,'a')+'</div>')
+   +sec(2,'Spot the phrase','Click every word of the phrase','#97595f','<div id="spotbox">'+spotRun(d)+'</div>')
+   +sec(3,'Quiz','Ten questions, one at a time','#4a6340','<div id="quizbox">'+quiz(d)+'</div>','quizhead')
+   +sec(4,'Write your own','Type your own sentences','#6e5040','<div id="ownb">'+ownInner(d,'b')+'</div>');
 }
 
 /* quiz */
