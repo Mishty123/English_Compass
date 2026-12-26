@@ -460,6 +460,11 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .sd.ok.cur::before,.sd.shown.cur::before{border-color:var(--c2)}
 .sprst{padding:6px 16px}
 .sphead{justify-content:flex-end}
+.spgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-items:start}
+.spside{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.sdtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 14px}
+.sdbot{display:flex;align-items:center;gap:12px}
+@media(max-width:980px){.spgrid{grid-template-columns:minmax(0,1fr)}.spside{order:-1;align-items:flex-start;margin-bottom:6px}.sdtop{justify-content:flex-start}}
 .spsc{margin-left:0;font-size:.95rem;color:var(--muted)}
 .spsc b{color:var(--teal);font-family:var(--display);font-weight:400}
 .spnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
@@ -1212,8 +1217,7 @@ function spotRun(d){
     var sc=spScore(d), h='<div class="qscore"><b>'+sc+' / '+n+'</b><span>'+(sc===n?'Perfect score. Well done!':'solved without peeking at the answer. Go back to any dot to try again.')+'</span><button class="dd-btn alt" data-act="sprestart" style="margin-left:auto">Start again</button></div><div class="sdots sdots-r">'+spDots(d)+'</div>';
     return h+'<div class="gor"><button class="alt" data-act="spback">&larr; Back</button><button data-act="qjump">Go to the quiz &darr;</button></div>';
   }
-  return '<div class="sphead"><span class="spq">Question '+(st.i+1)+'<small> of '+n+'</small></span><span class="sdots">'+spDots(d)+'</span><span class="spsc">Solved: <b>'+spScore(d)+'</b></span><button class="dd-btn alt sprst" data-act="rst" data-k="'+st.i+'">Reset</button></div>'
-    +spotHtml(d,st.i);
+  return '<div class="spgrid"><div class="spmain">'+spotHtml(d,st.i)+'</div><div class="spside"><div class="sdtop"><span class="spq">Question '+(st.i+1)+'<small> of '+n+'</small></span><span class="sdots">'+spDots(d)+'</span></div><div class="sdbot"><span class="spsc">Solved: <b>'+spScore(d)+'</b></span><button class="dd-btn alt sprst" data-act="rst" data-k="'+st.i+'">Reset</button></div></div></div>';
 }
 var OW={}, OSET={a:0,b:0}, OLAB=['Simple active','Perfect active','Simple passive','Perfect passive'];
 function ownForms(S){
@@ -1256,7 +1260,7 @@ function ownCheck(d,m){
 }
 function lab(d){
   function sec(n,t,sub,c,body,id){var bg={'#2d6678':'#f9fafb','#97595f':'#fcf9f9','#4a6340':'#fbfcf5','#6e5040':'#fbf8f6'}[c];
-    return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'>'+t+'</h3><p class="lsub">'+sub+'</p>'+body+'</section>';}
+    return '<section class="lsec" style="--bc:'+c+';--bb:'+bg+'"><h3 class="lband"'+(id?' id="'+id+'"':'')+'>'+t+'</h3>'+body+'</section>';}
   return sec(1,'Build it up','Tap the words to make each form','#2d6678','<div id="owna">'+ownInner(d,'a')+'</div>')
    +sec(2,'Spot the phrase','Click every word of the phrase','#97595f','<div id="spotbox">'+spotRun(d)+'</div>')
    +sec(3,'Quiz','Ten questions, one at a time','#4a6340','<div id="quizbox">'+quiz(d)+'</div>','quizhead')
