@@ -1024,14 +1024,16 @@ quiz:[
  [`What is the head of <i>Maya\u2019s not practicing every day</i>?`,['Maya\u2019s','not','practicing','every day'],2,`The <i>-ing</i> word is the head.`],
  [`In <i>Maya\u2019s singing</i>, <i>Maya\u2019s</i> is the ___.`,['possessive doer','head','object','adverb'],0,`It tells who sings.`],
  [`Which is a perfect gerund?`,['having forgotten','forgetting','to forget','forgotten'],0,`<i>Having</i> + V3.`],
- [`In <i>My hobby is painting landscapes</i>, the gerund phrase is a ___.`,['subject complement','subject','object','adverb'],0,`It follows the linking verb <i>is</i>.`]
+ [`In <i>My hobby is painting landscapes</i>, the gerund phrase is a ___.`,['subject complement','subject','object','adverb'],0,`It follows the linking verb <i>is</i>.`],
+ [`Which is the passive gerund?`,['being invited','inviting','having invited','to invite'],0,`<i>Being</i> + V3.`],
+ [`Which verb takes a gerund, not an infinitive?`,['enjoy','decide','hope','want'],0,`<i>Enjoy</i> + -ing. <i>Decide</i>, <i>hope</i> and <i>want</i> take <i>to</i> + verb.`]
 ]});
 
 
 (function(){
 var typesEl=document.getElementById('dd-types'), panel=document.getElementById('dd-panel');
-var SUBS=[['explain','Explanation'],['lab','Sentence lab'],['quiz','Quiz']];
-var cur={t:0,s:'explain',p:1,u:null}, QS={}, BS={}, SP={};
+var SUBS=[['explain','Explanation'],['lab','Sentence lab']];
+var cur={t:0,s:'explain',p:1,u:null}, QS={}, QI={}, BS={}, SP={};
 function slotCls(d,i){var k=d.slots[i][1];return k==='head'?'sh':k==='req'?'sr':'s'+(i%4);}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -1088,7 +1090,7 @@ function explain(d){
   d.ex.forEach(function(e){h+='<li><span class="s">'+e[0]+'</span><span class="nt">'+e[1]+'</span></li>';});
   h+='</ol><h3>Watch out</h3><ul class="dd-tips">';
   d.tips.forEach(function(t){h+='<li>'+t+'</li>';});
-  h+='</ul><div class="gor"><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+  h+='</ul><div class="gor"><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';
   return h;
 }
 
@@ -1153,30 +1155,33 @@ function spotRun(d){
   var st=spSt(d), n=d.spots.length;
   if(st.i>=n){
     var sc=spScore(d), h='<div class="qscore"><b>'+sc+' / '+n+'</b><span>'+(sc===n?'Perfect score. Well done!':'solved without peeking at the answer. Go back to any dot to try again.')+'</span><button class="dd-btn alt" data-act="sprestart" style="margin-left:auto">Start again</button></div><div class="sdots sdots-r">'+spDots(d)+'</div>';
-    return h+'<div class="gor"><button class="alt" data-act="spback">&larr; Back</button><button data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
+    return h+'<div class="gor"><button class="alt" data-act="spback">&larr; Back</button><button data-act="qjump">Go to the quiz &darr;</button></div>';
   }
   return '<div class="sphead"><span class="spq">Question '+(st.i+1)+'<small> of '+n+'</small></span><span class="sdots">'+spDots(d)+'</span><span class="spsc">Solved: <b>'+spScore(d)+'</b></span><button class="dd-btn alt sprst" data-act="rst" data-k="'+st.i+'">Reset</button></div>'
     +spotHtml(d,st.i);
 }
 function lab(d){
   var h=builder(d)+'<h3>Spot the phrase</h3><p class="dd-fn" style="margin-top:-4px">Click every word of the phrase, then press Check.</p>';
-  return h+'<div id="spotbox">'+spotRun(d)+'</div>';
+  return h+'<div id="spotbox">'+spotRun(d)+'</div><h3 id="quizhead" style="margin-top:34px">Quiz</h3><div id="quizbox">'+quiz(d)+'</div>';
 }
 
 /* quiz */
 function quiz(d){
-  var A=QS[d.id]||(QS[d.id]=[]), done=0, right=0;
-  d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
-  var h='<div class="qscore"><b>'+right+' / '+d.quiz.length+'</b><span>'+(done<d.quiz.length?done+' answered. Pick an answer for each question.':(right===d.quiz.length?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="dd-btn alt" data-act="retake" style="margin-left:auto">Retake</button>':'')+'</div>';
-  d.quiz.forEach(function(q,i){
-    var a=A[i];
-    h+='<div class="q"><p class="qq"><span class="qn">'+(i+1)+'</span>'+q[0]+'</p><div class="opts">';
-    q[1].forEach(function(o,j){
-      var c=''; if(a!==undefined){c=j===q[2]?'ok':(j===a?'no':'');}
-      h+='<button class="'+c+'" data-act="ans" data-q="'+i+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';
-    });
-    h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===q[2]?'Correct. ':'Not quite. ')+q[3]+'</p>':'')+'</div>';
+  var A=QS[d.id]||(QS[d.id]=[]), n=d.quiz.length, i=QI[d.id]||0, done=0, right=0;
+  d.quiz.forEach(function(q,k){if(A[k]!==undefined){done++;if(A[k]===q[2])right++;}});
+  var dots='';
+  d.quiz.forEach(function(q,k){var c=A[k]===undefined?'':(A[k]===q[2]?' ok':' shown');dots+='<button class="sd'+c+(k===i?' cur':'')+'" data-act="qgo" data-k="'+k+'" aria-label="Question '+(k+1)+'"></button>';});
+  if(i>=n){
+    return '<div class="qscore"><b>'+right+' / '+n+'</b><span>'+(right===n?'Perfect score. Well done!':'Read the notes under each question and try again.')+'</span><button class="dd-btn alt" data-act="retake" style="margin-left:auto">Retake</button></div><div class="sdots sdots-r">'+dots+'</div><div class="spnav"><button class="dd-btn alt" data-act="qback">&larr; Back</button></div>';
+  }
+  var q=d.quiz[i], a=A[i];
+  var h='<div class="sphead"><span class="spq">Question '+(i+1)+'<small> of '+n+'</small></span><span class="sdots">'+dots+'</span><span class="spsc">Correct: <b>'+right+'</b></span></div><div class="q"><p class="qq"><span class="qn">'+(i+1)+'</span>'+q[0]+'</p><div class="opts">';
+  q[1].forEach(function(o,j){
+    var c=''; if(a!==undefined){c=j===q[2]?'ok':(j===a?'no':'');}
+    h+='<button class="'+c+'" data-act="ans" data-q="'+i+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';
   });
+  h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===q[2]?'Correct. ':'Not quite. ')+q[3]+'</p>':'')+'</div>';
+  h+='<div class="spnav"><button class="dd-btn alt" data-act="qback"'+(i===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><button class="dd-btn" data-act="qnext">'+(i===n-1?'See results':'Next')+' &rarr;</button></div>';
   return h;
 }
 
@@ -1299,7 +1304,7 @@ function renderUtil(){
 function route(){
   var m=(location.hash||'').replace('#','').split('/'), i=0;
   cur.u=null;
-  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2'||m[1]==='7-jobs')?2:(m[1]==='examples')?3:(m[1]==='faq'||m[1]==='aspect-voice')?4:(m[1]==='zone-1')?5:(m[1]==='zone-2')?6:(m[1]==='zone-3')?7:(m[1]==='zone-4')?8:1;
+  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?'lab':'explain'; cur.p=(m[1]==='part2'||m[1]==='7-jobs')?2:(m[1]==='examples')?3:(m[1]==='faq'||m[1]==='aspect-voice')?4:(m[1]==='zone-1')?5:(m[1]==='zone-2')?6:(m[1]==='zone-3')?7:(m[1]==='zone-4')?8:1;
 }
 function spRefresh(d){var dd=document.querySelector('#spotbox .sdots'),sc=document.querySelector('#spotbox .spsc b');if(dd)dd.innerHTML=spDots(d);if(sc)sc.textContent=spScore(d);}
 function spotCheck(d,k,reveal){
@@ -1342,7 +1347,11 @@ document.addEventListener('click',function(e){
   else if(a==='rev'){spotCheck(d,+t.getAttribute('data-k'),true);}
   else if(a==='rst'){var bx=document.querySelector('#spotbox .spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
   else if(a==='ans'){var A=QS[d.id]||(QS[d.id]=[]);var qi=+t.getAttribute('data-q');if(A[qi]===undefined){A[qi]=+t.getAttribute('data-o');render(true);}}
-  else if(a==='retake'){QS[d.id]=[];render(true);}
+  else if(a==='retake'){QS[d.id]=[];QI[d.id]=0;render(true);}
+  else if(a==='qnext'){var z=QI[d.id]||0;if(z<d.quiz.length)QI[d.id]=z+1;render(true);}
+  else if(a==='qback'){var z2=QI[d.id]||0;if(z2>0)QI[d.id]=z2-1;render(true);}
+  else if(a==='qgo'){QI[d.id]=+t.getAttribute('data-k');render(true);}
+  else if(a==='qjump'){document.getElementById('quizhead').scrollIntoView({behavior:'smooth',block:'start'});}
 });
 window.addEventListener('hashchange',function(){route();render(false);});
 route();render(false);
