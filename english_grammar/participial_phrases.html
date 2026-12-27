@@ -1124,7 +1124,7 @@ function ownCheck(d,m){
   var S=d.own[m][OSET[m]], st=ownSt(d,m), F=ownForms(S), txt=(m==='a'?st.tok.join(' '):st.txt).trim(), nt=onorm(txt), idx=-1;
   if(!nt){st.msg=m==='a'?'Tap some words first.':'Type a sentence first.';st.mc='b';return;}
   F.forEach(function(f,i){f.p.forEach(function(p){if(nt===onorm(p)||nt===onorm(S.fr.replace('___',p)))idx=i;});});
-  if(idx<0){st.msg='Not on the list. Check the pattern: -ing, having + V3, being + V3, having been + V3.';st.mc='b';return;}
+  if(idx<0){st.msg='Not on the list. Check the pattern: -ing, V3, being + V3, having + V3, having been + V3.';st.mc='b';return;}
   if(st.f[idx]){st.msg='You already found that one: '+F[idx].l+'.';st.mc='b';return;}
   st.f[idx]={t:txt.charAt(0).toUpperCase()+txt.slice(1),s:false};
   if(m==='a')st.tok=[]; else st.txt='';
