@@ -516,21 +516,27 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .opts button.ok{background:#e1efce;border-color:var(--c3)}
 .opts button.no{background:#f4e1d2;border-color:var(--brown)}
 .q .ex2{margin:8px 0 0;font-size:.93rem;color:var(--muted);font-style:italic}
+
+/* header: title and phrase-type tabs live in the top bar */
+.site-dd{position:static}
+.site-dd .site-in{align-items:center;gap:10px 22px;padding-top:10px;padding-bottom:10px}
+.dd-title{display:flex;flex-direction:column;line-height:1}
+.dd-title .eyebrow{font-size:1.35rem;margin:0}
+.dd-title h1{font-size:1.7rem;line-height:1.1;margin:0;white-space:nowrap}
+.site-dd .dd-types{flex:1;min-width:0;margin:0;gap:6px}
+.site-dd .dd-types button{font-size:.88rem;padding:5px 10px 5px 9px;border-top-width:3px}
+.site-dd .dd-types .n{font-size:1.2rem}
+main>.dd-panel,#dd-panel{margin-top:18px}
+@media(max-width:760px){.site-dd .dd-types{flex:1 1 100%}.dd-title h1{white-space:normal;font-size:1.45rem}}
 </style>
 </head>
 <body class="pg">
-<header class="site"><div class="site-in">
+<header class="site site-dd"><div class="site-in">
 <a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
-<a class="brand" href="../index.html"><span class="script">English</span> Grammar</a>
+<div class="dd-title"><span class="eyebrow">Sentences</span><h1>Phrases Deep Dive</h1></div>
+<div id="dd-types" class="dd-types" role="tablist" aria-label="Phrase types"></div>
 </div></header>
 <main>
-<div class="page-head dd-head">
-<p class="eyebrow">Sentences</p>
-<h1>Phrases Deep Dive</h1>
-<p class="sub">Pick a phrase type. For each one: the diagram, what goes in every slot, where it sits, then practice.</p>
-</div>
-
-<div id="dd-types" class="dd-types" role="tablist" aria-label="Phrase types"></div>
 <section id="dd-panel" class="dd-panel" aria-live="polite"></section>
 
 <p class="foot"><span class="script" style="font-size:1.2rem">English Grammar Reference</span> &middot; Sentences Grammar notes</p>
