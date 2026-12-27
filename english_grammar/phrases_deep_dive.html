@@ -528,13 +528,25 @@ code{font-family:var(--serif);font-style:italic;font-weight:600;background:var(-
 .site-dd .dd-types .n{font-size:1.2rem}
 main>.dd-panel,#dd-panel{margin-top:18px}
 @media(max-width:760px){.site-dd .dd-types{flex:1 1 100%}.dd-title h1{white-space:normal;font-size:1.45rem}}
+
+.hub-lead{font-size:1.05rem;max-width:62ch;margin:8px 0 6px}
+.hub-h{font-size:1.25rem;margin:26px 0 10px}.hub-h small{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.hub-card{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c1);border-radius:12px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(44,76,83,.12)}
+.hub-card .hn{font-family:var(--script);font-size:1.9rem;line-height:1;color:var(--c2)}
+.hub-card .ht{flex:1;display:flex;flex-direction:column;gap:3px}.hub-card b{font-family:var(--display);font-size:1.05rem;color:var(--teal)}
+.hub-card em{font-style:italic;color:var(--muted);font-size:.92rem}.hub-card .hx{font-size:.95rem;margin-top:4px}.hub-card .ha{color:var(--teal);align-self:center}
+.hub-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:30px}
+.hub-next a{display:block;padding:14px 16px;border:1px dashed #d9b9bd;border-radius:12px;background:var(--bg);text-decoration:none;color:inherit}
+.hub-next a b{font-family:var(--display);color:#7d3f49;font-size:1.05rem}.hub-next a em{display:block;font-style:italic;color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body class="pg">
 <header class="site site-dd"><div class="site-in">
 <a class="gh-home" href="../index.html" aria-label="Back to the home page">&larr; Home</a>
 <div class="dd-title"><span class="eyebrow">Sentences</span><h1>Phrases Deep Dive</h1></div>
-<div id="dd-types" class="dd-types" role="tablist" aria-label="Phrase types"></div>
+<div id="dd-types" class="dd-types" role="tablist" aria-label="Phrases Deep Dive sections"></div>
 </div></header>
 <main>
 <section id="dd-panel" class="dd-panel" aria-live="polite"></section>
@@ -543,766 +555,14 @@ main>.dd-panel,#dd-panel{margin-top:18px}
 </main>
 <script>
 var DATA=[];
-DATA.push({
-id:'noun',short:'Noun',name:'Noun Phrase',abbr:'NP',
-fn:`Acts as a subject, object, or complement.`,
-def:`A noun phrase is a noun plus the words that point to it or describe it. The whole group does the work of a single noun in the sentence.`,
-slots:[
- ['Determiner','opt',[['Articles','a, an, the'],['Possessives','my, Maya\u2019s'],['Demonstratives','this, those'],['Quantifiers','some, three']]],
- ['Pre-modifiers','opt',[['Adjectives','tall, old'],['Adjective phrases','very tall'],['Noun adjuncts','kitchen, school'],['Single participles','barking, broken']]],
- ['Head noun','head',[['Noun','singular, plural, uncountable'],['Pronoun','she, it, they']]],
- ['Post-modifiers','opt',[['Prepositional phrase','on the shelf'],['Participial phrase','standing there'],['Infinitive phrase','to study'],['Relative clause','who waved'],['Appositive',', a talented artist,']]]
-],
-anat:{pre:'',parts:[['The',0],['very tall old',1],['man',2],['in the corner who waved',3]],post:' smiled.'},
-sits:[
- [`Subject`,`before the verb: <i>The old man smiled.</i>`],
- [`Object`,`after an action verb: <i>I bought a new clock.</i>`],
- [`Complement`,`after a linking verb: <i>She is my best friend.</i>`],
- [`After a preposition`,`<i>We talked about the new plan.</i>`]
-],
-ex:[
- [`<b class="hl">The very tall old man in the corner who waved</b> smiled.`,`subject, with every slot filled`],
- [`I bought <b class="hl">a beautiful antique clock</b>.`,`direct object`],
- [`She is <b class="hl">my best friend from school</b>.`,`subject complement`],
- [`We talked about <b class="hl">the new plan for the summer</b>.`,`object of a preposition`],
- [`<b class="hl">Three barking dogs</b> woke the neighbours.`,`<i>barking</i> is a pre-modifier`],
- [`<b class="hl">She</b> left early.`,`a pronoun alone is a noun phrase`],
- [`I gave <b class="hl">my sister</b> a gift.`,`indirect object`],
- [`<b class="hl">The girl standing there</b> is my cousin.`,`participial post-modifier`]
-],
-tips:[
- `A one-word noun phrase counts: <i>She</i>, <i>Tom</i>, <i>water</i>.`,
- `To find the head, strip off the extras. The word that can stand alone is the head: <i>man</i>.`,
- `A relative clause (<i>who waved</i>) has its own subject and verb, but it sits inside the noun phrase, so the whole thing is still one noun phrase.`
-],
-builds:[
- {lead:'',tail:' smiled.',st:[
-  [`Start with the head.`,[['men',2]]],
-  [`Add a determiner.`,[['the',0],['men',2]]],
-  [`Add pre-modifiers.`,[['the',0],['very tall old',1],['men',2]]],
-  [`Add a post-modifier.`,[['the',0],['very tall old',1],['men',2],['in the corner',3]]],
-  [`Add a relative clause.`,[['the',0],['very tall old',1],['men',2],['in the corner who waved',3]]]
- ]},
- {lead:'We adopted ',tail:' last week.',st:[
-  [`Start with the head.`,[['dogs',2]]],
-  [`Add a quantifier.`,[['two',0],['dogs',2]]],
-  [`Add describing words.`,[['two',0],['small brown',1],['dogs',2]]],
-  [`Add a post-modifier.`,[['two',0],['small brown',1],['dogs',2],['from the shelter',3]]]
- ]}
-],
-spots:[
- [`[[The *teacher* in the blue scarf]] smiled.`,`Click the whole noun phrase that is the subject.`],
- [`Maya bought [[a beautiful antique *clock*]] yesterday.`,`Click the noun phrase that is the object.`],
- [`[[*She*]] left early.`,`Click the noun phrase. It is only one word.`],
- [`We talked about [[the new *plan* for the summer]].`,`Click the noun phrase after the preposition <i>about</i>.`]
-],
-quiz:[
- [`What is the head of <i>the very tall old man in the corner</i>?`,['very','tall','man','corner'],2,`The head is the word that can stand alone: <i>man</i>.`],
- [`Which job can a noun phrase NOT do?`,['Subject','Object','Complement','Predicate'],3,`The predicate is the job of a verb phrase.`],
- [`In <i>my three barking dogs</i>, <i>barking</i> is a ___.`,['determiner','pre-modifier','post-modifier','head'],1,`It sits before the head and describes it.`],
- [`In <i>She left early</i>, which word is a noun phrase?`,['She','left','early','None of them'],0,`A pronoun alone is a one-word noun phrase.`],
- [`In <i>The girl standing there is my cousin</i>, <i>standing there</i> is a ___.`,['determiner','pre-modifier','post-modifier','head'],2,`A participial phrase after the noun is a post-modifier.`],
- [`Which slot is always required?`,['Determiner','Pre-modifiers','Head','Post-modifiers'],2,`Every noun phrase needs a head noun or pronoun.`],
- [`What is the object noun phrase in <i>Tom ate a big green apple</i>?`,['Tom','Tom ate','a big green apple','ate a big green apple'],2,`Tom ate what? A big green apple.`],
- [`In <i>the man who waved</i>, <i>who waved</i> is a ___.`,['relative clause (post-modifier)','verb phrase','determiner','head noun'],0,`It describes <i>man</i> and sits after it.`]
-]});
-
-DATA.push({
-id:'verb',short:'Verb',name:'Verb Phrase',abbr:'VP',
-fn:`Acts as the predicate. It shows action or state, tense, voice, or mood.`,
-def:`A verb phrase is a main verb plus any helping verbs. Together they show tense, mood, and voice, and form the core of the predicate.`,
-slots:[
- ['Helping verbs','opt',[['Modal','will, can, should'],['Perfect <i>have</i>','have, has, had'],['Continuous <i>be</i>','am, is, are, was, were, been'],['Passive <i>be</i>','be, being, been']]],
- ['Negation / adverb','opt',[['not / never','not, never'],['Mid-position adverb','always, already, just']]],
- ['Main verb','head',[['Base / -s / -ed / -ing / V3','work, working, worked, arrive']]]
-],
-anat:{pre:'She',parts:[['has',0],['not always',1],['been',0],['working',2]],post:' late.'},
-sits:[
- [`In the predicate`,`right after the subject: <i>She has been working.</i>`],
- [`In a question`,`the subject splits the first helper from the rest: <i>Has she been working?</i>`],
- [`With <i>not</i>`,`after the first helper: <i>She has not been working.</i>`],
- [`With an adverb`,`usually after the first helper: <i>She has always worked here.</i>`]
-],
-ex:[
- [`She <b class="hl">has not always been working</b> late.`,`helpers + negation + adverb`],
- [`They <b class="hl">will arrive</b> soon.`,`modal + main verb`],
- [`<b class="hl">Has</b> she <b class="hl">worked</b> here long?`,`question: the subject splits the verb phrase`],
- [`The window <b class="hl">was broken</b> by the storm.`,`passive: <i>be</i> + V3`],
- [`He <b class="hl">should have been told</b>.`,`modal + perfect + passive`],
- [`I <b class="hl">never eat</b> meat.`,`adverb before a one-word verb`],
- [`We <b class="hl">are being watched</b>.`,`continuous + passive`],
- [`She <b class="hl">sings</b> beautifully.`,`a one-word verb phrase`]
-],
-tips:[
- `A single verb counts as a verb phrase: <i>sings</i>.`,
- `Helpers follow a fixed order: modal, then <i>have</i>, then continuous <i>be</i>, then passive <i>be</i>, then the main verb.`,
- `Words like <i>not</i> and <i>always</i> sit inside the verb group, but they are modifiers, not verbs.`
-],
-builds:[
- {lead:'She ',tail:' here.',st:[
-  [`Start with the main verb.`,[['works',2]]],
-  [`Add a modal.`,[['will',0],['work',2]]],
-  [`Add negation.`,[['will',0],['not',1],['work',2]]],
-  [`Add perfect <i>have</i>.`,[['will',0],['not',1],['have',0],['worked',2]]],
-  [`Add continuous <i>been</i>.`,[['will',0],['not',1],['have',0],['been',0],['working',2]]]
- ]},
- {lead:'The letter ',tail:' yesterday.',st:[
-  [`Start with the main verb.`,[['arrived',2]]],
-  [`Make it passive.`,[['was',0],['delivered',2]]],
-  [`Add negation.`,[['was',0],['not',1],['delivered',2]]],
-  [`Add a modal and perfect.`,[['could',0],['not',1],['have',0],['been',0],['delivered',2]]]
- ]}
-],
-spots:[
- [`She [[has been *working*]] all day.`,`Click the verb phrase.`],
- [`They [[will *arrive*]] soon.`,`Click the verb phrase.`],
- [`Tom [[has not *finished*]] his homework.`,`Click the verb phrase.`],
- [`The cake [[was *eaten*]] quickly.`,`Click the verb phrase.`]
-],
-quiz:[
- [`What is the head of <i>has not always been working</i>?`,['has','not','been','working'],3,`The main verb is the head.`],
- [`Which verb phrase has its helpers in the right order?`,['have will been working','will have been working','been will have working','working will have been'],1,`Modal, then <i>have</i>, then <i>been</i>, then the main verb.`],
- [`In <i>Has she worked?</i>, the subject ___.`,['splits the verb phrase','comes after the verb','is missing','is the head'],0,`In questions the subject sits between the first helper and the rest.`],
- [`In <i>She sings beautifully</i>, what is the verb phrase?`,['sings','sings beautifully','She sings','beautifully'],0,`<i>Beautifully</i> is an adverb phrase.`],
- [`Which sentence has a passive verb phrase?`,['The cake was delicious.','The cake was eaten.','The cake was on the table.','They were eating.'],1,`Passive is <i>be</i> + V3: <i>was eaten</i>.`],
- [`In <i>He has never visited Paris</i>, <i>never</i> is ___.`,['a helping verb','the main verb','an adverb inside the verb phrase','the object'],2,`It modifies the verb and sits after the first helper.`],
- [`A verb phrase functions as the ___.`,['subject','predicate','object','modifier of a noun'],1,`It is the core of the predicate.`],
- [`They ___ playing since morning.`,['have been','will be','would have','being'],0,`<i>Since morning</i> asks for present perfect continuous.`]
-]});
-
-DATA.push({
-id:'adj',short:'Adjective',name:'Adjective Phrase',abbr:'AdjP',
-fn:`Describes a noun or pronoun.`,
-def:`An adjective phrase is an adjective plus any words that modify or complete it. The whole group describes a noun or pronoun.`,
-slots:[
- ['Pre-modifier','opt',[['Degree adverb','very, extremely, quite, really, too']]],
- ['Head adjective','head',[['Adjective','tall, hot, afraid, happy, confident']]],
- ['Post-modifiers','opt',[['<i>enough</i>','old enough'],['Prepositional phrase','of spiders'],['Infinitive phrase','to help'],['<i>that</i>-clause','that he would fail']]]
-],
-anat:{pre:'He seemed',parts:[['extremely',0],['confident',1],['about the test',2]],post:'.'},
-sits:[
- [`Before a noun`,`<i>a very tall man</i>`],
- [`After a linking verb`,`<i>She seems very happy.</i>`],
- [`After the noun`,`when it has extras: <i>a man afraid of spiders</i>`],
- [`After an object`,`<i>It made me really angry.</i>`]
-],
-ex:[
- [`The <b class="hl">very tall</b> man waved.`,`before a noun`],
- [`He seemed <b class="hl">extremely confident about the test</b>.`,`after a linking verb, with a post-modifier`],
- [`I\u2019m <b class="hl">happy to help</b>.`,`infinitive post-modifier`],
- [`She is <b class="hl">old enough to drive</b>.`,`<i>enough</i> + infinitive`],
- [`The soup is <b class="hl">too hot</b>.`,`degree word + adjective`],
- [`We were <b class="hl">afraid of the dark</b>.`,`prepositional post-modifier`],
- [`It made me <b class="hl">really angry</b>.`,`after the object`],
- [`I\u2019m <b class="hl">sure that he will win</b>.`,`<i>that</i>-clause post-modifier`]
-],
-tips:[
- `<i>Enough</i> comes after the adjective: <i>old enough</i>, never <i>enough old</i>.`,
- `Degree words (<i>very</i>, <i>too</i>) come before the adjective.`,
- `A phrase with extras after the head cannot go before the noun: <i>a man afraid of spiders</i>, not <i>an afraid of spiders man</i>.`
-],
-builds:[
- {lead:'She is ',tail:' today.',st:[
-  [`Start with the head.`,[['happy',1]]],
-  [`Add a degree word.`,[['very',0],['happy',1]]],
-  [`Add a post-modifier.`,[['very',0],['happy',1],['about the news',2]]]
- ]},
- {lead:'He is ',tail:'.',st:[
-  [`Start with the head.`,[['old',1]]],
-  [`Add <i>enough</i>.`,[['old',1],['enough',2]]],
-  [`Add an infinitive phrase.`,[['old',1],['enough',2],['to drive',2]]]
- ]}
-],
-spots:[
- [`The [[very *tall*]] man waved.`,`Click the adjective phrase.`],
- [`He seemed [[extremely *confident* about the test]].`,`Click the adjective phrase.`],
- [`I\u2019m [[*happy* to help]].`,`Click the adjective phrase.`],
- [`The soup is [[too *hot*]] now.`,`Click the adjective phrase.`]
-],
-quiz:[
- [`What is the head of <i>extremely confident about the test</i>?`,['extremely','confident','about','test'],1,`The adjective is the head.`],
- [`Where does <i>enough</i> go?`,['Before the adjective','After the adjective','After the noun only','At the end of the sentence'],1,`<i>Old enough</i>, <i>fast enough</i>.`],
- [`Which is correct?`,['an enough old boy','an old enough boy','an old boy enough','an boy old enough'],1,`<i>Enough</i> follows the adjective.`],
- [`An adjective phrase modifies a ___.`,['verb','noun or pronoun','whole sentence','preposition'],1,`That is its job.`],
- [`In <i>a man afraid of spiders</i>, the adjective phrase sits ___.`,['before the noun','after the noun','at the start','after the verb'],1,`With extras, it follows the noun.`],
- [`Which word is a degree word?`,['very','tall','of','to'],0,`Degree words come before the head adjective.`],
- [`In <i>I\u2019m happy to help</i>, <i>to help</i> is ___.`,['a relative clause','an infinitive phrase post-modifier','the head','the subject'],1,`It adds detail after the adjective.`],
- [`In <i>She seems very happy</i>, <i>very happy</i> is the ___.`,['subject','object','subject complement','adverb'],2,`It follows a linking verb and describes the subject.`]
-]});
-
-DATA.push({
-id:'adv',short:'Adverb',name:'Adverb Phrase',abbr:'AdvP',
-fn:`Describes a verb, an adjective, or another adverb.`,
-def:`An adverb phrase is an adverb plus any words that strengthen or modify it. The whole group tells how, when, where, or how much.`,
-slots:[
- ['Pre-modifier','opt',[['Degree adverb','very, quite, rather, extremely, too']]],
- ['Head adverb','head',[['Adverb','carefully, well, quickly, early']]],
- ['Post-modifiers','opt',[['<i>enough</i>','fast enough'],['Prepositional phrase','for a beginner'],['Comparison / clause','than I expected']]]
-],
-anat:{pre:'She plays',parts:[['surprisingly',0],['well',1],['for a beginner',2]],post:'.'},
-sits:[
- [`After the verb it describes`,`<i>He drove carefully.</i>`],
- [`At the start of the sentence`,`followed by a comma: <i>Carefully, he drove down the hill.</i>`],
- [`Before the main verb`,`usual for how-often words: <i>She often walks.</i>`],
- [`Right before an adjective or adverb`,`<i>a really good idea</i>`]
-],
-ex:[
- [`She plays <b class="hl">surprisingly well for a beginner</b>.`,`degree word + head + prepositional phrase`],
- [`He drove <b class="hl">very carefully</b> down the hill.`,`after the verb`],
- [`<b class="hl">Very carefully</b>, he drove down the hill.`,`moved to the start`],
- [`She runs <b class="hl">fast enough</b> to win.`,`<i>enough</i> after the head`],
- [`It turned out <b class="hl">better than I expected</b>.`,`comparison post-modifier`],
- [`They arrived <b class="hl">quite early</b>.`,`when`],
- [`He <b class="hl">often</b> forgets his keys.`,`a one-word adverb phrase`],
- [`You speak <b class="hl">too quickly</b>.`,`how`]
-],
-tips:[
- `A one-word adverb is already an adverb phrase: <i>often</i>, <i>well</i>.`,
- `<i>Enough</i> goes after: <i>fast enough</i>.`,
- `An adverb phrase answers how, when, where, how often, or how much.`
-],
-builds:[
- {lead:'She plays ',tail:'.',st:[
-  [`Start with the head.`,[['well',1]]],
-  [`Add a degree adverb.`,[['surprisingly',0],['well',1]]],
-  [`Add a post-modifier.`,[['surprisingly',0],['well',1],['for a beginner',2]]]
- ]},
- {lead:'She finished ',tail:'.',st:[
-  [`Start with the head.`,[['early',1]]],
-  [`Add a degree adverb.`,[['quite',0],['early',1]]],
-  [`Add a post-modifier.`,[['quite',0],['early',1],['for a Monday',2]]]
- ]}
-],
-spots:[
- [`He drove [[very *carefully*]] down the hill.`,`Click the adverb phrase.`],
- [`She plays [[surprisingly *well* for a beginner]].`,`Click the adverb phrase.`],
- [`They arrived [[quite *early*]].`,`Click the adverb phrase.`],
- [`You speak [[too *quickly*]] for me.`,`Click the adverb phrase.`]
-],
-quiz:[
- [`What is the head of <i>surprisingly well for a beginner</i>?`,['surprisingly','well','for','beginner'],1,`<i>Well</i> is the adverb at the core.`],
- [`What can an adverb phrase modify?`,['A verb, an adjective, or another adverb','Only a verb','A noun','A whole noun phrase'],0,`That is its range.`],
- [`Where does <i>enough</i> go in an adverb phrase?`,['Before the adverb','After the adverb','At the start','It cannot be used'],1,`<i>Fast enough</i>.`],
- [`In <i>quite early</i>, which word is the degree word?`,['quite','early','Both','Neither'],0,`<i>Quite</i> strengthens <i>early</i>.`],
- [`In <i>Carefully, he drove</i>, the adverb phrase sits ___.`,['after the verb','at the start with a comma','before a noun','at the end'],1,`Moved to the front, it takes a comma.`],
- [`Which question does an adverb phrase answer?`,['Which one?','How?','Who?','Whose?'],1,`How, when, where, how often, how much.`],
- [`In <i>better than I expected</i>, <i>than I expected</i> is a ___.`,['determiner','comparison post-modifier','head','subject'],1,`It compares and sits after the head.`],
- [`Which is an adverb phrase?`,['very carefully','very careful','the careful man','of care'],0,`An adverb with a degree word.`]
-]});
-
-DATA.push({
-id:'prep',short:'Prepositional',name:'Prepositional Phrase',abbr:'PP',
-fn:`Acts as an adjective or an adverb. It links a noun or pronoun to the rest of the sentence.`,
-def:`A prepositional phrase is a preposition plus its object and any modifiers. The whole group works as an adjective or an adverb.`,
-slots:[
- ['Pre-modifier','opt',[['Short intensifier','right, just, straight, directly']]],
- ['Head preposition','head',[['Single or multi-word','in, on, at, under, with, next to, because of']]],
- ['Object of the preposition','req',[['Noun / pronoun','me, them'],['Noun phrase','the wooden table'],['Gerund phrase','leaving early']]]
-],
-anat:{pre:'Leave your keys',parts:[['right',0],['on',1],['the kitchen counter',2]],post:'.'},
-sits:[
- [`Right after the noun`,`adjective job: <i>the book on the table</i>`],
- [`After the verb`,`adverb job: <i>She walked into the room.</i>`],
- [`At the start of the sentence`,`with a comma: <i>In the morning, we left.</i>`],
- [`After an adjective`,`<i>good at drawing</i>`]
-],
-ex:[
- [`The book <b class="hl">on the table</b> is mine.`,`adjective: which book`],
- [`She walked <b class="hl">into the room</b>.`,`adverb: where`],
- [`<b class="hl">In the morning</b>, we left.`,`adverb: when, at the start`],
- [`Leave your keys <b class="hl">right on the kitchen counter</b>.`,`with an intensifier`],
- [`He is good <b class="hl">at drawing</b>.`,`gerund as the object`],
- [`We stayed home <b class="hl">because of the rain</b>.`,`multi-word preposition`],
- [`Give it <b class="hl">to me</b>.`,`pronoun as the object`],
- [`The girl <b class="hl">with the red scarf</b> waved.`,`adjective: which girl`]
-],
-tips:[
- `The object is a noun, pronoun, or gerund phrase, never a bare base verb: <i>at swimming</i>, not <i>at swim</i>.`,
- `Use it as an adjective after a noun and as an adverb after a verb.`,
- `Both the preposition and its object are required. Without the object, it is not a prepositional phrase.`
-],
-builds:[
- {lead:'Leave your keys ',tail:'.',st:[
-  [`Start with the preposition and an object.`,[['on',1],['it',2]]],
-  [`Use a noun phrase.`,[['on',1],['the counter',2]]],
-  [`Expand the object.`,[['on',1],['the kitchen counter',2]]],
-  [`Add an intensifier.`,[['right',0],['on',1],['the kitchen counter',2]]]
- ]},
- {lead:'We left ',tail:'.',st:[
-  [`Start with the preposition and an object.`,[['after',1],['lunch',2]]],
-  [`Add an intensifier.`,[['just',0],['after',1],['lunch',2]]],
-  [`Use a gerund phrase as the object.`,[['just',0],['after',1],['eating lunch',2]]]
- ]}
-],
-spots:[
- [`The book [[*on* the table]] is mine.`,`Click the prepositional phrase.`],
- [`She walked [[*into* the room]].`,`Click the prepositional phrase.`],
- [`[[*In* the morning]], we left.`,`Click the prepositional phrase.`],
- [`Leave your keys [[right *on* the kitchen counter]].`,`Click the whole prepositional phrase.`]
-],
-quiz:[
- [`Which two parts does a prepositional phrase always need?`,['Pre-modifier and preposition','Preposition and object','Object only','Pre-modifier and object'],1,`Both the head preposition and its object are required.`],
- [`Which is correct?`,['at swim','at swimming','at to swim','at swum'],1,`After a preposition, use a noun or gerund.`],
- [`In <i>the book on the table</i>, the phrase works as an ___.`,['adjective','adverb'],0,`It tells which book.`],
- [`In <i>She walked into the room</i>, the phrase works as an ___.`,['adjective','adverb'],1,`It tells where she walked.`],
- [`Which is a multi-word preposition?`,['because of','very','before it','the rain'],0,`<i>Because of</i> works as one preposition.`],
- [`In <i>right on the counter</i>, <i>right</i> is a ___.`,['head','pre-modifier (intensifier)','object','post-modifier'],1,`It strengthens the preposition.`],
- [`Where can a prepositional phrase sit?`,['After a noun','After a verb','At the start, with a comma','All of these'],3,`It is very flexible.`],
- [`Which is the prepositional phrase in <i>We stayed home because of the rain</i>?`,['stayed home','because of the rain','home because','the rain'],1,`Preposition <i>because of</i> + object <i>the rain</i>.`]
-]});
-
-DATA.push({
-id:'gerund',short:'Gerund',name:'Gerund Phrase',abbr:'GerP',link:'gerund_phrases.html',
-fn:`Acts as a noun: a subject, object, complement, or object of a preposition.`,
-def:`A gerund is the <i>-ing</i> form of a verb that acts as a noun. Even though it functions like a noun (naming an action, activity, or state), it keeps its verb powers and can still show aspect and voice.`,
-fam:`It is one of the three non-finite verb forms (alongside participles and infinitives), so it does not change form for tense or subject agreement on its own.`,
-more:[
- ['Core test',`If you can replace the <i>-ing</i> word (or the entire phrase it leads) with <i>it</i> or <i>something</i>, it is a gerund. <i>Cooking</i> relaxes me. &rarr; <i>It</i> relaxes me.`],
- ['Dual nature',`Because it comes from a verb, it can still take objects (<i>reading books</i>), adverbs (<i>driving carefully</i>), and negation (<i>not knowing</i>).`]
-],
-job:`Subject, object, complement, or object of a preposition.`,
-slots:[
- ['Doer / subject','opt',[['Possessive determiner / noun','his, Maya\u2019s'],['Object pronoun / plain noun','him, Maya']],'the phrase\u2019s subject'],
- ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','slowly, always']]],
- ['Head gerund','head',[['Simple: <span class="pt"><i>verb</i>-ing</span>','reading, walking'],['Simple passive: <span class="pt"><i>being</i> + V3</span>','being told'],['Perfect: <span class="pt"><i>having</i> + V3</span>','having finished'],['Perfect passive: <span class="pt"><i>having been</i> + V3</span>','having been warned']]],
- ['Objects / modifiers','opt',[['Direct / indirect object','mystery novels'],['Adverb','carefully'],['Prepositional phrase','in the ocean']]]
-],
-anat:{pre:'',parts:[['Maya\u2019s',0],['not',1],['practicing',2],['every day',3]],post:' slowed her progress.'},
-sits:[
- [`As a subject`,`<i>Swimming in the ocean is fun.</i>`],
- [`As an object`,`<i>I enjoy reading mystery novels.</i>`],
- [`After a preposition`,`<i>She is good at solving puzzles.</i>`],
- [`As a complement`,`<i>My hobby is painting landscapes.</i>`]
-],
-ex:[
- [`<b class="hl">Swimming in the ocean</b> is fun.`,`subject`],
- [`I enjoy <b class="hl">reading mystery novels</b>.`,`object of a verb`],
- [`<b class="hl">Maya\u2019s singing</b> made us smile.`,`possessive doer`],
- [`She is good at <b class="hl">solving puzzles quickly</b>.`,`object of a preposition`],
- [`<b class="hl">Not finishing the work</b> will cost you.`,`negation inside`],
- [`He admitted <b class="hl">having forgotten the keys</b>.`,`perfect gerund`],
- [`My hobby is <b class="hl">painting landscapes</b>.`,`subject complement`],
- [`<b class="hl">Being told the truth</b> felt good.`,`passive gerund`]
-],
-tips:[
- `Gerund or participle? If you can swap the <i>-ing</i> phrase for <i>it</i>, it is a gerund: <i>Swimming is fun</i> becomes <i>It is fun</i>.`,
- `After a preposition, use <i>-ing</i>: <i>at swimming</i>, never <i>at swim</i>.`,
- `A possessive before a gerund is formal (<i>his leaving</i>); an object form is casual (<i>him leaving</i>).`
-],
-builds:[
- {lead:'',tail:' is fun.',st:[
-  [`Start with the head.`,[['swimming',2]]],
-  [`Add a prepositional phrase.`,[['swimming',2],['in the ocean',3]]],
-  [`Add a doer.`,[['Tom\u2019s',0],['swimming',2],['in the ocean',3]]]
- ]},
- {lead:'Tom regrets ',tail:'.',st:[
-  [`Start with the head.`,[['leaving',2]]],
-  [`Add negation.`,[['not',1],['leaving',2]]],
-  [`Add an adverb.`,[['not',1],['leaving',2],['earlier',3]]],
-  [`Switch to a perfect gerund.`,[['not',1],['having left',2],['earlier',3]]]
- ]}
-],
-spots:[
- [`[[*Swimming* in the ocean]] is fun.`,`Click the gerund phrase.`],
- [`I enjoy [[*reading* mystery novels]].`,`Click the gerund phrase.`],
- [`She is good at [[*solving* puzzles quickly]].`,`Click the gerund phrase.`],
- [`[[Maya\u2019s *singing*]] made us smile.`,`Click the gerund phrase.`]
-],
-quiz:[
- [`A gerund phrase functions as a ___.`,['noun','adjective','adverb','verb'],0,`Always a noun.`],
- [`In <i>Swimming in the ocean is fun</i>, what is the gerund phrase?`,['Swimming in the ocean','in the ocean','is fun','Swimming'],0,`The head plus its modifier.`],
- [`Which sentence has a gerund phrase?`,['Walking home, I saw Tom.','I love walking home.','The man walking home waved.','She stood there, walking.'],1,`You can replace it with <i>it</i>: <i>I love it.</i>`],
- [`Which is correct?`,['good at cook','good at cooking','good at to cook','good at cooks'],1,`A gerund follows a preposition.`],
- [`What is the head of <i>Maya\u2019s not practicing every day</i>?`,['Maya\u2019s','not','practicing','every day'],2,`The <i>-ing</i> word is the head.`],
- [`In <i>Maya\u2019s singing</i>, <i>Maya\u2019s</i> is the ___.`,['possessive doer','head','object','adverb'],0,`It tells who sings.`],
- [`Which is a perfect gerund?`,['having forgotten','forgetting','to forget','forgotten'],0,`<i>Having</i> + V3.`],
- [`In <i>My hobby is painting landscapes</i>, the gerund phrase is a ___.`,['subject complement','subject','object','adverb'],0,`It follows the linking verb <i>is</i>.`]
-]});
-
-DATA.push({
-id:'part',short:'Participial',name:'Participial Phrase',abbr:'PartP',
-fn:`Acts as an adjective, describing a nearby noun or pronoun.`,
-def:`A participial phrase is a participle (verb-ing or V3) plus its objects and modifiers. Because it comes from a verb, it can still carry objects and adverbs. The whole phrase describes a noun or pronoun.`,
-slots:[
- ['Negation / adverb','opt',[['not / never','not, never'],['Adverb','softly, fully']]],
- ['Head participle','head',[['Present: <i>verb</i>-ing','walking, holding'],['Past: V3','exhausted, written'],['Perfect: <i>having</i> + V3','having finished'],['Perfect passive: <i>having been</i> + V3','having been warned']]],
- ['Objects / modifiers','opt',[['Direct / indirect object','a heavy suitcase'],['Adverb','slowly, loudly'],['Prepositional phrase','through the park'],['Subject complement','confident']]]
-],
-anat:{pre:'',parts:[['Having finished',1],['her presentation',2]],post:', Priya answered questions.'},
-sits:[
- [`At the start of the sentence`,`with a comma: <i>Walking down the street, I saw a dog.</i>`],
- [`Right after the noun`,`<i>The man holding a heavy suitcase waved.</i>`],
- [`At the end`,`after a comma: <i>Priya answered questions, smiling warmly.</i>`],
- [`A single participle before a noun`,`<i>a broken window</i>`]
-],
-ex:[
- [`<b class="hl">Having finished her presentation</b>, Priya answered questions.`,`perfect`],
- [`<b class="hl">Walking down the street</b>, I saw a dog.`,`present`],
- [`<b class="hl">Exhausted from the trip</b>, they slept.`,`past (V3)`],
- [`The man <b class="hl">holding a heavy suitcase</b> waved.`,`after the noun`],
- [`<b class="hl">Having been warned about the traffic</b>, we left early.`,`perfect passive`],
- [`The letter <b class="hl">written in pencil</b> was hard to read.`,`past participle after a noun`],
- [`<b class="hl">Not knowing the way</b>, she asked for help.`,`negation inside`],
- [`Priya answered questions, <b class="hl">smiling warmly</b>.`,`at the end`]
-],
-tips:[
- `The doer of the participle must be the subject right after the comma: <i>Walking down the street, I saw a dog</i> means I was walking.`,
- `Dangling participle: <i>Walking down the street, a dog barked at me</i> seems to say the dog was walking.`,
- `A past participle is passive in meaning: <i>exhausted</i> means <i>made tired</i>.`
-],
-builds:[
- {lead:'',tail:', I saw a dog.',st:[
-  [`Start with the head.`,[['walking',1]]],
-  [`Add a prepositional phrase.`,[['walking',1],['down the street',2]]],
-  [`Add an adverb.`,[['slowly',0],['walking',1],['down the street',2]]]
- ]},
- {lead:'',tail:', we left early.',st:[
-  [`Start with a past participle.`,[['warned',1]]],
-  [`Add a prepositional phrase.`,[['warned',1],['about the traffic',2]]],
-  [`Switch to a perfect passive.`,[['having been warned',1],['about the traffic',2]]]
- ]}
-],
-spots:[
- [`[[*Walking* down the street]], I saw a dog.`,`Click the participial phrase.`],
- [`The man [[*holding* a heavy suitcase]] waved.`,`Click the participial phrase.`],
- [`[[*Exhausted* from the trip]], they slept.`,`Click the participial phrase.`],
- [`[[*Having* *been* *warned* about the traffic]], we left early.`,`Click the participial phrase.`]
-],
-quiz:[
- [`A participial phrase works as a(n) ___.`,['adjective','noun','adverb','verb'],0,`It describes a noun or pronoun.`],
- [`Which phrase uses a past participle?`,['Walking home','Exhausted from the trip','To win the race','Having left'],1,`<i>Exhausted</i> is V3.`],
- [`In <i>The boy swimming in the lake is Tom</i>, <i>swimming in the lake</i> is a ___.`,['gerund phrase','participial phrase','infinitive phrase','appositive'],1,`It describes <i>boy</i>.`],
- [`A participial phrase at the start of a sentence needs ___.`,['a comma after it','no punctuation','a semicolon','a dash'],0,`Set it off with a comma.`],
- [`What is wrong with <i>Walking down the street, a dog barked at me</i>?`,['Nothing','The phrase seems to describe the dog','A comma is missing','Wrong tense'],1,`It is a dangling participle.`],
- [`Which is a perfect passive participle?`,['having been warned','warning','warned','being warned'],0,`<i>Having been</i> + V3.`],
- [`In <i>Not knowing the way, she asked for help</i>, <i>Not</i> is in the ___ slot.`,['negation / adverb','head','objects / modifiers','determiner'],0,`It sits before the head participle.`],
- [`Which sentence has a participial phrase after a noun?`,['The letter written in pencil was hard to read.','Writing is fun.','I want to write.','She writes daily.'],0,`<i>Written in pencil</i> describes <i>letter</i>.`]
-]});
-
-DATA.push({
-id:'inf',short:'Infinitive',name:'Infinitive Phrase',abbr:'InfP',
-fn:`Acts as a noun, an adjective, or an adverb.`,
-def:`An infinitive phrase is <i>to</i> plus a base verb and its objects or modifiers. The whole phrase can fill a noun, adjective, or adverb slot.`,
-slots:[
- ['Subject marker','opt',[['<i>for</i> + noun / pronoun','for her, for the team']]],
- ['Negation / adverb','opt',[['not / never','not, never']]],
- ['Head infinitive','head',[['<i>to</i> + base verb','to learn, to go'],['<i>to</i> + (adverb) + V','to easily forget'],['Perfect / passive','to have + V3, to be + V3']]],
- ['Objects / modifiers','opt',[['Direct / indirect object','the new rules'],['Adverb','quickly'],['Prepositional phrase','on time']]]
-],
-anat:{pre:'It is important',parts:[['for her',0],['not',1],['to forget',2],['the rules',3]],post:'.'},
-sits:[
- [`Where a noun can go`,`subject, object, or complement: <i>To learn English takes time. I want to learn English. My goal is to win.</i>`],
- [`After a noun`,`adjective job: <i>She has a chance to win.</i>`],
- [`After a verb`,`adverb job, usually purpose: <i>She came to help me.</i>`],
- [`After <i>it is</i> + adjective`,`<i>It is important to rest.</i>`]
-],
-ex:[
- [`I want <b class="hl">to learn English</b>.`,`noun: object`],
- [`<b class="hl">To learn English</b> takes time.`,`noun: subject`],
- [`My goal is <b class="hl">to win the race</b>.`,`noun: complement`],
- [`She has a chance <b class="hl">to win</b>.`,`adjective: which chance`],
- [`She came <b class="hl">to help me</b>.`,`adverb: why she came`],
- [`It is important <b class="hl">for her not to forget the rules</b>.`,`with a doer and negation`],
- [`He seems <b class="hl">to have forgotten</b> the way.`,`perfect infinitive`],
- [`She hopes <b class="hl">to be chosen</b> for the team.`,`passive infinitive`]
-],
-tips:[
- `An infinitive is <i>to</i> + base verb. <i>To school</i> is a prepositional phrase, not an infinitive.`,
- `<i>For her</i> in <i>for her to go</i> names the doer of the action.`,
- `<i>To easily forget</i> (a split infinitive) is accepted in modern English.`
-],
-builds:[
- {lead:'It is important ',tail:'.',st:[
-  [`Start with the head.`,[['to learn',2]]],
-  [`Add an object.`,[['to learn',2],['the rules',3]]],
-  [`Add a doer.`,[['for her',0],['to learn',2],['the rules',3]]],
-  [`Add negation.`,[['for her',0],['not',1],['to forget',2],['the rules',3]]]
- ]},
- {lead:'She came ',tail:'.',st:[
-  [`Start with the head.`,[['to help',2]]],
-  [`Add an object.`,[['to help',2],['me',3]]],
-  [`Add an adverb.`,[['to help',2],['me',3],['quickly',3]]]
- ]}
-],
-spots:[
- [`I want [[*to learn* English]].`,`Click the infinitive phrase.`],
- [`[[*To learn* English]] takes time.`,`Click the infinitive phrase.`],
- [`She has a chance [[*to win*]].`,`Click the infinitive phrase.`],
- [`It is important [[for her not *to forget* the rules]].`,`Click the infinitive phrase.`]
-],
-quiz:[
- [`An infinitive phrase can work as ___.`,['only a noun','a noun, an adjective, or an adverb','only a verb','only an adverb'],1,`It is flexible.`],
- [`Which is an infinitive?`,['to swim','to school','to the park','to them'],0,`<i>To</i> + base verb.`],
- [`In <i>She came to help me</i>, the infinitive phrase works as an ___.`,['adverb (purpose)','adjective','subject','object'],0,`It tells why she came.`],
- [`In <i>She has a chance to win</i>, the infinitive phrase works as an ___.`,['adverb','adjective','subject','object'],1,`It tells which chance.`],
- [`In <i>for her to go</i>, <i>for her</i> names ___.`,['the doer','the object','the place','the time'],0,`It is the subject marker.`],
- [`Which is a perfect infinitive?`,['to have gone','to going','to be gone','to go'],0,`<i>To have</i> + V3.`],
- [`Which is a passive infinitive?`,['to be chosen','to choose','to have chosen','choosing'],0,`<i>To be</i> + V3.`],
- [`What is the head of <i>for her not to forget the rules</i>?`,['for her','not','to forget','the rules'],2,`<i>To forget</i> is the infinitive.`]
-]});
-
-DATA.push({
-id:'app',short:'Appositive',name:'Appositive Phrase',abbr:'AppP',
-fn:`Renames or explains a noun sitting right beside it.`,
-def:`An appositive phrase is a noun phrase placed beside another noun to rename or explain it. It adds identifying or extra information about that noun.`,
-slots:[
- ['Anchor noun','req',[['The noun being renamed','My brother']]],
- ['Appositive (noun phrase)','head',[['A noun or full noun phrase','a talented artist']]]
-],
-anat:{pre:'',parts:[['My brother,',0],['a talented artist,',1]],post:' painted this.'},
-sits:[
- [`Right after the noun it renames`,`the most common spot: <i>My brother, a talented artist, painted this.</i>`],
- [`Before the noun`,`flipped, at the start: <i>A talented artist, my brother painted this.</i>`],
- [`With no commas`,`when it tells which one: <i>My brother Tom painted this.</i>`],
- [`At the end of a sentence`,`<i>We visited Paris, the capital of France.</i>`]
-],
-ex:[
- [`My brother, <b class="hl">a talented artist</b>, painted this.`,`extra information, so commas`],
- [`<b class="hl">A talented artist</b>, my brother painted this.`,`flipped to the front`],
- [`My brother <b class="hl">Tom</b> painted this.`,`tells which brother, so no commas`],
- [`We visited Paris, <b class="hl">the capital of France</b>.`,`at the end`],
- [`Maya, <b class="hl">my best friend since school</b>, moved to Texas.`,`longer appositive`],
- [`The poet <b class="hl">Rumi</b> wrote about love.`,`no commas: which poet`],
- [`Mr. Lee, <b class="hl">our new principal</b>, will speak.`,`commas around it`],
- [`I love my dog, <b class="hl">a golden retriever named Buddy</b>.`,`full noun phrase`]
-],
-tips:[
- `Comma test: if the sentence still makes clear who or what you mean without it, use commas. If it tells which one, use none.`,
- `An appositive is a noun phrase, not a clause. It has no subject-verb pair.`,
- `The anchor noun is not part of the appositive. It is the noun being renamed.`
-],
-builds:[
- {lead:'',tail:' painted this.',st:[
-  [`Start with the anchor noun.`,[['My brother',0]]],
-  [`Add an appositive.`,[['My brother,',0],['an artist,',1]]],
-  [`Add describing words.`,[['My brother,',0],['a talented artist,',1]]],
-  [`Add a post-modifier.`,[['My brother,',0],['a talented young artist from Texas,',1]]]
- ]},
- {lead:'We visited ',tail:'.',st:[
-  [`Start with the anchor noun.`,[['Paris',0]]],
-  [`Add an appositive.`,[['Paris,',0],['the capital',1]]],
-  [`Add a post-modifier.`,[['Paris,',0],['the capital of France',1]]],
-  [`Add describing words.`,[['Paris,',0],['the beautiful capital of France',1]]]
- ]}
-],
-spots:[
- [`My brother, [[a talented *artist*]], painted this.`,`Click the appositive phrase.`],
- [`[[A talented *artist*]], my brother painted this.`,`Click the appositive phrase.`],
- [`We visited Paris, [[the *capital* of France]].`,`Click the appositive phrase.`],
- [`My brother [[*Tom*]] painted this.`,`Click the appositive phrase.`]
-],
-quiz:[
- [`An appositive phrase is ___.`,['a noun phrase that renames a nearby noun','a clause with a subject and verb','a verb phrase','an adverb phrase'],0,`It renames or explains.`],
- [`Which sentence uses commas correctly?`,['My brother, a talented artist, painted this.','My brother a talented artist painted this.','My brother, a talented artist painted this.','My brother a talented artist, painted this.'],0,`Commas go on both sides of an extra-information appositive.`],
- [`Why are there no commas in <i>My brother Tom painted this</i>?`,['It tells which brother','It is a clause','It is at the end','It is a verb'],0,`It is essential information.`],
- [`In <i>A talented artist, my brother painted this</i>, the appositive is ___.`,['A talented artist','my brother','painted this','my brother painted'],0,`The appositive comes first.`],
- [`Does an appositive have a subject-verb pair?`,['No, it is a noun phrase','Yes, always','Only at the end','Only with commas'],0,`It is not a clause.`],
- [`Which sentence has an appositive?`,['Maya, my best friend, moved.','Maya moved quickly.','Maya was moving.','Maya moved to Texas.'],0,`<i>My best friend</i> renames <i>Maya</i>.`],
- [`What is the head of <i>a talented young artist from Texas</i>?`,['talented','young','artist','Texas'],2,`<i>Artist</i> is the head noun.`],
- [`Where does an appositive usually sit?`,['Right beside the noun it renames','At the start of every sentence','Before the verb always','After the object always'],0,`Next to the noun it renames.`]
-]});
-
-DATA.push({
-id:'abs',short:'Absolute',name:'Absolute Phrase',abbr:'AbsP',
-fn:`Brings its own subject and modifies the whole sentence, not just one word.`,
-def:`An absolute phrase is a noun plus a participle or other modifier, with its own subject. It stands apart and describes the whole rest of the sentence.`,
-slots:[
- ['Optional linker','opt',[['<i>with</i> / <i>without</i>','with, without']]],
- ['Own subject','req',[['Noun / pronoun','her homework, the weather']]],
- ['Predicate element','head',[['Participle (-ing / V3)','finished, setting'],['Adjective','warm'],['Prepositional phrase','in hand']]],
- ['Modifiers','opt',[['Adverb','completely'],['Prepositional phrase','in the west']]]
-],
-anat:{pre:'',parts:[['With',0],['the sun',1],['setting',2],['in the west',3]],post:', we packed up.'},
-sits:[
- [`At the start of the sentence`,`with a comma: <i>Her homework finished, she went outside.</i>`],
- [`At the end`,`after a comma: <i>She waited, her hands in her pockets.</i>`],
- [`In the middle`,`set off by commas: <i>The team, its coach nodding, left.</i>`],
- [`With a linker`,`<i>With the sun setting in the west, we packed up.</i>`]
-],
-ex:[
- [`<b class="hl">Her homework finished</b>, she went outside.`,`participle`],
- [`<b class="hl">With the sun setting in the west</b>, we packed up.`,`with a linker`],
- [`<b class="hl">The weather warm</b>, we ate on the porch.`,`adjective`],
- [`She waited, <b class="hl">her hands in her pockets</b>.`,`prepositional phrase, at the end`],
- [`<b class="hl">Weather permitting</b>, we will leave at noon.`,`a set expression`],
- [`He stood at the door, <b class="hl">arms crossed</b>.`,`participle`],
- [`<b class="hl">The game over</b>, the fans went home.`,`adverb as the predicate element`],
- [`<b class="hl">With his bag packed</b>, Sam left for the airport.`,`with a linker`]
-],
-tips:[
- `Test: it has its own subject (<i>her homework</i>) but no finite verb (<i>finished</i> is only a participle), so it is a phrase, not a clause.`,
- `Its subject is different from the main subject, so it is not a dangling participle: <i>her homework</i> vs <i>she</i>.`,
- `Do not confuse it with a participial phrase: <i>Finishing her homework, she went outside</i> has the same doer as the main clause.`
-],
-builds:[
- {lead:'',tail:', she went outside.',st:[
-  [`Start with the own subject and predicate element.`,[['her homework',1],['finished',2]]],
-  [`Add a modifier.`,[['her homework',1],['completely',3],['finished',2]]],
-  [`Add a linker.`,[['with',0],['her homework',1],['completely',3],['finished',2]]]
- ]},
- {lead:'',tail:', we packed up.',st:[
-  [`Start with the own subject and predicate element.`,[['the sun',1],['setting',2]]],
-  [`Add a modifier.`,[['the sun',1],['setting',2],['in the west',3]]],
-  [`Add a linker.`,[['with',0],['the sun',1],['setting',2],['in the west',3]]]
- ]}
-],
-spots:[
- [`[[Her homework *finished*]], she went outside.`,`Click the absolute phrase.`],
- [`[[With the sun *setting* in the west]], we packed up.`,`Click the absolute phrase.`],
- [`She waited, [[her hands *in* her pockets]].`,`Click the absolute phrase.`],
- [`[[The weather *warm*]], we ate on the porch.`,`Click the absolute phrase.`]
-],
-quiz:[
- [`What makes an absolute phrase special?`,['It has its own subject and modifies the whole sentence','It has a subject and a finite verb','It renames a noun','It is always at the end'],0,`That is the key idea.`],
- [`Which sentence has an absolute phrase?`,['The weather warm, we ate outside.','Walking home, I saw Tom.','I want to eat outside.','We ate, and then we left.'],0,`<i>The weather warm</i> has its own subject.`],
- [`Why is an absolute phrase not a clause?`,['It has no finite verb','It has no subject','It has no head','It is too long'],0,`<i>Finished</i> is a participle, not a finite verb.`],
- [`In <i>The weather warm</i>, the predicate element is ___.`,['The','weather','warm','None'],2,`The adjective <i>warm</i> is the head.`],
- [`Which can start an absolute phrase?`,['with','because','although','since'],0,`<i>With</i> and <i>without</i> are the linkers.`],
- [`In <i>She waited, her hands in her pockets</i>, where is the absolute phrase?`,['At the end, after a comma','At the start','In the middle','There is none'],0,`It follows the main clause.`],
- [`In <i>Walking home, I saw Tom</i>, is <i>Walking home</i> an absolute phrase?`,['No, its doer is the subject <i>I</i>','Yes','Yes, because of the comma','Only if it comes last'],0,`It is a participial phrase.`],
- [`What does an absolute phrase modify?`,['The entire sentence','Only the subject','Only the verb','Only an adjective'],0,`It sets the scene for the whole sentence.`]
-]});
-
-
 (function(){
 var typesEl=document.getElementById('dd-types'), panel=document.getElementById('dd-panel');
-var SUBS=[['explain','Explanation'],['lab','Sentence lab'],['quiz','Quiz']];
-var cur={t:0,s:'explain',p:1,u:null}, QS={}, BS={}, SP={};
-function slotCls(d,i){var k=d.slots[i][1];return k==='head'?'sh':k==='req'?'sr':'s'+(i%4);}
+var cur={u:'hub'};
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function strip(h){return h.replace(/<[^>]+>/g,'');}
 
-function treeHtml(d){
-  var h='<div class="tree"><div class="troot">'+d.name+' ('+d.abbr+')</div><div class="tstem"></div><div class="tcols" style="--n:'+d.slots.length+'">';
-  d.slots.forEach(function(s,i){
-    var k=s[1], lab=k==='head'?'required · head':k==='req'?'required':'optional';
-    h+='<div class="tcol k-'+k+'"><div class="thead '+slotCls(d,i)+'">'+s[0]+'<small>'+(s[3]?s[3]+' · ':'')+lab+'</small></div><ul>';
-    s[2].forEach(function(it){h+='<li>'+(it[2]?'<b class="wt"><span>'+it[0]+'</span><em class="tg">'+it[2]+'</em></b>':'<b>'+it[0]+'</b>')+'<i>'+it[1]+'</i></li>';});
-    h+='</ul></div>';
-  });
-  return h+'</div><div class="dd-legend"><span><i class="sw h"></i>head (the core word)</span><span><i class="sw r"></i>required, not the head</span><span><i class="sw o"></i>optional</span></div></div>';
-}
-function anatHtml(d){
-  var a=d.anat, h='<p class="anat">'+(a.pre?esc(a.pre)+' ':'');
-  a.parts.forEach(function(p){
-    h+='<span class="ap"><span class="aw '+slotCls(d,p[1])+'">'+esc(p[0])+'</span><span class="al">'+strip(d.slots[p[1]][0])+'</span></span> ';
-  });
-  return h+esc(a.post)+'</p>';
-}
-function partBar(d){
-  return '<div class="pbar"><button data-act="part" data-p="1" aria-pressed="'+(cur.p!==2)+'">Part 1 &middot; Form, diagram &amp; jobs</button><button data-act="part" data-p="2" aria-pressed="'+(cur.p===2)+'">Part 2 &middot; Timing &amp; voice</button></div>';
-}
-function explain(d){
-  if(d.link){return '<div class="bigc" style="text-align:center;padding:34px 22px"><span class="script" style="font-size:1.6rem;color:var(--c1)">a big topic</span><h3 style="margin:6px 0 8px">The gerund has its own page</h3><p style="max-width:560px;margin:0 auto 16px">The form, the diagram, aspect and voice, the seven jobs, two worked stories, a sentence lab and a quiz all live on one page.</p><a class="dd-btn" href="'+d.link+'" style="text-decoration:none;display:inline-block">Open Gerund Phrases &rarr;</a></div>';}
-  if(d.rich&&cur.p===4){
-    return d.rich.timing+'<div class="gor"><button class="alt" data-act="part" data-p="1">&larr; Explanation 1</button><button data-act="part" data-p="2">Next: Explanation 2 &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
-  }
-  if(d.rich&&cur.p===3){
-    return d.rich.examples+'<div class="gor"><button class="alt" data-act="part" data-p="2">&larr; Explanation 2</button><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
-  }
-  if(d.rich&&cur.p===2){
-    return d.rich.jobs+d.rich.traps+'<div class="gor"><button class="alt" data-act="part" data-p="4">&larr; Aspect &amp; Voice</button><button data-act="part" data-p="3">Next: Examples &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
-  }
-  var h=d.rich?'<div class="dgbox"><span class="dgtab">The diagram</span><div class="dgframe">'+treeHtml(d)+'</div></div>':'<h3>The diagram</h3>'+treeHtml(d);
-  if(!d.rich)h+='<h3>Anatomy of one example</h3>'+anatHtml(d);
-  if(d.rich){return h+d.rich.form+'<div class="gor"><button data-act="part" data-p="4">Next: Aspect &amp; Voice &rarr;</button><button class="alt" data-act="sub" data-s="lab">Try the sentence lab &rarr;</button></div>';}
-  h+='<h3>Where it sits</h3><div>';
-  d.sits.forEach(function(s){h+='<div class="srow"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';});
-  h+='</div><h3>Examples</h3><ol class="exl">';
-  d.ex.forEach(function(e){h+='<li><span class="s">'+e[0]+'</span><span class="nt">'+e[1]+'</span></li>';});
-  h+='</ol><h3>Watch out</h3><ul class="dd-tips">';
-  d.tips.forEach(function(t){h+='<li>'+t+'</li>';});
-  h+='</ul><div class="gor"><button data-act="sub" data-s="lab">Try the sentence lab &rarr;</button><button class="alt" data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
-  return h;
-}
-
-/* builder */
-function bstate(d){return BS[d.id]||(BS[d.id]={b:0,st:0});}
-function builder(d){
-  var s=bstate(d), b=d.builds[s.b], st=b.st[s.st], parts=st[1];
-  var h='<h3>Build it up</h3><p class="dd-fn" style="margin-top:-4px">Add one slot at a time and watch the phrase grow. The colors match the diagram.</p>';
-  if(d.builds.length>1){h+='<div class="bsel">';d.builds.forEach(function(_,i){h+='<button data-act="bsel" data-b="'+i+'" aria-pressed="'+(i===s.b)+'">Example '+(i+1)+'</button>';});h+='</div>';}
-  var phrase='', seen={};
-  parts.forEach(function(p,i){
-    var t=p[0]; if(!b.lead && i===0) t=cap(t);
-    phrase+='<span class="ap"><span class="aw '+slotCls(d,p[1])+'">'+esc(t)+'</span><span class="al">'+strip(d.slots[p[1]][0])+'</span></span> ';
-  });
-  h+='<div class="bbox"><div class="bcap">Step '+(s.st+1)+' of '+b.st.length+': '+st[0]+'</div><div class="bsent">'+esc(b.lead?cap(b.lead):'')+'<span class="bp">'+phrase.trim()+'</span>'+esc(b.tail)+'</div>';
-  h+='<div class="bnav"><button class="dd-btn alt" data-act="bprev"'+(s.st===0?' disabled style="opacity:.45"':'')+'>&larr; Back</button><span class="dots">';
-  b.st.forEach(function(_,i){h+='<span'+(i<=s.st?' class="on"':'')+'></span>';});
-  h+='</span><button class="dd-btn" data-act="bnext"'+(s.st===b.st.length-1?' disabled style="opacity:.45"':'')+'>Add a slot &rarr;</button></div></div>';
-  return h;
-}
-
-/* spot */
-var PUNCT=/^[\(\"\u201c\u2018]+|[.,;:!?\)\"\u201d\u2019]+$/g;
-function parseSpot(str){
-  var segs=str.split(/(\[\[|\]\])/), inside=false, items=[], heads=[];
-  segs.forEach(function(sg){
-    if(sg==='[['){inside=true;return;} if(sg===']]'){inside=false;return;}
-    sg.split(/\s+/).filter(Boolean).forEach(function(w){
-      var hd=w.indexOf('*')>-1; w=w.replace(/\*/g,'');
-      var pre=(w.match(/^[\(\"\u201c\u2018]+/)||[''])[0], post=(w.match(/[.,;:!?\)\"\u201d]+$/)||[''])[0];
-      var core=w.slice(pre.length,w.length-post.length);
-      if(!core){items.push({txt:w,tok:false,punct:true});return;}
-      items.push({pre:pre,core:core,post:post,tok:true,tgt:inside,head:hd&&inside});
-    });
-  });
-  return items;
-}
-function spotHtml(d,k){
-  var sp=d.spots[k], items=parseSpot(sp[0]), n=0, h='<div class="spot" id="sp-'+d.id+'-'+k+'"><p class="ask"><span class="sn">'+(k+1)+'</span>'+sp[1]+'</p><div class="stext">';
-  items.forEach(function(it,i){
-    var sep=(i>0&&!(it.punct))?' ':'';
-    if(!it.tok){h+=esc(it.txt);return;}
-    h+=sep+esc(it.pre)+'<span class="tk" data-act="tok" data-i="'+i+'">'+esc(it.core)+'</span>'+esc(it.post);
-  });
-  h+='</div><div class="row"><button class="dd-btn" data-act="chk" data-k="'+k+'">Check</button><button class="dd-btn alt" data-act="rev" data-k="'+k+'">Show answer</button><button class="dd-btn alt" data-act="rst" data-k="'+k+'">Reset</button><span class="msg"></span></div></div>';
-  return h;
-}
-function lab(d){
-  var h=builder(d)+'<h3>Spot the phrase</h3><p class="dd-fn" style="margin-top:-4px">Click every word of the phrase, then press Check.</p>';
-  d.spots.forEach(function(_,k){h+=spotHtml(d,k);});
-  return h+'<div class="gor"><button data-act="sub" data-s="quiz">Take the quiz &rarr;</button></div>';
-}
-
-/* quiz */
-function quiz(d){
-  var A=QS[d.id]||(QS[d.id]=[]), done=0, right=0;
-  d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
-  var h='<div class="qscore"><b>'+right+' / '+d.quiz.length+'</b><span>'+(done<d.quiz.length?done+' answered. Pick an answer for each question.':(right===d.quiz.length?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="dd-btn alt" data-act="retake" style="margin-left:auto">Retake</button>':'')+'</div>';
-  d.quiz.forEach(function(q,i){
-    var a=A[i];
-    h+='<div class="q"><p class="qq"><span class="qn">'+(i+1)+'</span>'+q[0]+'</p><div class="opts">';
-    q[1].forEach(function(o,j){
-      var c=''; if(a!==undefined){c=j===q[2]?'ok':(j===a?'no':'');}
-      h+='<button class="'+c+'" data-act="ans" data-q="'+i+'" data-o="'+j+'"'+(a!==undefined?' disabled':'')+'>'+o+'</button>';
-    });
-    h+='</div>'+(a!==undefined?'<p class="ex2">'+(a===q[2]?'Correct. ':'Not quite. ')+q[3]+'</p>':'')+'</div>';
-  });
-  return h;
-}
-
-function render(keepScroll){
-  var y=window.scrollY; if(cur.u){renderUtil();if(keepScroll)window.scrollTo(0,y);return;}
-  var d=DATA[cur.t];
-  drawTypes();var _unused=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
-  var A=QS[d.id]||[], done=0,right=0; d.quiz.forEach(function(q,i){if(A[i]!==undefined){done++;if(A[i]===q[2])right++;}});
-  var h='<div class="dd-trow"><h2 class="dd-title">'+d.name+' <span class="ab">'+d.abbr+'</span></h2><div class="dd-sub" role="tablist">';
-  if(d.rich){h+='<button role="tab" data-act="part" data-p="1" aria-selected="'+(cur.s==='explain'&&cur.p===1)+'">Explanation 1</button><button role="tab" data-act="part" data-p="4" aria-selected="'+(cur.s==='explain'&&cur.p===4)+'">Aspect &amp; Voice</button><button role="tab" data-act="part" data-p="2" aria-selected="'+(cur.s==='explain'&&cur.p===2)+'">Explanation 2</button><button role="tab" data-act="part" data-p="3" aria-selected="'+(cur.s==='explain'&&cur.p===3)+'">Examples</button>';}
-  SUBS.forEach(function(s){if(d.rich&&s[0]==='explain')return;h+='<button role="tab" data-act="sub" data-s="'+s[0]+'" aria-selected="'+(cur.s===s[0])+'">'+s[1]+(s[0]==='quiz'&&done?'<span class="bd">'+right+'/'+d.quiz.length+'</span>':'')+'</button>';});
-  h+='</div></div>'+(cur.s==='explain'&&d.intro&&!(d.rich&&cur.p>=2)?'<div class="dd-intro2">'+d.intro+'</div>':cur.s==='explain'&&d.def&&!(d.rich&&cur.p>=2)?'<div class="dd-intro"><span class="k">In short</span><span class="v">'+d.def+'</span>'+(d.fam?'<span class="k">Family</span><span class="v">'+d.fam+'</span>':'')+(d.more?d.more.map(function(a){return '<span class="k">'+a[0]+'</span><span class="v">'+a[1]+'</span>';}).join(''):'')+'<span class="k">Its job</span><span class="v j">'+(d.job||d.fn)+'</span></div>':'<p class="dd-fn">'+d.fn+'</p>')+(cur.s==='explain'?explain(d):cur.s==='lab'?lab(d):quiz(d));
-  var p=DATA[cur.t-1], n=DATA[cur.t+1];
-  var lastNext=(!n)?'<a href="#lookalikes" data-act="util" data-u="lookalikes" style="text-align:right"><span class="script">next</span><br>Look-Alikes &rarr;</a>':'';
-  h+='<div class="pager" style="margin-top:30px">'+(p?'<a href="#'+p.id+'" data-act="type" data-i="'+(cur.t-1)+'"><span class="script">previous</span><br>&larr; '+p.name+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'" data-act="type" data-i="'+(cur.t+1)+'" style="text-align:right"><span class="script">next</span><br>'+n.name+' &rarr;</a>':lastNext)+'</div>';
-  panel.innerHTML=h;
-  if(keepScroll)window.scrollTo(0,y);
-  try{history.replaceState(null,'','#'+d.id+(cur.s==='explain'?(d.rich&&cur.p===2?'/part2':d.rich&&cur.p===3?'/examples':d.rich&&cur.p===4?'/aspect-voice':''):'/'+cur.s));}catch(e){}
-}
-
-/* ===== utility tabs: Look-Alikes + Mixed Practice ===== */
-var UTIL=[{id:'lookalikes',short:'Look-Alikes',name:'Look-Alikes'},{id:'mixed',short:'Mixed Practice',name:'Mixed Practice'}];
+var UTIL=[{id:'hub',short:'Overview',name:'The Ten Phrase Types'},{id:'lookalikes',short:'Look-Alikes',name:'Look-Alikes'},{id:'mixed',short:'Mixed Practice',name:'Mixed Practice'}];
 var UA={}, UM={sub:'spot'};
 function mk(t){return t.replace(/\[\[(.+?)\]\]/g,'<b class="hl">$1</b>');}
 var LOOK=[
@@ -1385,67 +645,64 @@ function mixedHtml(){
   var head='<div class="qscore"><b>'+right+' / '+total+'</b><span>'+(done<total?done+' answered. Pick an answer for each question.':(right===total?'Perfect score. Well done!':'All answered. Read the notes and try again.'))+'</span>'+(done?'<button class="dd-btn alt" data-act="uretake" style="margin-left:auto">Retake</button>':'')+'</div>';
   return head+out;
 }
-function drawTypes(){
-  var h=DATA.map(function(x,i){return '<button role="tab" data-act="type" data-i="'+i+'" aria-selected="'+(!cur.u&&i===cur.t)+'"><span class="n">'+(i+1)+'</span>'+x.short+'</button>';}).join('');
-  h+='<span class="dd-utils">'+UTIL.map(function(u){return '<button role="tab" class="util" data-act="util" data-u="'+u.id+'" aria-selected="'+(cur.u===u.id)+'">'+u.short+'</button>';}).join('')+'</span>';
-  typesEl.innerHTML=h;
+var HUB=[
+ ['Head-word phrases','A phrase built around one kind of head word.',[
+  ['Noun Phrase','noun_phrases.html','Names a person, place or thing.','<i><b class="hl">The tall old man</b> waved.</i>'],
+  ['Verb Phrase','verb_phrases.html','The verb and its helpers.','<i>She <b class="hl">has been working</b>.</i>'],
+  ['Adjective Phrase','adjective_phrases.html','Describes a noun.','<i>She is <b class="hl">very happy</b>.</i>'],
+  ['Adverb Phrase','adverb_phrases.html','Tells how, when, where.','<i>He drove <b class="hl">very carefully</b>.</i>'],
+  ['Prepositional Phrase','prepositional_phrases.html','Preposition plus its object.','<i>The book <b class="hl">on the table</b>.</i>']]],
+ ['Verb-form phrases','A verb form that works like a noun, adjective or adverb.',[
+  ['Gerund Phrase','gerund_phrases.html','The -ing form as a noun.','<i><b class="hl">Reading books</b> is fun.</i>'],
+  ['Participial Phrase','participial_phrases.html','-ing or V3 as an adjective.','<i><b class="hl">Walking home</b>, I saw Tom.</i>'],
+  ['Infinitive Phrase','infinitive_phrases.html','To + base verb.','<i>I want <b class="hl">to read books</b>.</i>']]],
+ ['Extra-information phrases','They add detail beside or around the main clause.',[
+  ['Appositive Phrase','appositive_phrases.html','Renames the noun beside it.','<i>My brother, <b class="hl">a doctor</b>, called.</i>'],
+  ['Absolute Phrase','absolute_phrases.html','Has its own subject.','<i><b class="hl">Her homework finished</b>, she left.</i>']]]
+];
+var LEGACY={noun:'noun_phrases.html',verb:'verb_phrases.html',adj:'adjective_phrases.html',adv:'adverb_phrases.html',prep:'prepositional_phrases.html',gerund:'gerund_phrases.html',part:'participial_phrases.html',inf:'infinitive_phrases.html',app:'appositive_phrases.html',abs:'absolute_phrases.html'};
+function hubHtml(){
+  var h='<p class="hub-lead">A <b class="kt ktb">phrase</b> is a group of words that works as one part of a sentence, but has no subject-and-verb pair of its own. There are ten types. Each has its own page with an intro, a diagram, its zones and a sentence lab.</p><div class="hub-n">',n=0;
+  HUB.forEach(function(g){
+    h+='<h3 class="hub-h">'+g[0]+' <small>'+g[1]+'</small></h3><div class="hub-grid">';
+    g[2].forEach(function(t){n++;h+='<a class="hub-card" href="'+t[1]+'"><span class="hn">'+n+'</span><span class="ht"><b>'+t[0]+'</b><em>'+t[2]+'</em><span class="hx">'+t[3]+'</span></span><span class="ha" aria-hidden="true">&rarr;</span></a>';});
+    h+='</div>';
+  });
+  h+='</div><div class="hub-next"><a href="#lookalikes" data-act="util" data-u="lookalikes"><span class="script">next</span><br><b>Look-Alikes</b><em>Phrases that look the same. How to tell them apart.</em></a><a href="#mixed" data-act="util" data-u="mixed"><span class="script">then</span><br><b>Mixed Practice</b><em>Spot, label and fix, across all ten types.</em></a></div>';
+  return h;
 }
-function renderUtil(){
-  drawTypes();
+function drawTypes(){
+  typesEl.innerHTML=UTIL.map(function(u){return '<button role="tab" data-act="util" data-u="'+u.id+'" aria-selected="'+(cur.u===u.id)+'">'+u.short+'</button>';}).join('');
+}
+function render(keepScroll){
+  var y=window.scrollY; drawTypes();
   var u=UTIL.filter(function(x){return x.id===cur.u;})[0], h='<div class="dd-trow"><h2 class="dd-title">'+u.name+'</h2>';
   if(cur.u==='mixed'){h+='<div class="dd-sub" role="tablist">'+[['spot','Spot &amp; Label'],['same','Same Words, Different Job'],['fix','Fix the Trap']].map(function(x){return '<button role="tab" data-act="msub" data-m="'+x[0]+'" aria-selected="'+(UM.sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
-  h+='</div>'+(cur.u==='lookalikes'?lookHtml():mixedHtml());
-  var pv=cur.u==='lookalikes'?DATA[DATA.length-1]:UTIL[0], nx=cur.u==='lookalikes'?UTIL[1]:null;
-  h+='<div class="pager" style="margin-top:30px">'+(cur.u==='lookalikes'?'<a href="#'+pv.id+'" data-act="type" data-i="'+(DATA.length-1)+'"><span class="script">previous</span><br>&larr; '+pv.name+'</a>':'<a href="#lookalikes" data-act="util" data-u="lookalikes"><span class="script">previous</span><br>&larr; Look-Alikes</a>')+(nx?'<a href="#mixed" data-act="util" data-u="mixed" style="text-align:right"><span class="script">next</span><br>Mixed Practice &rarr;</a>':'')+'</div>';
+  h+='</div>'+(cur.u==='hub'?hubHtml():cur.u==='lookalikes'?lookHtml():mixedHtml());
+  if(cur.u!=='hub'){
+    h+='<div class="pager" style="margin-top:30px">'+(cur.u==='lookalikes'?'<a href="#hub" data-act="util" data-u="hub"><span class="script">previous</span><br>&larr; The Ten Phrase Types</a><a href="#mixed" data-act="util" data-u="mixed" style="text-align:right"><span class="script">next</span><br>Mixed Practice &rarr;</a>':'<a href="#lookalikes" data-act="util" data-u="lookalikes"><span class="script">previous</span><br>&larr; Look-Alikes</a>')+'</div>';
+  }
   panel.innerHTML=h;
-  try{history.replaceState(null,'','#'+cur.u+(cur.u==='mixed'&&UM.sub!=='spot'?'/'+UM.sub:''));}catch(e){}
+  if(keepScroll)window.scrollTo(0,y);
+  try{history.replaceState(null,'','#'+(cur.u==='hub'?'':cur.u)+(cur.u==='mixed'&&UM.sub!=='spot'?'/'+UM.sub:''));}catch(e){}
 }
 function route(){
-  var m=(location.hash||'').replace('#','').split('/'), i=0;
-  DATA.forEach(function(x,k){if(x.id===m[0])i=k;});
-  cur.u=null; UTIL.forEach(function(u){if(u.id===m[0])cur.u=u.id;}); if(cur.u==='mixed')UM.sub=(m[1]==='same'||m[1]==='fix')?m[1]:'spot';
-  cur.t=i; cur.s=(m[1]==='lab'||m[1]==='quiz')?m[1]:'explain'; cur.p=(m[1]==='part2')?2:(m[1]==='examples')?3:(m[1]==='aspect-voice')?4:1;
-}
-function spotCheck(d,k,reveal){
-  var box=document.getElementById('sp-'+d.id+'-'+k), items=parseSpot(d.spots[k][0]), toks=box.querySelectorAll('.tk'), msg=box.querySelector('.msg');
-  var ti=0, miss=0, bad=0, good=0, total=0, heads=[];
-  items.forEach(function(it,i){ if(!it.tok)return; var el=toks[ti++]; if(it.tgt)total++;
-    var on=el.classList.contains('on')||el.classList.contains('ok')||el.classList.contains('bad');
-    if(reveal){on=!!it.tgt;}
-    el.classList.remove('on','ok','bad','miss','hd');
-    if(it.tgt&&on){el.classList.add('ok');good++;}
-    else if(it.tgt&&!on){el.classList.add('miss');miss++;}
-    else if(!it.tgt&&on){el.classList.add('bad');bad++;}
-    if(it.head)heads.push(it.core);
-    if(it.head&&(it.tgt)&&(reveal||(on)))el.classList.add('hd');
-  });
-  if(reveal){msg.className='msg g';msg.textContent='Phrase shown. Head: '+heads.join(' ')+'.';return;}
-  if(!miss&&!bad){msg.className='msg g';msg.textContent='Correct! The head is "'+heads.join(' ')+'".';}
-  else{msg.className='msg b';msg.textContent='Not quite. '+(miss?miss+' word'+(miss>1?'s':'')+' missing. ':'')+(bad?bad+' extra word'+(bad>1?'s':'')+' picked. ':'')+'Fix your picks and check again.';}
+  var m=(location.hash||'').replace('#','').split('/');
+  if(LEGACY[m[0]]){location.replace(LEGACY[m[0]]);return false;}
+  cur.u='hub'; UTIL.forEach(function(u){if(u.id===m[0])cur.u=u.id;});
+  if(cur.u==='mixed')UM.sub=(m[1]==='same'||m[1]==='fix')?m[1]:'spot';
+  return true;
 }
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-act]'); if(!t)return; var a=t.getAttribute('data-act'), d=DATA[cur.t];
-  if(a==='util'){e.preventDefault();cur.u=t.getAttribute('data-u');UM.sub='spot';render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
+  var t=e.target.closest('[data-act]'); if(!t)return; var a=t.getAttribute('data-act');
+  if(a==='util'){e.preventDefault();cur.u=t.getAttribute('data-u');UM.sub='spot';render(false);if(t.closest('.pager')||t.closest('.hub-next'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
   else if(a==='msub'){UM.sub=t.getAttribute('data-m');render(false);}
   else if(a==='uans'){var uk=t.getAttribute('data-k');if(UA[uk]===undefined){UA[uk]=+t.getAttribute('data-o');render(true);}}
   else if(a==='uretake'){UA={};render(true);}
-  else if(a==='type'){e.preventDefault();cur.u=null;cur.t=+t.getAttribute('data-i');cur.s='explain';cur.p=1;render(false);if(t.closest('.pager'))document.getElementById('dd-types').scrollIntoView({behavior:'smooth',block:'start'});}
-  else if(a==='sub'){cur.s=t.getAttribute('data-s');cur.p=1;render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
-  else if(a==='part'){cur.s='explain';cur.p=+t.getAttribute('data-p');render(false);panel.scrollIntoView({behavior:'smooth',block:'start'});}
-  else if(a==='bsel'){var s=bstate(d);s.b=+t.getAttribute('data-b');s.st=0;render(true);}
-  else if(a==='bnext'){var s2=bstate(d);if(s2.st<d.builds[s2.b].st.length-1)s2.st++;render(true);}
-  else if(a==='bprev'){var s3=bstate(d);if(s3.st>0)s3.st--;render(true);}
-  else if(a==='tok'){var sel=t.classList.contains('on')||t.classList.contains('ok')||t.classList.contains('bad');t.classList.remove('on','ok','bad','miss','hd');if(!sel)t.classList.add('on');var m=t.closest('.spot').querySelector('.msg');m.textContent='';}
-  else if(a==='chk'){spotCheck(d,+t.getAttribute('data-k'),false);}
-  else if(a==='rev'){spotCheck(d,+t.getAttribute('data-k'),true);}
-  else if(a==='rst'){var bx=t.closest('.spot');bx.querySelectorAll('.tk').forEach(function(x){x.className='tk';});bx.querySelector('.msg').textContent='';}
-  else if(a==='ans'){var A=QS[d.id]||(QS[d.id]=[]);var qi=+t.getAttribute('data-q');if(A[qi]===undefined){A[qi]=+t.getAttribute('data-o');render(true);}}
-  else if(a==='retake'){QS[d.id]=[];render(true);}
 });
-window.addEventListener('hashchange',function(){route();render(false);});
-route();render(false);
+window.addEventListener('hashchange',function(){if(route())render(false);});
+if(route())render(false);
 })();
-
 </script>
 <script>(function(){var s=document.querySelector('.site');function h(){document.documentElement.style.setProperty('--hh',(s?s.offsetHeight:58)+'px');}h();window.addEventListener('resize',h);})();</script>
 <script>(function(){var a=document.querySelector('header nav a[aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){var n=a.parentNode;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-4;}})();</script>
