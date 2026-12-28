@@ -814,6 +814,12 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .cs-plain .jb.c-p{--hc:#2d6678}.cs-plain .jb.c-o{--hc:#97595f}.cs-plain .jb[style*="8a6a12"]{--hc:#8a6a12}
 .cs-plain .jb h4{margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--hc)}
 .cs-plain .jb thead th{box-shadow:none;padding-top:7px;padding-bottom:7px;border-bottom:1px solid #d3dcdf}
+.str-row{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:8px 26px;align-items:start}
+.str-row .ordr{flex-direction:column;align-items:stretch;gap:2px;margin:10px 0 0}
+.str-row .ordr .oc{text-align:center}
+.str-row .ordr i{text-align:center;line-height:1;transform:rotate(90deg);font-size:1.05rem;padding:3px 0}
+.str-row .mt{margin-top:2px!important}
+@media(max-width:720px){.str-row{grid-template-columns:1fr}.str-row .ordr{flex-direction:row;flex-wrap:wrap;align-items:center}.str-row .ordr i{transform:none}}
 </style>
 </head>
 <body class="pg">
@@ -919,12 +925,12 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 </tbody></table></div></div>
 
 <div class="jb" style="margin-top:14px;border-top-color:#8a6a12"><h4>How strong is it? <small style="font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--muted)">from no choice to full choice</small></h4>
-<div class="ordr"><span class="oc kp">make <small>no choice</small></span><i>&rarr;</i><span class="oc kx">get <small>persuaded</small></span><i>&rarr;</i><span class="oc ko">have <small>arranged</small></span><i>&rarr;</i><span class="oc kk">let <small>allowed</small></span></div>
+<div class="str-row"><div class="ordr"><span class="oc kp">make <small>no choice</small></span><i>&rarr;</i><span class="oc kx">get <small>persuaded</small></span><i>&rarr;</i><span class="oc ko">have <small>arranged</small></span><i>&rarr;</i><span class="oc kk">let <small>allowed</small></span></div>
 <table class="mt mt-use" style="margin-top:10px"><thead><tr><th>Verb</th><th>Same event, different force</th></tr></thead><tbody>
 <tr><td><b>make</b></td><td><i>She <b class="hl">made</b> him wash the car.</i> <small>He had no choice.</small></td></tr>
 <tr><td><b>get</b></td><td><i>She <b class="hl">got</b> him to wash the car.</i> <small>It took some effort.</small></td></tr>
 <tr><td><b>have</b></td><td><i>She <b class="hl">had</b> him wash the car.</i> <small>It was simply his job.</small></td></tr>
-<tr><td><b>let</b></td><td><i>She <b class="hl">let</b> him wash the car.</i> <small>He wanted to; she agreed.</small></td></tr></tbody></table></div>
+<tr><td><b>let</b></td><td><i>She <b class="hl">let</b> him wash the car.</i> <small>He wanted to; she agreed.</small></td></tr></tbody></table></div></div>
 </section>
 
 <!-- ============ 4. TENSE & NEGATION ============ -->
