@@ -850,6 +850,19 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .fs-ex p{margin:0;font-style:italic;padding:3px 0;line-height:1.7}
 .fs-w .w1{color:#4f7580}.fs-w .w2{color:#667a2a;font-weight:700}.fs-w .w3{color:#3d6a9c}.fs-w .w4{color:#96632b;font-weight:700}
 @media(max-width:720px){.fs-im{grid-template-columns:1fr}.fs-im img{height:auto;aspect-ratio:3/2}.fs-ex{grid-template-columns:1fr}}
+.fs-top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 14px}
+.fs-top .fs-hero{margin:0}
+.fs-list{border:1px solid var(--line);border-radius:12px;background:#fbf8f6;padding:12px 18px 6px}
+.fs-lt{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--teal);line-height:1.25}
+.fs-lt .fs-sc{font-family:var(--script);font-size:2.1rem;line-height:1;color:var(--c2)}
+.fs-lt u{text-decoration:none;border-bottom:3px solid #d9647a;padding-bottom:1px}
+.fs-list ol{list-style:none;margin:0;padding:0}
+.fs-list li{display:grid;grid-template-columns:34px 1fr;grid-template-areas:"n v" "n m";column-gap:12px;align-items:center;padding:7px 0;border-top:1px dotted var(--line)}
+.fs-list li:first-child{border-top:0}
+.fs-n{grid-area:n;width:34px;height:34px;border-radius:50%;background:var(--sc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.05rem}
+.fs-v{grid-area:v;font-family:var(--display);font-size:1.25rem;line-height:1.2;color:var(--sc);text-shadow:0 0 12px color-mix(in srgb,var(--sc) 35%,transparent)}
+.fs-m{grid-area:m;font-style:italic;font-weight:700;color:var(--ink);line-height:1.4}
+@media(max-width:820px){.fs-top{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="pg">
@@ -869,9 +882,8 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 <section class="dd-panel" id="p-steps" role="tabpanel" hidden>
 <div class="dd-trow"><h2 class="dd-title">The Four Steps</h2></div>
 <p>You do not do the action yourself. You cause it, or arrange it, and <b class="kt kt1">someone else</b> does it. Four verbs cover almost every case.</p>
-<figure class="fs-hero"><img src="../images/causative/intro-subject-doer.jpg" alt="Who does what? A man in the back seat of a car points ahead while another man drives. The back-seat man is labelled causer and the driver is labelled Doer. Beside it: you don't do the action, someone else does the action, you are in control."></figure>
+<div class="fs-top"><figure class="fs-hero"><img src="../images/causative/intro-subject-doer.jpg" alt="Who does what? A man in the back seat of a car points ahead while another man drives. The back-seat man is labelled Causer, Slot 1, and the driver is labelled Doer, Slot 3. Beside it: you don't do the action, someone else does the action, you are in control."></figure><aside class="fs-list" aria-label="Causative in 4 steps"><h3 class="fs-lt"><span class="fs-sc">Causative</span> in <u>4 steps</u></h3><ol><li style="--sc:#2d6678"><span class="fs-n">1</span><span class="fs-v">have / get</span><span class="fs-m">paying for a service</span></li><li style="--sc:#97595f"><span class="fs-n">2</span><span class="fs-v">have / get</span><span class="fs-m">ask / convince / persuade</span></li><li style="--sc:#8a6a12"><span class="fs-n">3</span><span class="fs-v">make</span><span class="fs-m">force</span></li><li style="--sc:#2f4f5a"><span class="fs-n">4</span><span class="fs-v">let</span><span class="fs-m">permission</span></li></ol></aside></div>
 <div class="nt know nt-s"><span class="nt-l">Good to know</span><p>In the picture, the <b class="kt kt1">causer (Slot 1)</b> stays in control, and the <b class="kt kt3">Doer (Slot 3)</b> does the action.</p></div>
-<div class="fs-chips"><span><b>1</b>have / get &middot; service</span><span><b>2</b>have / get &middot; ask or persuade</span><span><b>3</b>make &middot; force</span><span><b>4</b>let &middot; permission</span></div>
 <div class="jb jbc fs-card" style="--jc:#2d6678"><h4 class="jh">Step 1: have / get <small>Arranging a service &middot; the thing is done to something</small></h4>
 <div class="fs-w"><div class="fs-f"><span class="w1">Subject</span> + <span class="w2">have / get</span> + <span class="w3">Receiver</span> + <span class="w4">V3</span> <span class="fs-by">(+ by Doer)</span></div>
 <div class="fs-im"><figure><img src="../images/causative/step1-hair.jpg" alt="A woman having her hair cut at a salon" loading="lazy"><figcaption><span class="w1">She</span> <span class="w2">had</span> <span class="w3">her hair</span> <span class="w4">cut</span>.</figcaption></figure><figure><img src="../images/causative/step1-car.jpg" alt="A mechanic repairing a car while the owner watches" loading="lazy"><figcaption><span class="w1">He</span> <span class="w2">got</span> <span class="w3">his car</span> <span class="w4">repaired</span>.</figcaption></figure><figure><img src="../images/causative/step1-dog.jpg" alt="A groomer brushing a dog while its owner watches" loading="lazy"><figcaption><span class="w1">She</span> <span class="w2">got</span> <span class="w3">her dog</span> <span class="w4">groomed</span>.</figcaption></figure></div>
