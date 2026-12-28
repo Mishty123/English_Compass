@@ -825,6 +825,15 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .ap-grid{align-items:start}
 .ap-grid .mt th:first-child{width:auto}
 .ap-grid .mt td:first-child{width:38%}
+.tg-row{margin-top:6px}
+.tg-row .dd-sub{flex-wrap:wrap}
+.tg-card{margin-top:0}
+.tg{table-layout:fixed}
+.tg th:first-child{width:78px}
+.tg td{font-style:italic;line-height:1.6}
+.tg td.tn{font-style:normal;font-weight:700}
+.tg .g1{color:#4f7580}.tg .g2{color:#667a2a;font-weight:700}.tg .g3{color:#3d6a9c}.tg .g4{color:#96632b;font-weight:700}
+@media(max-width:720px){.tg thead{display:none}.tg,.tg tbody,.tg tr,.tg td{display:block;width:100%}.tg tr{padding:6px 0;border-bottom:1px solid var(--line)}.tg td{border:0;padding:3px 0}.tg td.tn{padding-top:8px;color:var(--teal)}.tg td[data-l]::before{content:attr(data-l);display:block;font-style:normal;font-size:.72rem;letter-spacing:.04em;color:var(--muted)}}
 </style>
 </head>
 <body class="pg">
@@ -942,27 +951,10 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 <section class="dd-panel" id="p-tense" role="tabpanel" hidden>
 <div class="dd-trow"><h2 class="dd-title">Tense &amp; Negation</h2></div>
 <p>The <b class="kt kt2">causative verb (Slot 2)</b> carries the tense and the negation. <b class="kt kt4">Slot 4</b> never changes its tense.</p>
-<div class="jb c-p"><table class="mt mt-p"><thead><tr><th>Form</th><th>Example</th></tr></thead><tbody>
-<tr><td><b>Present</b></td><td><i>I <b class="hl">have</b> him <b>check</b> the report every Friday.</i></td></tr>
-<tr><td><b>Past</b></td><td><i>I <b class="hl">had</b> him <b>check</b> the report yesterday.</i></td></tr>
-<tr><td><b>Future</b></td><td><i>I <b class="hl">will have</b> him <b>check</b> the report tomorrow.</i></td></tr>
-<tr><td><b>Present perfect</b></td><td><i>I <b class="hl">have had</b> him <b>check</b> the report twice.</i></td></tr>
-<tr><td><b>Negative</b></td><td><i>I <b class="hl">didn&rsquo;t let</b> him <b>go</b>.</i> <small>Never: <s>didn&rsquo;t let him went</s></small></td></tr>
-<tr><td><b>Question</b></td><td><i><b class="hl">Did</b> you <b class="hl">get</b> your car <b>washed</b>?</i></td></tr>
-<tr><td><b>Question about the causer</b></td><td><i>What <b class="hl">made</b> him <b>leave</b>?</i> &middot; <i>Who <b class="hl">made</b> you <b>laugh</b>?</i></td></tr>
-</tbody></table></div>
-
-<div class="jgrid z1g" style="margin-top:14px">
-<div class="jb c-o"><h4>Only Slot 2 changes <small>made &middot; make &middot; makes</small></h4>
-<table class="mt mt-o"><thead><tr><th>Tense</th><th>Slot 2</th><th>Slot 4</th></tr></thead><tbody>
-<tr><td>present</td><td><i>She <b class="ko">makes</b></i></td><td><i>me <b>laugh</b>.</i></td></tr>
-<tr><td>past</td><td><i>She <b class="ko">made</b></i></td><td><i>me <b>laugh</b>.</i></td></tr>
-<tr><td>future</td><td><i>She <b class="ko">will make</b></i></td><td><i>me <b>laugh</b>.</i></td></tr></tbody></table></div>
-<div class="jb c-p"><h4>Negative and question <small>use <i>do</i> support</small></h4>
-<table class="mt mt-p"><thead><tr><th>Statement</th><th>Negative</th><th>Question</th></tr></thead><tbody>
-<tr><td><i>She made me wait.</i></td><td><i>She <b>didn&rsquo;t make</b> me wait.</i></td><td><i><b>Did</b> she <b>make</b> you wait?</i></td></tr>
-<tr><td><i>He lets us go.</i></td><td><i>He <b>doesn&rsquo;t let</b> us go.</i></td><td><i><b>Does</b> he <b>let</b> you go?</i></td></tr></tbody></table></div>
-</div>
+<div class="dd-trow tg-row"><div class="dd-sub" id="tgtabs" role="tablist" aria-label="Sentence type"></div></div>
+<div class="jb jbc tg-card" style="--jc:#2d6678"><h4 class="jh"><span id="tgt">Statement</span> <small id="tgn"></small></h4>
+<table class="mt tg" id="tgtab"></table></div>
+<div class="nt know nt-s"><span class="nt-l">Good to know</span><p>In the question about the doer, <i>who</i> replaces <i>him</i>, so there is no <i>him</i>: <i>Who do you have check the report?</i> With <i>get</i>, the <i>to</i> comes back: <i>Who did you get <b>to</b> check the report?</i></p></div>
 <div class="nt mind nt-s"><span class="nt-l">Keep in mind</span><p>After <i>did / does / didn&rsquo;t</i>, the causative verb goes back to its base form: <i>didn&rsquo;t <b>let</b> him go</i>, not <s>didn&rsquo;t <b>lets</b></s> or <s>didn&rsquo;t <b>let</b> him went</s>.</p></div>
 </section>
 
@@ -1278,6 +1270,36 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='fin'){e.preventDefault();var b=document.querySelector('[data-act="fchk"]');if(b&&!b.disabled)b.click();}});
 window.addEventListener('hashchange',function(){route();render();});
 route();render();
+})();
+</script>
+<script>
+(function(){
+var T=['Present','Past','Future'],A=['Simple','Continuous','Perfect','Perfect continuous'];
+var S=[['have','am having','have had','have been having'],['had','was having','had had','had been having'],['will have','will be having','will have had','will have been having']];
+var N=[['don\u2019t have','am not having','haven\u2019t had','haven\u2019t been having'],['didn\u2019t have','wasn\u2019t having','hadn\u2019t had','hadn\u2019t been having'],['won\u2019t have','won\u2019t be having','won\u2019t have had','won\u2019t have been having']];
+var Q=[[['Do','have'],['Are','having'],['Have','had'],['Have','been having']],[['Did','have'],['Were','having'],['Had','had'],['Had','been having']],[['Will','have'],['Will','be having'],['Will','have had'],['Will','have been having']]];
+var W=[['has','is having','has had','has been having'],['had','was having','had had','had been having'],['will have','will be having','will have had','will have been having']];
+var D=[[['do','have'],['are','having'],['have','had'],['have','been having']],[['did','have'],['were','having'],['had','had'],['had','been having']],[['will','have'],['will','be','having'],['will','have had'],['will','have been having']]];
+function x(c,v){return '<span class="'+c+'">'+v+'</span>';}
+var HIM=x('g3','him'),ACT=x('g4','check the report');
+var M=[
+ ['Statement','tense and aspect go on Slot 2',function(r,c){return x('g1','I')+' '+x('g2',S[r][c])+' '+HIM+' '+ACT+'.';}],
+ ['Negative','not goes inside Slot 2',function(r,c){return x('g1','I')+' '+x('g2',N[r][c])+' '+HIM+' '+ACT+'.';}],
+ ['Question','the helper moves before the subject',function(r,c){var q=Q[r][c];return x('g2',q[0])+' '+x('g1','you')+' '+x('g2',q[1])+' '+HIM+' '+ACT+'?';}],
+ ['Question about the causer','Who replaces Slot 1',function(r,c){return x('g1','Who')+' '+x('g2',W[r][c])+' '+HIM+' '+ACT+'?';}],
+ ['Question about the doer','Who replaces Slot 3, so no him',function(r,c){var q=D[r][c];return x('g3','Who')+' '+x('g2',q[0])+' '+x('g1','you')+' '+x('g2',q.slice(1).join(' '))+' '+ACT+'?';}]
+];
+var tabs=document.getElementById('tgtabs'),tab=document.getElementById('tgtab'),tt=document.getElementById('tgt'),tn=document.getElementById('tgn');
+if(!tabs)return;
+function draw(m){
+ var h='<thead><tr><th></th>'+A.map(function(a){return '<th>'+a+'</th>';}).join('')+'</tr></thead><tbody>';
+ for(var r=0;r<3;r++){h+='<tr><td class="tn">'+T[r]+'</td>';for(var c=0;c<4;c++)h+='<td data-l="'+A[c]+'">'+M[m][2](r,c)+'</td>';h+='</tr>';}
+ tab.innerHTML=h+'</tbody>';tt.textContent=M[m][0];tn.textContent=M[m][1];
+ Array.prototype.forEach.call(tabs.children,function(b,i){b.setAttribute('aria-selected',i===m);});
+}
+tabs.innerHTML=M.map(function(m,i){return '<button type="button" role="tab" data-m="'+i+'">'+m[0]+'</button>';}).join('');
+tabs.addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(b)draw(+b.getAttribute('data-m'));});
+draw(0);
 })();
 </script>
 </body>
