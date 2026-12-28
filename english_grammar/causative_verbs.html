@@ -781,6 +781,30 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .opts button.ok{background:#e1efce;border-color:var(--c3)}
 .opts button.no{background:#f4e1d2;border-color:var(--brown)}
 .q .ex2{margin:8px 0 0;font-size:.93rem;color:var(--muted);font-style:italic}
+
+.cs-wrap{background:#fff;border:1px solid #e6dccb;border-top:4px solid #2d6678;border-radius:14px;padding:16px 18px 18px;margin:14px 0 0}
+.cs-h{font-family:'Yeseva One',serif;font-weight:400;font-size:1.15rem;color:#1f4a58;margin:0 0 14px}
+.cs-h small{font-family:'Lora',serif;font-style:italic;font-size:.82rem;color:#6b6358;margin-left:8px}
+.cs-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cs-st{position:relative;--k:#4f7580}
+.cs-st.c2{--k:#667a2a}.cs-st.c3{--k:#3d6a9c}.cs-st.c4{--k:#96632b}
+.cs-st:not(:last-child)::after{content:"\2192";position:absolute;top:9px;right:-16px;width:14px;text-align:center;font-size:1.05rem;color:#8a8171}
+.cs-nd{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 10px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 20%,#fff),color-mix(in srgb,var(--k) 9%,#fff));border:2px solid var(--k);box-shadow:0 0 12px color-mix(in srgb,var(--k) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.8);font-family:'Yeseva One',serif;font-size:1.02rem;line-height:1.2;text-align:center;color:color-mix(in srgb,var(--k) 78%,#000);text-shadow:0 0 7px color-mix(in srgb,var(--k) 30%,transparent)}
+.cs-star{color:var(--k,#6b6358);font-size:.95rem;text-shadow:0 0 6px color-mix(in srgb,var(--k,#999) 45%,transparent)}
+.cs-dt{margin-top:10px;font-size:.84rem;line-height:1.55;color:#3b3b3b}
+.cs-dt p{margin:0 0 6px}
+.cs-dt ul{margin:0;padding-left:16px;color:#5a5348}
+.cs-dt li{margin:1px 0}
+.cs-dt li b{color:#2b2b2b}
+.cs-lg{display:flex;align-items:center;gap:7px;font-size:.84rem;color:#6b6358;margin-top:14px;padding-top:10px;border-top:1px dotted #d9ceb9}
+.cs-eh{font-family:'Yeseva One',serif;font-weight:400;font-size:1.02rem;color:#1f4a58;margin:18px 0 6px}
+.cs-sen{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:flex-start;padding:10px 0;border-top:1px dotted #d9ceb9}
+.cs-sen:first-of-type{border-top:0}
+.cs-w{display:inline-flex;flex-direction:column;align-items:center}
+.cs-w i{font-family:'Lora',serif;font-style:italic;font-size:1.08rem;color:#1d2a2e;padding:0 3px 2px;border-bottom:3px solid var(--k);text-shadow:0 0 6px color-mix(in srgb,var(--k) 22%,transparent)}
+.cs-w span{font-size:.72rem;letter-spacing:.02em;margin-top:3px;color:color-mix(in srgb,var(--k) 85%,#000);white-space:nowrap}
+.cs-w.c1{--k:#4f7580}.cs-w.c2{--k:#667a2a}.cs-w.c3{--k:#3d6a9c}.cs-w.c4{--k:#96632b}
+@media(max-width:720px){.cs-flow{grid-template-columns:1fr;gap:14px}.cs-st:not(:last-child)::after{content:"\2193";top:auto;bottom:-17px;right:calc(50% - 7px)}.cs-dt{margin-bottom:6px}}
 </style>
 </head>
 <body class="pg">
@@ -802,14 +826,10 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 <div class="dd-trow"><h2 class="dd-title">The 4-Slot Pattern</h2></div>
 <p>A <b class="kt ktb">causative verb</b> shows that <b>one person or thing causes another person or thing to do something</b>, or arranges for something to be done to an object. The subject (<b class="kt kt1">Slot 1</b>) does <b>not</b> do the action in <b class="kt kt4">Slot 4</b> themselves. They force, allow, ask, persuade or arrange it.</p>
 
-<div class="jb c-p"><h4>Structural diagram <small style="font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--muted)">all four slots are required</small></h4>
-<table class="mt mt-use"><thead><tr><th><b class="kt kt1">Slot 1</b><small>The causer</small></th><th><b class="kt kt2">Slot 2</b><small>Causative verb</small></th><th><b class="kt kt3">Slot 3</b><small>Doer or receiver</small></th><th><b class="kt kt4">Slot 4</b><small>Action or result</small></th><th>Pattern</th></tr></thead><tbody>
-<tr><td><i>She</i></td><td><i><b class="hl">made</b></i></td><td><i>me</i> <small>(doer)</small></td><td><i>laugh.</i></td><td><b>V1</b></td></tr>
-<tr><td><i>He</i></td><td><i><b class="hl">let</b></i></td><td><i>the kids</i> <small>(doer)</small></td><td><i>stay up late.</i></td><td><b>V1</b></td></tr>
-<tr><td><i>I</i></td><td><i><b class="hl">had</b></i></td><td><i>the mechanic</i> <small>(doer)</small></td><td><i>check the car.</i></td><td><b>V1</b></td></tr>
-<tr><td><i>We</i></td><td><i><b class="hl">got</b></i></td><td><i>him</i> <small>(doer)</small></td><td><i>to sign it.</i></td><td><b>to + V1</b></td></tr>
-<tr><td><i>She</i></td><td><i><b class="hl">had / got</b></i></td><td><i>her hair</i> <small>(receiver)</small></td><td><i>cut.</i></td><td><b>V3</b></td></tr>
-</tbody></table></div>
+<div class="cs-wrap"><h4 class="cs-h">Structural diagram<small>all four slots are required</small></h4><div class="cs-flow"><div class="cs-st c1"><div class="cs-nd">Causer<span class="cs-star" aria-label="required">&#9733;</span></div><div class="cs-dt"><p>The person, thing, or event that starts, forces, allows, asks, or arranges the action, without doing it themselves.</p><ul><li><b>Subject pronoun:</b> I, she, we, they</li><li><b>Noun / name:</b> Maya, the teacher</li><li><b>Non-person force:</b> the rain, that joke</li><li><b>Gerund phrase:</b> Working late</li></ul></div></div>
+<div class="cs-st c2"><div class="cs-nd">Causative verb<span class="cs-star" aria-label="required">&#9733;</span></div><div class="cs-dt"><p>The verb that shows how <b class="kt kt1">Slot 1</b> causes <b class="kt kt4">Slot 4</b> (force, permission, service, persuasion, or help). Also carries tense and negation.</p><ul><li><b>Core 5:</b> make, let, have, get, help</li><li><b>Extended:</b> cause, force, allow, persuade, require, enable</li><li><b>Any tense or modal:</b> made, didn&rsquo;t let, will have, is getting</li></ul></div></div>
+<div class="cs-st c3"><div class="cs-nd">Doer / Receiver<span class="cs-star" aria-label="required">&#9733;</span></div><div class="cs-dt"><p><b>Active:</b> the Doer, who performs <b class="kt kt4">Slot 4</b>.<br><b>Passive:</b> the Receiver, what gets acted on.</p><ul><li><b>Object pronoun:</b> me, him, her, us, them</li><li><b>Noun / person (Doer):</b> the kids, the mechanic</li><li><b>Noun / object (Receiver):</b> my hair, the car, the roof</li></ul></div></div>
+<div class="cs-st c4"><div class="cs-nd">Action / Result<span class="cs-star" aria-label="required">&#9733;</span></div><div class="cs-dt"><p>The action or result caused by <b class="kt kt1">Slot 1</b>. Never changes tense.</p><ul><li><b>V1</b> (bare infinitive): after make, let, have, help</li><li><b>to + V1</b> (full infinitive): after get, help, and extended verbs</li><li><b>V3</b> (past participle): passive have / get</li><li>plus optional objects or modifiers</li></ul></div></div></div><div class="cs-lg"><span class="cs-star" aria-hidden="true" style="color:#8a6a12">&#9733;</span><span>Required slot. Every causative sentence needs all four slots.</span></div><h5 class="cs-eh">In sentences</h5><div class="cs-sen"><span class="cs-w c1"><i>She</i><span>causer</span></span><span class="cs-w c2"><i>made</i><span>causative verb</span></span><span class="cs-w c3"><i>me</i><span>doer</span></span><span class="cs-w c4"><i>laugh.</i><span>action (V1)</span></span></div><div class="cs-sen"><span class="cs-w c1"><i>He</i><span>causer</span></span><span class="cs-w c2"><i>let</i><span>causative verb</span></span><span class="cs-w c3"><i>the kids</i><span>doer</span></span><span class="cs-w c4"><i>stay up late.</i><span>action (V1)</span></span></div><div class="cs-sen"><span class="cs-w c1"><i>I</i><span>causer</span></span><span class="cs-w c2"><i>had</i><span>causative verb</span></span><span class="cs-w c3"><i>the mechanic</i><span>doer</span></span><span class="cs-w c4"><i>check the car.</i><span>action (V1)</span></span></div><div class="cs-sen"><span class="cs-w c1"><i>We</i><span>causer</span></span><span class="cs-w c2"><i>got</i><span>causative verb</span></span><span class="cs-w c3"><i>him</i><span>doer</span></span><span class="cs-w c4"><i>to sign it.</i><span>action (to + V1)</span></span></div><div class="cs-sen"><span class="cs-w c1"><i>She</i><span>causer</span></span><span class="cs-w c2"><i>had</i><span>causative verb</span></span><span class="cs-w c3"><i>her hair</i><span>receiver</span></span><span class="cs-w c4"><i>cut.</i><span>action (V3)</span></span></div><div class="cs-sen"><span class="cs-w c1"><i>She</i><span>causer</span></span><span class="cs-w c2"><i>got</i><span>causative verb</span></span><span class="cs-w c3"><i>her hair</i><span>receiver</span></span><span class="cs-w c4"><i>cut.</i><span>action (V3)</span></span></div></div>
 
 <div class="jgrid z1g" style="margin-top:14px">
 <div class="jb c-o"><h4>Key <small>doer or receiver?</small></h4>
