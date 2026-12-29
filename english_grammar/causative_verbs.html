@@ -1410,7 +1410,7 @@ function check(){
  done=true;var d=D[i],c1=(a1==='Yes')===(d[1]===1),c2=a2===d[3];pts+=(c1?1:0)+(c2?1:0);if(c1&&c2)full++;
  Array.prototype.forEach.call(document.getElementById('qo1').children,function(b){var right=(b.getAttribute('data-v')==='Yes')===(d[1]===1);if(right)b.className='ok';else if(b.getAttribute('aria-pressed')==='true')b.className='no';});
  var o2=document.getElementById('qo2');Array.prototype.forEach.call(o2.children,function(b){if(b.getAttribute('data-v')===d[3])b.className='ok';else if(b.getAttribute('aria-pressed')==='true')b.className='no';});
- var fb='<b>'+(d[1]?'Yes':'No')+'</b> &mdash; '+d[2]+'.';
+ var fb=d[2].replace(/[a-z]/,function(m){return m.toUpperCase();})+'.';
  if(!c2||!c1)fb+=' Verdict: <b>'+d[3]+'</b>.';
  document.getElementById('qfb').innerHTML='<p class="ex2">'+(c1&&c2?'Correct. ':'Not quite. ')+fb+'</p>';
  document.getElementById('qck').textContent=(i===D.length-1)?'See score':'Next sentence';
