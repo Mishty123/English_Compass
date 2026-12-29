@@ -886,7 +886,7 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .qz-o button.ok{background:#e1efce;border-color:#667a2a;color:var(--fg)}
 .qz-o button.no{background:#f4e1d2;border-color:#96632b;color:var(--fg)}
 .qz-err{color:#9a3d2f;min-height:20px;margin:10px 0 0;font-size:.92rem}
-.qz-fb{margin:8px 0 0;padding:10px 14px;border-radius:9px;background:var(--bg);border:1px solid var(--line);line-height:1.6}
+.qz .ex2{margin:10px 0 0;font-size:.93rem;color:var(--muted);font-style:italic}
 .qz-act{margin-top:12px}
 .qz-act button,.qz-sc+p+div button{font:inherit;font-family:var(--display);background:var(--teal);color:#fff;border:0;border-radius:9px;padding:8px 18px;cursor:pointer}
 .qz-sc{font-family:var(--display);font-size:1.8rem;margin:4px 0 6px;color:var(--teal)}
@@ -1412,7 +1412,7 @@ function check(){
  var o2=document.getElementById('qo2');Array.prototype.forEach.call(o2.children,function(b){if(b.getAttribute('data-v')===d[3])b.className='ok';else if(b.getAttribute('aria-pressed')==='true')b.className='no';});
  var fb='<b>'+(d[1]?'Yes':'No')+'</b> &mdash; '+d[2]+'.';
  if(!c2||!c1)fb+=' Verdict: <b>'+d[3]+'</b>.';
- document.getElementById('qfb').innerHTML='<p class="qz-fb">'+fb+'</p>';
+ document.getElementById('qfb').innerHTML='<p class="ex2">'+(c1&&c2?'Correct. ':'Not quite. ')+fb+'</p>';
  document.getElementById('qck').textContent=(i===D.length-1)?'See score':'Next sentence';
 }
 draw();
