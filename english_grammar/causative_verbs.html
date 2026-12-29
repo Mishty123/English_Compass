@@ -877,6 +877,12 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .qz-top{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:.88rem;color:var(--muted)}
 .qz-bar{flex:1;height:6px;border-radius:3px;background:var(--th);overflow:hidden}.qz-bar i{display:block;height:100%;background:var(--teal)}
 .qz-sen{font-size:1.3rem;font-style:italic;margin:0 0 14px;line-height:1.5}
+.qz:has(.qz-top){display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:28px;padding-left:44px}
+.qz:has(.qz-top)>*{grid-column:1/-1}
+.qz:has(.qz-top)>.qz-sen{grid-column:1;grid-row:1;align-self:center;margin:0 0 6px}
+.qz:has(.qz-top)>.qz-top{grid-column:2;grid-row:1;align-self:center;display:grid;grid-template-columns:1fr auto;row-gap:6px;margin:0 0 6px}
+.qz:has(.qz-top)>.qz-top .qz-bar{grid-column:1/-1;grid-row:2}
+@media(max-width:700px){.qz:has(.qz-top){display:block;padding-left:14px}.qz:has(.qz-top)>.qz-top{display:flex;margin:0 0 12px}.qz:has(.qz-top)>.qz-sen{margin:0 0 14px}}
 .qz-lab{font-size:.9rem;color:var(--muted);margin:14px 0 8px}
 .qz-lab span{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--th);color:var(--teal);text-align:center;line-height:22px;font-family:var(--display);font-size:.8rem;margin-right:8px}
 .qz-o{display:flex;flex-wrap:wrap;gap:8px}
