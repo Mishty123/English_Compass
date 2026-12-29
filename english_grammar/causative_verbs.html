@@ -899,6 +899,23 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 .str-row .ordr .oc:nth-of-type(2){background:#5e8e9c;color:#fff;border-color:#5e8e9c}
 .str-row .ordr .oc:nth-of-type(3){background:#a7c5ce;color:#1f4552;border-color:#a7c5ce}
 .str-row .ordr .oc:nth-of-type(4){background:#e3eef1;color:#1f4552;border-color:#b9d1d8}
+.sg{margin-top:14px}
+.sg-h,.sg-r{display:grid;grid-template-columns:190px 190px 70px minmax(0,1fr);column-gap:22px;align-items:center}
+.sg-h{background:#e4ecee;border-top:3px solid #2f4f5a;padding:7px 0;font-size:.8rem;color:#2d6678;font-family:var(--serif);letter-spacing:.02em}
+.sg-h span:nth-child(3){grid-column:3}
+.sg-r{position:relative;padding:12px 0;border-bottom:1px dotted var(--line)}
+.sg-r:last-child{border-bottom:0}
+.sg-b .oc{display:block;padding:9px 12px;border:1.5px solid;border-radius:8px;text-align:center;font-family:var(--display);font-size:.98rem}
+.sg-r:not(:last-child) .sg-b:after{content:"\2193";position:absolute;left:95px;transform:translateX(-50%);bottom:-14px;font-size:1.2rem;line-height:1;color:var(--muted);background:#fff;padding:0 2px;z-index:1}
+.sg-i img{display:block;width:100%;height:auto;border-radius:6px}
+.sg-v b{font-size:1.02rem}
+.sg-t i{display:block;font-size:1.05rem}.sg-t small{display:block;margin-top:2px}
+.sg-r:nth-child(2) .oc{background:#2d6678;color:#fff;border-color:#2d6678}
+.sg-r:nth-child(3) .oc{background:#5e8e9c;color:#fff;border-color:#5e8e9c}
+.sg-r:nth-child(4) .oc{background:#a7c5ce;color:#1f4552;border-color:#a7c5ce}
+.sg-r:nth-child(5) .oc{background:#e3eef1;color:#1f4552;border-color:#b9d1d8}
+.sg .oc small{color:inherit;opacity:.9;font-size:.78rem}
+@media(max-width:760px){.sg-h{display:none}.sg-r{grid-template-columns:1fr;row-gap:8px;padding:14px 0 18px}.sg-r:not(:last-child) .sg-b:after{display:none}.sg-i img{max-width:260px}.sg-v{display:none}.sg-t i:before{content:none}}
 </style>
 </head>
 <body class="pg">
@@ -941,12 +958,12 @@ h3.lband{position:absolute;left:0;bottom:100%;margin:0;padding:6px 22px 5px;back
 </tbody></table></div></div>
 
 <div class="jb" style="margin-top:14px;border-top-color:#8a6a12"><h4>How strong is it? <small style="font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--muted)">from no choice to full choice</small></h4>
-<div class="str-row"><div class="ordr"><span class="oc kp">make <small>no choice</small></span><i>&rarr;</i><span class="oc kx">get <small>persuaded</small></span><i>&rarr;</i><span class="oc ko">have <small>arranged</small></span><i>&rarr;</i><span class="oc kk">let <small>allowed</small></span></div>
-<table class="mt mt-use" style="margin-top:10px"><thead><tr><th>Verb</th><th>Same event, different force</th></tr></thead><tbody>
-<tr><td><b>make</b></td><td><i>She <b class="hl">made</b> him wash the car.</i> <small>He had no choice.</small></td></tr>
-<tr><td><b>get</b></td><td><i>She <b class="hl">got</b> him to wash the car.</i> <small>It took some effort.</small></td></tr>
-<tr><td><b>have</b></td><td><i>She <b class="hl">had</b> him wash the car.</i> <small>It was simply his job.</small></td></tr>
-<tr><td><b>let</b></td><td><i>She <b class="hl">let</b> him wash the car.</i> <small>He wanted to; she agreed.</small></td></tr></tbody></table></div></div>
+<div class="sg"><div class="sg-h"><span></span><span></span><span>Verb</span><span>Same event, different force</span></div>
+<div class="sg-r"><div class="sg-b"><span class="oc kp">make <small>no choice</small></span></div><div class="sg-i"><img src="../images/causative/strength1.jpg" alt="A woman points angrily at a muddy car while a man carries a bucket and sponge" loading="lazy"></div><div class="sg-v"><b>make</b></div><div class="sg-t"><i>She <b class="hl">made</b> him wash the car.</i> <small>He had no choice.</small></div></div>
+<div class="sg-r"><div class="sg-b"><span class="oc kx">get <small>persuaded</small></span></div><div class="sg-i"><img src="../images/causative/strength2.jpg" alt="A woman asks while a man scratches his head, holding a sponge" loading="lazy"></div><div class="sg-v"><b>get</b></div><div class="sg-t"><i>She <b class="hl">got</b> him to wash the car.</i> <small>It took some effort.</small></div></div>
+<div class="sg-r"><div class="sg-b"><span class="oc ko">have <small>arranged</small></span></div><div class="sg-i"><img src="../images/causative/strength3.jpg" alt="A woman hands a man a bucket, with a chores list on the wall" loading="lazy"></div><div class="sg-v"><b>have</b></div><div class="sg-t"><i>She <b class="hl">had</b> him wash the car.</i> <small>It was simply his job.</small></div></div>
+<div class="sg-r"><div class="sg-b"><span class="oc kk">let <small>allowed</small></span></div><div class="sg-i"><img src="../images/causative/strength4.jpg" alt="A man asks "Can I?" and a woman answers "Sure! Go ahead"" loading="lazy"></div><div class="sg-v"><b>let</b></div><div class="sg-t"><i>She <b class="hl">let</b> him wash the car.</i> <small>He wanted to; she agreed.</small></div></div>
+</div></div></div>
 </div>
 <div class="jb jbc fs-card" style="--jc:#2d6678"><h4 class="jh">Step 1: have / get <small>Arranging a service &middot; the thing is done to something</small></h4>
 <div class="fs-w"><div class="fs-f"><span class="w1">Subject</span> + <span class="w2 wh">(helping verb)</span> + <span class="w2">have / get</span> + <span class="w3">Receiver</span> + <span class="w4">V3</span> <span class="fs-by">(+ by Doer)</span></div>
