@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtle Shades of Seeing · Language Loom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: "Yeseva One", Georgia, serif;
+    --font-body: "Lora", Georgia, serif;
+    --font-script: "Great Vibes", "Snell Roundhand", cursive;
+    --bg: #f3f0e8; --card: #fdfbf6; --ink: #1f3a40; --muted: #566a6d; --line: #dcd5c6;
+    --loom: #2e5d63; --loom-soft: #e6eeee; --blue: #3a6a99;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--font-body); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 8px 22px 64px; }
+  .loom-home { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 4px; text-decoration: none; font: 600 .92rem var(--font-body); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; transition: transform .15s; }
+  .loom-home:hover { transform: translateY(-1px); color: var(--loom); }
+  .loom-home:focus-visible, button:focus-visible { outline: 3px solid var(--loom); outline-offset: 2px; }
+  header.top { margin: 18px 0 22px; }
+  .eyebrow { font: 400 1.9rem/1 var(--font-script); color: var(--loom); }
+  h1 { font: 400 clamp(1.9rem, 5vw, 2.7rem)/1.15 var(--font-display); margin: 4px 0 8px; }
+  h1 .dash { color: var(--muted); }
+  .bar { display: block; width: 64px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--loom), var(--blue)); margin-bottom: 12px; }
+  .lead { color: var(--muted); font-style: italic; margin: 0; max-width: 660px; }
+
+  /* shine + faint glow on key words (same colour as the word) */
+  .k { color: var(--c, var(--loom)); font-weight: 700; font-style: italic; }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .k { background: linear-gradient(to bottom,
+           color-mix(in srgb, var(--c, var(--loom)) 78%, #fff) 0%,
+           var(--c, var(--loom)) 48%,
+           color-mix(in srgb, var(--c, var(--loom)) 86%, #000) 100%);
+         -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+         filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--c, var(--loom)) 12%, transparent)); }
+  }
+  .k.big { font-style: normal; font-weight: 400; font-family: var(--font-display); font-size: 1.25rem; }
+  .fl { font-style: italic; font-weight: 700; color: var(--ink); }
+
+  /* sub-tabs: one section at a time */
+  .settabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .settab { font: 400 1rem var(--font-display); color: var(--muted); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+  .settab:hover { color: var(--loom); border-color: var(--loom); }
+  .settab[aria-selected="true"] { color: #fff; background: var(--loom); border-color: var(--loom); box-shadow: 0 2px 8px rgba(46,93,99,.25); }
+  .pane h2 { font: 400 1.5rem/1.2 var(--font-display); margin: 0 0 4px; }
+  .pane .sub { margin: 0 0 16px; color: var(--muted); font-style: italic; }
+
+  /* Quick reference table */
+  .tw { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(31,58,64,.05); }
+  table { border-collapse: collapse; width: 100%; }
+  thead th { text-align: left; font: 400 .98rem var(--font-display); color: var(--ink); background: #ece6d7; padding: 11px 14px; border-bottom: 1.5px solid var(--line); }
+  tbody td { padding: 13px 14px; vertical-align: top; border-top: 1px solid var(--line); font-size: .98rem; line-height: 1.5; }
+  tbody tr:first-child td { border-top: 0; }
+  tbody tr { border-left: 5px solid var(--c); }
+  td .n { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; font: 600 .78rem var(--font-body); color: #fff; background: var(--c); vertical-align: middle; }
+  td .wd { font: 400 1.12rem var(--font-display); color: var(--c); text-shadow: 0 0 4px color-mix(in srgb, var(--c) 11%, transparent); vertical-align: middle; }
+  td:first-child { white-space: nowrap; }
+  .pat { display: inline-block; font: italic 600 .9rem var(--font-body); color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line)); border-radius: 8px; padding: 3px 9px; }
+  td.exs { font-style: italic; }
+
+  /* Dialogues */
+  .dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .dlg { background: var(--card); border: 1.5px solid var(--line); border-left: 5px solid var(--c); border-radius: 16px; padding: 14px 16px 14px; box-shadow: 0 2px 10px rgba(31,58,64,.05); }
+  .dh { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 8px; }
+  .dh .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 600 .82rem var(--font-body); color: #fff; background: var(--c); }
+  .dh h3 { margin: 0; font: 400 1.35rem/1.1 var(--font-display); color: var(--c); text-shadow: 0 0 4px color-mix(in srgb, var(--c) 11%, transparent); }
+  .dh .nt { flex-basis: 100%; font: italic .86rem var(--font-body); color: var(--muted); }
+  .ctx { margin: 0 0 10px; font-size: .92rem; color: var(--muted); }
+  .lab { display: inline-block; margin-right: 8px; font: 600 .66rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); border-radius: 6px; padding: 1px 7px; }
+  .say { display: flex; gap: 9px; align-items: flex-start; margin: 6px 0; }
+  .say .who { flex: 0 0 auto; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 600 .76rem var(--font-body); color: var(--muted); background: #ece6d7; margin-top: 4px; }
+  .say.b .who { color: #fff; background: var(--c); }
+  .say p { margin: 0; flex: 1; font-style: italic; font-size: 1rem; line-height: 1.5; background: #f6f2e8; border-radius: 12px; padding: 7px 12px; }
+  .say.b p { background: color-mix(in srgb, var(--c) 9%, var(--card)); }
+
+  /* Hook */
+  .hook { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; counter-reset: h; }
+  .hook li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--card); border: 1.5px solid var(--line); border-left: 5px solid var(--c); border-radius: 14px; padding: 11px 14px; box-shadow: 0 2px 8px rgba(31,58,64,.04); }
+  .hook .q { font: italic 600 1.02rem var(--font-body); color: var(--ink); }
+  .hook .ar { font: 400 1.5rem/1 var(--font-script); color: var(--c); }
+
+  footer { margin-top: 30px; text-align: center; color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--loom); font-weight: 600; }
+
+  @media (max-width: 760px) {
+    .dgrid, .hook { grid-template-columns: minmax(0, 1fr); }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr { padding: 10px 6px 12px; border-top: 1px solid var(--line); }
+    tbody tr:first-child { border-top: 0; }
+    tbody td { border: 0; padding: 5px 10px; }
+    td:first-child { white-space: normal; }
+    td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font: 600 .66rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="loom-home" href="../index.html#loom" aria-label="Back to Language Loom home">&larr; Home</a>
+
+  <header class="top">
+    <div class="eyebrow">Vocabulary</div>
+    <h1>Subtle Shades of Seeing <span class="dash">&mdash;</span> Spot, Notice &amp; Catch</h1>
+    <span class="bar" aria-hidden="true"></span>
+    <p class="lead">Eight ways to say you saw, heard or became aware of something, and the small difference in flavour each one carries.</p>
+  </header>
+
+  <div class="settabs" role="tablist" aria-label="Sections">
+    <button class="settab" role="tab" id="t-ref" aria-controls="p-ref" aria-selected="true" type="button">Quick Reference</button>
+    <button class="settab" role="tab" id="t-dlg" aria-controls="p-dlg" aria-selected="false" type="button">Daily Dialogues</button>
+    <button class="settab" role="tab" id="t-hook" aria-controls="p-hook" aria-selected="false" type="button">1-Second Hook</button>
+  </div>
+
+  <section class="pane" id="p-ref" role="tabpanel" aria-labelledby="t-ref">
+    <h2>Quick-Reference Table</h2>
+    <p class="sub">All 8 words: the core meaning, the pattern it follows and one short example.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Word</th><th>Core meaning &amp; subtle flavour</th><th>Everyday pattern</th><th>Short example</th></tr></thead>
+        <tbody>
+      <tr style="--c:#2e5d63">
+        <td data-label="Word"><span class="n">1</span><span class="wd">spot</span></td>
+        <td data-label="Core meaning and subtle flavour">Seeing something <em class="fl">small, hidden, or specific</em> with a sharp eye.</td>
+        <td data-label="Everyday pattern"><span class="pat">spot + [noun]</span></td>
+        <td data-label="Short example" class="exs">“I <b class="k">spotted</b> a tiny stain on my white shirt.”</td>
+      </tr>
+      <tr style="--c:#3a6a99">
+        <td data-label="Word"><span class="n">2</span><span class="wd">notice</span></td>
+        <td data-label="Core meaning and subtle flavour">Neutral, all-purpose—just <em class="fl">becoming aware</em> of something (sight, sound, or feeling).</td>
+        <td data-label="Everyday pattern"><span class="pat">notice + [noun / clause]</span></td>
+        <td data-label="Short example" class="exs">“Did you <b class="k">notice</b> how quiet the house is?”</td>
+      </tr>
+      <tr style="--c:#485f43">
+        <td data-label="Word"><span class="n">3</span><span class="wd">catch</span></td>
+        <td data-label="Core meaning and subtle flavour">Seeing/hearing something <em class="fl">quickly before you miss it</em> (often a mistake or fast detail).</td>
+        <td data-label="Everyday pattern"><span class="pat">catch + [error / detail / glimpse]</span></td>
+        <td data-label="Short example" class="exs">“I’m glad you <b class="k">caught</b> that mistake before we printed.”</td>
+      </tr>
+      <tr style="--c:#936467">
+        <td data-label="Word"><span class="n">4</span><span class="wd">pick up on</span></td>
+        <td data-label="Core meaning and subtle flavour">Sensing something <em class="fl">subtle or unspoken</em> (tone, mood, habit, clue).</td>
+        <td data-label="Everyday pattern"><span class="pat">pick up on + [mood / cue / pattern]</span></td>
+        <td data-label="Short example" class="exs">“She <b class="k">picked up on</b> my stress right away.”</td>
+      </tr>
+      <tr style="--c:#72533f">
+        <td data-label="Word"><span class="n">5</span><span class="wd">catch sight of</span></td>
+        <td data-label="Core meaning and subtle flavour">A <em class="fl">brief, sudden glimpse</em> of someone or something (usually moving or far away).</td>
+        <td data-label="Everyday pattern"><span class="pat">catch sight of + [person / thing]</span></td>
+        <td data-label="Short example" class="exs">“I <b class="k">caught sight of</b> him turning the corner.”</td>
+      </tr>
+      <tr style="--c:#556b7d">
+        <td data-label="Word"><span class="n">6</span><span class="wd">make out</span></td>
+        <td data-label="Core meaning and subtle flavour">Managing to see or hear something <em class="fl">blurry, faint, or unclear</em> with effort.</td>
+        <td data-label="Everyday pattern"><span class="pat">make out + [text / voice / shape]</span></td>
+        <td data-label="Short example" class="exs">“I can barely <b class="k">make out</b> the street name in the rain.”</td>
+      </tr>
+      <tr style="--c:#8a6a2a">
+        <td data-label="Word"><span class="n">7</span><span class="wd">come across</span></td>
+        <td data-label="Core meaning and subtle flavour">Finding or seeing something <em class="fl">by chance</em> while doing something else.</td>
+        <td data-label="Everyday pattern"><span class="pat">come across + [item / post / place]</span></td>
+        <td data-label="Short example" class="exs">“I <b class="k">came across</b> a great study sheet online.”</td>
+      </tr>
+      <tr style="--c:#5f6e4c">
+        <td data-label="Word"><span class="n">8</span><span class="wd">point out</span></td>
+        <td data-label="Core meaning and subtle flavour">Noticing something <em class="fl">and telling someone else</em> about it.</td>
+        <td data-label="Everyday pattern"><span class="pat">point out + [detail / fact]</span></td>
+        <td data-label="Short example" class="exs">“Thanks for <b class="k">pointing out</b> that I forgot my phone.”</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pane" id="p-dlg" role="tabpanel" aria-labelledby="t-dlg" hidden>
+    <h2>Daily Context &amp; Mini-Dialogues</h2>
+    <p class="sub">Short everyday conversations, so you can hear the difference in real use.</p>
+    <div class="dgrid">
+      <article class="dlg" style="--c:#2e5d63">
+        <header class="dh"><span class="n">1</span><h3>spot</h3><span class="nt">sharp eye / picking something out</span></header>
+        <p class="ctx"><span class="lab">Context</span>Looking at a crowded parking lot or checking a document.</p>
+        <div class="say a"><span class="who">A</span><p>“Where did you park? I can’t find the car.”</p></div>
+        <div class="say b"><span class="who">B</span><p>“Look near the red truck—I just <b class="k">spotted</b> a silver SUV right next to it.”</p></div>
+      </article>
+      <article class="dlg" style="--c:#3a6a99">
+        <header class="dh"><span class="n">2</span><h3>notice</h3><span class="nt">general awareness</span></header>
+        <p class="ctx"><span class="lab">Context</span>Everyday observation about a change in someone or something.</p>
+        <div class="say a"><span class="who">A</span><p>“Wait, did you <b class="k">notice</b> anything different about the living room?”</p></div>
+        <div class="say b"><span class="who">B</span><p>“Oh! You moved the lamp to the corner. It looks much brighter now.”</p></div>
+      </article>
+      <article class="dlg" style="--c:#485f43">
+        <header class="dh"><span class="n">3</span><h3>catch</h3><span class="nt">quick detail / error before it slips by</span></header>
+        <p class="ctx"><span class="lab">Context</span>Reviewing an email, subtitle, or message.</p>
+        <div class="say a"><span class="who">A</span><p>“I almost sent the invite with next Tuesday’s date instead of Friday’s.”</p></div>
+        <div class="say b"><span class="who">B</span><p>“Good thing you <b class="k">caught</b> that in time!”</p></div>
+      </article>
+      <article class="dlg" style="--c:#936467">
+        <header class="dh"><span class="n">4</span><h3>pick up on</h3><span class="nt">subtle mood, tone, or pattern</span></header>
+        <p class="ctx"><span class="lab">Context</span>Reading someone’s body language or noticing a hidden grammar pattern.</p>
+        <div class="say a"><span class="who">A</span><p>“Did he seem upset during the call?”</p></div>
+        <div class="say b"><span class="who">B</span><p>“Yeah, I <b class="k">picked up on</b> a little frustration in his voice when we changed the schedule.”</p></div>
+      </article>
+      <article class="dlg" style="--c:#72533f">
+        <header class="dh"><span class="n">5</span><h3>catch sight of</h3><span class="nt">brief, fleeting glimpse</span></header>
+        <p class="ctx"><span class="lab">Context</span>Walking through a busy store or looking out a window.</p>
+        <div class="say a"><span class="who">A</span><p>“Did you get a chance to say hi to your neighbor?”</p></div>
+        <div class="say b"><span class="who">B</span><p>“No, I only <b class="k">caught sight of</b> her for a second before she got in her car.”</p></div>
+      </article>
+      <article class="dlg" style="--c:#556b7d">
+        <header class="dh"><span class="n">6</span><h3>make out</h3><span class="nt">struggling to see or hear something unclear</span></header>
+        <p class="ctx"><span class="lab">Context</span>Reading messy handwriting or listening to faint audio.</p>
+        <div class="say a"><span class="who">A</span><p>“Can you read what’s written at the bottom of this receipt?”</p></div>
+        <div class="say b"><span class="who">B</span><p>“Not really—the ink is faded, so I can’t <b class="k">make out</b> the total.”</p></div>
+      </article>
+      <article class="dlg" style="--c:#8a6a2a">
+        <header class="dh"><span class="n">7</span><h3>come across</h3><span class="nt">finding by accident / chance</span></header>
+        <p class="ctx"><span class="lab">Context</span>Browsing videos, scrolling, or cleaning out a drawer.</p>
+        <div class="say a"><span class="who">A</span><p>“Where did you learn that phrase?”</p></div>
+        <div class="say b"><span class="who">B</span><p>“I just <b class="k">came across</b> it while watching a show last night.”</p></div>
+      </article>
+      <article class="dlg" style="--c:#5f6e4c">
+        <header class="dh"><span class="n">8</span><h3>point out</h3><span class="nt">bringing something to someone’s attention</span></header>
+        <p class="ctx"><span class="lab">Context</span>Helping someone during a task or conversation.</p>
+        <div class="say a"><span class="who">A</span><p>“Sorry I sounded confused earlier.”</p></div>
+        <div class="say b"><span class="who">B</span><p>“No worries! I just wanted to <b class="k">point out</b> the difference between ‘<b class="k">spot</b>’ and ‘<b class="k">catch</b>’ so it’s easier to remember.”</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pane" id="p-hook" role="tabpanel" aria-labelledby="t-hook" hidden>
+    <h2>Quick Practice Rule</h2>
+    <p class="sub">Ask yourself the question, and the word follows.</p>
+    <ul class="hook">
+      <li style="--c:#3a6a99"><span class="q">General change?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">notice</b></li>
+      <li style="--c:#2e5d63"><span class="q">Sharp eye?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">spot</b></li>
+      <li style="--c:#485f43"><span class="q">Before it slips by?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">catch</b></li>
+      <li style="--c:#936467"><span class="q">Hidden vibe or clue?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">pick up on</b></li>
+      <li style="--c:#72533f"><span class="q">Fast 1-second glimpse?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">catch sight of</b></li>
+      <li style="--c:#556b7d"><span class="q">Hard to see/hear?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">make out</b></li>
+      <li style="--c:#8a6a2a"><span class="q">Found by luck?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">come across</b></li>
+      <li style="--c:#5f6e4c"><span class="q">Told someone about it?</span><span class="ar" aria-hidden="true">&rarr;</span><b class="k big">point out</b></li>
+    </ul>
+  </section>
+
+  <footer>Part of Language Loom &middot; <a href="../index.html#loom">Back to all pages</a></footer>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.settab'));
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.id === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.id); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      show(n.id); n.focus();
+    });
+  });
+  show('t-ref');
+})();
+</script>
+</body>
+</html>

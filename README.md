@@ -36,6 +36,10 @@ All about English Grammar
 - [40 English Patterns, Set 1 (Telugu to English)](https://mishty123.github.io/English_Compass/language_loom/telugu_english_patterns_set1.html)
 - [40 Advanced English Patterns, Set 2 (Telugu to English)](https://mishty123.github.io/English_Compass/language_loom/telugu_english_patterns_40.html)
 
+### Vocabulary
+
+- [Subtle Shades of Seeing: Spot, Notice & Catch](https://mishty123.github.io/English_Compass/language_loom/subtle_shades_of_seeing.html)
+
 ### Phonics
 
 - [Phonics Guide](https://mishty123.github.io/English_Compass/phonics/phonics_guide.html) (intro, 75 phonograms, spelling rules, key terms, deep dive)

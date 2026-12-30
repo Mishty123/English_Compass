@@ -133,8 +133,8 @@
     .empty p { margin: 6px 0 0; }
     footer { margin-top: 36px; color: var(--muted); font-size: .85rem; }
     /* ---- Two main tabs: English Grammar | Language Loom ---- */
-    :root { --gram: #3a6a99; --loom: #2e5d63; --phon: #385233; --phr: #2e5d63; --pat: #2c6b78; }
-    .card.phonics { --c: var(--phon); } .card.phrases { --c: var(--phr); } .card.patterns { --c: var(--pat); }
+    :root { --gram: #3a6a99; --loom: #2e5d63; --phon: #385233; --phr: #2e5d63; --pat: #2c6b78; --voc: #8a6a2a; }
+    .card.phonics { --c: var(--phon); } .card.phrases { --c: var(--phr); } .card.patterns { --c: var(--pat); } .card.vocab { --c: var(--voc); }
     .maintabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; margin: 0 0 22px; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(31,58,64,.06); }
     .mtab { --t: var(--gram); font: 400 1.12rem var(--font-display); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 11px 14px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
     .mtab[data-tab="loom"] { --t: var(--loom); }
@@ -185,7 +185,7 @@
       --glow1: rgba(150, 115, 85, .16); --glow2: rgba(190, 160, 120, .20);
       --verbs: #6b4a35; --pron: #7a5a44; --small: #7a5a44; --practice: #8a6a4a; --ok: #8c5a5e; --ok-soft: #f2e6e2;
       --gram: #6b4a35;
-      --loom: #8c5a5e; --phon: #385233; --phr: #94606a; --pat: #5f6e4c;
+      --loom: #8c5a5e; --phon: #385233; --phr: #94606a; --pat: #5f6e4c; --voc: #8a6a2a;
     }
     body[data-tab="loom"] { --glow1: rgba(196, 130, 130, .18); --glow2: rgba(120, 140, 100, .14); --line: #e8d6cf; }
     body[data-tab="loom"] .art figure { border-color: #ead3cc; }
@@ -233,6 +233,7 @@
         <button class="chip" type="button" data-panel="grammar" data-cat="reference" aria-pressed="false">Reference</button>
         <button class="chip" type="button" data-panel="loom" data-cat="phrases" aria-pressed="false" hidden>Phrases</button>
         <button class="chip" type="button" data-panel="loom" data-cat="patterns" aria-pressed="false" hidden>Sentence Patterns</button>
+        <button class="chip" type="button" data-panel="loom" data-cat="vocabulary" aria-pressed="false" hidden>Vocabulary</button>
         <span class="count" id="count" role="status" aria-live="polite"></span>
       </div>
     </div>
@@ -659,6 +660,20 @@
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
       </section>
+      <section class="grp" data-grp="vocabulary" aria-labelledby="g-vocabulary">
+        <h3 class="gh" id="g-vocabulary" style="color:var(--voc)">Vocabulary</h3>
+      <a data-tip="Spot, notice, catch, pick up on, catch sight of, make out, come across and point out: a quick-reference table, daily dialogues and a one-second memory hook. · Added 30 Dec 2026" class="card vocab" href="language_loom/subtle_shades_of_seeing.html" data-cat="vocabulary" data-keywords="vocabulary subtle shades of seeing spot notice catch pick up on catch sight of make out come across point out see hear aware glimpse mistake detail dialogues memory hook speaking">
+        <time class="upd" datetime="2026-12-30">Added 30 Dec 2026</time>
+        <span class="icon" aria-hidden="true">Vo</span>
+        <span class="text">
+          <h2>Subtle Shades of Seeing &mdash; Spot, Notice &amp; Catch</h2>
+          <p>Eight ways to say you saw or noticed something (spot, notice, catch, pick up on and more), with a table, daily dialogues and a memory hook.</p>
+          <span class="tag">Vocabulary</span>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      </section>
+
     </nav>
 
     <nav class="cards panel" id="p-phonics" role="tabpanel" aria-labelledby="t-phonics" data-panel="phonics" hidden>
@@ -695,7 +710,7 @@
     var TEXT = {
       grammar: { eyebrow: 'Study pages', title: 'English Grammar', lead: 'Pick a page to start studying, or search for a topic. Every page opens from here.', ph: 'Search a topic, e.g. passive' },
       phonics: { eyebrow: 'Sounds, letters and reading', title: 'Phonics', lead: 'How English sounds map to letters, with sound charts, spelling patterns and reading practice.', ph: 'Search a sound, e.g. long a' },
-      loom: { eyebrow: 'Weaving words into speech', title: 'Language Loom', lead: 'Phrases, phrasal verbs and sentence patterns to practise out loud, one thread at a time.', ph: 'Search a phrase or pattern, e.g. give up' }
+      loom: { eyebrow: 'Weaving words into speech', title: 'Language Loom', lead: 'Phrases, phrasal verbs, sentence patterns and vocabulary to practise out loud, one thread at a time.', ph: 'Search a phrase or pattern, e.g. give up' }
     };
     function fromHash() { var h = location.hash.slice(1); return (h === 'loom' || h === 'phonics') ? h : 'grammar'; }
     var tab = fromHash();
